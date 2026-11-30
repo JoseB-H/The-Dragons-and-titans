@@ -6,7 +6,7 @@ const MODELS := {
 	&"sentinela": preload("res://assets/dragons/sentinela.glb"),
 }
 var enabled := false
-var bank_enabled := false
+var bank_enabled := true
 var actor: Node3D
 var model: Node3D
 var skeleton: Skeleton3D
@@ -20,6 +20,15 @@ var last_health := 0
 var previous_position := Vector3.ZERO
 var active_clip: StringName
 var materials: Array[StandardMaterial3D] = []
+var motion: SkeletonModifier3D
+var motion_phase := 0.0
+var visual_yaw := 0.0
+var turn_rate := 0.0
+var _last_yaw := 0.0
+var _attack_variant := 1.0
+var _death_elapsed := 0.0
+var _death_origin := Transform3D.IDENTITY
+var _was_dead := false
 
 func configure(owner_actor: Node3D, model_kind: StringName = &"") -> void:
 	if enabled:
@@ -39,6 +48,11 @@ func configure(owner_actor: Node3D, model_kind: StringName = &"") -> void:
 		skeleton = node
 	for node in model.find_children("*", "AnimationPlayer", true, false):
 		animation = node
+	motion = preload("res://scripts/dragon_motion_rig.gd").new()
+	skeleton.add_child(motion)
+	visual_yaw = global_rotation.y
+	_last_yaw = visual_yaw
+	motion_phase = float(actor.get_instance_id() % 17) * .37
 	# Los recursos importados se comparten; efectos y edición local nunca los mutan.
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		for index in range(mesh.mesh.get_surface_count()):
@@ -70,16 +84,37 @@ func configure(owner_actor: Node3D, model_kind: StringName = &"") -> void:
 		actor.get_node("PulseAbility").activated.connect(_on_attack)
 
 func _on_attack() -> void:
+	if not actor.is_alive():
+		return
+	_attack_variant = -_attack_variant
 	attack_time = animation.get_animation(&"Attack").length
 	if actor.is_alive():
 		_play(&"Attack", true)
 
 func _on_health_changed(current: int, _maximum: int) -> void:
+	if current > 0 and last_health <= 0:
+		_reset_motion()
 	if current < last_health:
 		hit_time = animation.get_animation(&"Hit").length
 		if current > 0:
 			_play(&"Hit", true)
 	last_health = current
+
+func _reset_motion() -> void:
+	death_amount = 0.0
+	_death_elapsed = 0.0
+	_was_dead = false
+	attack_time = 0.0
+	hit_time = 0.0
+	turn_rate = 0.0
+	visual_yaw = global_rotation.y
+	_last_yaw = visual_yaw
+	model.transform = Transform3D.IDENTITY
+	previous_position = actor.position
+	motion.dead = false
+	motion.attack = 0.0
+	motion.hit = 0.0
+	_play(&"Flight",true)
 
 func _play(clip: StringName, restart := false) -> void:
 	if animation == null or not animation.has_animation(clip):
@@ -94,14 +129,42 @@ func _process(delta: float) -> void:
 	attack_time = maxf(0, attack_time - delta)
 	hit_time = maxf(0, hit_time - delta)
 	if not actor.is_alive():
+		if not _was_dead:
+			_death_origin = model.transform
+			_was_dead = true
+		_death_elapsed += delta
 		death_amount = minf(1, death_amount + delta)
+		motion.dead = true
+		var fall := smoothstep(.05,1.9,_death_elapsed)
+		model.position = _death_origin.origin + Vector3(0,-fall*.7,fall*.3)
+		var tumble := Quaternion.from_euler(Vector3(-fall*.3,fall*.55,fall*1.05))
+		model.quaternion = _death_origin.basis.get_rotation_quaternion()*tumble
 		animation.speed_scale = 1.0
 		_play(&"Death")
 		return
-	if bank_enabled:
-		var lateral_speed: float = actor.velocity.dot(global_basis.x)
-		var roll := clampf(lateral_speed * 0.042, -0.32, 0.32)
-		model.rotation.z = lerpf(model.rotation.z, roll, 1.0 - exp(-8.0 * delta))
+	var yaw := global_rotation.y
+	var angular_speed := clampf(wrapf(yaw-_last_yaw,-PI,PI)/maxf(delta,.0001),-7,7)
+	_last_yaw = yaw
+	turn_rate = lerpf(turn_rate,angular_speed,1.0-exp(-9.0*delta))
+	visual_yaw = lerp_angle(visual_yaw,yaw,1.0-exp(-22.0*delta))
+	# Suavizar la malla por el arco corto sin retrasar la dirección física del arma.
+	model.rotation.y = wrapf(visual_yaw-yaw,-PI,PI)
+	var speed_ratio := clampf(actor.velocity.length()/8.0,0,1)
+	motion_phase += delta*(5.3+speed_ratio*1.5)
+	var attack_length: float = animation.get_animation(&"Attack").length
+	var recoil := sin(PI*clampf(1.0-attack_time/attack_length,0,1)) if attack_time > 0 else 0.0
+	var hit_length: float = animation.get_animation(&"Hit").length
+	var flinch := sin(TAU*clampf(1.0-hit_time/hit_length,0,1))*hit_time/hit_length if hit_time > 0 else 0.0
+	model.position = Vector3(0,sin(motion_phase)*.065,recoil*.12)
+	model.rotation.x = lerpf(model.rotation.x,-speed_ratio*.065+recoil*.10,1.0-exp(-8.0*delta))
+	var roll := clampf(-turn_rate*.045 + actor.velocity.dot(global_basis.x)*.025,-.34,.34) if bank_enabled else 0.0
+	model.rotation.z = lerpf(model.rotation.z,roll+flinch*.08,1.0-exp(-8.0*delta))
+	motion.phase = motion_phase
+	motion.speed_ratio = speed_ratio
+	motion.turn = turn_rate
+	motion.attack = recoil
+	motion.hit = flinch
+	motion.variant = _attack_variant
 	var speed := actor.position.distance_to(previous_position) / maxf(delta, 0.0001)
 	previous_position = actor.position
 	if hit_time > 0:
@@ -110,6 +173,7 @@ func _process(delta: float) -> void:
 		_play(&"Attack")
 	else:
 		_play(&"Flight")
+	motion.flying_clip = active_clip == &"Flight"
 	animation.speed_scale = 1.0 + minf(speed / 24.0, 0.35) if active_clip == &"Flight" else 1.0
 
 func _setup_breath() -> void:

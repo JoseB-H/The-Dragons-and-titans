@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/dragon_controller.gd" id="1_controller"]
 [ext_resource type="PackedScene" path="res://scenes/dragon_visual.tscn" id="2_visual"]
 [ext_resource type="Script" path="res://scripts/weapon.gd" id="3_weapon"]
 [ext_resource type="PackedScene" path="res://scenes/power_projectile.tscn" id="4_power"]
 [ext_resource type="Script" path="res://scripts/pulse_ability.gd" id="5_pulse"]
+[ext_resource type="Script" path="res://scripts/combat_camera.gd" id="6_camera"]
 
 [sub_resource type="SphereShape3D" id="Shape_body"]
 radius = 0.8
@@ -34,6 +35,7 @@ projectile_scene = ExtResource("4_power")
 script = ExtResource("5_pulse")
 
 [node name="Camera" type="Camera3D" parent="."]
+script = ExtResource("6_camera")
 position = Vector3(18, 22, 18)
 rotation = Vector3(-0.7129307, 0.7853982, 0)
 projection = 1

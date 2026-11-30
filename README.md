@@ -616,3 +616,21 @@ godot --path game --audio-driver Dummy --log-file RUTA_SALIDA/menu.log --script 
 ```
 
 La primera ejecución captura el escenario aislado y un ejemplo del tema. La segunda revisa el atlas real, su guía y su ventana de preparación en dos resoluciones. Si se ejecuta en el proyecto parcial sin autoload, usa datos de revisión. Ninguna sustituye la prueba de una partida completa. Consulta el estado de validación y sus límites en [ESTADO](docs/ESTADO.md).
+
+
+## Movimiento 360° y cámaras (30 de noviembre de 2026)
+
+En combate offline, **V** cambia entre vista isométrica, superior y cercana. La rueda acerca/aleja con transición suave. El movimiento sigue relativo a la cámara, y la orientación del arma sigue al cursor. La inclinación, el aleteo durante ataques, la cola y las patas son capas visuales independientes de la colisión y del balance. La muerte añade una caída con giro de unos dos segundos; reaparecer limpia la pose.
+
+En **Dragones y equipo → Ver dragones 3D**, los botones o teclas **1–5** eligen Iso, Frente, Perfil, Espalda y Superior. **Giro 360°** activa la órbita automática. Arrastrar cambia azimut y elevación; rueda controla el zoom; Restablecer recupera la cámara inicial. Ataque e Impacto vuelven a Vuelo, mientras Muerte termina en una pose sostenida.
+
+Implementación: los cuatro clips GLB se combinan con una capa aditiva sobre el esqueleto. El acabado de movimiento es propio y utiliza las dependencias ya presentes en Godot.
+
+Revisión reproducible (Godot 4.6.3, requiere pantalla para capturas):
+
+```sh
+godot --headless --path game --script res://tests/test_motion_360.gd
+godot --path game --audio-driver Dummy --fixed-fps 30 --write-movie /ruta/revision.avi --script res://tools/review_motion_360.gd -- /ruta/capturas
+```
+
+La segunda orden graba una demostración automática de 20 segundos en la galería real; no representa una partida humana. Los cambios de cámara, duraciones visuales y animaciones aditivas son propios del prototipo, no reglas verificadas del juego original.

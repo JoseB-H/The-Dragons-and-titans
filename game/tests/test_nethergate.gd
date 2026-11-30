@@ -19,7 +19,7 @@ func ticks(count: int) -> void:
 func run() -> void:
 	change_scene_to_file("res://scenes/dragon_selection.tscn")
 	await scene_changed
-	current_scene.get_node("Margin/Content/NethergateButton").pressed.emit()
+	current_scene.get_node("Margin/Content/ModeChoices/NethergateButton").pressed.emit()
 	await scene_changed
 	var arena: Node3D = current_scene
 	expect(arena.bots.size() == 9 and arena.teams[0].size() == 5 and arena.teams[1].size() == 5, "Dos equipos completos")

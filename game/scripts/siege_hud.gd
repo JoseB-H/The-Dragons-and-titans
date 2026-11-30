@@ -47,7 +47,7 @@ func _draw() -> void:
 	if arena.state == 0:
 		_caption(Vector2(20, 32), _mode_title(), GOLD, 18)
 		_caption(Vector2(20, 55), _mode_objective(), Color.WHITE, 16)
-		var instructions := "WASD / clic der. · Espacio atrás · Rueda zoom"
+		var instructions := "WASD / clic der. · Espacio atrás · Rueda zoom · V: vista"
 		if arena.player.waiting_for_release():
 			instructions = "Suelta las teclas y el clic para continuar."
 		_caption(Vector2(20, viewport.y - 26), instructions, Color.WHITE, 15)

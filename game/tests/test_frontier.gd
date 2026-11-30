@@ -32,7 +32,7 @@ func run() -> void:
 	await scene_changed
 	await ticks(2)
 	current_scene.select_profile(&"cobre")
-	var button: Button = current_scene.get_node("Margin/Content/FrontierButton")
+	var button: Button = current_scene.get_node("Margin/Content/ModeChoices/FrontierButton")
 	expect(root.get_visible_rect().encloses(button.get_global_rect()), "El acceso al 5v5 se ve en el menú")
 	button.pressed.emit()
 	await scene_changed

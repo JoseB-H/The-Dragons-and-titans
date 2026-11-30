@@ -28,6 +28,13 @@ func _ready() -> void:
 	var row := HBoxContainer.new()
 	$Margin/Content.add_child(row)
 	$Margin/Content.move_child(row, $Margin/Content/Footer.get_index())
+	var modes := GridContainer.new()
+	modes.name = "ModeChoices"
+	modes.columns = 2
+	modes.add_theme_constant_override("h_separation",8)
+	modes.add_theme_constant_override("v_separation",4)
+	$Margin/Content.add_child(modes)
+	$Margin/Content.move_child(modes,$Margin/Content/Footer.get_index())
 	for item: Resource in _roster.get_weapons():
 		var button := Button.new()
 		button.text = item.display_name
@@ -55,29 +62,29 @@ func _ready() -> void:
 	beacon_button.name = "BeaconButton"
 	beacon_button.text = "Capturar balizas"
 	beacon_button.pressed.connect(start_beacon_match)
-	$Margin/Content.add_child(beacon_button)
-	$Margin/Content.move_child(beacon_button, $Margin/Content/Footer.get_index())
+	beacon_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	modes.add_child(beacon_button)
 	chain.append(beacon_button)
 	var siege_button := Button.new()
 	siege_button.name = "SiegeButton"
 	siege_button.text = "Asedio de la Caldera · 2 contra 2"
 	siege_button.pressed.connect(start_siege_match)
-	$Margin/Content.add_child(siege_button)
-	$Margin/Content.move_child(siege_button, $Margin/Content/Footer.get_index())
+	siege_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	modes.add_child(siege_button)
 	chain.append(siege_button)
 	var frontier_button := Button.new()
 	frontier_button.name = "FrontierButton"
 	frontier_button.text = "Frontera de Ceniza · 5 contra 5"
 	frontier_button.pressed.connect(start_frontier_match)
-	$Margin/Content.add_child(frontier_button)
-	$Margin/Content.move_child(frontier_button, $Margin/Content/Footer.get_index())
+	frontier_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	modes.add_child(frontier_button)
 	chain.append(frontier_button)
 	var nether := Button.new()
 	nether.name = "NethergateButton"
 	nether.text = "Nethergate · 5 contra 5"
 	nether.pressed.connect(_open_arena.bind("res://scenes/nethergate.tscn"))
-	$Margin/Content.add_child(nether)
-	$Margin/Content.move_child(nether, $Margin/Content/Footer.get_index())
+	nether.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	modes.add_child(nether)
 	$Margin/Content.add_theme_constant_override("separation", 6)
 	chain.append(nether)
 	for i in range(chain.size()):
@@ -86,9 +93,45 @@ func _ready() -> void:
 		chain[i].focus_neighbor_bottom = chain[i].focus_next
 		chain[i].focus_neighbor_top = chain[i].focus_previous
 	_refresh_selection()
+	get_viewport().size_changed.connect(_apply_selector_layout)
+	_apply_selector_layout()
 	# Volver al menú enfoca la elección actual; Enter repetido no inicia Arena.
 	# _ready ya está dentro del árbol; el foco no debe sobrevivir a una salida rápida.
 	_button_for(selected_profile_id()).grab_focus()
+
+func _apply_selector_layout() -> void:
+	var compact := get_viewport_rect().size.y < 620
+	theme.default_font_size = 14 if compact else 17
+	for state in ["normal","hover","pressed","disabled","focus"]:
+		var box := theme.get_stylebox(state,"Button") as StyleBoxFlat
+		box.content_margin_top = 6 if compact else 9
+		box.content_margin_bottom = 6 if compact else 9
+	for side in ["left","right"]:
+		$Margin.add_theme_constant_override("margin_"+side,24 if compact else 52)
+	for side in ["top","bottom"]:
+		$Margin.add_theme_constant_override("margin_"+side,12 if compact else 20)
+	$Margin/Content/Title.add_theme_font_size_override("font_size",22 if compact else 28)
+	$Margin/Content/Intro.add_theme_font_size_override("font_size",13 if compact else 18)
+	$Margin/Content/Eyebrow.add_theme_font_size_override("font_size",12 if compact else 16)
+	$Margin/Content/Help.add_theme_font_size_override("font_size",12 if compact else 16)
+	details.add_theme_font_size_override("font_size",13 if compact else 18)
+	for card in [copper_button,jade_button]:
+		card.custom_minimum_size.y = 150 if compact else 240
+		card.add_theme_font_size_override("font_size",14 if compact else 18)
+		for state in ["normal","hover","pressed","hover_pressed"]:
+			var box := card.get_theme_stylebox(state).duplicate() as StyleBoxFlat
+			box.content_margin_top = 10 if compact else 22
+			box.content_margin_bottom = 10 if compact else 22
+			card.add_theme_stylebox_override(state,box)
+	play_button.custom_minimum_size = Vector2(210,46) if compact else Vector2(265,66)
+	play_button.add_theme_font_size_override("font_size",18 if compact else 22)
+	for state in ["normal","hover","pressed"]:
+		var box := play_button.get_theme_stylebox(state).duplicate() as StyleBoxFlat
+		box.content_margin_top = 10 if compact else 18
+		box.content_margin_bottom = 10 if compact else 18
+		play_button.add_theme_stylebox_override(state,box)
+	$Margin/Content/Footer.add_theme_constant_override("separation",14 if compact else 28)
+	$Margin/Content/Footer/GalleryButton.custom_minimum_size = Vector2(145,44) if compact else Vector2(160,50)
 
 
 func select_profile(id: StringName) -> bool:

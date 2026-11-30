@@ -101,7 +101,7 @@ theme_override_constants/line_spacing = 4
 theme_override_font_sizes/font_size = 20
 text = "Objetivo: vencer al enemigo · Valores provisionales
 WASD: mover · Ratón: orientar · Clic izq.: disparar
-Q: proyectil potente · E: pulso · R: reiniciar
+Q/E: habilidades · R: reiniciar · V: vista · Rueda: zoom
 Jugador: 100 / 100 · Enemigo: 80 / 80
 Básico: 0.0 s · Q: LISTA · E: LISTA"
 autowrap_mode = 3

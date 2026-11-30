@@ -31,7 +31,7 @@ func capture(name: String) -> void:
 func run() -> void:
 	change_scene_to_file("res://scenes/dragon_selection.tscn")
 	await scene_changed
-	var button: Button = current_scene.get_node("Margin/Content/SiegeButton")
+	var button: Button = current_scene.get_node("Margin/Content/ModeChoices/SiegeButton")
 	await capture("menu")
 	check(button.visible and button.get_global_rect().end.y <= root.get_visible_rect().end.y, "Selector muestra Asedio")
 	button.pressed.emit()
@@ -112,7 +112,7 @@ func run() -> void:
 	check(arena.state == 2, "La caída del núcleo aliado tiene prioridad en empate")
 	arena.return_to_selection()
 	await scene_changed
-	check(current_scene.has_node("Margin/Content/SiegeButton"), "Retorno al selector")
+	check(current_scene.has_node("Margin/Content/ModeChoices/SiegeButton"), "Retorno al selector")
 	print("Asedio: %d comprobaciones, %d fallos" % [checks, failures])
 	quit(int(failures != 0))
 

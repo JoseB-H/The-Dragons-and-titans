@@ -1,5 +1,17 @@
 # Estado del proyecto
 
+## 30 de noviembre de 2026 — Movimiento 360°, animaciones y cámaras
+
+Rama `feat/animacion-360-camara`, desde bdda561. Cobre, Jade y Sentinela combinan sus clips existentes con una capa aditiva de huesos (`dragon_motion_rig.gd`). El cuerpo inclina al girar, la malla orienta suavemente por el arco corto y alas, puntas, cola y patas mantienen movimiento durante ataques y reacciones. La dirección física del disparo continúa siguiendo al cursor. Muerte añade descenso y giro durante unos dos segundos; reaparecer restaura transformaciones y vuelo.
+
+`combat_camera.gd`: V alterna isométrica, superior y cercana; rueda controla zoom interpolado. Galería: cinco vistas, teclas 1–5, órbita automática 360°, elevación por arrastre, zoom y restablecimiento. Al morir se abre el encuadre y sigue el descenso. Ataque/Impacto retornan a vuelo; Muerte mantiene su pose final.
+
+El selector se adapta a 960×540 con destinos en dos columnas, foco de teclado, equipo y acceso al visor. Se actualizaron sus pruebas y el cierre de la prueba de galería. README documenta controles y captura reproducible.
+
+Validación real Godot 4.6.3/Linux/Xorg/Mesa: **28/28 pruebas pasan**. Movimiento/cámara 190/0, galería 72/0, equipamiento 1955/0, navegación V0.2 922/0 y presentación 49/0. Incluye daño, recargas, victoria, derrota, reinicios y reaparición. Evidencia y límites en `docs/validacion/MOVIMIENTO-360`. Demostración automática: 20 s, 1280×720 y 30 FPS.
+
+Windows nativo, GPU física y valoración humana pendientes. Este incremento enriquece cuatro clips base con animación aditiva. Siguiente: feedback de movimiento/cámara para ajustar amplitudes y velocidades visuales.
+
 ## 27 de noviembre de 2026 — Revisión visual V2: Nethergate, atlas y ventanas
 
 Rama `feat/nethergate-video-visual`, continuación de 30356da. El barranco usa ahora mallas de contorno irregular y materiales de roca/hierba con detalle procedural. Se eliminan las plataformas cilíndricas apiladas y los cantos esféricos repetidos. Follaje agrupado mediante MultiMesh y agua menos contrastada. Las reglas, posiciones de captura y colisiones se conservan.

@@ -119,9 +119,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and can_act() and not waiting_for_release():
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP or event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			var step := -1.5 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.5
-			camera.size = clampf(camera.size + step, 12.0, 27.0)
+			camera.call("zoom_by",step)
 			get_viewport().set_input_as_handled()
 	if not event is InputEventKey:
+		return
+	if event.physical_keycode == KEY_V and event.pressed and not event.echo and can_act() and not waiting_for_release():
+		camera.call("cycle_view")
+		get_viewport().set_input_as_handled()
 		return
 	if event.is_action("ability_q"):
 		# Marcar antes de activar: los callbacks de daño pueden retirar la escena.

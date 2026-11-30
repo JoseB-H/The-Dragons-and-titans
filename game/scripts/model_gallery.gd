@@ -11,6 +11,16 @@ var chosen: StringName = &"cobre"
 var clip: StringName = &"Flight"
 var dragging := false
 var navigating := false
+var elevation := .40
+var auto_rotate := false
+var motion: SkeletonModifier3D
+var _shown_angle := -0.55
+var _shown_elevation := .40
+var _shown_distance := 7.0
+var _motion_phase := 0.0
+var _clip_elapsed := 0.0
+var _orbit_button: Button
+const VIEWS := [["Iso",-.55,.40],["Frente",0.0,.22],["Perfil",PI/2,.22],["Espalda",PI,.22],["Superior",0.0,1.48]]
 
 func _ready() -> void:
 	var environment := WorldEnvironment.new()
@@ -65,18 +75,26 @@ func _ready() -> void:
 	for pair in [[&"Flight","Vuelo"],[&"Attack","Ataque"],[&"Hit","Impacto"],[&"Death","Muerte"]]:
 		_button(actions, pair[1], func(): play_clip(pair[0]))
 	_button(actions, "Volver", leave)
+	var views := HBoxContainer.new()
+	column.add_child(views)
+	for i in VIEWS.size():
+		_button(views,VIEWS[i][0],set_view.bind(i))
+	_orbit_button = _button(views,"Giro 360°",func(): auto_rotate = not auto_rotate)
+	_orbit_button.toggle_mode = true
+	_button(views,"Restablecer",reset_view)
 	var help := Label.new()
-	help.text = "Arrastra el fondo: girar · Rueda: acercar / alejar · Esc: volver"
+	help.text = "Arrastra: giro y altura · Rueda: zoom suave · 1–5: vistas · Esc: volver"
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(help)
 	show_model(&"cobre")
 
-func _button(row: Control, text: String, action: Callable) -> void:
+func _button(row: Control, text: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
 	button.custom_minimum_size = Vector2(108,42)
 	button.pressed.connect(action)
 	row.add_child(button)
+	return button
 
 func show_model(id: StringName) -> void:
 	if not ASSETS.has(id):
@@ -88,6 +106,8 @@ func show_model(id: StringName) -> void:
 	model = ASSETS[id].instantiate()
 	add_child(model)
 	animation = model.find_children("*", "AnimationPlayer", true, false)[0]
+	motion = preload("res://scripts/dragon_motion_rig.gd").new()
+	model.find_children("*","Skeleton3D",true,false)[0].add_child(motion)
 	# Duplicar cada Animation evita modificar recursos de partida o de otra vista.
 	var source := animation.get_animation_library(&"")
 	var library := AnimationLibrary.new()
@@ -101,22 +121,65 @@ func show_model(id: StringName) -> void:
 
 func play_clip(value: StringName) -> void:
 	clip = value
+	_clip_elapsed = 0.0
+	model.transform = Transform3D.IDENTITY
+	motion.dead = clip == &"Death"
 	animation.stop()
 	animation.play(clip)
 	info.text = "%s · %s\n%s" % [str(chosen).capitalize(), {&"Flight":"Vuelo", &"Attack":"Ataque", &"Hit":"Impacto", &"Death":"Muerte"}[clip], {&"cobre":"Coraza de bronce y alas carmesí.", &"jade":"Cuerpo esbelto, alas de hoz y aletas de aurora.", &"sentinela":"Guardián de armadura glacial y ojos de hielo."}[chosen]]
 
-func _process(_delta: float) -> void:
-	camera.position = Vector3(sin(angle)*distance, distance*0.42, -cos(angle)*distance)
-	camera.look_at(Vector3(0,0.05,0.15))
+func set_view(index: int) -> void:
+	angle = VIEWS[index][1]
+	elevation = VIEWS[index][2]
+	auto_rotate = false
+	_orbit_button.set_pressed_no_signal(false)
+
+func reset_view() -> void:
+	set_view(0)
+	distance = 7.0
+
+func _process(delta: float) -> void:
+	_clip_elapsed += delta
+	_motion_phase += delta*6.0
+	if auto_rotate and not dragging:
+		angle = wrapf(angle+delta*.5,-PI,PI)
+	var weight := 1.0-exp(-9.0*delta)
+	_shown_angle = lerp_angle(_shown_angle,angle,weight)
+	_shown_elevation = lerpf(_shown_elevation,elevation,weight)
+	_shown_distance = lerpf(_shown_distance,distance*(1.35 if clip == &"Death" else 1.0),weight)
+	var focus := Vector3(0,.05,.15)
+	if clip == &"Death":
+		var fall := smoothstep(.05,1.9,_clip_elapsed)
+		focus += Vector3(0,-fall,fall*.3)
+	camera.position = focus+Vector3(sin(_shown_angle)*cos(_shown_elevation),sin(_shown_elevation),-cos(_shown_angle)*cos(_shown_elevation))*_shown_distance
+	camera.look_at(focus)
+	var length: float = animation.get_animation(clip).length
+	var reaction := sin(PI*clampf(_clip_elapsed/length,0,1))
+	motion.phase = _motion_phase
+	motion.flying_clip = clip == &"Flight"
+	motion.attack = reaction if clip == &"Attack" else 0.0
+	motion.hit = reaction if clip == &"Hit" else 0.0
+	if clip == &"Death":
+		var fall := smoothstep(.05,1.9,_clip_elapsed)
+		model.position = Vector3(0,-fall*.7,fall*.3)
+		model.rotation = Vector3(-fall*.3,fall*.55,fall*1.05)
+	else:
+		model.position.y = sin(_motion_phase)*.065
+		model.position.z = motion.attack*.12
+		if clip != &"Flight" and _clip_elapsed > length+.08:
+			play_clip(&"Flight")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			dragging = event.pressed
 		elif event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
-			distance = clampf(distance + (-0.45 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 0.45),4.5,11)
+			distance = clampf(distance + (-0.45 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 0.45),4.2,11)
 	elif event is InputEventMouseMotion and dragging:
 		angle += event.relative.x * 0.009
+		elevation = clampf(elevation+event.relative.y*.006,.12,1.48)
+	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode >= KEY_1 and event.physical_keycode <= KEY_5:
+		set_view(event.physical_keycode-KEY_1)
 	elif event.is_action_pressed("ui_cancel"):
 		leave()
 

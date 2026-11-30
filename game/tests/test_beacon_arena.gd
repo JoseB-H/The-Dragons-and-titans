@@ -25,7 +25,7 @@ func run() -> void:
 	current_scene.select_weapon(&"martillo")
 	var weapon_id: StringName = roster.selected_weapon_id
 	check(weapon_id == &"martillo", "El selector equipa Martillo astral")
-	current_scene.get_node("Margin/Content/BeaconButton").pressed.emit()
+	current_scene.get_node("Margin/Content/ModeChoices/BeaconButton").pressed.emit()
 	await scene_changed
 	var arena: Node3D = current_scene
 	arena.enemy.set_physics_process(false)
@@ -62,6 +62,6 @@ func run() -> void:
 	check(arena.state == 2, "Perder toda la salud causa derrota")
 	arena.return_to_selection()
 	await scene_changed
-	check(current_scene.has_node("Margin/Content/BeaconButton"), "La derrota permite volver al selector")
+	check(current_scene.has_node("Margin/Content/ModeChoices/BeaconButton"), "La derrota permite volver al selector")
 	print("Balizas: %d comprobaciones, %d fallos" % [checks, failures])
 	quit(int(failures != 0))

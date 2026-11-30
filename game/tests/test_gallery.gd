@@ -89,6 +89,7 @@ func run() -> void:
 		for button: Button in buttons:
 			if button.text == "Volver":
 				await click(button)
+				break # La navegación libera todos los botones de la galería.
 		await ticks()
 		expect(current_scene.scene_file_path == "res://scenes/dragon_selection.tscn" and roster.selected_id == &"jade" and roster.selected_weapon_id == &"martillo", "Volver conserva selección y equipo")
 	print("T05 GALERIA: ",checks," checks, ",failures," failures")

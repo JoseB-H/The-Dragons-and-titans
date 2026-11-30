@@ -113,7 +113,7 @@ func _update_hud() -> void:
 	var release_hint := ""
 	if player.waiting_for_release():
 		release_hint = "\nSuelta las teclas y el clic mantenidos para jugar."
-	var text := "%s · Objetivo: %s\nWASD: mover · Ratón: orientar · Clic izq.: disparar\nQ: proyectil potente · E: pulso · R: reiniciar\nJugador: %d / %d · Enemigo: %d / %d%s\n%s · %s · %s%s" % [player.profile_name + " / " + player.equipment_name, _objective_text(), player.current_health, player.max_health, enemy.current_health, enemy.max_health, status, _basic_status(player.get_node("Weapon").cooldown_remaining), _ability_status("Q", player.get_node("PowerWeapon").cooldown_remaining), _ability_status("E", player.get_node("PulseAbility").cooldown_remaining), release_hint]
+	var text := "%s · Objetivo: %s\nWASD: mover · Ratón: orientar · Clic izq.: disparar\nQ/E: habilidades · R: reiniciar · V: vista · Rueda: zoom\nJugador: %d / %d · Enemigo: %d / %d%s\n%s · %s · %s%s" % [player.profile_name + " / " + player.equipment_name, _objective_text(), player.current_health, player.max_health, enemy.current_health, enemy.max_health, status, _basic_status(player.get_node("Weapon").cooldown_remaining), _ability_status("Q", player.get_node("PowerWeapon").cooldown_remaining), _ability_status("E", player.get_node("PulseAbility").cooldown_remaining), release_hint]
 	hud.update_view(text, state)
 
 
