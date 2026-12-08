@@ -6,7 +6,7 @@ signal shattered
 signal shield_dropped
 
 var shielded := true
-var gem_node: MeshInstance3D
+var gem_node: Node3D
 
 
 func drop_shield() -> void:
@@ -17,8 +17,16 @@ func drop_shield() -> void:
 func take_damage(amount: int, attacker_faction: int) -> bool:
 	return false if shielded else super.take_damage(amount, attacker_faction)
 
+## Forma propia opcional: "obelisk", "shrine", "cage_demon" o "cage_seraph".
+## Vacío conserva el núcleo genérico que usan los demás modos.
+@export var skin := ""
+
+
 func _ready() -> void:
 	super._ready()
+	if skin != "":
+		_build_skin()
+		return
 	var frame := StandardMaterial3D.new()
 	frame.albedo_color = Color(0.27, 0.23, 0.25)
 	frame.metallic = 0.45
@@ -67,6 +75,28 @@ func _ready() -> void:
 	died.connect(func():
 		crystal.emission_enabled = false
 		halo.hide()
+	)
+
+
+func _build_skin() -> void:
+	var built: Dictionary = preload("res://scripts/pg_props.gd").skin(self, skin, team_color)
+	gem_node = built["main"]
+	# Las jaulas muestran su escudo con los rayos; el resto, con un domo de energía.
+	if not skin.begins_with("cage"):
+		var shield := SphereMesh.new()
+		shield.radius = 2.6
+		shield.height = 5.2
+		var props := preload("res://scripts/pg_props.gd")
+		var energy := props.shader(props.ENERGY, {"color": team_color, "mode": 0, "intensity": 0.45})
+		var barrier := _mount(shield, energy, Vector3.DOWN * 0.2)
+		barrier.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if not shielded:
+			barrier.hide()
+		shield_dropped.connect(barrier.hide)
+	var lights: Array = built["lights"]
+	died.connect(func():
+		for material in lights:
+			material.emission_energy_multiplier = 0.15
 	)
 
 

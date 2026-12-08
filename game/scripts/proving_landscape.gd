@@ -1,0 +1,162 @@
+extends Node3D
+## Escenario de Proving Grounds según el original (video A, 4:30–11:10):
+## plaza aliada de medallones y canales → acantilado sobre un mar de nubes →
+## obelisco y rocas flotantes → isla del santuario → meseta de lava con la jaula.
+## El dragón vuela a y = 1.5; las superficies quedan por debajo.
+## Forma y paleta recreadas con recursos propios (docs/referencia/REFERENCIA_ORIGINAL.md).
+
+const P := preload("res://scripts/pg_props.gd")
+const CLOUDS := preload("res://assets/pg/clouds.gdshader")
+const WATER := preload("res://assets/pg/water.gdshader")
+const LAVA := preload("res://assets/pg/lava.gdshader")
+const COBBLE := preload("res://assets/pg/cobble.gdshader")
+const STONE := preload("res://assets/pg/stone.gdshader")
+
+const PLAZA_TOP := -1.0
+const WATER_Y := -1.55
+const PLAZA_END := -25.0
+const CLOUD_Y := -14.0
+
+var random := RandomNumberGenerator.new()
+
+
+func _ready() -> void:
+	random.seed = 7120
+	_environment()
+	_clouds()
+	_plaza()
+	_sky_rocks()
+	_shrine_isle()
+	_lava_plateau()
+
+
+func _environment() -> void:
+	var world := WorldEnvironment.new()
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color("2f3440")
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.62, 0.66, 0.76)
+	env.ambient_light_energy = 0.26
+	env.tonemap_exposure = 0.92
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.glow_enabled = true
+	env.glow_intensity = 0.8
+	env.glow_bloom = 0.08
+	env.glow_hdr_threshold = 1.0
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.36, 0.40, 0.50)
+	env.fog_density = 0.0015
+	env.fog_height = -7.5
+	env.fog_height_density = 0.09
+	world.environment = env
+	add_child(world)
+
+
+func _clouds() -> void:
+	_plane(Vector2(260, 160), Vector3(0, CLOUD_Y, 0), P.shader(CLOUDS))
+	var wisps := P.shader(CLOUDS, {"wisp": 1.0, "scale": 0.07, "drift": 0.03, "high": Color(0.80, 0.84, 0.90)})
+	_plane(Vector2(220, 140), Vector3(0, -7.5, 0), wisps)
+
+
+func _plaza() -> void:
+	# Agua de los canales bajo toda la plaza.
+	var water := _plane(Vector2(34, 60), Vector3(-42.0, WATER_Y, 0), P.shader(WATER))
+	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Cuerpo de la plaza que cae hacia las nubes (acantilado frontal y laterales).
+	var cliff := P.rock_material(Color("2a2620"), Color("5d5242"), Color("8f8366"), 0.0, 0.35)
+	P.slab(self, Vector3(-42.0, -9.0, 0), Vector3(34, 14.8, 60), P.shader(STONE, {"blocks": 1.0, "block_size": 1.4, "base": Color("a0957a")}))
+	for z in range(-28, 30, 4):
+		P.boulder(self, Vector3(PLAZA_END + random.randf_range(-0.4, 0.6), -7.0 + random.randf_range(-1.5, 1.5), z), Vector3(2.6, 6.0, 2.8), cliff, random.randf() * TAU)
+	# Pasarelas de piedra clara entre medallones (eje principal y diagonales).
+	var walk := P.shader(STONE, {"blocks": 1.0, "block_size": 0.55, "base": Color("b2ad99")})
+	P.slab(self, Vector3(-37.0, PLAZA_TOP - 0.45, 0), Vector3(24, 0.9, 2.2), walk)
+	for z in [-8.5, 8.5]:
+		P.slab(self, Vector3(-36.0, PLAZA_TOP - 0.45, z), Vector3(20, 0.9, 1.6), walk)
+	for x in [-44.0, -36.0, -29.0]:
+		P.slab(self, Vector3(x, PLAZA_TOP - 0.45, 0), Vector3(1.6, 0.9, 19), walk)
+	# Medallones de adoquín en anillos; el del tesoro y el de la jaula, más grandes.
+	var spots := [
+		Vector3(-42, 0, 0), Vector3(-34, 0, 0), Vector3(-28.5, 0, 0),
+		Vector3(-44, 0, -8.5), Vector3(-36, 0, -8.5), Vector3(-29, 0, -8.5),
+		Vector3(-44, 0, 8.5), Vector3(-36, 0, 8.5), Vector3(-29, 0, 8.5),
+		Vector3(-32, 0, -4.5), Vector3(-32, 0, 4.5), Vector3(-39.5, 0, -4.5), Vector3(-39.5, 0, 4.5),
+	]
+	for index in range(spots.size()):
+		var radius := 3.4 if index < 2 else (2.6 if index < 9 else 1.6)
+		P.medallion(self, spots[index], radius, PLAZA_TOP)
+	# Fachadas de arenisca y torres con cúpula al norte y al sur, como en la base original.
+	var facade := P.shader(STONE, {"blocks": 1.0, "block_size": 0.9, "base": Color("c4b48a")})
+	for side in [-1.0, 1.0]:
+		P.slab(self, Vector3(-40.0, 1.0, side * 17.0), Vector3(22, 5.0, 5.0), facade)
+		P.slab(self, Vector3(-40.0, 3.7, side * 17.0), Vector3(22.6, 0.5, 5.6), P.solid(Color("8a7d5e")))
+		for x in range(-48, -30, 3):
+			P.slab(self, Vector3(x, 1.4, side * 14.45), Vector3(0.9, 1.6, 0.2), P.solid(Color("2b2418")))
+		P.dome_tower(self, Vector3(-46.5, 0, side * 12.0), PLAZA_TOP, 3.6)
+		P.dome_tower(self, Vector3(-31.0, 0, side * 14.5), PLAZA_TOP, 2.4)
+	# Tesoro y torretas aliadas.
+	P.hoard(self, Vector3(-34.0, 0, 0), PLAZA_TOP)
+	P.ground_label(self, "Hoard", Vector3(-34.0, PLAZA_TOP + 0.08, 4.2), 1.1)
+	P.ground_label(self, "Titan Cage", Vector3(-42.0, PLAZA_TOP + 0.08, 4.4), 1.1)
+	for z in [-5.5, 5.5]:
+		P.turret_drum(self, Vector3(-27.5, 0, z), PLAZA_TOP)
+
+
+func _sky_rocks() -> void:
+	var rock := P.rock_material()
+	var mossy := P.rock_material(Color("2b2a1e"), Color("5f5840"), Color("94886a"), 0.35)
+	# Peñascos flotantes a distintas alturas; los que quedan bajo la ruta, por debajo del vuelo.
+	for index in range(34):
+		var x := random.randf_range(-23.0, 15.0)
+		var z := random.randf_range(-24.0, 24.0)
+		var near_route: bool = abs(z) < 9.0
+		var y := random.randf_range(-6.5, -2.2) if near_route else random.randf_range(-4.5, 0.5)
+		var r := random.randf_range(1.0, 3.2)
+		P.boulder(self, Vector3(x, y, z), Vector3(r, r * random.randf_range(0.7, 1.0), r * random.randf_range(0.8, 1.1)), rock if index % 3 else mossy, random.randf() * TAU)
+	P.ground_label(self, "Obelisk", Vector3(-12.0, -0.95, 3.4), 1.0)
+
+
+func _shrine_isle() -> void:
+	var dark := P.rock_material(Color("120d0a"), Color("2c1a1d"), Color("4a3a36"), 0.0, 0.3)
+	P.boulder(self, Vector3(22.0, -2.4, 0), Vector3(9.5, 1.8, 9.0), dark)
+	P.pillar(self, Vector3(22.0, 0, 0), -2.0, 12.0, 7.0, dark)
+	for z in [-4.0, 4.0]:
+		P.boulder(self, Vector3(20.0, -1.6, z), Vector3(1.8, 0.9, 1.8), dark)
+	P.ground_label(self, "Shrine", Vector3(25.0, -0.85, 3.6), 1.0)
+
+
+func _lava_plateau() -> void:
+	var basalt := P.rock_material(Color("160d0f"), Color("2c1a1d"), Color("3d2b2a"), 0.0, 0.4)
+	P.slab(self, Vector3(41.0, -8.0, 0), Vector3(20, 14.0, 52), P.rock_material(Color("120a0b"), Color("24161a"), Color("38262a"), 0.0, 0.0))
+	var lava := _plane(Vector2(17, 40), Vector3(41.0, -0.95, 0), P.shader(LAVA))
+	lava.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Bordes de roca negra alrededor del río de lava y losas sueltas.
+	for index in range(26):
+		var side := -1.0 if index % 2 else 1.0
+		var x := random.randf_range(31.0, 50.0)
+		var z: float = side * random.randf_range(19.5, 25.0)
+		P.boulder(self, Vector3(x, -1.0, z), Vector3(random.randf_range(1.6, 3.0), random.randf_range(0.8, 2.4), random.randf_range(1.6, 3.0)), basalt, random.randf() * TAU)
+	for index in range(10):
+		P.boulder(self, Vector3(random.randf_range(32.0, 49.0), -0.95, random.randf_range(-17.0, 17.0)), Vector3(random.randf_range(0.8, 1.6), 0.25, random.randf_range(0.8, 1.6)), basalt, random.randf() * TAU)
+	for x in [31.0, 50.5]:
+		P.slab(self, Vector3(x, -1.3, 0), Vector3(1.4, 1.2, 44), basalt)
+	var heat := OmniLight3D.new()
+	heat.light_color = Color(1.0, 0.3, 0.1)
+	heat.light_energy = 1.6
+	heat.omni_range = 18.0
+	heat.position = Vector3(41.0, 2.0, 0)
+	add_child(heat)
+	P.ground_label(self, "Titan Cage", Vector3(39.0, -0.85, 4.4), 1.2)
+
+
+func _plane(size: Vector2, at: Vector3, material: Material) -> MeshInstance3D:
+	var plane := PlaneMesh.new()
+	plane.size = size
+	plane.subdivide_width = 8
+	plane.subdivide_depth = 8
+	var node := MeshInstance3D.new()
+	node.mesh = plane
+	node.material_override = material
+	node.position = at
+	add_child(node)
+	return node

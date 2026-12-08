@@ -2,12 +2,18 @@ extends "res://scripts/combat_actor.gd"
 
 @export var team_color := Color.WHITE
 @export var attack_range := 4.8
+## Forma propia opcional: "elemental" (pilón de obsidiana con cristal). Vacío = torre genérica.
+@export var skin := ""
 
 @onready var weapon: Node3D = $Weapon
 
 
 func _ready() -> void:
 	super._ready()
+	if skin != "":
+		var beacon_node: Node3D = preload("res://scripts/pg_props.gd").tower_skin(self, team_color)
+		died.connect(beacon_node.hide)
+		return
 	var tower := CylinderMesh.new()
 	tower.top_radius = 0.62
 	tower.bottom_radius = 1.05
