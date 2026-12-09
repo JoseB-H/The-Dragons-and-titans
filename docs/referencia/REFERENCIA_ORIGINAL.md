@@ -147,7 +147,8 @@ marcados con ≈ son estimación visual.
 | Estructuras | Cada tipo con forma propia (tesoro, obelisco, santuario, jaula) | Un solo modelo genérico (`siege_core.gd`) con cristal de color |
 | Nethergate | Cañón con pilares y pedestales tallados | Recreado en `feat/fidelidad-nethergate` |
 | Etiquetas | Serif en el suelo | Label3D estándar |
-| Controles | Clic derecho o Shift para volar al cursor; espacio hacia atrás | WASD (decisión provisional del proyecto) |
+| Controles | Clic derecho o Shift para volar al cursor; espacio hacia atrás | Ajuste «Original» en el atlas (`feat/controles-hud-original`); por defecto WASD + ratón |
+| HUD | Distribución descrita arriba | Recreada en `feat/controles-hud-original`; hechizos D/F pendientes |
 
 ## Orden de trabajo
 
