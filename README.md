@@ -292,6 +292,8 @@ han ejecutado en ese sistema; el candidato descargable se exportó desde Linux.
 | --- | --- |
 | W / S | Mover hacia arriba / abajo en pantalla |
 | A / D | Mover hacia izquierda / derecha en pantalla |
+| Clic derecho o Shift mantenido | Volar hacia el cursor (como el original) |
+| Espacio mantenido | Volar alejándose del cursor (como el original) |
 | Ratón | Orientar el hocico hacia el cursor sobre el plano de vuelo |
 | Clic izquierdo mantenido | Disparar un proyectil por intervalo de recarga |
 | Q (pulsar y soltar) | Proyectil potente hacia el hocico, con recarga propia |
@@ -300,6 +302,10 @@ han ejecutado en ese sistema; el candidato descargable se exportó desde Linux.
 | Botón Reiniciar | Clic, Enter o Espacio con el foco del panel final |
 | Selector: clic / Tab / flechas / Enter / Espacio | Elegir tarjeta y activar Jugar |
 | Botón Elegir dragón | Volver al selector después de terminar |
+
+El botón **Controles** del atlas alterna entre «WASD + ratón» (por defecto) y
+«Original». En el esquema original WASD no mueve: se vuela solo con clic derecho o
+Shift y espacio, y la barra muestra las ranuras D y F de hechizos, aún vacías.
 
 WASD usa teclas físicas mediante `move_forward`, `move_back`, `move_left` y
 `move_right` en Input Map. El movimiento usa los ejes horizontales de la cámara,

@@ -1,5 +1,36 @@
 # Estado del proyecto
 
+## Controles y HUD del original · 8 de diciembre de 2026
+
+Rama `feat/controles-hud-original`, creada sobre `feat/fidelidad-nethergate` (PR #4).
+
+**Controles**
+- El vuelo hacia el cursor ya existía: clic derecho o Shift para avanzar y espacio para retroceder. Se añade el ajuste **Controles** en el atlas, que alterna entre:
+  - **WASD + ratón** (por defecto): WASD mueve, y el vuelo al cursor también funciona.
+  - **Original**: WASD no mueve, como en el juego de referencia.
+- El ajuste se guarda en `user://ajustes.cfg` (`DragonRoster.set_control_scheme`) y lo lee `dragon_controller.gd` al aparecer el dragón.
+- Las pruebas usan una carpeta de datos temporal, así que siempre corren con el esquema por defecto.
+
+**HUD** (`scripts/hud_kit.gd`, `scripts/siege_hud.gd`, `scripts/pg_hud.gd`): distribución verificada en ambos videos, dibujada con código y la fuente Cinzel (OFL), sin imágenes del original.
+- **Arriba al centro:** estandartes de objetivo azul y rojo con blasón y valor, y reloj. Entre ellos van las gemas de estado: 3 runas en Nethergate y 5 puntos en Capture Points. Debajo, la carga del titán en Nethergate.
+- **Arriba a la izquierda:** cinta metálica con el modo, bajas y muertes del equipo, y lista de aliados con barras.
+- **Abajo a la izquierda:** nombre, puntaje, escudo de nivel y dos barras con punta, amarilla y morada.
+- **Abajo al centro:** orbe de vida con garra de bronce, ranuras con chapa de tecla roja y barrido de enfriamiento, y orbe de maná con red.
+- **Abajo a la derecha:** minimapa con marco tallado.
+- **A la derecha:** panel de objetivo con la ayuda de controles.
+- **Sobre las unidades:** placas con remates metálicos.
+- **Proving Grounds:** aviso dorado de bolsa llena, aviso de punto de mejora y botón de mejora encima de la barra, como el árbol de habilidades del original.
+- Un solo HUD base sirve a Asedio, Frontera, Nethergate, MOBA, Capture Points y ARAM; cada modo aporta sus datos por métodos (`_banner_title`, `_center_gems`, `_titan_bars`, `_allies`, `_team_counts`, `_player_level`, etc.).
+
+**Decisiones provisionales**
+- La cinta muestra el título del modo en lugar de los menús «Help? / Options / Score», que no existen en el proyecto.
+- En Proving Grounds la barra amarilla muestra la bolsa de oro; en los demás modos, la experiencia.
+- Las ranuras D y F de hechizos solo aparecen con el esquema original y están vacías: los hechizos están **pendientes**.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **28/28 pasan**, con la prueba nueva `test_control_scheme` (11 comprobaciones: botón del atlas, guardado, WASD libre en original, vuelo al cursor, vuelta al esquema mixto). Capturas revisadas en Proving Grounds, Nethergate, Capture Points y MOBA (privadas, no se suben).
+
+**Siguiente tarea:** integrar el dragón Cobre v2, la jinete y la guitarra como equipo por defecto, o hechizos D/F (pendiente: definirlos).
+
 ## Fidelidad visual · Nethergate · 8 de diciembre de 2026
 
 Rama `feat/fidelidad-nethergate`, creada sobre `feat/fidelidad-proving-grounds` (PR #3) porque reutiliza su kit. Sigue la referencia del video B en [docs/referencia/REFERENCIA_ORIGINAL.md](referencia/REFERENCIA_ORIGINAL.md).

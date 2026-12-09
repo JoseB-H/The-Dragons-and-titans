@@ -21,7 +21,6 @@ const CAMERA_FOV := 40.0
 var phase := Phase.FLIGHT
 var purse := 0
 var intro_time := 1.6
-var bars: Array[ProgressBar] = []
 var points := 0
 var respawn := 0.0
 var impact_pause := 0.0
@@ -34,13 +33,13 @@ var towers: Array[Node3D] = []
 var minions: Array[Node3D] = []
 var arrow := Label3D.new()
 var overlay := CanvasLayer.new()
-var top := Label.new()
-var objective := Label.new()
-var stats := Label.new()
-var radar := Control.new()
+var hud: Control = preload("res://scripts/pg_hud.gd").new()
 var upgrade := Button.new()
 var goal := OBELISK
 var defeats := 0
+var deaths := 0
+var upgrades := 0
+var elapsed := 0.0
 
 func _ready() -> void:
 	player.uses_mana = true
@@ -50,7 +49,7 @@ func _ready() -> void:
 	player.weapon.projectile_parent = $Effects
 	player.power_weapon.projectile_parent = $Effects
 	player.pulse_ability.effects_parent = $Effects
-	player.died.connect(func(): respawn = 3.0; player.facing.hide())
+	player.died.connect(func(): respawn = 3.0; deaths += 1; player.facing.hide())
 	# Cámara en perspectiva como el original: unos 60° de inclinación y 40° de campo.
 	player.camera.projection = Camera3D.PROJECTION_PERSPECTIVE
 	player.camera.fov = CAMERA_FOV
@@ -167,9 +166,9 @@ func _physics_process(delta: float) -> void:
 	if intro_time > 0:
 		intro_time = maxf(0,intro_time-delta)
 		player.camera.fov = lerpf(CAMERA_FOV,CAMERA_FOV+14.0,smoothstep(0,1.6,intro_time))
-		objective.text = "La jaula aliada · Aquí reaparecerás si caes"
 		if intro_time == 0: player.combat_enabled = true
 		return
+	elapsed += delta
 	if respawn > 0:
 		respawn = maxf(0,respawn-delta)
 		if respawn == 0:
@@ -235,65 +234,40 @@ func _end(won: bool) -> void:
 
 func _build_hud() -> void:
 	add_child(overlay)
-	for label in [top,objective,stats]:
-		overlay.add_child(label)
-		label.add_theme_constant_override("outline_size",6)
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	top.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	objective.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	objective.offset_top = 32
-	stats.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	stats.offset_top = -52
-	for label in [top,objective,stats]:
-		label.offset_left = -355
-		label.offset_right = 355
-	overlay.add_child(radar)
-	radar.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	radar.offset_left = -175
-	radar.offset_right = -12
-	radar.offset_top = -100
-	radar.offset_bottom = -15
-	radar.draw.connect(_draw_radar)
-	for i in 2:
-		var bar := ProgressBar.new()
-		overlay.add_child(bar)
-		bar.show_percentage = false
-		bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-		bar.offset_left = -124 if i==0 else 4
-		bar.offset_right = -4 if i==0 else 124
-		bar.offset_top = -65
-		bar.offset_bottom = -55
-		var fill := StyleBoxFlat.new()
-		fill.bg_color = Color.SEA_GREEN if i==0 else Color.DEEP_SKY_BLUE
-		bar.add_theme_stylebox_override("fill",fill)
-		bars.append(bar)
+	hud.setup(self)
+	overlay.add_child(hud)
 	overlay.add_child(upgrade)
-	upgrade.text = "+ Mejorar disparo"
-	upgrade.position = Vector2(12,60)
+	upgrade.text = "+  Mejorar disparo"
+	upgrade.add_theme_font_override("font", preload("res://assets/fonts/Cinzel.ttf"))
+	upgrade.add_theme_font_size_override("font_size", 13)
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color(0.1, 0.09, 0.08, 0.92) if state != "hover" else Color(0.2, 0.16, 0.1, 0.95)
+		style.border_color = Color("#b08d58")
+		style.set_border_width_all(2)
+		style.set_corner_radius_all(4)
+		style.content_margin_left = 12
+		style.content_margin_right = 12
+		upgrade.add_theme_stylebox_override(state, style)
+	upgrade.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	upgrade.offset_left = -80
+	upgrade.offset_right = 80
+	upgrade.offset_top = -104
+	upgrade.offset_bottom = -78
 	upgrade.pressed.connect(func():
 		if points>0 and phase<Phase.WON:
 			player.weapon.damage += 5
 			points -= 1
+			upgrades += 1
 			_refresh())
 	_refresh()
 
 func _refresh() -> void:
-	bars[0].max_value = player.max_health
-	bars[0].value = player.current_health
-	bars[1].value = player.mana
-	var target = cage if phase >= Phase.CAGE else shrine
-	top.text = "OBELISCO  %d     ◆     %s  %d" % [obelisk.current_health,"JAULA" if target==cage else "ESCUDO",target.current_health]
-	objective.text = INSTRUCTIONS[phase] if respawn<=0 or phase>=Phase.WON else "Reaparición en %d s" % ceili(respawn)
-	stats.text = "Vida %d/%d    Energía %d    Oro %d/%d%s\nQ  %.1f s     E  %.1f s" % [player.current_health,player.max_health,int(player.mana),purse,LIMIT," · Bolsa llena" if purse==LIMIT else "",player.power_weapon.cooldown_remaining,player.pulse_ability.cooldown_remaining]
 	upgrade.visible = points>0 and phase<Phase.WON
-	radar.queue_redraw()
+	hud.queue_redraw()
 
-func _draw_radar() -> void:
-	radar.draw_rect(Rect2(Vector2.ZERO,radar.size),Color("#151e26df"))
-	radar.draw_rect(Rect2(Vector2.ZERO,radar.size),Color.TAN,false)
-	for point in [BASE,OBELISK,shrine.position,cage.position,goal,player.position]:
-		var uv := Vector2((point.x+48)/96,(point.z+22)/44)
-		radar.draw_circle(uv*radar.size,3,Color.WHITE if point==player.position else (Color.GREEN_YELLOW if point==goal else Color.TAN))
+func seconds_to_respawn() -> int:
+	return ceili(respawn)
 
 func _resume_impact() -> void:
 	if impact_pause > 0:

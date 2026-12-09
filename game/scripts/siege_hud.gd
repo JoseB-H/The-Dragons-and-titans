@@ -1,5 +1,12 @@
 extends Control
+## HUD de partida con la distribución del original (verificado en ambos videos de referencia):
+## estandartes de objetivo y reloj arriba al centro; cinta, bajas y aliados arriba a la
+## izquierda; jugador, nivel y barras abajo a la izquierda; orbes y ranuras abajo al
+## centro; minimapa con marco tallado abajo a la derecha; panel de objetivo a la derecha.
+## Cada modo aporta sus datos sobrescribiendo los métodos `_mode_*`, `_player_*`,
+## `_banner_*`, `_center_gems`, `_titan_bars`, `_allies`, `_team_counts` y `_extra_lines`.
 
+const KIT := preload("res://scripts/hud_kit.gd")
 const BLUE := Color(0.4, 0.85, 1.0)
 const RED := Color(1.0, 0.49, 0.3)
 const INK := Color(0.06, 0.07, 0.10, 0.94)
@@ -7,7 +14,7 @@ const EDGE := Color(0.56, 0.43, 0.32)
 const GOLD := Color(0.98, 0.86, 0.68)
 
 var arena: Node3D
-var _font := ThemeDB.fallback_font
+var _font := KIT.FONT
 
 
 func setup(match_arena: Node3D) -> void:
@@ -20,39 +27,194 @@ func _draw() -> void:
 	if not is_instance_valid(arena):
 		return
 	var viewport := get_viewport_rect().size
-	var center := viewport.x * 0.5
-	var north := Rect2(center - 260, 18, 520, 69)
-	_panel(north)
-	_caption(Vector2(north.position.x + 15, 44), "Aliado · Escudo" if arena.home_core.shielded else "Núcleo aliado", BLUE, 17)
-	_caption(Vector2(north.end.x - 180, 44), "Rival · Escudo" if arena.rival_core.shielded else "Núcleo rival", RED, 17)
-	_bar(Rect2(north.position.x + 15, 56, 150, 10), arena.home_core, BLUE)
-	_bar(Rect2(north.end.x - 165, 56, 150, 10), arena.rival_core, RED)
-	var seconds := int(arena.elapsed)
-	_caption(Vector2(center - 25, 58), "%02d:%02d" % [floori(seconds / 60.0), seconds % 60], GOLD, 18)
-
-	var deck := Rect2(center - 249, viewport.y - 95, 498, 77)
-	_panel(deck)
-	_caption(deck.position + Vector2(14, 24), "%s / %s" % [arena.player.profile_name, arena.player.equipment_name], GOLD, 17)
-	_bar(Rect2(deck.position + Vector2(14, 38), Vector2(180, 10)), arena.player, BLUE)
-	var weapons := ["Weapon", "PowerWeapon", "PulseAbility"]
-	var keys := ["Clic", "Q", "E"]
-	for index in range(weapons.size()):
-		var remaining: float = arena.player.get_node(weapons[index]).cooldown_remaining
-		var text := "Listo" if remaining <= 0 else "%.1f s" % remaining
-		var point := deck.position + Vector2(218 + 88 * index, 12)
-		_panel(Rect2(point, Vector2(76, 52)))
-		_caption(point + Vector2(9, 20), keys[index], GOLD, 15)
-		_caption(point + Vector2(9, 40), text, BLUE if remaining <= 0 else Color.LIGHT_GRAY, 14)
-
-	if arena.state == 0:
-		_caption(Vector2(20, 32), _mode_title(), GOLD, 18)
-		_caption(Vector2(20, 55), _mode_objective(), Color.WHITE, 16)
-		var instructions := "WASD / clic der. · Espacio atrás · Rueda zoom"
-		if arena.player.waiting_for_release():
-			instructions = "Suelta las teclas y el clic para continuar."
-		_caption(Vector2(20, viewport.y - 26), instructions, Color.WHITE, 15)
+	_draw_objective_bar(viewport)
+	_draw_action_bar(viewport)
+	_draw_player_block(viewport)
+	if _playing():
 		_draw_world_bars()
-		_draw_map(Rect2(viewport.x - 165, viewport.y - 165, 145, 145))
+		_draw_top_left(viewport)
+		_draw_objective_panel(viewport)
+		_draw_map(Rect2(viewport - Vector2(252, 172), Vector2(238, 158)))
+
+
+# --- Datos que cada modo puede sobrescribir -------------------------------------------
+
+func _playing() -> bool:
+	return arena.state == 0
+
+
+func _elapsed() -> float:
+	return arena.elapsed
+
+
+func _mode_title() -> String:
+	return "ASEDIO DE LA CALDERA"
+
+
+func _mode_objective() -> String:
+	return "Derriba la torre rival" if arena.rival_core.shielded else "Destruye el núcleo rival"
+
+
+func _banner_title(side: int) -> String:
+	var core: Node3D = arena.home_core if side == 0 else arena.rival_core
+	return "Escudo del núcleo" if core.shielded else "Núcleo"
+
+
+func _banner_actor(side: int) -> Node3D:
+	return arena.home_core if side == 0 else arena.rival_core
+
+
+## Colores de las gemas entre los estandartes (runas, puntos). Vacío: sin gemas.
+func _center_gems() -> Array:
+	return []
+
+
+## Barras finas bajo los estandartes (carga del titán). Vacío: sin barras.
+func _titan_bars() -> Array:
+	return []
+
+
+## Filas [nombre, actor, es_jugador] de la lista de aliados.
+func _allies() -> Array:
+	return []
+
+
+## [bajas, muertes] del equipo. Vacío: no se muestra.
+func _team_counts() -> Array:
+	return []
+
+
+func _extra_lines() -> Array:
+	return []
+
+
+func _player_level() -> int:
+	return 1
+
+
+func _player_xp_fraction() -> float:
+	return 0.0
+
+
+func _player_score() -> int:
+	return -1
+
+
+# --- Regiones --------------------------------------------------------------------------
+
+func _draw_objective_bar(viewport: Vector2) -> void:
+	var center := viewport.x * 0.5
+	var gems := _center_gems()
+	var gap := 22.0 + 7.0 * float(gems.size() > 0)
+	for side in 2:
+		var actor := _banner_actor(side)
+		var rect := Rect2(Vector2(center - gap - 292 if side == 0 else center + gap, 6), Vector2(292, 36))
+		var fraction := float(actor.current_health) / maxf(1.0, actor.max_health) if is_instance_valid(actor) else 0.0
+		var value := str(int(actor.current_health)) if is_instance_valid(actor) else "0"
+		KIT.banner(self, rect, _banner_title(side), value, fraction, KIT.TEAM_BLUE if side == 0 else KIT.TEAM_RED, side == 1)
+	var bars := _titan_bars()
+	for side in bars.size():
+		var x := center - gap - 238 if side == 0 else center + gap + 10
+		KIT.pill_bar(self, Rect2(x, 46, 228, 8), bars[side], KIT.ARCANE if side == 0 else Color("#a8203a"), false)
+	for i in gems.size():
+		KIT.gem(self, Vector2(center, 12 + 13 * i if gems.size() <= 3 else 10 + 9 * i), gems[i], 5.0 if gems.size() <= 3 else 3.6)
+	var seconds := int(_elapsed())
+	KIT.text(self, Vector2(center + gap + 300, 30), "%02d:%02d" % [floori(seconds / 60.0), seconds % 60], 17, Color(0.85, 0.85, 0.82))
+
+
+func _draw_top_left(viewport: Vector2) -> void:
+	KIT.ribbon(self, Rect2(8, 6, 252, 22), _mode_title())
+	var y := 46.0
+	var counts := _team_counts()
+	if counts.size() == 2:
+		KIT.text(self, Vector2(12, y), "Bajas del equipo", 12, Color("#d8cf8a"))
+		KIT.text(self, Vector2(132, y), "%02d" % counts[0], 13, KIT.XP)
+		KIT.text(self, Vector2(160, y), "Muertes", 12, Color("#d06a5a"))
+		KIT.text(self, Vector2(222, y), "%02d" % counts[1], 13, Color("#ff4a3a"))
+		y += 10.0
+	for row in _allies():
+		var actor: Node3D = row[1]
+		var crest := Rect2(12, y + 4, 26, 26)
+		KIT.gradient_rect(self, crest, KIT.TEAM_BLUE.darkened(0.2), KIT.TEAM_BLUE.darkened(0.75))
+		draw_rect(crest, KIT.BRONZE_DARK, false, 1.5)
+		KIT.text(self, crest.position + Vector2(0, 18), String(row[0]).left(1), 14, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 26)
+		var alive: bool = actor.is_alive()
+		KIT.text(self, Vector2(44, y + 14), String(row[0]) if alive else String(row[0]) + " · caído",
+			12, KIT.GOLD_TEXT if row[2] else Color(0.92, 0.92, 0.92))
+		var bar := Rect2(44, y + 19, 88, 5)
+		draw_rect(bar.grow(1), Color(0, 0, 0, 0.85))
+		var fill := bar
+		fill.size.x *= float(actor.current_health) / maxf(1.0, actor.max_health)
+		KIT.gradient_rect(self, fill, KIT.LIFE.lightened(0.2), KIT.LIFE.darkened(0.4))
+		draw_rect(Rect2(44, y + 26, 88, 2), KIT.MANA.darkened(0.2))
+		y += 33.0
+
+
+func _draw_player_block(viewport: Vector2) -> void:
+	var base := Vector2(14, viewport.y - 96)
+	var player: Node3D = arena.player
+	# Icono de conversación verde y nombre, como en el original.
+	draw_circle(base + Vector2(8, -6), 7.5, KIT.LIFE.darkened(0.2))
+	draw_circle(base + Vector2(6, -8), 3.0, KIT.LIFE.lightened(0.4))
+	KIT.text(self, base + Vector2(20, 0), "%s · %s" % [player.profile_name, player.equipment_name], 13, Color.WHITE)
+	var score := _player_score()
+	if score >= 0:
+		KIT.text(self, base + Vector2(14, 22), "Puntaje:", 13, KIT.SCORE.darkened(0.15))
+		KIT.text(self, base + Vector2(92, 23), str(score), 19, KIT.SCORE)
+	KIT.level_shield(self, base + Vector2(0, 36), _player_level())
+	KIT.pill_bar(self, Rect2(base + Vector2(52, 44), Vector2(150, 11)), _player_xp_fraction(), KIT.XP)
+	var mana_fraction: float = player.mana / 100.0 if player.uses_mana else 1.0
+	KIT.pill_bar(self, Rect2(base + Vector2(52, 66), Vector2(150, 11)), mana_fraction, KIT.ARCANE)
+
+
+func _draw_action_bar(viewport: Vector2) -> void:
+	var player: Node3D = arena.player
+	var original: bool = player.original_controls
+	var slots := [["Weapon", "Clic", &"breath", Color("#f08a2a")], ["PowerWeapon", "Q", &"power", Color("#3fe0a8")],
+		["PulseAbility", "E", &"pulse", Color("#4aa8ff")]]
+	var count := slots.size() + (2 if original else 0)
+	var size := 50.0
+	var step := 56.0
+	var width := count * step - 6.0
+	var left := viewport.x * 0.5 - width * 0.5
+	var y := viewport.y - 62.0
+	KIT.gradient_rect(self, Rect2(left - 50, y - 6, width + 100, size + 12), Color(0.06, 0.05, 0.04, 0.0), Color(0.02, 0.02, 0.02, 0.85))
+	for i in slots.size():
+		var node: Node = player.get_node(slots[i][0])
+		var remaining: float = node.cooldown_remaining
+		var total: float = maxf(0.01, node.cooldown)
+		KIT.slot(self, Rect2(left + step * i, y, size, size), slots[i][1], remaining, remaining / total,
+			slots[i][2], slots[i][3], player.can_act())
+	if original:
+		# Hechizos D y F del original: ranuras reservadas, aún sin hechizos (pendiente).
+		for i in 2:
+			KIT.slot(self, Rect2(left + step * (slots.size() + i), y, size, size), ["D", "F"][i], 0.0, 0.0, &"spell",
+				Color("#b9a27a"), false)
+	var life: float = float(player.current_health) / maxf(1.0, player.max_health)
+	KIT.orb(self, Vector2(left - 46, y + 22), 34, life, KIT.LIFE, str(int(player.current_health)), false)
+	var mana: float = player.mana / 100.0 if player.uses_mana else 1.0
+	KIT.orb(self, Vector2(left + width + 44, y + 22), 32, mana, KIT.MANA if player.uses_mana else KIT.MANA.darkened(0.35),
+		str(int(player.mana)) if player.uses_mana else "", true)
+
+
+func _draw_objective_panel(viewport: Vector2) -> void:
+	var lines := [_mode_objective()]
+	lines.append_array(_extra_lines())
+	var hint := _controls_hint()
+	if arena.player.waiting_for_release():
+		hint = "Suelta las teclas y el clic para continuar."
+	var width := 196.0
+	var height := KIT.panel_height(width, "Objetivo", lines, hint)
+	KIT.panel(self, Rect2(viewport.x - width - 12, 84, width, height), "Objetivo", lines, hint)
+	if not arena.player.is_alive() and arena.has_method("seconds_to_respawn"):
+		KIT.text(self, Vector2(0, viewport.y * 0.42), "Reaparición en %d s" % arena.seconds_to_respawn(),
+			30, KIT.GOLD_TEXT, HORIZONTAL_ALIGNMENT_CENTER, viewport.x)
+
+
+func _controls_hint() -> String:
+	if arena.player.original_controls:
+		return "Clic der./Shift volar · Espacio atrás · Rueda zoom"
+	return "WASD / clic der. · Espacio atrás · Rueda zoom"
 
 
 func _draw_world_bars() -> void:
@@ -63,17 +225,24 @@ func _draw_world_bars() -> void:
 	for unit in actors:
 		if not unit.is_alive():
 			continue
-		var anchor: Vector3 = unit.global_position + Vector3.UP * (2.1 if unit in arena.bots or unit == arena.player else 1.6)
+		var dragon: bool = unit in arena.bots or unit == arena.player
+		var anchor: Vector3 = unit.global_position + Vector3.UP * (2.1 if dragon else 1.6)
 		if camera.is_position_behind(anchor):
 			continue
 		var point := camera.unproject_position(anchor)
-		_bar(Rect2(point - Vector2(34, 4), Vector2(68, 7)), unit, BLUE if unit.faction == 1 else RED)
+		var title: String = arena.player.profile_name if unit == arena.player else ""
+		KIT.nameplate(self, point, float(unit.current_health) / maxf(1.0, unit.max_health),
+			KIT.LIFE if unit.faction == 1 else KIT.TEAM_RED, title, _player_level() if unit == arena.player else 0,
+			64.0 if dragon else 72.0)
 
 
 func _draw_map(rect: Rect2) -> void:
-	_panel(rect)
-	var field := rect.grow(-11)
-	draw_rect(field, Color(0.20, 0.13, 0.11))
+	KIT.carved_frame(self, rect)
+	_map_field(rect, 1.0)
+
+
+func _map_field(field: Rect2, _scale_factor: float) -> void:
+	draw_rect(field, Color(0.13, 0.1, 0.08))
 	draw_line(field.position + Vector2(0, field.size.y / 2), field.end - Vector2(0, field.size.y / 2), EDGE)
 	for unit in arena._match_actors():
 		if not unit.is_alive():
@@ -89,9 +258,10 @@ func _draw_map(rect: Rect2) -> void:
 			draw_circle(point, 5.0 if unit == arena.player else 3.5, Color.WHITE if unit == arena.player else color)
 
 
+# --- Utilidades que usan los modos hijos -----------------------------------------------
+
 func _panel(rect: Rect2) -> void:
-	draw_rect(rect, INK)
-	draw_rect(rect, EDGE, false, 1.0)
+	KIT.panel(self, rect)
 
 
 func _bar(rect: Rect2, actor: Node3D, color: Color) -> void:
@@ -102,13 +272,4 @@ func _bar(rect: Rect2, actor: Node3D, color: Color) -> void:
 
 
 func _caption(point: Vector2, text: String, color: Color, font_size: int) -> void:
-	draw_string(_font, point + Vector2(1, 1), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color.BLACK)
-	draw_string(_font, point, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
-
-
-func _mode_title() -> String:
-	return "ASEDIO DE LA CALDERA"
-
-
-func _mode_objective() -> String:
-	return "Derriba la torre rival" if arena.rival_core.shielded else "Destruye el núcleo rival"
+	KIT.text(self, point, text, font_size, color)

@@ -85,3 +85,37 @@ func buy_training_trail() -> Error:
 	record.set_value("mission","crystals",balance-50)
 	record.set_value("mission","trail",true)
 	return record.save(TRAINING_RECORD)
+
+
+## Esquema de controles. "mixto" (por defecto): WASD y además vuelo al cursor.
+## "original": como Dragons and Titans, solo clic derecho o Shift para volar al
+## cursor y espacio para retroceder; WASD queda libre.
+const SETTINGS := "user://ajustes.cfg"
+const CONTROL_SCHEMES: Array[StringName] = [&"mixto", &"original"]
+var control_scheme: StringName = &"mixto"
+var _settings_loaded := false
+
+func get_control_scheme() -> StringName:
+	if not _settings_loaded:
+		_settings_loaded = true
+		var settings := ConfigFile.new()
+		if settings.load(SETTINGS) == OK:
+			var saved := StringName(settings.get_value("controles", "esquema", "mixto"))
+			if saved in CONTROL_SCHEMES:
+				control_scheme = saved
+	return control_scheme
+
+func set_control_scheme(scheme: StringName) -> bool:
+	if not scheme in CONTROL_SCHEMES:
+		return false
+	_settings_loaded = true
+	control_scheme = scheme
+	var settings := ConfigFile.new()
+	settings.load(SETTINGS)
+	settings.set_value("controles", "esquema", String(scheme))
+	if settings.save(SETTINGS) != OK:
+		push_warning("No se pudo guardar el esquema de controles.")
+	return true
+
+func uses_original_controls() -> bool:
+	return get_control_scheme() == &"original"

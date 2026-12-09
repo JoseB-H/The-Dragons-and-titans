@@ -59,6 +59,17 @@ func _ready() -> void:
 	help.text = "Guía de modos"
 	header.add_child(help)
 	help.pressed.connect(func(): guide.popup_centered())
+	var controls := Button.new()
+	var roster := get_node("/root/DragonRoster")
+	var label_controls := func():
+		controls.text = "Controles: Original" if roster.uses_original_controls() else "Controles: WASD + ratón"
+		controls.tooltip_text = "Original: clic derecho o Shift vuela al cursor, espacio retrocede." if roster.uses_original_controls() else "WASD mueve; clic derecho, Shift y espacio también funcionan."
+	label_controls.call()
+	controls.name = "ControlScheme"
+	header.add_child(controls)
+	controls.pressed.connect(func():
+		roster.set_control_scheme(&"mixto" if roster.uses_original_controls() else &"original")
+		label_controls.call())
 	var equipment := Button.new()
 	equipment.text = "Dragones y equipo"
 	header.add_child(equipment)
