@@ -12,6 +12,12 @@ var landscape: Node3D
 
 func _ready() -> void:
 	super._ready()
+	# Cámara en perspectiva como el original (ver docs/referencia/REFERENCIA_ORIGINAL.md).
+	player.camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	player.camera.fov = 40.0
+	player.camera.far = 240.0
+	player.camera.position = Vector3(0, 14.5, 9)
+	player.camera.look_at(player.global_position)
 	home_core.shattered.connect(_free_titan.bind(home_core, 2))
 	rival_core.shattered.connect(_free_titan.bind(rival_core, 1))
 
@@ -30,6 +36,10 @@ func _free_titan(gate: Node3D, winner: int) -> void:
 	var arch: Node3D = landscape.lintels[gate.faction - 1]
 	rise.tween_property(arch, "position:y", -2.5, .75)
 	rise.tween_property(arch, "rotation:x", .95, .75)
+
+
+func _tower_skin() -> String:
+	return "crystal"
 
 
 func _make_landscape() -> Node3D:

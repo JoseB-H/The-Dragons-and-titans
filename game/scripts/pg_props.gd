@@ -326,6 +326,8 @@ static func skin(core: Node3D, kind: String, team_color: Color) -> Dictionary:
 			light.omni_range = 7.0
 			light.position = Vector3(0, floor_y + 3.0, 0)
 			core.add_child(light)
+		"keep_gate":
+			return keep_gate(core, team_color)
 	return {"main": main, "lights": lights}
 
 
@@ -358,3 +360,99 @@ static func link_beam(parent: Node3D, from: Vector3, to: Vector3, color: Color) 
 	beam.basis = Basis(Quaternion(Vector3.UP, span.normalized()))
 	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return beam
+
+
+## Keep Gate de Nethergate: muro de bloques de piedra redondeados con una puerta
+## central y runa del equipo (referencia: video B 2:20). Devuelve la runa.
+static func keep_gate(core: Node3D, color: Color) -> Dictionary:
+	var floor_y := -2.1
+	var stone := rock_material(Color("2a2721"), Color("5a5446"), Color("8c8470"), 0.15, 0.12)
+	var random := RandomNumberGenerator.new()
+	random.seed = 4040
+	for row in range(3):
+		for index in range(-5, 6):
+			if abs(index) <= 1 and row < 2:
+				continue
+			var z := index * 1.55 + (0.75 if row % 2 else 0.0)
+			var size := Vector3(2.3, 1.2, 1.4) * random.randf_range(0.9, 1.15)
+			boulder(core, Vector3(random.randf_range(-0.25, 0.25), floor_y + 0.7 + row * 1.1, z), size, stone, random.randf() * TAU)
+	for side in [-1.0, 1.0]:
+		var post := mount(core, cylinder(0.85, 1.1, 4.6, 10), shader(STONE, {"blocks": 1.0, "block_size": 0.55, "base": Color("6d6656")}), Vector3(0, floor_y + 2.2, side * 1.75))
+		post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	var rune := glow(color, 1.8)
+	var mark := mount(core, cylinder(0.55, 0.55, 0.12, 6), rune, Vector3(0, floor_y + 1.6, 0))
+	mark.rotation.z = PI / 2.0
+	return {"main": mark, "lights": [rune]}
+
+
+## Torre de cristal (Nethergate): roca, tambor de piedra y cristal del equipo.
+static func crystal_tower(tower: Node3D, color: Color) -> Node3D:
+	var rock := rock_material(Color("2a2721"), Color("514b3c"), Color("7d7461"), 0.3, 0.2)
+	boulder(tower, Vector3(0, -1.3, 0), Vector3(1.6, 0.55, 1.6), rock)
+	mount(tower, cylinder(0.75, 0.95, 1.6, 12), shader(STONE, {"blocks": 1.0, "block_size": 0.45, "base": Color("6d6656")}), Vector3.UP * -0.35)
+	var crystal_mat := glow(color, 1.8, 0.2, 0.15)
+	var cluster := Node3D.new()
+	tower.add_child(cluster)
+	for index in range(5):
+		var angle := index * TAU / 5.0
+		var lean := 0.0 if index == 0 else 0.42
+		var tall := 2.0 if index == 0 else 1.2
+		var shard := mount(cluster, cylinder(0.03, 0.28 if index == 0 else 0.18, tall, 6), crystal_mat, Vector3.ZERO)
+		shard.basis = Basis(Vector3.UP, angle) * Basis(Vector3.RIGHT, lean)
+		shard.position = Vector3(0, 0.45, 0) + shard.basis * Vector3.UP * tall * 0.5
+	var light := OmniLight3D.new()
+	light.light_color = color
+	light.light_energy = 1.3
+	light.omni_range = 4.5
+	light.position = Vector3.UP * 1.2
+	cluster.add_child(light)
+	return cluster
+
+
+## Racimo de cristales azules del suelo (referencia: video B 2:50).
+static func crystal_patch(parent: Node3D, at: Vector3, count: int, seed_value: int, color := Color(0.3, 0.55, 1.0)) -> void:
+	var random := RandomNumberGenerator.new()
+	random.seed = seed_value
+	var mat := glow(color, 1.1, 0.3, 0.12)
+	for index in range(count):
+		var offset := Vector3(random.randf_range(-1.6, 1.6), 0, random.randf_range(-1.6, 1.6))
+		var tall := random.randf_range(0.6, 1.8)
+		var shard := mount(parent, cylinder(0.02, random.randf_range(0.1, 0.22), tall, 5), mat, Vector3.ZERO)
+		shard.basis = Basis(Vector3.UP, random.randf() * TAU) * Basis(Vector3.RIGHT, random.randf_range(0.0, 0.5))
+		shard.position = at + offset + shard.basis * Vector3.UP * tall * 0.5
+
+
+## Portal de fuego dorado en un marco de piedra, de pie y mirando a `facing`.
+static func portal(parent: Node3D, at: Vector3, facing: float, size := 3.2) -> Node3D:
+	var root := Node3D.new()
+	root.position = at
+	root.rotation.y = facing
+	parent.add_child(root)
+	var ring := TorusMesh.new()
+	ring.inner_radius = size * 0.5
+	ring.outer_radius = size * 0.5 + 0.45
+	ring.rings = 36
+	var frame := mount(root, ring, rock_material(Color("2a2721"), Color("5a5446"), Color("8c8470"), 0.0, 0.06), Vector3.UP * size * 0.55)
+	frame.rotation.x = PI / 2.0
+	var disc := QuadMesh.new()
+	disc.size = Vector2(size, size)
+	mount(root, disc, shader(preload("res://assets/pg/portal.gdshader")), Vector3.UP * size * 0.55)
+	var light := OmniLight3D.new()
+	light.light_color = Color(1.0, 0.78, 0.3)
+	light.light_energy = 2.0
+	light.omni_range = 7.0
+	light.position = Vector3(0, size * 0.55, 0.8)
+	root.add_child(light)
+	return root
+
+
+## Aplica el entorno al WorldEnvironment que ya tenga la escena (Godot usa uno solo).
+static func apply_environment(landscape: Node, env: Environment) -> void:
+	var holder := landscape.get_parent()
+	var world: WorldEnvironment = null
+	if holder != null:
+		world = holder.get_node_or_null("WorldEnvironment") as WorldEnvironment
+	if world == null:
+		world = WorldEnvironment.new()
+		landscape.add_child(world)
+	world.environment = env

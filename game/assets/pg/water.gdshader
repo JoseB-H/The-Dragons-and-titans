@@ -2,8 +2,8 @@ shader_type spatial;
 // Agua azul ondulada de los canales de la plaza (referencia: Proving Grounds 5:05).
 #include "res://assets/pg/noise.gdshaderinc"
 
-uniform vec3 deep : source_color = vec3(0.10, 0.22, 0.43);
-uniform vec3 shallow : source_color = vec3(0.20, 0.38, 0.63);
+uniform vec3 deep : source_color = vec3(0.09, 0.18, 0.33);
+uniform vec3 shallow : source_color = vec3(0.19, 0.32, 0.50);
 uniform vec3 crest : source_color = vec3(0.58, 0.74, 0.90);
 uniform float speed = 0.35;
 

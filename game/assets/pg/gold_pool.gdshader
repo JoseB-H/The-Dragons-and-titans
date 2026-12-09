@@ -17,7 +17,7 @@ void fragment() {
 	float glint = pow(0.5 + 0.5 * sin(TIME * 3.0 + v.z * 40.0), 12.0) * coin;
 	vec3 col = mix(deep_gold, gold, coin);
 	ALBEDO = col;
-	EMISSION = col * (1.1 + glint * 2.5);
+	EMISSION = col * (0.55 + glint * 1.8);
 	METALLIC = 0.6;
 	ROUGHNESS = 0.3;
 }

@@ -142,10 +142,10 @@ marcados con ≈ son estimación visual.
 
 | Tema | Original | v0.7.1 |
 | --- | --- | --- |
-| Cámara | Perspectiva | Ortográfica en todos los modos |
-| Proving Grounds | Plaza ornamentada → nubes → obelisco → santuario → lava | Suelo nevado de Frontera y estructuras genéricas |
+| Cámara | Perspectiva | Perspectiva en Proving Grounds y Nethergate; ortográfica en el resto |
+| Proving Grounds | Plaza ornamentada → nubes → obelisco → santuario → lava | Recreado en `feat/fidelidad-proving-grounds` |
 | Estructuras | Cada tipo con forma propia (tesoro, obelisco, santuario, jaula) | Un solo modelo genérico (`siege_core.gd`) con cristal de color |
-| Nethergate | Cañón con pilares y pedestales tallados | Agua plana con islas hexagonales |
+| Nethergate | Cañón con pilares y pedestales tallados | Recreado en `feat/fidelidad-nethergate` |
 | Etiquetas | Serif en el suelo | Label3D estándar |
 | Controles | Clic derecho o Shift para volar al cursor; espacio hacia atrás | WASD (decisión provisional del proyecto) |
 

@@ -31,17 +31,16 @@ func _ready() -> void:
 
 
 func _environment() -> void:
-	var world := WorldEnvironment.new()
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color("2f3440")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.62, 0.66, 0.76)
-	env.ambient_light_energy = 0.26
-	env.tonemap_exposure = 0.92
+	env.ambient_light_energy = 0.22
+	env.tonemap_exposure = 0.78
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.glow_enabled = true
-	env.glow_intensity = 0.8
+	env.glow_intensity = 0.45
 	env.glow_bloom = 0.08
 	env.glow_hdr_threshold = 1.0
 	env.fog_enabled = true
@@ -49,8 +48,7 @@ func _environment() -> void:
 	env.fog_density = 0.0015
 	env.fog_height = -7.5
 	env.fog_height_density = 0.09
-	world.environment = env
-	add_child(world)
+	P.apply_environment(self, env)
 
 
 func _clouds() -> void:
