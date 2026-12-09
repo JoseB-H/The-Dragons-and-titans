@@ -1,5 +1,21 @@
 # Estado del proyecto
 
+## Fidelidad visual · Nethergate · 8 de diciembre de 2026
+
+Rama `feat/fidelidad-nethergate`, creada sobre `feat/fidelidad-proving-grounds` (PR #3) porque reutiliza su kit. Sigue la referencia del video B en [docs/referencia/REFERENCIA_ORIGINAL.md](referencia/REFERENCIA_ORIGINAL.md).
+
+- **Cañón** (`scripts/nether_landscape.gd`, reescrito): agua oscura a 24 m de profundidad, bruma baja, paredes de pilares de roca con musgo a ambos lados y pilares sueltos entre los carriles, por debajo del vuelo.
+- **Pedestales de captura** sobre pilares: tambor de piedra con cara de nudos tallados que brillan (`assets/pg/rune_disc.gdshader`), verde en neutral como en el original y azul o rojo al capturarlos.
+- **Mesetas de base** con empedrado de losas oscuras, campos de cristales azules y un portal de fuego dorado (`assets/pg/portal.gdshader`).
+- **Keep Gate** como muro de bloques redondeados con puerta y runa (`skin = "keep_gate"` en `nethergate.tscn`); el dintel se sigue derribando al caer el muro.
+- **Torres de cristal** en los carriles (`skin = "crystal"`, método `_tower_skin()` en `frontier.gd`; Frontera no cambia).
+- **Cámara en perspectiva** en Nethergate, como en Proving Grounds.
+- **Arreglo:** los paisajes reemplazan el `WorldEnvironment` de `arena.tscn` en lugar de añadir otro (Godot ignora el segundo). Proving Grounds ajustó su exposición en consecuencia.
+
+Posiciones de bases, torres, pedestales y titanes sin cambios; la lógica del modo es la misma.
+
+**Siguiente tarea:** controles originales como opción (clic derecho o Shift para volar al cursor, espacio hacia atrás) y HUD con la distribución original.
+
 ## Fidelidad visual · Proving Grounds · 8 de diciembre de 2026
 
 Rama `feat/fidelidad-proving-grounds`, creada desde `main` (`cbe893c`). Objetivo: que el juego se parezca al original. La investigación está en [docs/referencia/REFERENCIA_ORIGINAL.md](referencia/REFERENCIA_ORIGINAL.md): reglas verificadas con fuentes, minutos de los videos de referencia y colores medidos. El repositorio es público, así que **no incluye capturas ni recursos del juego original**; todo se recrea con geometría, shaders y tipografía propios o con licencia libre.

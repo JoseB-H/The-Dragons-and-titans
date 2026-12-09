@@ -1,82 +1,168 @@
-extends "res://scripts/frontier_landscape.gd"
+extends Node3D
+## Nethergate según el original (video B): un cañón profundo con agua oscura muy abajo,
+## paredes de roca con musgo, pilares que sostienen los pedestales tallados de captura y,
+## en cada extremo, una meseta empedrada con su Keep Gate, cristales azules y un portal.
+## Forma y paleta recreadas con recursos propios (docs/referencia/REFERENCIA_ORIGINAL.md).
+## Interfaz que usa nethergate.gd: `points`, `lintels` y `show_rune()`.
+
+const P := preload("res://scripts/pg_props.gd")
+const WATER := preload("res://assets/pg/water.gdshader")
+const CLOUDS := preload("res://assets/pg/clouds.gdshader")
+const COBBLE := preload("res://assets/pg/cobble.gdshader")
+const STONE := preload("res://assets/pg/stone.gdshader")
+const RUNE := preload("res://assets/pg/rune_disc.gdshader")
+
+const CANYON_FLOOR := -24.0
+const PLATEAU_TOP := -0.6
+const PEDESTAL_TOP := -0.1
+## Colores de runa: neutral (verde del original), aliado y rival.
+const RUNE_COLORS := [Color("5f9c45"), Color("49cff1"), Color("f56749")]
 
 var points: Array
 var lintels: Array[Node3D] = []
-var rings: Array[StandardMaterial3D] = []
+var rune_materials: Array[ShaderMaterial] = []
 var signs: Array[Label3D] = []
-var rng := RandomNumberGenerator.new()
-var basalt := _material(Color("#43454c"))
-var shale := _material(Color("#666456"))
-var moss := _material(Color("#67753d"))
+var random := RandomNumberGenerator.new()
+var cliff: ShaderMaterial
+var mossy: ShaderMaterial
 
 
 func _ready() -> void:
-	rng.seed = 81472
-	_plane(Vector2(240, 170), -9, preload("res://assets/nether_water.gdshader"))
-	for edge in [-1, 1]:
-		for i in 14:
-			var x := -56 + i * 8.5
-			_island(Vector3(x, rng.randf_range(0.0, 4.0), edge * rng.randf_range(30, 35)), rng.randf_range(5, 8))
-		_island(Vector3(edge * 38, 0, 0), 9)
-		for z in [-15, 0, 15]:
-			_island(Vector3(edge * 23, -.15, z), 3.4)
-		for z in [-2.2, 2.2]:
-			var tower := CylinderMesh.new()
-			tower.radial_segments = 8
-			_boulder(tower, shale, Vector3(edge * 40, 1.6, z), Vector3(1.8, 2.1, 1.8), 0)
-		var lintel := BoxMesh.new()
-		_boulder(lintel, basalt, Vector3(edge * 40, 3.8, 0), Vector3(1.6, .75, 5.8), 0)
-		lintels.append(get_child(-1))
-	for i in points.size():
-		var center: Vector3 = points[i]
-		center.y = 0
-		_island(center, 5)
-		var mat := _material(Color.WHITE)
-		mat.emission_enabled = true
-		rings.append(mat)
-		var ring := TorusMesh.new()
-		ring.inner_radius = 3.5
-		ring.outer_radius = 3.8
-		ring.rings = 48
-		ring.ring_segments = 6
-		_boulder(ring, mat, center + Vector3.UP * .26, Vector3.ONE, 0)
-		for j in 8:
-			var angle := TAU * j / 8
-			_boulder(BoxMesh.new(), mat, center + Vector3(2.6*cos(angle), .29, 2.6*sin(angle)), Vector3(.52,.11,.52), angle + PI/4)
-		var sign_node := Label3D.new()
-		sign_node.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		sign_node.position = center + Vector3.UP * 2.7
-		sign_node.pixel_size = .011
-		add_child(sign_node)
-		signs.append(sign_node)
-		show_rune(i, 0, 0)
+	random.seed = 81472
+	cliff = P.rock_material(Color("121610"), Color("232c1f"), Color("3f4a37"), 0.55, 0.35)
+	mossy = P.rock_material(Color("1a1f14"), Color("2f3a24"), Color("4d5a3c"), 0.95, 0.3)
+	_environment()
+	_canyon()
+	for edge in [-1.0, 1.0]:
+		_plateau(edge)
+	for index in range(points.size()):
+		_pedestal(index)
+		show_rune(index, 0, 0)
 
 
-func _island(center: Vector3, radius: float) -> void:
-	for level in 3:
-		var shelf := CylinderMesh.new()
-		shelf.radial_segments = 9
-		shelf.top_radius = radius * (1 - .12 * level)
-		shelf.bottom_radius = radius * (.86 - .22 * level)
-		shelf.height = 3.4
-		_boulder(shelf, shale if level == 0 else basalt, center + Vector3.DOWN * (1.7 + level * 3.25), Vector3.ONE, .16 * level)
-	var turf := CylinderMesh.new()
-	turf.radial_segments = 9
-	turf.top_radius = radius * .92
-	turf.bottom_radius = radius
-	turf.height = .24
-	_boulder(turf, moss, center, Vector3.ONE, 0)
-	var rock := SphereMesh.new()
-	rock.radial_segments = 6
-	rock.rings = 3
-	for i in 11:
-		var angle := TAU * i / 11
-		var offset := Vector3(cos(angle) * radius, -.9, sin(angle) * radius)
-		_boulder(rock, basalt, center + offset, Vector3(1.6, rng.randf_range(2,4), 1.5), angle)
+func _environment() -> void:
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color("15191d")
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.55, 0.62, 0.66)
+	env.ambient_light_energy = 0.3
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_exposure = 0.95
+	env.glow_enabled = true
+	env.glow_intensity = 0.7
+	env.glow_hdr_threshold = 1.0
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.07, 0.085, 0.095)
+	env.fog_density = 0.0012
+	env.fog_height = -9.0
+	env.fog_height_density = 0.04
+	P.apply_environment(self, env)
 
 
-func show_rune(i: int, owner_id: int, progress: float) -> void:
-	var hue: Color = [Color("#dfc478"), Color("#49cff1"), Color("#f56749")][owner_id]
-	rings[i].albedo_color = hue
-	rings[i].emission = hue
-	signs[i].text = "%s · %s %d%%" % [String.chr(65 + i), ["Neutral", "Aliada", "Rival"][owner_id], roundi(absf(progress)*100)]
+func _canyon() -> void:
+	# Agua oscura en el fondo y una capa de bruma a media altura.
+	var water := _plane(Vector2(240, 170), Vector3(0, CANYON_FLOOR, 0), P.shader(WATER, {
+		"deep": Color("161b1e"), "shallow": Color("2c353a"), "crest": Color("6a7a82"), "speed": 0.2}))
+	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_plane(Vector2(220, 150), Vector3(0, -12.0, 0), P.shader(CLOUDS, {
+		"wisp": 1.0, "scale": 0.06, "drift": 0.02,
+		"low": Color("0b0d0e"), "mid": Color("15191b"), "high": Color("2c3336")}))
+	# Paredes del cañón: grandes pilares de roca a ambos lados del mapa.
+	for edge in [-1.0, 1.0]:
+		for index in range(16):
+			var x := -60.0 + index * 8.0 + random.randf_range(-1.5, 1.5)
+			var z: float = edge * random.randf_range(30.0, 34.0)
+			var top := random.randf_range(-0.5, 4.5)
+			P.pillar(self, Vector3(x, 0, z), top, top - CANYON_FLOOR, random.randf_range(4.5, 6.5), cliff)
+			P.boulder(self, Vector3(x, top, z), Vector3(4.8, 1.4, 4.6), mossy, random.randf() * TAU)
+	# Pilares sueltos que suben del cañón entre los carriles, por debajo del vuelo.
+	for index in range(18):
+		var spot := Vector3(random.randf_range(-28.0, 28.0), 0, random.randf_range(-25.0, 25.0))
+		var clear := true
+		for point in points:
+			if Vector2(spot.x - point.x, spot.z - point.z).length() < 9.0:
+				clear = false
+		if not clear:
+			continue
+		var top := random.randf_range(-7.0, -2.5)
+		var width := random.randf_range(1.8, 3.4)
+		P.pillar(self, spot, top, top - CANYON_FLOOR, width, cliff)
+		P.boulder(self, Vector3(spot.x, top, spot.z), Vector3(width * 1.1, 0.8, width), mossy, random.randf() * TAU)
+
+
+func _plateau(edge: float) -> void:
+	var team := Color(0.32, 0.8, 1.0) if edge < 0 else Color(1.0, 0.36, 0.25)
+	var center_x := edge * 41.0
+	# Meseta de roca que cae al cañón, con empedrado de losas oscuras encima.
+	P.pillar(self, Vector3(center_x, 0, 0), PLATEAU_TOP - 0.2, PLATEAU_TOP - CANYON_FLOOR, 13.0, cliff)
+	var paving := CylinderMesh.new()
+	paving.top_radius = 12.6
+	paving.bottom_radius = 12.6
+	paving.height = 0.3
+	paving.radial_segments = 40
+	P.mount(self, paving, P.shader(COBBLE, {
+		"stone_a": Color("36271c"), "stone_b": Color("65532d"), "mortar": Color("1a130c"),
+		"cells_per_meter": 1.2}), Vector3(center_x, PLATEAU_TOP - 0.15, 0))
+	for index in range(22):
+		var angle := index * TAU / 22.0
+		var at := Vector3(center_x + cos(angle) * 12.6, PLATEAU_TOP, sin(angle) * 12.6)
+		if absf(sin(angle)) < 0.35 and cos(angle) * edge < 0:
+			continue  # boca de la meseta hacia el centro del mapa
+		P.boulder(self, at, Vector3(1.6, random.randf_range(1.0, 2.2), 1.6), cliff, random.randf() * TAU)
+	# Portal dorado al fondo y campos de cristal azul a los lados.
+	P.portal(self, Vector3(edge * 49.0, PLATEAU_TOP, 0), -PI / 2.0 * edge, 4.0)
+	for z in [-8.0, 8.0]:
+		P.crystal_patch(self, Vector3(edge * 45.0, PLATEAU_TOP, z), 9, int(z * 10 + edge * 3))
+	# Dintel de la Keep Gate: nethergate.gd lo derriba cuando cae el muro.
+	var lintel := P.slab(self, Vector3(edge * 40.0, 3.0, 0), Vector3(1.5, 0.8, 4.6),
+		P.shader(STONE, {"blocks": 1.0, "block_size": 0.5, "base": Color("6d6656")}))
+	lintels.append(lintel)
+	P.ground_label(self, "Keep Gate", Vector3(edge * 36.5, PLATEAU_TOP + 0.05, 5.5), 1.1)
+	var brazier := OmniLight3D.new()
+	brazier.light_color = team
+	brazier.light_energy = 1.5
+	brazier.omni_range = 10.0
+	brazier.position = Vector3(edge * 44.0, 2.5, 0)
+	add_child(brazier)
+
+
+func _pedestal(index: int) -> void:
+	var center: Vector3 = points[index]
+	center.y = 0
+	P.pillar(self, center, PEDESTAL_TOP - 0.9, PEDESTAL_TOP - CANYON_FLOOR, 4.6, cliff)
+	P.boulder(self, center + Vector3.UP * (PEDESTAL_TOP - 1.0), Vector3(5.6, 1.3, 5.6), mossy, index * 1.7)
+	# Tambor de piedra con borde tallado y cara superior de nudos que brillan.
+	P.mount(self, P.cylinder(3.9, 4.2, 1.0, 40), P.shader(STONE, {"blocks": 1.0, "block_size": 0.5, "base": Color("6b6655")}),
+		center + Vector3.UP * (PEDESTAL_TOP - 0.5))
+	var rune := P.shader(RUNE, {"radius": 3.6})
+	rune_materials.append(rune)
+	P.mount(self, P.cylinder(3.6, 3.6, 0.06, 64), rune, center + Vector3.UP * (PEDESTAL_TOP + 0.03))
+	var sign_node := Label3D.new()
+	sign_node.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	sign_node.font = P.FONT
+	sign_node.outline_size = 12
+	sign_node.position = center + Vector3.UP * 3.0
+	sign_node.pixel_size = 0.012
+	add_child(sign_node)
+	signs.append(sign_node)
+
+
+func show_rune(index: int, owner_id: int, progress: float) -> void:
+	var material := rune_materials[index]
+	material.set_shader_parameter("rune_color", RUNE_COLORS[owner_id])
+	material.set_shader_parameter("lit", 1.0 if owner_id != 0 else absf(progress) * 0.8 + 0.15)
+	signs[index].text = "%s · %s %d%%" % [String.chr(65 + index), ["Neutral", "Aliada", "Rival"][owner_id], roundi(absf(progress) * 100)]
+
+
+func _plane(size: Vector2, at: Vector3, material: Material) -> MeshInstance3D:
+	var plane := PlaneMesh.new()
+	plane.size = size
+	plane.subdivide_width = 8
+	plane.subdivide_depth = 8
+	var node := MeshInstance3D.new()
+	node.mesh = plane
+	node.material_override = material
+	node.position = at
+	add_child(node)
+	return node

@@ -82,7 +82,7 @@ func _build_skin() -> void:
 	var built: Dictionary = preload("res://scripts/pg_props.gd").skin(self, skin, team_color)
 	gem_node = built["main"]
 	# Las jaulas muestran su escudo con los rayos; el resto, con un domo de energía.
-	if not skin.begins_with("cage"):
+	if not skin.begins_with("cage") and skin != "keep_gate":
 		var shield := SphereMesh.new()
 		shield.radius = 2.6
 		shield.height = 5.2
