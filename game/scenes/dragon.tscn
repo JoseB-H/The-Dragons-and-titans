@@ -24,6 +24,7 @@ script = ExtResource("3_weapon")
 
 [node name="PowerWeapon" type="Node3D" parent="."]
 script = ExtResource("3_weapon")
+sound = &"tiro_potente"
 damage = 45
 projectile_speed = 36.0
 projectile_lifetime = 2.0

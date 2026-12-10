@@ -463,6 +463,9 @@ static func apply_environment(landscape: Node, env: Environment) -> void:
 		world = WorldEnvironment.new()
 		landscape.add_child(world)
 	world.environment = env
+	# Viento ambiente de los escenarios recreados.
+	if landscape.get_node_or_null("Viento") == null:
+		preload("res://scripts/sfx.gd").ambience(landscape)
 	# Sombra del sol solo cerca de la cámara: menos objetos en la pasada de sombras.
 	var sun: DirectionalLight3D = holder.get_node_or_null("Sun") as DirectionalLight3D if holder != null else null
 	if sun != null:

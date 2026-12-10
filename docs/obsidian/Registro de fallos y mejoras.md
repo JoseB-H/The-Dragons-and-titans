@@ -42,6 +42,9 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-09 | Rendimiento | Hasta 1 563 llamadas de dibujo y 640 000 primitivas por fotograma en el MOBA | Malla y material únicos por pieza, sombras de decoración bajo el plano de vuelo y sombra del sol con 4 divisiones | Mallas y materiales compartidos, sin sombra bajo y = −2,5, sombra del sol a 60 m con 2 divisiones: 945 llamadas y 303 000 primitivas | #12 |
 | 2026-12-09 | Rendimiento | Riesgo al compartir: las runas cambian de color una por una y `pillar()` modificaba la malla de `cylinder()` | Un recurso compartido cambia en todas las piezas | Runas con `unique = true`; `pillar()` duplica su malla; `glow()` no se comparte | #12 |
 | 2026-12-10 | Pruebas | `test_halvalas` se colgaba sin mostrar nada | Se pasó `[]` sin tipo a un método que espera `Array[Node3D]`: el error de script detiene la prueba antes de `quit()`, y con la salida en tubería el mensaje se perdía | Arreglo tipado (`var nobody: Array[Node3D] = []`). Para depurar, redirige la salida a un archivo y usa `timeout -s KILL` | #13 |
+| 2026-12-10 | Sonido | El riff de guitarra no marcaba los golpes (volumen plano entre 0,45 y 0,51) | Saturación `tanh` ×3,5 y cuerdas que casi no decaían (×0,996 por vuelta) | Saturación ×1,8, caída ×0,985 por vuelta y corchea apagada con la palma (×0,95): ahora un golpe cada 0,5 s | #14 |
+| 2026-12-10 | Pruebas | `test_presentation` falló: «Cada perfil conserva exactamente sus conexiones» | Se conectó el sonido como un oyente más de `Weapon.fired` y la prueba cuenta los oyentes | El sonido sale dentro de `weapon.gd` (`sound`) y `pulse_ability.gd`, sin conexiones nuevas | #14 |
+| 2026-12-10 | Pruebas | Error de análisis en `test_sfx`: «Cannot infer the type» | `:=` con `find_children()` sobre una variable sin tipo | Tipos explícitos (`var riffs: Array = ...`) | #14 |
 | 2026-12-09 | Proceso | Los PR #3 a #6 se subieron sin actualizar esta bóveda | Solo se actualizaron `docs/ESTADO.md` y el README | Notas creadas a posteriori; ahora la bóveda forma parte del cierre de cada entrega | #6 |
 
 ## Mejoras
@@ -63,6 +66,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-09 | Titanes de las jaulas (demonio y serafín) con modelo propio | [Titán con modelo propio](Tit%C3%A1n%20con%20modelo%20propio.md) |
 | 2026-12-09 | Escenarios entre un 30 % y un 60 % más ligeros de dibujar | [Rendimiento de escenarios](Rendimiento%20de%20escenarios.md) |
 | 2026-12-10 | Santuarios de Halvalas: torres → 2 santuarios → jaula, como dice la wiki | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
+| 2026-12-10 | Primer sonido del juego: 11 efectos propios, riff de guitarra en el aura y viento ambiente | [Sonido propio](Sonido%20propio.md) |
 | 2026-12-09 | Pruebas nuevas: `test_control_scheme` (11) y `test_guitar_aura` (18, luego 22); la suite pasó de 27 a 29 | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 
 ## Lecciones para agentes

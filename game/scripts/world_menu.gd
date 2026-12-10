@@ -25,6 +25,10 @@ var panel := VBoxContainer.new()
 
 
 func _ready() -> void:
+	# Clic suave en todos los botones del atlas (se conectan al estar listos).
+	ready.connect(func():
+		for button: BaseButton in find_children("*", "BaseButton", true, false):
+			button.pressed.connect(func(): preload("res://scripts/sfx.gd").play_ui(self, &"clic", -10.0)), CONNECT_ONE_SHOT)
 	var background := ColorRect.new()
 	background.color = Color("#10191d")
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

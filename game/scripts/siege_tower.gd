@@ -11,6 +11,7 @@ extends "res://scripts/combat_actor.gd"
 
 func _ready() -> void:
 	super._ready()
+	weapon.sound = &""
 	if skin != "":
 		var props := preload("res://scripts/pg_props.gd")
 		var beacon_node: Node3D

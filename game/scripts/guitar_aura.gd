@@ -180,6 +180,7 @@ func _build_visual() -> Node3D:
 
 
 func _mark_stunned(target: Node3D) -> void:
+	preload("res://scripts/sfx.gd").play_at(target, &"aturdido", -6.0)
 	# Halo de notas girando sobre la cabeza del aturdido.
 	var halo := MeshInstance3D.new()
 	var torus := TorusMesh.new()

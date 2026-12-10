@@ -1,5 +1,30 @@
 # Estado del proyecto
 
+## Sonido propio · 10 de diciembre de 2026
+
+Rama `feat/sonido`, creada sobre `feat/santuarios-halvalas` (PR #13).
+
+Hasta ahora el juego no tenía ningún sonido. Ahora tiene 11 efectos propios, generados con código por `tools/audio/sintetizar.c` (procedencia en `assets/audio/PROCEDENCIA.md`).
+
+- **`scripts/sfx.gd`:**
+  - `play_at()` reproduce un sonido 3D en la posición del emisor y libera el reproductor al terminar; con `follow` va pegado al emisor.
+  - `play_ui()` reproduce sonidos de interfaz.
+  - `ambience()` pone el viento en bucle.
+- **Dónde suena:**
+  - Disparo y tiro potente desde `weapon.gd` (propiedad `sound`; las torres y los súbditos no suenan, para no saturar), pulso desde `pulse_ability.gd` e impactos desde `dragon_presentation.gd`.
+  - Riff de guitarra durante el aura, siguiendo al dragón; es un power chord a 2 golpes por segundo, el mismo compás de la animación de la jinete.
+  - Campanillas al aturdir (`guitar_aura.gd`).
+  - Derrumbe al caer una estructura (`siege_core.gd`).
+  - Fanfarria de victoria o derrota (`arena.gd` y `proving_grounds.gd`).
+  - Viento ambiente en los escenarios del kit (`pg_props.apply_environment`).
+  - Clic en los botones del atlas.
+- **Verificación sin oído:** en este entorno no se puede escuchar. Se revisaron las envolventes y frecuencias de los WAV; la guitarra marca un golpe cada 0,5 s con la corchea apagada en medio. **Pendiente:** escucharlo en Windows y ajustar volúmenes.
+- **Prueba nueva** `test_sfx` (15 comprobaciones).
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **32/32 pasan**.
+
+**Siguiente tarea:** volumen de efectos y música en un ajuste del atlas; escuchar y ajustar en Windows. Hechizos D/F pendientes hasta que el usuario los defina.
+
 ## Santuarios de Halvalas · 10 de diciembre de 2026
 
 Rama `feat/santuarios-halvalas`, creada sobre `perf/optimizar-escenarios` (PR #12).
