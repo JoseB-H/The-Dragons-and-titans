@@ -34,5 +34,15 @@ func run() -> void:
 	expect(ally.animation.current_animation == "Walk" and ally.animation.get_animation(&"Walk").loop_mode == Animation.LOOP_LINEAR, "Camina en bucle")
 	ally.play(&"Attack")
 	expect(ally.animation.current_animation == "Attack", "Golpea")
+	# Titanes de las jaulas (variantes demonio y serafín).
+	var props := load("res://scripts/pg_props.gd")
+	var holder := Node3D.new()
+	root.add_child(holder)
+	for kind in ["demon", "seraph"]:
+		var cage_titan: Node3D = props.titan(holder, kind, Vector3.ZERO, 3.6)
+		var meshes := cage_titan.find_children("*", "MeshInstance3D", true, false)
+		var players := cage_titan.find_children("*", "AnimationPlayer", true, false)
+		expect(meshes.size() > 0 and players.size() == 1 and players[0].current_animation == "Idle", "Titán %s con modelo y reposo" % kind)
+		expect(is_equal_approx(cage_titan.rotation.y, -PI * 0.5 if kind == "demon" else PI * 0.5), "Titán %s mira al campo rival" % kind)
 	print("Titán: %d comprobaciones, %d fallos" % [checks, failures])
 	quit(1 if failures else 0)

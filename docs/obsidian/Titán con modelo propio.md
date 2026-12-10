@@ -22,6 +22,6 @@ PR #10 · rama `feat/titan-modelo` · base `feat/fidelidad-capture-aram` (apilad
 
 - **Provisional:** no hay referencia del aspecto de estos titanes en el original.
 - Antes de este cambio, `nether_titan.gd` movía a mano los brazos de la efigie (`arms`); ese campo ya no existe.
-- **Pendiente:** los titanes de las jaulas de Proving Grounds (`pg_props.titan`, demonio y serafín).
+- Titanes de las jaulas: hechos en el PR #11 (`feat/titanes-jaula`). `pg_props.titan()` usa `titan_demon.glb` y `titan_seraph.glb`, con runas teñidas, Idle en bucle y la mirada hacia el campo rival.
 
 Related: [Equipo por defecto](Equipo%20por%20defecto.md) · [Fidelidad Nethergate](Fidelidad%20Nethergate.md) · [Fidelidad MOBA](Fidelidad%20MOBA.md)

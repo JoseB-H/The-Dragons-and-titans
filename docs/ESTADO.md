@@ -1,5 +1,24 @@
 # Estado del proyecto
 
+## Titanes de las jaulas con modelo propio · 9 de diciembre de 2026
+
+Rama `feat/titanes-jaula`, creada sobre `feat/titan-modelo` (PR #10).
+
+- `tools/art/build_titan.py` genera tres variantes a partir del mismo cuerpo, con los mismos 11 huesos y clips:
+  - `stone`: el gólem de piedra (`titan.glb`);
+  - `demon`: piel rojiza, cuernos grandes y alas de murciélago (`titan_demon.glb`);
+  - `seraph`: mármol pálido con oro, alas de plumas, yelmo y halo (`titan_seraph.glb`).
+- `pg_props.titan()` instancia el demonio o el serafín en lugar de la figura de cápsulas:
+  - tiñe las runas (naranja o azul claro) y reproduce Idle en bucle;
+  - cada titán mira hacia el campo rival, así que la cámara los ve de perfil con las alas.
+  - Lo usan las jaulas de Proving Grounds y del MOBA (`cage_demon` y `cage_seraph`).
+- `test_titan` sube a 15 comprobaciones: modelo, reposo y orientación de los titanes de las jaulas.
+- **Provisional:** no hay referencia del aspecto de los titanes del original.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **30/30 pasan**. Capturas de ambas jaulas (privadas).
+
+**Siguiente tarea:** revisar el rendimiento con todos los modelos nuevos y preparar un ZIP v0.9. Hechizos D/F pendientes hasta que el usuario los defina.
+
 ## Titán con modelo propio · 9 de diciembre de 2026
 
 Rama `feat/titan-modelo`, creada sobre `feat/fidelidad-capture-aram` (PR #9).
