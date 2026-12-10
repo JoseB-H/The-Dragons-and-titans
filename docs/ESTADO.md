@@ -1,5 +1,17 @@
 # Estado del proyecto
 
+## Pociones de ARAM · 10 de diciembre de 2026
+
+Rama `feat/pociones-aram`, creada sobre `feat/saeta-balista` (PR #29).
+
+- **Fallo de aspecto:** las pociones que sueltan los esbirros eran prismas planos.
+- **Ahora:** son matraces con líquido verde (vida) o azul (maná), vidrio, cuello, corcho y luz suave (`pg_props.potion_flask`).
+- **Movimiento:** flotan y giran.
+- **Recogida:** a 1,8 m en horizontal, como antes. Así subirlas del suelo no cambia la distancia.
+- **Prueba nueva:** `test_pociones`, 8 comprobaciones.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 39/39 pasan.
+
 ## Saeta de la balista de ARAM · 10 de diciembre de 2026
 
 Rama `feat/saeta-balista`, creada sobre `feat/escudo-jaula` (PR #28).

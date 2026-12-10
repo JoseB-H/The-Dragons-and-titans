@@ -112,18 +112,13 @@ func _spawn_wave() -> void:
 
 func _on_minion(unit: Node3D) -> void:
 	bank[2-unit.faction] += 10
-	var potion := MeshInstance3D.new()
-	var gem := PrismMesh.new()
-	gem.size = Vector3(.58,.9,.58)
-	potion.mesh = gem
 	var mana_drop := randf() < .5
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color("#40a8ff") if mana_drop else Color("#65e17b")
-	potion.material_override = mat
+	var potion := preload("res://scripts/pg_props.gd").potion_flask(Color("#40a8ff") if mana_drop else Color("#65e17b"))
 	potion.set_meta("mana",mana_drop)
 	potion.set_meta("team",3-unit.faction)
 	potion.set_meta("expires",elapsed+25)
-	potion.position = unit.position
+	potion.position = Vector3(unit.position.x, 0.6, unit.position.z)
+	potion.set_meta("spin", randf() * TAU)
 	potions.append(potion)
 	add_child(potion)
 
@@ -144,12 +139,17 @@ func _physics_process(delta: float) -> void:
 			if dragon.is_stunned() and dragon.position.distance_to(hoards[side]) <= HOARD_RADIUS:
 				dragon.cleanse()
 	for potion in potions.duplicate():
+		# Flota y gira despacio para que se vea en el suelo.
+		var spin: float = potion.get_meta("spin") + delta * 1.6
+		potion.set_meta("spin", spin)
+		potion.rotation.y = spin
+		potion.position.y = 0.6 + sin(spin * 1.5) * 0.12
 		if elapsed >= float(potion.get_meta("expires")):
 			potions.erase(potion)
 			potion.queue_free()
 			continue
 		for dragon in teams[int(potion.get_meta("team"))-1]:
-			if not dragon.can_act() or dragon.position.distance_to(potion.position)>1.8: continue
+			if not dragon.can_act() or Vector2(dragon.position.x - potion.position.x, dragon.position.z - potion.position.z).length()>1.8: continue
 			if potion.get_meta("mana"):
 				if dragon != player or player.mana >= 100: continue
 				player.mana = minf(100,player.mana+35)

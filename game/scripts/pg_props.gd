@@ -506,3 +506,35 @@ static func ballista_bolt(color: Color) -> Node3D:
 		plane.name = "Estela"
 		plane.rotation.x = angle
 	return bolt
+
+
+## Poción que sueltan los esbirros en ARAM: matraz de vidrio con líquido luminoso,
+## cuello y corcho. Verde = vida, azul = maná. Diseño del proyecto.
+static func potion_flask(color: Color) -> Node3D:
+	var flask := Node3D.new()
+	flask.name = "Pocion"
+	var glass := solid(Color(0.85, 0.95, 1.0), 0.0, 0.05)
+	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass.albedo_color = Color(0.85, 0.95, 1.0, 0.28)
+	glass.cull_mode = BaseMaterial3D.CULL_BACK
+	var body := SphereMesh.new()
+	body.radius = 0.36
+	body.height = 0.7
+	body.radial_segments = 16
+	body.rings = 8
+	var liquid := SphereMesh.new()
+	liquid.radius = 0.3
+	liquid.height = 0.56
+	liquid.radial_segments = 16
+	liquid.rings = 8
+	mount(flask, liquid, glow(color, 0.35), Vector3(0, 0.3, 0))
+	mount(flask, body, glass, Vector3(0, 0.34, 0)).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mount(flask, cylinder(0.09, 0.12, 0.3, 10), glass, Vector3(0, 0.8, 0)).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mount(flask, cylinder(0.1, 0.09, 0.14, 8), solid(Color("8a6a43"), 0.0, 0.9), Vector3(0, 1.0, 0))
+	var halo := OmniLight3D.new()
+	halo.light_color = color
+	halo.light_energy = 0.8
+	halo.omni_range = 2.2
+	halo.position = Vector3(0, 0.4, 0)
+	flask.add_child(halo)
+	return flask
