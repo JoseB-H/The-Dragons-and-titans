@@ -61,6 +61,22 @@ func run() -> void:
 					if button.text == pair[0]:
 						await click(button)
 				expect(gallery.animation.current_animation == pair[1], "Botón reproduce clip real: "+str(pair[1]))
+		# Titanes: fila propia y acciones Caminar, Golpe y Reposo.
+		for pair in [["Titán", &"titan"], ["Demonio", &"demonio"], ["Serafín", &"serafin"]]:
+			for button: Button in buttons:
+				if button.text == pair[0]:
+					await click(button)
+			await ticks(8)
+			expect(gallery.chosen == pair[1] and gallery.animation.current_animation == "Walk", "Galería muestra titán caminando: " + pair[0])
+			var labels: Array = gallery.action_buttons.filter(func(b): return b.visible).map(func(b): return b.text)
+			expect(labels == ["Caminar", "Golpe", "Reposo"], "Acciones de titán: " + pair[0])
+			await click(gallery.action_buttons[1])
+			expect(gallery.animation.current_animation == "Attack", "Titán golpea: " + pair[0])
+		for button: Button in buttons:
+			if button.text == "Cobre":
+				await click(button)
+		await ticks(4)
+		expect(gallery.action_buttons.all(func(b): return b.visible) and gallery.action_buttons[0].text == "Vuelo", "Volver a un dragón restaura sus acciones")
 		var old_angle: float = gallery.angle
 		var down := InputEventMouseButton.new()
 		down.position = Vector2(size)*Vector2(.7,.5)

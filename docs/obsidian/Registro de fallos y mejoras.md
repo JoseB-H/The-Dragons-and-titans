@@ -52,6 +52,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Pruebas | Riesgo de que unas pruebas contaminen a otras al guardar la elección | Toda la suite compartía una carpeta de datos de usuario | `run_all_tests.sh` da una carpeta propia a cada prueba | #22 |
 | 2026-12-10 | GDScript | «Invalid assignment… selected_spells» | Se asignaba un literal sin tipo a un `Array[StringName]` | `selected_spells.assign([...])` | #22 |
 | 2026-12-10 | Interfaz | La «Guía de modos» se salía de la pantalla (834 px de alto en una ventana de 720) | El diálogo mostraba todo el texto sin desplazamiento y crecía con cada modo | Texto en un `ScrollContainer` de 900×520 (el diálogo mide 577 px) | #23 |
+| 2026-12-10 | Galería | El titán salía cortado por arriba en la galería | El encuadre estaba pensado para dragones (centro en el origen); los titanes miden 3 m y tienen el origen en los pies | Foco a 1,5 m y distancia ×1,45 para los titanes | #24 |
 | 2026-12-09 | Proceso | Los PR #3 a #6 se subieron sin actualizar esta bóveda | Solo se actualizaron `docs/ESTADO.md` y el README | Notas creadas a posteriori; ahora la bóveda forma parte del cierre de cada entrega | #6 |
 
 ## Mejoras
@@ -84,6 +85,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Se recuerdan dragón, arma y hechizos entre sesiones; cada prueba tiene su propia carpeta de datos | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 | 2026-12-10 | ZIP v1.0 (`bd79d27`, PR #3 a #21) verificado desde una extracción limpia | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 | 2026-12-10 | Bloque «Cómo jugar» en la guía del atlas | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
+| 2026-12-10 | Titanes en la galería 3D con sus propias acciones | [Titán con modelo propio](Tit%C3%A1n%20con%20modelo%20propio.md) |
 | 2026-12-09 | Pruebas nuevas: `test_control_scheme` (11) y `test_guitar_aura` (18, luego 22); la suite pasó de 27 a 29 | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 
 ## Lecciones para agentes

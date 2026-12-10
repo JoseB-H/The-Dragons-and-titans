@@ -24,4 +24,6 @@ PR #10 · rama `feat/titan-modelo` · base `feat/fidelidad-capture-aram` (apilad
 - Antes de este cambio, `nether_titan.gd` movía a mano los brazos de la efigie (`arms`); ese campo ya no existe.
 - Titanes de las jaulas: hechos en el PR #11 (`feat/titanes-jaula`). `pg_props.titan()` usa `titan_demon.glb` y `titan_seraph.glb`, con runas teñidas, Idle en bucle y la mirada hacia el campo rival.
 
+- Galería 3D: desde el PR #24, la fila «Titanes» muestra los tres modelos con sus clips (Caminar, Golpe y Reposo).
+
 Related: [Equipo por defecto](Equipo%20por%20defecto.md) · [Fidelidad Nethergate](Fidelidad%20Nethergate.md) · [Fidelidad MOBA](Fidelidad%20MOBA.md)
