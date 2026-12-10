@@ -10,20 +10,24 @@ const CAPTURED := Color(0.33, 1.0, 0.72)
 var progress := 0.0
 var captured := false
 var _marker := Label3D.new()
-var _material := StandardMaterial3D.new()
+## Runa tallada en un zócalo de piedra (kit de Proving Grounds); se ilumina al capturar.
+var _material: ShaderMaterial
+var _beam: MeshInstance3D
 
 
 func _ready() -> void:
-	_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	var disk := CylinderMesh.new()
-	disk.top_radius = RADIUS
-	disk.bottom_radius = RADIUS
-	disk.height = 0.06
-	var zone := MeshInstance3D.new()
-	zone.mesh = disk
-	zone.material_override = _material
-	zone.position.y = 0.08
-	add_child(zone)
+	const P := preload("res://scripts/pg_props.gd")
+	P.mount(self, P.cylinder(RADIUS + 0.25, RADIUS + 0.4, 0.3, 40),
+		P.shader(preload("res://assets/pg/stone.gdshader"), {"blocks": 1.0, "block_size": 0.4, "base": Color("6b6655")}), Vector3.UP * 0.0)
+	_material = P.shader(preload("res://assets/pg/rune_disc.gdshader"), {"radius": RADIUS}, true)
+	var zone := P.mount(self, P.cylinder(RADIUS, RADIUS, 0.05, 64), _material, Vector3.UP * 0.17)
+	zone.name = "Runa"
+	_beam = P.mount(self, P.cylinder(RADIUS * 0.8, RADIUS * 0.9, 4.0, 24),
+		P.shader(preload("res://assets/pg/energy.gdshader"), {"color": CAPTURED, "mode": 1, "intensity": 0.7}), Vector3.UP * 2.2)
+	_beam.name = "Haz"
+	_beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_marker.font = P.FONT
+	_marker.outline_size = 12
 
 	_marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_marker.font_size = 36
@@ -47,6 +51,8 @@ func update_capture(player_position: Vector3, delta: float) -> void:
 
 func _refresh_marker() -> void:
 	var fraction := progress / CAPTURE_SECONDS
-	_material.albedo_color = Color(0.32, 0.21, 0.08).lerp(Color(0.12, 0.48, 0.33), fraction)
+	_material.set_shader_parameter("rune_color", INACTIVE.lerp(CAPTURED, fraction))
+	_material.set_shader_parameter("lit", 0.15 + fraction * 0.85)
+	_beam.visible = captured
 	_marker.modulate = CAPTURED if captured else INACTIVE
 	_marker.text = "%s · %d%%" % [beacon_name, int(fraction * 100)]

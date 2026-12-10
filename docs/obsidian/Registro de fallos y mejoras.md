@@ -64,6 +64,9 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | GDScript | «Cannot infer the type» en `test_portales` | Otra vez `:=` con `all()` y `map()` sobre un valor sin tipo (lección ya registrada) | Tipos explícitos (`var dark: bool = ...`) | #31 |
 | 2026-12-10 | Aspecto | Con Martillo o Ascua, la jinete no llevaba nada y flotaba un prisma de color junto al dragón | Solo la guitarra tenía modelo | Modelos propios (`tools/art/build_armas.py`) colgados con la misma postura que la guitarra; el prisma queda solo para dragones sin jinete | #32 |
 | 2026-12-10 | Herramientas | Al capturar con otra arma, la jinete seguía con la guitarra | `select_weapon()` se llamó en `_initialize()`, cuando aún no hay escena actual, y falló | Elegir el arma en un fotograma posterior, desde el menú | #32 |
+| 2026-12-10 | Aspecto | Arena de vuelo, Santuario y el panel de estado seguían con el aspecto del prototipo: suelo gris con cuadrícula, ruinas de cajas, balizas como discos marrones y panel azul | Esos modos no se revisaron al recrear el resto con el kit | Isla de adoquín con pretil, pilares, medallón y nubes; balizas con runa tallada y haz; panel con tinta oscura, filo de bronce y texto marfil. Revisado con captura | #33 |
+| 2026-12-10 | Rendimiento | `test_equipment_window` superó el límite de 360 s (salida 124) | Con renderizado por software, la arena nueva costaba 314 ms por fotograma frente a 88: resplandor, mar de nubes, adoquín procedural a pantalla completa y medallón procedural. La prueba ya usaba 300 de 360 s antes del cambio | Adoquín horneado en textura (`tools/art/hornear_adoquin.py`, `pg_props.cobble_baked`) sobre un plano con UV propias, medallón de sillares, sin resplandor ni nubes, y rocas lejanas sin sombra: 67 ms frente a 48 de la arena antigua. La prueba tarda 377 s; el límite del ejecutor sube a 600 s, con el motivo en el script | #33 |
+| 2026-12-10 | GDScript | «Cannot infer the type of "middle"» en `arena_presentation.gd` | `:=` con una variable de bucle sin tipo (`for along in [-1.0, 1.0]`) | `var middle: float = ...` | #33 |
 | 2026-12-10 | GDScript | «There is already a variable named hp» en `test_halvalas` | Se redeclaró una variable en el mismo ámbito al ampliar la prueba | Nombre propio (`hurt`) | #27 |
 | 2026-12-09 | Proceso | Los PR #3 a #6 se subieron sin actualizar esta bóveda | Solo se actualizaron `docs/ESTADO.md` y el README | Notas creadas a posteriori; ahora la bóveda forma parte del cierre de cada entrega | #6 |
 
@@ -107,6 +110,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Teletransportadores de Capture Points con runa tallada, haz de luz al activarse y número legible | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
 | 2026-12-10 | ZIP v1.1 (`8b1d7a4`, PR #3 a #31) verificado desde una extracción limpia | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 | 2026-12-10 | Martillo astral y Ascua con modelo propio, a la espalda de la jinete como la guitarra | [Equipo por defecto](Equipo%20por%20defecto.md) |
+| 2026-12-10 | Arena de vuelo y Santuario sobre una isla de adoquín del kit; balizas con runa y haz; panel de estado con la paleta del HUD | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 2026-12-09 | Pruebas nuevas: `test_control_scheme` (11) y `test_guitar_aura` (18, luego 22); la suite pasó de 27 a 29 | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 
 ## Lecciones para agentes
@@ -123,5 +127,6 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 - **El repo es público.** Nunca subas capturas, modelos, texturas, logos ni audio del juego original. Las comparaciones visuales se guardan fuera del repo.
 - **PR en GitHub:** usa la API REST; GraphQL, etiquetas y releases están bloqueados aquí.
 - **Cierre de cada entrega:** `docs/ESTADO.md`, esta bóveda ([Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md), [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) y este registro) y, si cambian los controles, el README.
+- Antes de vestir una escena que usan las pruebas de ventana (`arena.tscn` y derivadas), mide su coste con `tools/perf/medir_escena.gd`: con renderizado por software, el resplandor y los shaders procedurales a pantalla completa multiplican el tiempo de esas pruebas.
 
 Related: [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md) · [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) · [Mapa de desarrollo](Mapa%20de%20desarrollo.md)

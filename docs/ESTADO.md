@@ -1,5 +1,30 @@
 # Estado del proyecto
 
+## Arena de vuelo y Santuario con el kit · 10 de diciembre de 2026
+
+Rama `feat/arena-isla`, creada sobre `feat/armas-jinete` (PR #32).
+
+- **Fallo de aspecto:** Arena de vuelo y Santuario conservaban el prototipo: suelo gris con cuadrícula, ruinas de cajas, balizas como discos marrones y un panel azul.
+- **Escenario nuevo** (`arena_presentation.gd`), con el kit del tutorial:
+  - plaza de adoquín sobre una isla de roca;
+  - pretil almenado, pilares rotos y medallón central;
+  - mar de nubes e islotes.
+- **Límite jugable** (±10 m): sigue marcado, ahora con una franja dorada.
+- **Balizas:** runas talladas que se iluminan al capturar y encienden un haz (`beacon.gd`).
+- **Panel de estado** (`hud.tscn`): paleta del HUD, con tinta oscura, filo de bronce y texto marfil. Afecta también a Mire Bog.
+- **Sin colisiones nuevas.** Los dos modos son del prototipo; no existen en el original.
+- **Fallo de rendimiento:** la primera versión costaba 314 ms por fotograma con renderizado por software, frente a 88 ms antes, y `test_equipment_window` pasó su límite. Causas: resplandor, mar de nubes, adoquín procedural a pantalla completa y medallón procedural.
+- **Arreglo:**
+  - adoquín horneado en textura (`tools/art/hornear_adoquin.py`, `pg_props.cobble_baked`);
+  - medallón de sillares;
+  - sin resplandor ni nubes;
+  - rocas lejanas sin sombra.
+- **Resultado:** 67 ms por fotograma, frente a 48 ms de la arena antigua. La prueba tarda 377 s.
+- **Ejecutor de pruebas:** el límite por prueba sube de 360 a 600 s. Esa prueba ya usaba 300 s antes de este cambio.
+- **Prueba nueva:** `test_arena_isla`, 10 comprobaciones.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 42/42 pasan.
+
 ## Armas de la jinete · 10 de diciembre de 2026
 
 Rama `feat/armas-jinete`, creada sobre `feat/portales-capture` (PR #31).
