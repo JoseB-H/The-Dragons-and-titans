@@ -18,6 +18,7 @@ var _guitar_tween: Tween
 var _beat := 0.0
 var _rider_rest := Vector3.ZERO
 ## Colgada en diagonal a la espalda: cuerpo abajo (+Z del modelo) y mástil sobre el hombro.
+const GUITAR_SLUNG := Transform3D(Basis(Vector3(0.660268, 0.451714, 0.0), Vector3(0.0, 0.0, 0.8), Vector3(0.451714, -0.660268, 0.0)), Vector3(0.02, 0.6, 0.22))
 var guitar_slung := Transform3D(
 	(Basis(Vector3.BACK, 0.6) * Basis(Vector3.RIGHT, PI * 0.5)).scaled(Vector3.ONE * 0.8), Vector3(0.02, 0.6, 0.22))
 ## Al frente, cruzada sobre el regazo: cuerpo a la derecha, mástil a la izquierda
@@ -168,30 +169,49 @@ func _setup_breath() -> void:
 
 
 ## La jinete va sujeta al hueso Spine para seguir el aleteo; la guitarra, a su espalda.
-func _mount_rider() -> void:
-	if skeleton == null or not SADDLES.has(kind) or skeleton.find_bone("Spine") < 0:
-		return
+## Monta a la jinete (y, si se pide, la guitarra colgada) sobre el hueso Spine de un
+## modelo de dragón. La usan la partida y la galería. Devuelve {rider, guitar} o {}.
+static func mount_rider_on(dragon_model: Node3D, dragon_kind: StringName, with_guitar: bool) -> Dictionary:
+	if not SADDLES.has(dragon_kind):
+		return {}
+	var skeletons := dragon_model.find_children("*", "Skeleton3D", true, false)
+	if skeletons.is_empty():
+		return {}
+	var skel: Skeleton3D = skeletons[0]
+	var bone := skel.find_bone("Spine")
+	if bone < 0:
+		return {}
 	var skeleton_in_model := Transform3D()
-	var node: Node = skeleton
-	while node != model and node != null:
+	var node: Node = skel
+	while node != dragon_model and node != null:
 		skeleton_in_model = (node as Node3D).transform * skeleton_in_model
 		node = node.get_parent()
-	var saddle: Vector3 = skeleton_in_model.affine_inverse() * SADDLES[kind]
-	var bone := skeleton.find_bone("Spine")
+	var saddle: Vector3 = skeleton_in_model.affine_inverse() * SADDLES[dragon_kind]
 	var mount := BoneAttachment3D.new()
 	mount.name = "RiderMount"
 	mount.bone_name = "Spine"
-	skeleton.add_child(mount)
-	rider = RIDER.instantiate()
-	rider.name = "Rider"
-	rider.transform = skeleton.get_bone_global_rest(bone).affine_inverse() * Transform3D(Basis(), saddle)
+	skel.add_child(mount)
+	var seated: Node3D = RIDER.instantiate()
+	seated.name = "Rider"
+	seated.transform = skel.get_bone_global_rest(bone).affine_inverse() * Transform3D(Basis(), saddle)
+	mount.add_child(seated)
+	var strung: Node3D = null
+	if with_guitar:
+		strung = GUITAR.instantiate()
+		strung.name = "Guitar"
+		strung.transform = GUITAR_SLUNG
+		seated.add_child(strung)
+	return {"rider": seated, "guitar": strung}
+
+
+func _mount_rider() -> void:
+	var mounted := mount_rider_on(model, kind, actor.get("equipment_id") == &"guitarra")
+	if mounted.is_empty():
+		return
+	rider = mounted.rider
 	_rider_rest = rider.position
-	mount.add_child(rider)
-	if actor.get("equipment_id") == &"guitarra":
-		guitar = GUITAR.instantiate()
-		guitar.name = "Guitar"
-		guitar.transform = guitar_slung
-		rider.add_child(guitar)
+	if mounted.guitar != null:
+		guitar = mounted.guitar
 		var aura: Node = actor.get_node_or_null("GuitarAura")
 		if aura != null:
 			aura.activated.connect(_play_guitar)
