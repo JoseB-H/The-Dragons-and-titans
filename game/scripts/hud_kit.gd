@@ -218,6 +218,15 @@ static func _glyph(ci: CanvasItem, area: Rect2, glyph: StringName, tint: Color) 
 				ci.draw_arc(c, r * (0.3 + 0.3 * i), 0, TAU, 32, Color(tint.lightened(0.2), 1.0 - 0.25 * i), 2.5, true)
 			for i in 10:
 				ci.draw_circle(c + Vector2.from_angle(TAU * i / 10.0) * r * 0.85, r * 0.08, tint.lightened(0.4))
+		&"aura":
+			for i in 2:
+				ci.draw_arc(c, r * (0.78 + 0.18 * i), PI * 0.15, PI * 0.85, 16, Color(tint, 0.8 - 0.3 * i), 2.0, true)
+				ci.draw_arc(c, r * (0.78 + 0.18 * i), PI * 1.15, PI * 1.85, 16, Color(tint, 0.8 - 0.3 * i), 2.0, true)
+			# Corchea.
+			var head := c + Vector2(-r * 0.2, r * 0.3)
+			ci.draw_circle(head, r * 0.22, tint.lightened(0.45))
+			ci.draw_line(head + Vector2(r * 0.2, 0), head + Vector2(r * 0.2, -r * 0.85), tint.lightened(0.45), 2.5, true)
+			ci.draw_line(head + Vector2(r * 0.2, -r * 0.85), head + Vector2(r * 0.55, -r * 0.55), tint.lightened(0.45), 2.5, true)
 		&"spell":
 			ci.draw_rect(area.grow(-1), Color("#b9a27a"))
 			gradient_rect(ci, area.grow(-3), Color("#d5c29a"), Color("#8c7650"))

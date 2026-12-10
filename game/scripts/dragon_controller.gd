@@ -87,6 +87,12 @@ func _apply_profile(profile: Resource) -> void:
 	material.albedo_color = equipment.tint
 	marker.material_override = material
 	marker.name = "EquipmentMarker"
+	# La guitarra se ve en la espalda de la jinete; no hace falta el marcador genérico.
+	marker.visible = equipment.ability != &"aura"
+	if equipment.ability == &"aura" and not has_node("GuitarAura"):
+		var aura: Node3D = preload("res://scripts/guitar_aura.gd").new()
+		aura.name = "GuitarAura"
+		add_child(aura)
 	marker.position = Vector3(0.55, 0.17, 0.35)
 	facing.add_child(marker)
 
@@ -94,7 +100,7 @@ func _apply_profile(profile: Resource) -> void:
 func _physics_process(delta: float) -> void:
 	_refresh_input_release()
 	velocity = Vector3.ZERO
-	if not can_act() or waiting_for_release():
+	if not can_act() or waiting_for_release() or is_stunned():
 		return
 	var input := Vector2.ZERO
 	if not original_controls:
@@ -153,8 +159,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			if can_act() and not waiting_for_release():
 				if uses_mana and mana < 25:
 					return
-				if pulse_ability.try_activate() and uses_mana:
+				if e_ability().try_activate() and uses_mana:
 					mana -= 25
+
+
+## Habilidad de la tecla E: el aura si el arma es la guitarra; si no, el pulso.
+func e_ability() -> Node3D:
+	if has_node("GuitarAura"):
+		return get_node("GuitarAura")
+	return pulse_ability
 
 
 func waiting_for_release() -> bool:

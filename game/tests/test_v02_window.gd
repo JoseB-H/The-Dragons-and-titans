@@ -24,6 +24,8 @@ var output_dir := "user://v02-validation"
 
 
 func _initialize() -> void:
+	# Kit base: estas comprobaciones validan el pulso de la tecla E (arma Ascua).
+	root.get_node("DragonRoster").selected_weapon_id = &"ascua"
 	create_timer(180.0).timeout.connect(func():
 		printerr("FAIL: V0.2 ventana excedió el tiempo máximo de 180 s")
 		quit(1)

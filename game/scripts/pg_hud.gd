@@ -22,6 +22,8 @@ func _mode_objective() -> String:
 	if arena.intro_time > 0:
 		return "La jaula aliada · Aquí reaparecerás si caes"
 	var instruction: String = arena.INSTRUCTIONS[arena.phase]
+	if arena.player.has_node("GuitarAura"):
+		instruction = instruction.replace("E para el pulso", "E para el aura de la guitarra")
 	if arena.player.original_controls:
 		instruction = instruction.replace("Vuela con WASD", "Vuela con clic derecho o Shift")
 	return instruction

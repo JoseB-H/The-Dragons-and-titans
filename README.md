@@ -297,7 +297,7 @@ han ejecutado en ese sistema; el candidato descargable se exportó desde Linux.
 | Ratón | Orientar el hocico hacia el cursor sobre el plano de vuelo |
 | Clic izquierdo mantenido | Disparar un proyectil por intervalo de recarga |
 | Q (pulsar y soltar) | Proyectil potente hacia el hocico, con recarga propia |
-| E (pulsar y soltar) | Pulso instantáneo centrado en el jugador |
+| E (pulsar y soltar) | Pulso instantáneo centrado en el jugador; con la Guitarra (arma por defecto), aura de 4 s que daña y aturde a quien se queda cerca |
 | R | Reiniciar durante el juego o después del final |
 | Botón Reiniciar | Clic, Enter o Espacio con el foco del panel final |
 | Selector: clic / Tab / flechas / Enter / Espacio | Elegir tarjeta y activar Jugar |

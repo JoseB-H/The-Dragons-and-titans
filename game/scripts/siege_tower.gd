@@ -36,7 +36,7 @@ func _ready() -> void:
 
 
 func defend(opponents: Array[Node3D]) -> void:
-	if not can_act():
+	if not can_act() or is_stunned():
 		return
 	var nearest := Vector3.ZERO
 	var limit := attack_range * attack_range

@@ -37,7 +37,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if not can_act():
+	if not can_act() or is_stunned():
 		return
 	flight_phase += delta * (6.0 if faction == 1 else 9.0)
 	var lift := sin(flight_phase)

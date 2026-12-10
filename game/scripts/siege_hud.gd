@@ -179,6 +179,9 @@ func _draw_action_bar(viewport: Vector2) -> void:
 	var left := viewport.x * 0.5 - width * 0.5
 	var y := viewport.y - 62.0
 	KIT.gradient_rect(self, Rect2(left - 50, y - 6, width + 100, size + 12), Color(0.06, 0.05, 0.04, 0.0), Color(0.02, 0.02, 0.02, 0.85))
+	var aura: bool = player.has_node("GuitarAura")
+	if aura:
+		slots[2] = ["GuitarAura", "E", &"aura", Color("#ff73a0")]
 	for i in slots.size():
 		var node: Node = player.get_node(slots[i][0])
 		var remaining: float = node.cooldown_remaining

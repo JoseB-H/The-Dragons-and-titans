@@ -1,5 +1,29 @@
 # Estado del proyecto
 
+## Equipo por defecto: Cobre v2, jinete y guitarra · 9 de diciembre de 2026
+
+Rama `feat/equipo-cobre-jinete`, creada sobre `feat/controles-hud-original` (PR #5).
+
+- **Cobre v2** sustituye a `assets/dragons/cobre.glb`: cuello más corto, cola normal sin maza, 16 huesos y los mismos clips (Flight, Attack, Hit, Death). Lo genera `tools/art/build_cobre_v2.py`, que ahora también produce mapas de normales para la piel y la membrana.
+- **Jinete** (`assets/riders/jinete.glb`): sentada en la silla de Cobre y de Jade, sujeta con `BoneAttachment3D` al hueso Spine, así que sigue el aleteo. La silla se midió sobre el lomo de cada modelo (`SADDLES` en `dragon_presentation.gd`). Sentinela no la lleva.
+- **Guitarra** (`data/weapons/guitarra.tres`, `assets/weapons/guitarra.glb`): nueva arma **por defecto**, colgada a la espalda de la jinete. Con ella, la tecla E lanza el **aura** (`scripts/guitar_aura.gd`) en lugar del pulso:
+  - dura 4 s y cubre un radio de 3,5 m;
+  - hace 12 de daño por segundo a cada hostil dentro;
+  - quien sigue dentro 1,5 s queda aturdido 1,2 s (halo amarillo) y su cuenta vuelve a cero; salir del aura también la reinicia;
+  - recarga de 14 s y 25 de maná en los modos con maná.
+
+  El HUD muestra la ranura E con el icono del aura y su recarga.
+- **Aturdimiento** (`combat_actor.gd`: `stun()`, `is_stunned()`): impide moverse y disparar a dragones, súbditos y torres, pero el aturdido sigue siendo un objetivo válido.
+- Ascua y Martillo siguen disponibles, en el mismo orden.
+
+**Datos provisionales:** las cifras del aura son diseño propio del usuario, no del juego original. La guitarra usa daño y recarga ×1,0 sobre el perfil del dragón.
+
+**Pruebas:** como la guitarra es ahora el arma por defecto, `test_match_state`, `test_t04`, `test_t04_window` y `test_v02_window` fijan Ascua al empezar, porque validan el pulso de la tecla E.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **29/29 pasan**, con la prueba nueva `test_guitar_aura` (18 comprobaciones). Capturas revisadas de la jinete montada, la guitarra y el aura con súbditos aturdidos (privadas).
+
+**Siguiente tarea:** hechizos D/F (pendiente: definirlos) o un modelo de jinete con animación propia (tocar la guitarra al activar el aura).
+
 ## Controles y HUD del original · 8 de diciembre de 2026
 
 Rama `feat/controles-hud-original`, creada sobre `feat/fidelidad-nethergate` (PR #4).
