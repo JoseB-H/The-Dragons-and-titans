@@ -4,7 +4,7 @@
 
 ## Diciembre 2026 · Fidelidad al original y equipo por defecto (empieza aquí)
 
-**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay cuatro PR abiertos **apilados**, que se fusionan en este orden:
+**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay cinco PR abiertos **apilados**, que se fusionan en este orden:
 
 | Orden | PR | Rama | Contenido | Nota |
 |---|---|---|---|---|
@@ -12,17 +12,17 @@
 | 2 | #4 | `feat/fidelidad-nethergate` | Nethergate como el original y arreglo del `WorldEnvironment` | [Fidelidad Nethergate](Fidelidad%20Nethergate.md) |
 | 3 | #5 | `feat/controles-hud-original` | Esquema de controles original y HUD original | [Controles y HUD original](Controles%20y%20HUD%20original.md) |
 | 4 | #6 | `feat/equipo-cobre-jinete` | Cobre v2, jinete, guitarra y aura que aturde | [Equipo por defecto](Equipo%20por%20defecto.md) |
+| 5 | #7 | `feat/jinete-toca-guitarra` | La jinete toca la guitarra durante el aura | [Equipo por defecto](Equipo%20por%20defecto.md) |
 
 Al fusionar uno, GitHub cambia la base del siguiente a `main`. El PR #1 (`integracion/v0.2-t02-a-t04`) está obsoleto: se recomienda cerrarlo sin fusionar.
 
 **Para retomar:**
-1. Trabaja sobre `feat/equipo-cobre-jinete`, o sobre `main` si ya se fusionó todo.
+1. Trabaja sobre `feat/jinete-toca-guitarra`, o sobre `main` si ya se fusionó todo.
 2. Rama nueva y descriptiva; sin force push.
 3. Pruebas: `GODOT_BIN=<godot 4.6.3> xvfb-run -a bash tools/run_all_tests.sh` → hoy **29/29**.
 4. Antes de tocar nada, lee [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md) (sección «Lecciones para agentes»).
 
 **Siguiente trabajo:**
-- Animación de la jinete tocando la guitarra al activar el aura.
 - Fidelidad visual del resto de mapas: Capture Points, ARAM y MOBA.
 - Hechizos D/F: **pendiente** que el usuario los defina; no hay datos verificados del original.
 - Prueba en Windows.

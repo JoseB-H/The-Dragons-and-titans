@@ -1,5 +1,19 @@
 # Estado del proyecto
 
+## La jinete toca la guitarra · 9 de diciembre de 2026
+
+Rama `feat/jinete-toca-guitarra`, creada sobre `feat/equipo-cobre-jinete` (PR #6).
+
+- Al activar el aura, `dragon_presentation.gd` pasa la guitarra de la espalda al frente en 0,25 s (`guitar_playing`): queda cruzada sobre el pecho, con el cuerpo a la derecha y el mástil hacia arriba a la izquierda.
+- Mientras dura el aura, la jinete marca el ritmo a 2 golpes por segundo (sube y baja 2,5 cm) y la guitarra vibra al rasguear.
+- Al terminar el aura, o si cae el dragón, la guitarra vuelve a la espalda en 0,35 s (`guitar_slung`).
+- La animación es procedimental, porque el modelo de la jinete no tiene huesos.
+- `test_guitar_aura` sube a 22 comprobaciones: toca al activar, marca el ritmo y la guarda al terminar.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **29/29 pasan**. Captura revisada de la jinete tocando (privada).
+
+**Siguiente tarea:** fidelidad visual de Capture Points, ARAM y MOBA. Hechizos D/F pendientes hasta que el usuario los defina.
+
 ## Equipo por defecto: Cobre v2, jinete y guitarra · 9 de diciembre de 2026
 
 Rama `feat/equipo-cobre-jinete`, creada sobre `feat/controles-hud-original` (PR #5).
