@@ -1,5 +1,19 @@
 # Estado del proyecto
 
+## Teletransportadores de Capture Points · 10 de diciembre de 2026
+
+Rama `feat/portales-capture`, creada sobre `feat/pociones-aram` (PR #30).
+
+- **Fallo de aspecto:** los 5 portales de cada base eran tambores con un aro gris y un número casi invisible.
+- **Ahora** cada portal tiene:
+  - una runa tallada propia;
+  - un haz de energía que se enciende solo cuando el equipo controla ese punto;
+  - un número grande, del 1 al 5.
+- **Fallo de distribución:** la etiqueta «Teleporters» cruzaba la fila de portales y tapaba «Titan Cage». Se movieron las dos.
+- **Prueba nueva:** `test_portales`, 8 comprobaciones.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 40/40 pasan.
+
 ## Pociones de ARAM · 10 de diciembre de 2026
 
 Rama `feat/pociones-aram`, creada sobre `feat/saeta-balista` (PR #29).

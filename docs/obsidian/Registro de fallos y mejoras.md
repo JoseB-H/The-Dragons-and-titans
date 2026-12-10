@@ -59,6 +59,9 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Aspecto | Las pociones de ARAM eran prismas planos de color | Marcador de la v0.7 nunca revisado con captura | Matraz de vidrio con líquido, cuello, corcho y luz (`pg_props.potion_flask`) | #30 |
 | 2026-12-10 | Aspecto | En la primera versión del matraz no se distinguía vida de maná: el líquido salía blanco | Emisión ×1,6 que saturaba el color | Emisión ×0,35 y vidrio sin sombra; revisado con captura | #30 |
 | 2026-12-10 | Juego | Riesgo: al subir las pociones a 0,6 m de altura cambiaba el radio de recogida | La distancia se medía en 3D entre el dragón (a 1,5 m) y la poción | Distancia horizontal en el plano del suelo (1,8 m, como antes) | #30 |
+| 2026-12-10 | Aspecto | Los portales de Capture Points eran tambores con un aro gris y un número casi invisible | Marcador provisional del PR #9 | Runa tallada (`rune_disc`), haz de energía cuando el punto es del equipo y número de 56 px | #31 |
+| 2026-12-10 | Distribución | La etiqueta «Teleporters» cruzaba la fila de portales y «Titan Cage» quedaba tapada por ella | La etiqueta estaba girada 90° sobre el eje de la fila, y la de la jaula, centrada demasiado cerca | «Teleporters» al pie de la fila, sin girar; «Titan Cage» 1,8 m más afuera. Revisado con captura | #31 |
+| 2026-12-10 | GDScript | «Cannot infer the type» en `test_portales` | Otra vez `:=` con `all()` y `map()` sobre un valor sin tipo (lección ya registrada) | Tipos explícitos (`var dark: bool = ...`) | #31 |
 | 2026-12-10 | GDScript | «There is already a variable named hp» en `test_halvalas` | Se redeclaró una variable en el mismo ámbito al ampliar la prueba | Nombre propio (`hurt`) | #27 |
 | 2026-12-09 | Proceso | Los PR #3 a #6 se subieron sin actualizar esta bóveda | Solo se actualizaron `docs/ESTADO.md` y el README | Notas creadas a posteriori; ahora la bóveda forma parte del cierre de cada entrega | #6 |
 
@@ -99,6 +102,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Escudo de la jaula del MOBA como medidor: trozo por obelisco y desgaste por santuario | [Fidelidad MOBA](Fidelidad%20MOBA.md) |
 | 2026-12-10 | Saeta de balista con modelo propio y estela; la ballesta de Halvalas retrocede, se recarga y suena | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
 | 2026-12-10 | Pociones de ARAM con forma de matraz (vida verde, maná azul) que flotan y giran | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
+| 2026-12-10 | Teletransportadores de Capture Points con runa tallada, haz de luz al activarse y número legible | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
 | 2026-12-09 | Pruebas nuevas: `test_control_scheme` (11) y `test_guitar_aura` (18, luego 22); la suite pasó de 27 a 29 | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 
 ## Lecciones para agentes
