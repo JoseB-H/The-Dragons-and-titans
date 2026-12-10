@@ -1,5 +1,22 @@
 # Estado del proyecto
 
+## Armas de la jinete · 10 de diciembre de 2026
+
+Rama `feat/armas-jinete`, creada sobre `feat/portales-capture` (PR #31).
+
+- **Fallo de aspecto:** con Martillo astral o Ascua, la jinete no llevaba nada y junto al dragón flotaba un prisma de color.
+- **Modelos nuevos**, hechos en Blender por `tools/art/build_armas.py`:
+  - **Martillo astral:** cabeza de piedra azul con runas que brillan y bandas de plata.
+  - **Ascua:** vara de madera con garras de bronce y una brasa encendida.
+- **Cómo se llevan:** las tres armas cuelgan a la espalda de la jinete con la misma postura (`dragon_presentation.WEAPON_MODELS`). Solo la guitarra se toca durante el aura.
+- **Dragones sin silla:** conservan el marcador genérico del arma.
+- **Galería 3D:** muestra el arma equipada.
+- **Diseño:** las armas son del proyecto. La procedencia está en `assets/weapons/PROCEDENCIA.md`.
+- **Prueba nueva:** `test_armas_jinete`, 13 comprobaciones.
+- **ZIP v1.1** (`8b1d7a4`, PR #3 a #31): verificado desde una extracción limpia.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 41/41 pasan.
+
 ## Teletransportadores de Capture Points · 10 de diciembre de 2026
 
 Rama `feat/portales-capture`, creada sobre `feat/pociones-aram` (PR #30).

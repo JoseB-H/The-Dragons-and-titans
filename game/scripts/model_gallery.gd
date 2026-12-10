@@ -130,10 +130,10 @@ func show_model(id: StringName) -> void:
 	chosen = id
 	model = (TITANS[id] if TITANS.has(id) else ASSETS[id]).instantiate()
 	add_child(model)
-	# Cobre y Jade se muestran con la jinete; con la Guitarra equipada, también ella.
+	# Cobre y Jade se muestran con la jinete y el arma equipada a la espalda.
 	var roster := get_node_or_null("/root/DragonRoster")
-	var guitar_on: bool = roster != null and roster.selected_weapon_id == &"guitarra"
-	preload("res://scripts/dragon_presentation.gd").mount_rider_on(model, id, guitar_on)
+	var weapon_id: StringName = roster.selected_weapon_id if roster != null else &""
+	preload("res://scripts/dragon_presentation.gd").mount_rider_on(model, id, weapon_id)
 	animation = model.find_children("*", "AnimationPlayer", true, false)[0]
 	# Duplicar cada Animation evita modificar recursos de partida o de otra vista.
 	var source := animation.get_animation_library(&"")

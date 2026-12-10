@@ -8,6 +8,12 @@ const MODELS := {
 const SFX := preload("res://scripts/sfx.gd")
 const RIDER := preload("res://assets/riders/jinete.glb")
 const GUITAR := preload("res://assets/weapons/guitarra.glb")
+## Armas con modelo propio que la jinete lleva a la espalda (origen = empuñadura).
+const WEAPON_MODELS := {
+	&"guitarra": GUITAR,
+	&"martillo": preload("res://assets/weapons/martillo.glb"),
+	&"ascua": preload("res://assets/weapons/ascua.glb"),
+}
 ## Punto de la silla en el espacio del modelo, medido sobre el lomo de cada dragón.
 const SADDLES := {&"cobre": Vector3(0, 0.535, -0.30), &"jade": Vector3(0, 0.66, -0.30)}
 var enabled := false
@@ -171,7 +177,9 @@ func _setup_breath() -> void:
 ## La jinete va sujeta al hueso Spine para seguir el aleteo; la guitarra, a su espalda.
 ## Monta a la jinete (y, si se pide, la guitarra colgada) sobre el hueso Spine de un
 ## modelo de dragón. La usan la partida y la galería. Devuelve {rider, guitar} o {}.
-static func mount_rider_on(dragon_model: Node3D, dragon_kind: StringName, with_guitar: bool) -> Dictionary:
+## Sienta a la jinete en Cobre o Jade y le cuelga el arma `weapon_id` si tiene modelo.
+## Devuelve {rider, weapon, guitar}; guitar solo con la Guitarra (la toca en el aura).
+static func mount_rider_on(dragon_model: Node3D, dragon_kind: StringName, weapon_id: StringName = &"") -> Dictionary:
 	if not SADDLES.has(dragon_kind):
 		return {}
 	var skeletons := dragon_model.find_children("*", "Skeleton3D", true, false)
@@ -196,18 +204,23 @@ static func mount_rider_on(dragon_model: Node3D, dragon_kind: StringName, with_g
 	seated.transform = skel.get_bone_global_rest(bone).affine_inverse() * Transform3D(Basis(), saddle)
 	mount.add_child(seated)
 	var strung: Node3D = null
-	if with_guitar:
-		strung = GUITAR.instantiate()
-		strung.name = "Guitar"
+	if WEAPON_MODELS.has(weapon_id):
+		strung = WEAPON_MODELS[weapon_id].instantiate()
+		strung.name = "Guitar" if weapon_id == &"guitarra" else "Weapon"
 		strung.transform = GUITAR_SLUNG
 		seated.add_child(strung)
-	return {"rider": seated, "guitar": strung}
+	return {"rider": seated, "weapon": strung, "guitar": strung if weapon_id == &"guitarra" else null}
 
 
 func _mount_rider() -> void:
-	var mounted := mount_rider_on(model, kind, actor.get("equipment_id") == &"guitarra")
+	var weapon_id: Variant = actor.get("equipment_id")
+	var mounted := mount_rider_on(model, kind, weapon_id if weapon_id is StringName else &"")
 	if mounted.is_empty():
 		return
+	# Con el arma a la espalda de la jinete sobra el marcador genérico del arma.
+	var marker := get_node_or_null("EquipmentMarker") as Node3D
+	if marker != null and mounted.weapon != null:
+		marker.visible = false
 	rider = mounted.rider
 	_rider_rest = rider.position
 	if mounted.guitar != null:

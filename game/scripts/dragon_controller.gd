@@ -96,8 +96,10 @@ func _apply_profile(profile: Resource) -> void:
 	material.albedo_color = equipment.tint
 	marker.material_override = material
 	marker.name = "EquipmentMarker"
-	# La guitarra se ve en la espalda de la jinete; no hace falta el marcador genérico.
-	marker.visible = equipment.ability != &"aura"
+	# La guitarra se ve en la espalda de la jinete, y cualquier arma con modelo cuando hay
+	# jinete; entonces no hace falta el marcador genérico.
+	var slung: bool = facing.get("rider") != null and preload("res://scripts/dragon_presentation.gd").WEAPON_MODELS.has(equipment.id)
+	marker.visible = equipment.ability != &"aura" and not slung
 	if equipment.ability == &"aura" and not has_node("GuitarAura"):
 		var aura: Node3D = preload("res://scripts/guitar_aura.gd").new()
 		aura.name = "GuitarAura"
