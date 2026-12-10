@@ -87,6 +87,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Bloque «Cómo jugar» en la guía del atlas | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 | 2026-12-10 | Titanes en la galería 3D con sus propias acciones | [Titán con modelo propio](Tit%C3%A1n%20con%20modelo%20propio.md) |
 | 2026-12-10 | La galería 3D muestra a la jinete (y la guitarra) sobre Cobre y Jade | [Equipo por defecto](Equipo%20por%20defecto.md) |
+| 2026-12-10 | La jinete también en el duelo LAN | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-09 | Pruebas nuevas: `test_control_scheme` (11) y `test_guitar_aura` (18, luego 22); la suite pasó de 27 a 29 | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 
 ## Lecciones para agentes

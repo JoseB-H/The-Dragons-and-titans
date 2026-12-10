@@ -69,6 +69,8 @@ func _ready() -> void:
 		players.append(actor)
 		var model: Node3D = MODELS[side].instantiate()
 		actor.add_child(model)
+		# Cada dragón lleva a la jinete, como en el resto de modos.
+		preload("res://scripts/dragon_presentation.gd").mount_rider_on(model, [&"cobre", &"jade"][side], false)
 		actor.look_at(Vector3(0,1.5,0))
 		var anim := model.find_children("*","AnimationPlayer",true,false)
 		if not anim.is_empty():
