@@ -1,5 +1,23 @@
 # Estado del proyecto
 
+## Música propia · 10 de diciembre de 2026
+
+Rama `feat/musica`, creada sobre `feat/volumen` (PR #15).
+
+- **Dos temas originales**, compuestos y sintetizados por `tools/audio/musica.c` y codificados a OGG (426 KB y 289 KB):
+  - **Tema del atlas:** re menor, 80 ppm, 48 s, con pad de cuerdas, arpa en arpegio (Karplus-Strong) y melodía en la segunda mitad.
+  - **Tema de batalla:** re menor, 126 ppm, 30,5 s, con ostinato de cuerdas graves, golpes de metales, bombo, caja, redoble de toms y melodía heroica.
+- **Bucles sin cortes:** la cola de la reverberación se suma al principio, con fundidos de 8 ms en los bordes; el empalme mide 0.
+- **`sfx.gd`:** `music(parent, track)` crea un único nodo «Musica» por escena, en bucle; `fade_music()` lo desvanece.
+- **Dónde suena:** el tema del atlas en el atlas y el selector de dragones; el de batalla en todas las partidas (`arena.gd`) y en Proving Grounds. Al terminar la partida, la música se desvanece y suena la fanfarria.
+- El volumen general del atlas también controla la música.
+- `test_sfx` sube a 24 comprobaciones.
+- **Verificación sin oído:** se revisaron la duración, el volumen medio y el empalme del bucle. **Pendiente:** escucharla en Windows.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **32/32 pasan**.
+
+**Siguiente tarea:** escuchar la música y el sonido, y medir FPS en Windows. Hechizos D/F pendientes hasta que el usuario los defina.
+
 ## Control de volumen · 10 de diciembre de 2026
 
 Rama `feat/volumen`, creada sobre `feat/sonido` (PR #14).

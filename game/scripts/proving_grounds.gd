@@ -42,6 +42,7 @@ var upgrades := 0
 var elapsed := 0.0
 
 func _ready() -> void:
+	preload("res://scripts/sfx.gd").music(self, &"batalla")
 	player.uses_mana = true
 	if get_node("/root/DragonRoster").training_record().get_value("mission","trail",false):
 		player.weapon.luminous_trail = true
@@ -216,6 +217,7 @@ func _physics_process(delta: float) -> void:
 func _end(won: bool) -> void:
 	if phase >= Phase.WON: return
 	phase = Phase.WON if won else Phase.LOST
+	preload("res://scripts/sfx.gd").fade_music(self)
 	preload("res://scripts/sfx.gd").play_ui(self, &"victoria" if won else &"derrota", -4.0)
 	player.camera.h_offset = 0
 	if won:

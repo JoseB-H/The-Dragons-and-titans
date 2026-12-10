@@ -23,6 +23,8 @@ func run() -> void:
 	await process_frame
 	var wind: AudioStreamPlayer = game.find_child("Viento", true, false)
 	expect(wind != null and wind.playing and (wind.stream as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD, "Viento ambiente en bucle")
+	var battle: AudioStreamPlayer = game.get_node_or_null("Musica")
+	expect(battle != null and battle.playing and battle.stream.loop, "Música de batalla en bucle")
 	game._physics_process(1.7)
 	var player = game.player
 	var before: int = player.find_children("*", "AudioStreamPlayer3D", false, false).size()
@@ -37,6 +39,12 @@ func run() -> void:
 	expect(is_equal_approx(roster.get_volume(), roster.DEFAULT_VOLUME), "Volumen por defecto")
 	change_scene_to_file("res://scenes/world_menu.tscn")
 	await scene_changed
+	var theme: AudioStreamPlayer = current_scene.get_node_or_null("Musica")
+	expect(theme != null and theme.playing and theme.stream.loop, "Tema del atlas en bucle")
+	SFX.fade_music(current_scene, 0.05)
+	for i in 10:
+		await process_frame
+	expect(not theme.playing or theme.volume_db < -40.0, "La música se desvanece")
 	var slider: HSlider = current_scene.find_child("Volume", true, false)
 	expect(slider != null and is_equal_approx(slider.value, roster.DEFAULT_VOLUME), "Deslizador de volumen en el atlas")
 	slider.value = 0.5
