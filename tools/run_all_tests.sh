@@ -9,8 +9,10 @@ mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME"
 printf 'Godot %s\nRegistros: %s\n' "$("$godot" --version)" "$logs"
 "$godot" --headless --path "$project" --import >"$logs/import.log" 2>&1 || { cat "$logs/import.log"; exit 1; }
 
+# 600 s: con renderizado por software, test_equipment_window ya usaba 300 de 360 s y la
+# Arena de vuelo con el kit (PR #33) la lleva a ~380 s. En una GPU real tarda mucho menos.
 run() {
-    timeout 360 "$godot" --path "$project" --audio-driver Dummy "$@" --script "res://tests/$name.gd"
+    timeout 600 "$godot" --path "$project" --audio-driver Dummy "$@" --script "res://tests/$name.gd"
 }
 lan() {
     run_lan host >"$logs/host.log" 2>&1 &
