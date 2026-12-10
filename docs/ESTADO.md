@@ -1,5 +1,28 @@
 # Estado del proyecto
 
+## Prueba de resistencia de los modos · 10 de diciembre de 2026
+
+Rama `qa/resistencia`, creada sobre `feat/musica` (PR #16).
+
+- **`tools/qa/resistencia.gd`** carga un modo y lo deja jugar solo (bots, oleadas, titanes) durante N fotogramas de física. Al final imprime el estado de la partida y el número de nodos.
+- **Resultados** (Godot 4.6.3 sin ventana, 60 fotogramas por segundo, sin jugador humano):
+
+  | Modo | Tiempo simulado | Errores de script | Estado final | Nodos |
+  |---|---|---|---|---|
+  | MOBA | 2 min / 6 min | 0 / 0 | en juego / victoria | 97 / 62 |
+  | Nethergate | 2 min | 0 | derrota | 34 |
+  | Capture Points | 2 min | 0 | derrota | 56 |
+  | ARAM | 2 min | 0 | en juego | 47 |
+  | Frontera | 2 min | 0 | en juego | 76 |
+  | Asedio | 2 min | 0 | derrota | 17 |
+  | Proving Grounds | 2 min | 0 | primera fase (espera al jugador) | 15 |
+
+- El único aviso del motor es «resources still in use at exit»: sale al cerrar con la escena viva y no afecta al juego.
+- El número de nodos se mantiene estable, sin crecer sin control.
+- Los 6 minutos de MOBA se simulan en unos 23 s.
+
+**Siguiente tarea:** escuchar el sonido y la música, y medir FPS en Windows. Hechizos D/F pendientes hasta que el usuario los defina.
+
 ## Música propia · 10 de diciembre de 2026
 
 Rama `feat/musica`, creada sobre `feat/volumen` (PR #15).

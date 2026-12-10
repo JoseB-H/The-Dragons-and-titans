@@ -71,6 +71,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Primer sonido del juego: 11 efectos propios, riff de guitarra en el aura y viento ambiente | [Sonido propio](Sonido%20propio.md) |
 | 2026-12-10 | Control de volumen general en el atlas, guardado entre sesiones | [Sonido propio](Sonido%20propio.md) |
 | 2026-12-10 | Música original en bucle para el atlas y las partidas | [Sonido propio](Sonido%20propio.md) |
+| 2026-12-10 | Prueba de resistencia de los 7 modos (bots solos, 2 a 6 minutos): 0 errores de script | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 | 2026-12-09 | Pruebas nuevas: `test_control_scheme` (11) y `test_guitar_aura` (18, luego 22); la suite pasó de 27 a 29 | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 
 ## Lecciones para agentes
@@ -80,6 +81,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 - **Lanza las pruebas como el script.** `tools/run_all_tests.sh` usa `--fixed-fps 60`, una carpeta de datos temporal (`XDG_DATA_HOME`) y ventana con xvfb para las pruebas gráficas. Fuera de esas condiciones salen fallos falsos.
 - **No inventes cifras.** Lo que no venga del original ni del usuario se marca como provisional, o se deja neutro (×1,0).
 - **El arma por defecto es la Guitarra.** Una prueba que valide el pulso de la E debe fijar `selected_weapon_id = &"ascua"`.
+- **Antes de entregar, corre `tools/qa/resistencia.gd`** en los modos que tocaste: detecta errores que solo salen tras minutos de juego.
 - **Revisa la interfaz con captura** cada vez que añadas un control a una barra; a 1280 px el espacio se acaba pronto.
 - **Arreglos tipados en GDScript:** un `[]` literal no sirve donde se espera `Array[Node3D]`; declara la variable con su tipo. Si una prueba no termina, busca un `SCRIPT ERROR` en la salida guardada en archivo.
 - **Recursos compartidos del kit:** no modifiques un material de `shader()` o `solid()`, ni una malla de `cylinder()`, después de crearlos: los comparten muchas piezas. Para cambiar uno, usa `unique = true` o `duplicate()`.
