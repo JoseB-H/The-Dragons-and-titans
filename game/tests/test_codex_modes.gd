@@ -25,7 +25,9 @@ func run() -> void:
 	check(codex.items.text.contains("Lunaveil") and not codex.items.text.contains("Magmascale"),"Búsqueda")
 	atlas.select_mode(6)
 	atlas.enter.pressed.emit()
-	await scene_changed
+	await arrive("prematch.tscn")
+	current_scene.play()
+	await arrive("capture_points.tscn")
 	var a := current_scene
 	for dragon in a.bots: dragon.set_physics_process(false)
 	check(a.owners.count(0)==5 and a.pads.size()==10,"Cinco puntos y cinco portales por base")
@@ -108,3 +110,13 @@ func run() -> void:
 	check(a.state==1 and a.star_saved,"Escolta y estrella")
 	print("Códice y modos: %d pruebas, %d fallos" % [checks,failures])
 	quit(int(failures>0))
+
+
+## Espera a que la escena actual sea `ending` (el atlas pasa por la previa y la carga).
+func arrive(ending: String) -> void:
+	# Plazo en tiempo real: la carga va en otro hilo y no depende de los fotogramas.
+	var deadline := Time.get_ticks_msec() + 60000
+	while Time.get_ticks_msec() < deadline:
+		if current_scene != null and current_scene.scene_file_path.ends_with(ending):
+			return
+		await process_frame

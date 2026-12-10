@@ -119,6 +119,8 @@ func _ready() -> void:
 	map_area.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	map_area.size_flags_horizontal = SIZE_EXPAND_FILL
 	row.add_child(map_area)
+	# Dragones que sobrevuelan el mapa, por debajo de los marcadores.
+	map_area.add_child(preload("res://scripts/atlas_flyers.gd").new())
 	for i in MODES.size():
 		var pin := Button.new()
 		pin.text = MODES[i][0]
@@ -164,45 +166,17 @@ func select_mode(i: int) -> void:
 	title.text = MODES[i][0]
 	format_label.text = MODES[i][1]
 	description.text = MODES[i][2]
-	enter.text = "Abrir sala LAN" if i == 5 else "Jugar con %s" % get_node("/root/DragonRoster").selected_profile().display_name
+	enter.text = "Abrir sala LAN" if i == 5 else ("Entrar" if MODES[i][3] in DIRECT else "Elegir dragón y arma")
+
+## Modos sin previa: la sala LAN y el lobby de ARAM tienen su propia elección y la
+## práctica de vuelo no usa dragón de combate. El resto pasa por la previa (dragón y arma).
+const DIRECT := ["lan_duel", "aram_lobby", "levels/flight_lab"]
+
 
 func _enter_destination() -> void:
-	if MODES[index][3] != "proving_grounds":
-		get_tree().change_scene_to_file("res://scenes/%s.tscn" % MODES[index][3])
+	var path := "res://scenes/%s.tscn" % MODES[index][3]
+	if MODES[index][3] in DIRECT:
+		preload("res://scripts/loading_screen.gd").go(get_tree(), path, MODES[index][0])
 		return
-	var roster := get_node("/root/DragonRoster")
-	var dialog := ConfirmationDialog.new()
-	dialog.title = "Preparar la misión"
-	dialog.ok_button_text = "Iniciar vuelo"
-	var choices := VBoxContainer.new()
-	dialog.add_child(choices)
-	var pickers: Array[OptionButton] = []
-	for options in [roster.get_profiles(), roster.get_weapons()]:
-		var picker := OptionButton.new()
-		for item in options:
-			picker.add_item(item.display_name)
-			picker.set_item_metadata(picker.item_count-1, item.id)
-			if item.id in [roster.selected_id, roster.selected_weapon_id]:
-				picker.select(picker.item_count-1)
-		choices.add_child(picker)
-		pickers.append(picker)
-	var shop := Button.new()
-	choices.add_child(shop)
-	var refresh_shop := func():
-		var record: ConfigFile = roster.training_record()
-		var balance := int(record.get_value("mission","crystals",0))
-		var owned := bool(record.get_value("mission","trail",false))
-		shop.text = "Estela turquesa equipada" if owned else "Estela turquesa · 50 cristales (tienes %d)" % balance
-		shop.disabled = owned or balance < 50
-	refresh_shop.call()
-	shop.pressed.connect(func(): roster.buy_training_trail(); refresh_shop.call())
-	var reward := Label.new()
-	reward.text = "Primera victoria · 50 cristales"
-	choices.add_child(reward)
-	add_child(dialog)
-	dialog.confirmed.connect(func():
-		roster.select_dragon(pickers[0].get_selected_metadata())
-		roster.select_weapon(pickers[1].get_selected_metadata())
-		get_tree().change_scene_to_file("res://scenes/proving_grounds.tscn"))
-	dialog.canceled.connect(dialog.queue_free)
-	dialog.popup_centered(Vector2i(340,160))
+	preload("res://scripts/prematch.gd").prepare(path, MODES[index][0], MODES[index][1])
+	get_tree().change_scene_to_file("res://scenes/prematch.tscn")

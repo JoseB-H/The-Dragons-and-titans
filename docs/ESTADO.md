@@ -1,5 +1,25 @@
 # Estado del proyecto
 
+## Previa, pantalla de carga y dragones en el atlas · 10 de diciembre de 2026
+
+Rama `feat/previa-carga-atlas`, creada sobre `feat/pantano-mire-bog` (PR #34). Pedido del usuario.
+
+- **Pantalla de carga** (`loading.tscn`): ahora es la escena principal.
+  - Carga en segundo plano y muestra el título, el destino, una barra, un consejo y un dragón que cruza la pantalla.
+  - Se usa también al entrar en cada modalidad.
+  - Va precedida de una imagen de arranque propia (`assets/menu/arranque.png`).
+- **Atlas:** tres dragones semitransparentes sobrevuelan el mapa (`atlas_flyers.gd`), por debajo de los marcadores y sin bloquear los clics.
+- **Previa** (`prematch.tscn`):
+  - antes de cada modalidad se ve el dragón en 3D, con la jinete y el arma, girando sobre un pedestal;
+  - se eligen dragón, arma y, con los controles originales, los hechizos D y F;
+  - en Proving Grounds incluye la tienda de la estela, que reemplaza al diálogo anterior.
+- **Sin previa:** LAN, ARAM (dragón al azar) y la práctica de vuelo entran directos.
+- **Fallos corregidos:** cámara de la previa sin orientar, dragones del atlas demasiado pequeños y cinco pruebas que esperaban entrar directo desde el atlas.
+- **Pruebas:** `test_previa`, 19 comprobaciones.
+- **Pendiente:** confirmar el origen de `assets/menu/atlas.jpg`, que llegó con la v0.7.1 sin documentar.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 44/44 pasan.
+
 ## Mire Bog como pantano · 10 de diciembre de 2026
 
 Rama `feat/pantano-mire-bog`, creada sobre `feat/arena-isla` (PR #33).
