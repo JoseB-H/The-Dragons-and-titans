@@ -121,6 +121,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #14 Sonido | ver PR #14 | 32/32 | `test_sfx` 15/0 | Envolventes de los WAV revisadas con script (sin escucha) |
 | #15 Volumen | ver PR #15 | 32/32 | `test_sfx` 21/0 | Cabecera del atlas a 1280×720, sin desbordes |
 | #16 Música | ver PR #16 | 32/32 | `test_sfx` 24/0 | Duración, volumen medio y empalme del bucle revisados con script |
+| #17 Resistencia | ver PR #17 | — | `tools/qa/resistencia.gd` | 7 modos, 2 min solos y 6 min de MOBA: 0 errores de script; tabla en `docs/ESTADO.md` |
 
 - En el #6, la primera ejecución dio 21/29 por el cambio de arma por defecto, y la segunda 28/29 por `test_v02_window`. Las causas y soluciones están en [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md).
 - `test_presentation` 49/0 con Cobre v2; `test_equipment` 225/0; `test_pulse` 78/0.
