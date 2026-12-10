@@ -1,5 +1,22 @@
 # Estado del proyecto
 
+## Niveles y mejoras en el MOBA · 10 de diciembre de 2026
+
+Rama `feat/mejoras-moba`, creada sobre `qa/resistencia` (PR #17).
+
+- **Regla verificada** (guía de runas): al subir de nivel se gana 1 punto de mejora, y el nivel máximo en partida es 15. Ya está en `scripts/classic_moba.gd`:
+  - `level_of(dragon)` = 1 + experiencia / 30, con tope en 15 (`MAX_LEVEL`). Por encima de 15 no hay más puntos ni vida extra.
+  - Cada nivel ganado al depositar en el tesoro da 1 punto (`points`).
+  - `spend(dragon, "claws" | "scales")`: «Garras» suma 4 al daño del disparo; «Escamas» suma 20 de vida máxima y cura 20.
+  - Los bots gastan sus puntos solos, alternando entre las dos mejoras.
+- **Interfaz:** el panel «Tienes N puntos de mejora», con los botones «+ Garras (daño)» y «+ Escamas (vida)», aparece sobre la barra de habilidades cuando hay puntos y se oculta al gastarlos o al terminar la partida. El HUD muestra el nivel con tope y la barra llena en 15.
+- **Provisional:** 30 de experiencia por nivel y el valor de cada mejora.
+- **Prueba nueva** `test_moba_mejoras` (10 comprobaciones).
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **33/33 pasan**. Captura del panel de mejora (privada).
+
+**Siguiente tarea:** escuchar el sonido y la música, y medir FPS en Windows. Hechizos D/F pendientes hasta que el usuario los defina.
+
 ## Prueba de resistencia de los modos · 10 de diciembre de 2026
 
 Rama `qa/resistencia`, creada sobre `feat/musica` (PR #16).

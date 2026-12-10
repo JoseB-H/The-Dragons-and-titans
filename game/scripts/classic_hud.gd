@@ -11,10 +11,12 @@ func _banner_title(side: int) -> String:
 	return "Escudo del titán" if core.shielded else "Jaula del titán"
 
 func _player_level() -> int:
-	return 1 + floori(arena.experience.get(arena.player,0)/30.)
+	return arena.level_of(arena.player)
 
 func _player_xp_fraction() -> float:
-	return fmod(float(arena.experience.get(arena.player,0)),30.)/30.
+	if arena.level_of(arena.player) >= arena.MAX_LEVEL:
+		return 1.0
+	return fmod(float(arena.experience.get(arena.player,0)),float(arena.XP_PER_LEVEL))/float(arena.XP_PER_LEVEL)
 
 func _player_score() -> int:
 	return int(arena.experience.get(arena.player,0))

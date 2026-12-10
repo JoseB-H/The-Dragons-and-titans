@@ -7,6 +7,18 @@ const ENERGY := preload("res://assets/pg/energy.gdshader")
 ## Jaula detrás del tesoro central, como en la base del tutorial (provisional del proyecto).
 const CAGE_X := 45.0
 var links := [[],[]]
+## Progresión de la partida: 1 punto de mejora por nivel, nivel máximo 15 (guía de runas,
+## verificado). Experiencia por nivel y valor de cada mejora: provisionales del proyecto.
+const XP_PER_LEVEL := 30
+const MAX_LEVEL := 15
+const CLAW_DAMAGE := 4
+const SCALE_HEALTH := 20
+var points := {}
+var upgrades := {}
+var upgrade_panel: Control
+var upgrade_claws: Button
+var upgrade_scales: Button
+var points_label: Label
 var structures := [[],[]]
 var hoards := [[],[]]
 var veils := [[],[]]
@@ -24,6 +36,7 @@ func _create_tactical_hud() -> Control:
 func _ready() -> void:
 	super._ready()
 	player.uses_mana = true
+	_build_upgrades()
 	home_core.position.x = -CAGE_X
 	rival_core.position.x = CAGE_X
 	player.camera.projection = Camera3D.PROJECTION_PERSPECTIVE
@@ -62,6 +75,8 @@ func _ready() -> void:
 		for dragon in teams[side]:
 			wallets[dragon] = 0
 			experience[dragon] = 0
+			points[dragon] = 0
+			upgrades[dragon] = {"claws": 0, "scales": 0}
 			speed[dragon] = dragon.movement_speed
 		for lane in 3:
 			var point := Vector3(sign_x*36,1.5,LANES[lane])
@@ -170,11 +185,18 @@ func _physics_process(delta: float) -> void:
 				if dragon==player: player.mana=minf(100,player.mana+10)
 			var earned: int = wallets[dragon]
 			if earned>0:
-				var before := floori(experience[dragon]/30.)
+				var before := level_of(dragon)
 				experience[dragon]+=earned
-				dragon.max_health+=5*(floori(experience[dragon]/30.)-before)
+				var gained := level_of(dragon)-before
+				dragon.max_health+=5*gained
+				points[dragon]+=gained
 				team_gold[side]+=earned
 				wallets[dragon]=0
+				if dragon == player:
+					_refresh_upgrades()
+				else:
+					while points[dragon] > 0:
+						spend(dragon, "claws" if upgrades[dragon].claws <= upgrades[dragon].scales else "scales")
 		if team_gold[side]>=60 and not is_instance_valid(chaos):
 			team_gold[side]-=60
 			_summon(side)
@@ -217,3 +239,80 @@ func _summon(side: int) -> void:
 func _heal(dragon: Node3D, amount: int) -> void:
 	dragon.current_health=mini(dragon.max_health,dragon.current_health+amount)
 	dragon.health_changed.emit(dragon.current_health,dragon.max_health)
+
+
+func level_of(dragon: Node3D) -> int:
+	return mini(MAX_LEVEL, 1 + floori(experience.get(dragon, 0) / float(XP_PER_LEVEL)))
+
+
+## Gasta un punto de mejora: «claws» sube el daño del disparo; «scales», la vida máxima.
+func spend(dragon: Node3D, kind: String) -> bool:
+	if int(points.get(dragon, 0)) <= 0 or not kind in ["claws", "scales"]:
+		return false
+	points[dragon] -= 1
+	upgrades[dragon][kind] += 1
+	if kind == "claws":
+		dragon.weapon.damage += CLAW_DAMAGE
+	else:
+		dragon.max_health += SCALE_HEALTH
+		_heal(dragon, SCALE_HEALTH)
+	if dragon == player:
+		_refresh_upgrades()
+	return true
+
+
+func _build_upgrades() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 5
+	add_child(layer)
+	upgrade_panel = VBoxContainer.new()
+	upgrade_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	upgrade_panel.offset_left = -150
+	upgrade_panel.offset_right = 150
+	upgrade_panel.offset_top = -138
+	upgrade_panel.offset_bottom = -78
+	layer.add_child(upgrade_panel)
+	var font := preload("res://assets/fonts/Cinzel.ttf")
+	points_label = Label.new()
+	points_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	points_label.add_theme_font_override("font", font)
+	points_label.add_theme_font_size_override("font_size", 13)
+	points_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	points_label.add_theme_constant_override("outline_size", 4)
+	upgrade_panel.add_child(points_label)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	upgrade_panel.add_child(row)
+	upgrade_claws = Button.new()
+	upgrade_scales = Button.new()
+	for pair in [[upgrade_claws, "+ Garras (daño)", "claws"], [upgrade_scales, "+ Escamas (vida)", "scales"]]:
+		var button: Button = pair[0]
+		button.text = pair[1]
+		button.add_theme_font_override("font", font)
+		button.add_theme_font_size_override("font_size", 12)
+		for state_name in ["normal", "hover", "pressed", "focus"]:
+			var style := StyleBoxFlat.new()
+			style.bg_color = Color(0.1, 0.09, 0.08, 0.92) if state_name != "hover" else Color(0.2, 0.16, 0.1, 0.95)
+			style.border_color = Color("#b08d58")
+			style.set_border_width_all(2)
+			style.set_corner_radius_all(4)
+			style.content_margin_left = 10
+			style.content_margin_right = 10
+			button.add_theme_stylebox_override(state_name, style)
+		var kind: String = pair[2]
+		button.pressed.connect(func(): spend(player, kind))
+		row.add_child(button)
+	_refresh_upgrades()
+
+
+func _refresh_upgrades() -> void:
+	if upgrade_panel == null:
+		return
+	var available: int = points.get(player, 0)
+	upgrade_panel.visible = available > 0 and state == MatchState.PLAYING
+	points_label.text = "Tienes %d punto%s de mejora" % [available, "" if available == 1 else "s"]
+
+
+func _finish_match(result: MatchState) -> void:
+	super._finish_match(result)
+	_refresh_upgrades()
