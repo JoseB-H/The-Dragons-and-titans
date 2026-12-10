@@ -1,5 +1,18 @@
 # Estado del proyecto
 
+## Titanes en la galería 3D · 10 de diciembre de 2026
+
+Rama `feat/galeria-titanes`, creada sobre `feat/guia-juego` (PR #23).
+
+- **Fila «Titanes»** en la galería («Ver dragones 3D»): Titán (piedra), Demonio y Serafín, con los modelos de la partida.
+- Al elegir un titán, los botones de acción pasan a Caminar, Golpe y Reposo. Al volver a un dragón recuperan Vuelo, Ataque, Impacto y Muerte. Cada modelo tiene su nombre y su descripción.
+- **Encuadre propio para los titanes:** se mira más arriba (1,5 m) y desde más lejos, porque miden unos 3 m y tienen el origen en los pies. La primera versión los cortaba por arriba.
+- `test_gallery` sube a 84 comprobaciones: titanes caminando, acciones propias, golpe y vuelta a un dragón. Todos los botones caben a 1280×720 y 960×540.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **36/36 pasan**. Captura del serafín en la galería (privada).
+
+**Siguiente tarea:** escuchar el sonido y medir FPS en Windows. Los otros 9 hechizos y las runas cuando haya datos o los defina el usuario.
+
 ## Guía del juego en el atlas · 10 de diciembre de 2026
 
 Rama `feat/guia-juego`, creada sobre `feat/guardar-eleccion` (PR #22).
