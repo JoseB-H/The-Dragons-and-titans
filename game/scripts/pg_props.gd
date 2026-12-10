@@ -16,11 +16,32 @@ const RED_GLOW := Color(1.0, 0.18, 0.08)
 const BLUE_ENERGY := Color(0.37, 0.78, 1.0)
 
 
-static func shader(source: Shader, params := {}) -> ShaderMaterial:
+## Materiales, mallas compartidos: piezas iguales reutilizan el mismo recurso, lo que
+## ahorra memoria y cambios de estado en la GPU. Pide `unique = true` si vas a
+## modificar el material de una sola pieza (por ejemplo, el color de una runa).
+static var _materials := {}
+static var _meshes := {}
+## Por debajo de esta altura la decoración no proyecta sombra: queda bajo el plano
+## de vuelo y su sombra caería en las nubes o el vacío.
+const SHADOW_FLOOR := -2.5
+
+
+static func shader(source: Shader, params := {}, unique := false) -> ShaderMaterial:
+	var key := ""
+	if not unique:
+		var names := params.keys()
+		names.sort()
+		key = source.resource_path
+		for name in names:
+			key += "|%s=%s" % [name, params[name]]
+		if _materials.has(key):
+			return _materials[key]
 	var material := ShaderMaterial.new()
 	material.shader = source
-	for key in params:
-		material.set_shader_parameter(key, params[key])
+	for name in params:
+		material.set_shader_parameter(name, params[name])
+	if not unique:
+		_materials[key] = material
 	return material
 
 
@@ -35,11 +56,16 @@ static func glow(color: Color, energy := 2.0, metal := 0.1, rough := 0.35) -> St
 	return material
 
 
+## Material liso compartido por color, metal y rugosidad (no lo modifiques después).
 static func solid(color: Color, metal := 0.0, rough := 0.7) -> StandardMaterial3D:
+	var key := "solid|%s|%s|%s" % [color.to_html(), metal, rough]
+	if _materials.has(key):
+		return _materials[key]
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color
 	material.metallic = metal
 	material.roughness = rough
+	_materials[key] = material
 	return material
 
 
@@ -49,11 +75,18 @@ static func mount(parent: Node3D, mesh: Mesh, material: Material, at := Vector3.
 	node.material_override = material
 	node.position = at
 	parent.add_child(node)
+	var height := node.global_position.y if node.is_inside_tree() else at.y
+	if height < SHADOW_FLOOR:
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return node
 
 
 static func cylinder(top: float, bottom: float, height: float, sides := 24) -> CylinderMesh:
+	var key := "cyl|%s|%s|%s|%s" % [top, bottom, height, sides]
+	if _meshes.has(key):
+		return _meshes[key]
 	var mesh := CylinderMesh.new()
+	_meshes[key] = mesh
 	mesh.top_radius = top
 	mesh.bottom_radius = bottom
 	mesh.height = height
@@ -68,10 +101,12 @@ static func rock_material(dark := Color("302b21"), mid := Color("6e5f42"), light
 
 ## Peñasco orgánico: esfera deformada por el shader de roca.
 static func boulder(parent: Node3D, at: Vector3, size: Vector3, material: Material, spin := 0.0) -> MeshInstance3D:
-	var mesh := SphereMesh.new()
-	mesh.radial_segments = 28
-	mesh.rings = 14
-	var node := mount(parent, mesh, material, at)
+	if not _meshes.has("boulder"):
+		var sphere := SphereMesh.new()
+		sphere.radial_segments = 28
+		sphere.rings = 14
+		_meshes["boulder"] = sphere
+	var node := mount(parent, _meshes["boulder"], material, at)
 	node.scale = size
 	node.rotation.y = spin
 	return node
@@ -79,8 +114,12 @@ static func boulder(parent: Node3D, at: Vector3, size: Vector3, material: Materi
 
 ## Pilar de roca que sube desde el vacío hasta `top` (altura del borde superior).
 static func pillar(parent: Node3D, at: Vector3, top: float, depth: float, radius: float, material: Material) -> MeshInstance3D:
-	var mesh := cylinder(radius, radius * 1.45, depth, 20)
-	mesh.rings = 8
+	var key := "pillar|%s|%s" % [radius, depth]
+	if not _meshes.has(key):
+		var column := cylinder(radius, radius * 1.45, depth, 20).duplicate() as CylinderMesh
+		column.rings = 8
+		_meshes[key] = column
+	var mesh: CylinderMesh = _meshes[key]
 	return mount(parent, mesh, material, Vector3(at.x, top - depth * 0.5, at.z))
 
 
@@ -424,3 +463,8 @@ static func apply_environment(landscape: Node, env: Environment) -> void:
 		world = WorldEnvironment.new()
 		landscape.add_child(world)
 	world.environment = env
+	# Sombra del sol solo cerca de la cámara: menos objetos en la pasada de sombras.
+	var sun: DirectionalLight3D = holder.get_node_or_null("Sun") as DirectionalLight3D if holder != null else null
+	if sun != null:
+		sun.directional_shadow_max_distance = 60.0
+		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS

@@ -135,7 +135,7 @@ func _pedestal(index: int) -> void:
 	# Tambor de piedra con borde tallado y cara superior de nudos que brillan.
 	P.mount(self, P.cylinder(3.9, 4.2, 1.0, 40), P.shader(STONE, {"blocks": 1.0, "block_size": 0.5, "base": Color("6b6655")}),
 		center + Vector3.UP * (PEDESTAL_TOP - 0.5))
-	var rune := P.shader(RUNE, {"radius": 3.6})
+	var rune := P.shader(RUNE, {"radius": 3.6}, true)
 	rune_materials.append(rune)
 	P.mount(self, P.cylinder(3.6, 3.6, 0.06, 64), rune, center + Vector3.UP * (PEDESTAL_TOP + 0.03))
 	var sign_node := Label3D.new()

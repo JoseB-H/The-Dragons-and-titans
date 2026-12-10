@@ -39,6 +39,8 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-09 | Arte | En Halvalas los adoquines salían enormes y la etiqueta «Ballista» se encimaba con «Titan Cage» | Densidad del adoquín demasiado baja (0,9 celdas/m) y etiquetas en el mismo lado | 2,2 celdas/m; «Ballista» al otro lado de la calle | #9 |
 | 2026-12-09 | Modelos | El primer titán se veía de espaldas y con facetas muy duras | La cámara de prueba quedó detrás (el frente es −Z) y las rocas eran icosferas de subdivisión 2 con sombreado plano | Subdivisión 3 con sombreado suave en las rocas; capturas de frente para revisar las runas | #10 |
 | 2026-12-09 | Modelos | Desde la cámara, los titanes de las jaulas solo enseñaban la espalda | Por defecto miran a −Z y la cámara mira desde +Z | Cada uno mira hacia el campo rival (±90°), así se ven de perfil con las alas | #11 |
+| 2026-12-09 | Rendimiento | Hasta 1 563 llamadas de dibujo y 640 000 primitivas por fotograma en el MOBA | Malla y material únicos por pieza, sombras de decoración bajo el plano de vuelo y sombra del sol con 4 divisiones | Mallas y materiales compartidos, sin sombra bajo y = −2,5, sombra del sol a 60 m con 2 divisiones: 945 llamadas y 303 000 primitivas | #12 |
+| 2026-12-09 | Rendimiento | Riesgo al compartir: las runas cambian de color una por una y `pillar()` modificaba la malla de `cylinder()` | Un recurso compartido cambia en todas las piezas | Runas con `unique = true`; `pillar()` duplica su malla; `glow()` no se comparte | #12 |
 | 2026-12-09 | Proceso | Los PR #3 a #6 se subieron sin actualizar esta bóveda | Solo se actualizaron `docs/ESTADO.md` y el README | Notas creadas a posteriori; ahora la bóveda forma parte del cierre de cada entrega | #6 |
 
 ## Mejoras
@@ -58,6 +60,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-09 | ZIP v0.8 (`ece740f`) verificado desde una extracción limpia: importación sin errores y pruebas del aura, el MOBA y Proving Grounds | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 | 2026-12-09 | Titán de piedra con runas por equipo y animaciones para el Titán del Nether, el del Caos y el liberado | [Titán con modelo propio](Tit%C3%A1n%20con%20modelo%20propio.md) |
 | 2026-12-09 | Titanes de las jaulas (demonio y serafín) con modelo propio | [Titán con modelo propio](Tit%C3%A1n%20con%20modelo%20propio.md) |
+| 2026-12-09 | Escenarios entre un 30 % y un 60 % más ligeros de dibujar | [Rendimiento de escenarios](Rendimiento%20de%20escenarios.md) |
 | 2026-12-09 | Pruebas nuevas: `test_control_scheme` (11) y `test_guitar_aura` (18, luego 22); la suite pasó de 27 a 29 | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 
 ## Lecciones para agentes
@@ -67,6 +70,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 - **Lanza las pruebas como el script.** `tools/run_all_tests.sh` usa `--fixed-fps 60`, una carpeta de datos temporal (`XDG_DATA_HOME`) y ventana con xvfb para las pruebas gráficas. Fuera de esas condiciones salen fallos falsos.
 - **No inventes cifras.** Lo que no venga del original ni del usuario se marca como provisional, o se deja neutro (×1,0).
 - **El arma por defecto es la Guitarra.** Una prueba que valide el pulso de la E debe fijar `selected_weapon_id = &"ascua"`.
+- **Recursos compartidos del kit:** no modifiques un material de `shader()` o `solid()`, ni una malla de `cylinder()`, después de crearlos: los comparten muchas piezas. Para cambiar uno, usa `unique = true` o `duplicate()`.
 - **El repo es público.** Nunca subas capturas, modelos, texturas, logos ni audio del juego original. Las comparaciones visuales se guardan fuera del repo.
 - **PR en GitHub:** usa la API REST; GraphQL, etiquetas y releases están bloqueados aquí.
 - **Cierre de cada entrega:** `docs/ESTADO.md`, esta bóveda ([Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md), [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) y este registro) y, si cambian los controles, el README.
