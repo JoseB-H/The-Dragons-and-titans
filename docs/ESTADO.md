@@ -1,5 +1,16 @@
 # Estado del proyecto
 
+## La jinete en el duelo LAN · 10 de diciembre de 2026
+
+Rama `feat/lan-jinete`, creada sobre `feat/galeria-jinete` (PR #25).
+
+- El duelo LAN (`scripts/lan_duel.gd`) instanciaba los modelos de Cobre y Jade sin la jinete. Ahora usa `dragon_presentation.mount_rider_on()`, como la partida y la galería.
+- `test_lan_duel` (anfitrión e invitado por 127.0.0.1) sigue dando movimiento, daño y resultados opuestos.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **36/36 pasan**.
+
+**Siguiente tarea:** escuchar el sonido y medir FPS en Windows. Los otros 9 hechizos y las runas cuando haya datos o los defina el usuario.
+
 ## La jinete en la galería 3D · 10 de diciembre de 2026
 
 Rama `feat/galeria-jinete`, creada sobre `feat/galeria-titanes` (PR #24).
