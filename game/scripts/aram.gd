@@ -8,6 +8,11 @@ var potions: Array[Node3D] = []
 const SHRINE_X := 31.0
 const SHRINE_Z := 3.6
 var shrines := [[],[]]
+## Tesoro de la base. En ARAM el oro se deposita solo y el tesoro únicamente limpia
+## estados negativos (wiki, verificado). Posición y radio: provisionales.
+const HOARD_X := 35.0
+const HOARD_RADIUS := 2.4
+var hoards: Array[Vector3] = []
 
 func _enter_tree() -> void:
 	for bot_name in ["Ally","Enemy","Raider"]:
@@ -46,6 +51,7 @@ func _ready() -> void:
 			dragon.reset_physics_interpolation()
 		for j in 3:
 			defenses[side][j].position = Vector3(sign_x*(15+7*j),1.5,0)
+		hoards.append(Vector3(sign_x*HOARD_X,1.5,0))
 		for edge in [-1.0, 1.0]:
 			var shrine := preload("res://scripts/siege_core.gd").new()
 			shrine.name = "Santuario%d%s" % [side, "N" if edge < 0 else "S"]
@@ -130,6 +136,11 @@ func _respawn(dragon: Node3D) -> void:
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	if state != MatchState.PLAYING or _restart_pending: return
+	# El tesoro propio quita el aturdimiento (no cura: en ARAM solo limpia estados).
+	for side in 2:
+		for dragon in teams[side]:
+			if dragon.is_stunned() and dragon.position.distance_to(hoards[side]) <= HOARD_RADIUS:
+				dragon.cleanse()
 	for potion in potions.duplicate():
 		if elapsed >= float(potion.get_meta("expires")):
 			potions.erase(potion)
