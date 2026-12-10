@@ -184,63 +184,31 @@ static func ground_label(parent: Node3D, text: String, at: Vector3, size := 1.0)
 
 ## Titán atrapado. kind = "demon" (rojo con cuernos) o "seraph" (claro y alado).
 static func titan(parent: Node3D, kind: String, at := Vector3.ZERO, height := 3.2) -> Node3D:
+	# Titán de la jaula: modelo propio (tools/art/build_titan.py, variantes demon y seraph).
 	var root := Node3D.new()
 	root.position = at
+	# El demonio (jaula aliada, x < 0) mira hacia +X; el serafín (rival), hacia −X.
+	root.rotation.y = -PI * 0.5 if kind == "demon" else PI * 0.5
 	parent.add_child(root)
-	var s := height / 3.2
-	var skin: Material
-	var trim: Material
-	if kind == "demon":
-		skin = solid(Color("7a1a14"), 0.1, 0.55)
-		trim = glow(Color(1.0, 0.35, 0.1), 1.4)
-	else:
-		skin = solid(Color("d8d2c0"), 0.55, 0.35)
-		trim = glow(Color(0.65, 0.85, 1.0), 1.2)
-	var torso := CapsuleMesh.new()
-	torso.radius = 0.62 * s
-	torso.height = 2.0 * s
-	mount(root, torso, skin, Vector3.UP * 1.45 * s)
-	var head := SphereMesh.new()
-	head.radius = 0.4 * s
-	head.height = 0.8 * s
-	mount(root, head, skin, Vector3.UP * 2.75 * s)
-	for side: float in [-1.0, 1.0]:
-		var shoulder := SphereMesh.new()
-		shoulder.radius = 0.42 * s
-		shoulder.height = 0.84 * s
-		mount(root, shoulder, skin, Vector3(side * 0.78 * s, 2.15 * s, 0))
-		var arm := mount(root, CapsuleMesh.new(), skin, Vector3(side * 1.0 * s, 1.35 * s, 0.1 * s))
-		arm.scale = Vector3.ONE * 0.62 * s
-		arm.rotation.z = side * 0.35
-		var eye := SphereMesh.new()
-		eye.radius = 0.07 * s
-		eye.height = 0.14 * s
-		mount(root, eye, trim, Vector3(side * 0.15 * s, 2.82 * s, -0.33 * s))
-		if kind == "demon":
-			var horn := mount(root, cylinder(0.0, 0.16 * s, 1.2 * s, 8), solid(Color("1e130f"), 0.2, 0.35), Vector3(side * 0.42 * s, 3.2 * s, 0.1 * s))
-			horn.rotation = Vector3(0.5, 0, -side * 0.7)
-			var membrane := solid(Color("5a120d"), 0.0, 0.65)
-			membrane.cull_mode = BaseMaterial3D.CULL_DISABLED
-			var wing := mount(root, PrismMesh.new(), membrane, Vector3(side * 2.0 * s, 2.5 * s, 0.6 * s))
-			wing.scale = Vector3(3.0, 2.2, 0.05) * s
-			wing.rotation = Vector3(PI / 2.0 - 0.25, 0, side * 0.2)
-			for bone in range(3):
-				var finger := mount(root, cylinder(0.03 * s, 0.07 * s, 2.4 * s, 6), solid(Color("2b0d0a")), Vector3(side * (1.2 + bone * 0.55) * s, 2.65 * s, (0.2 + bone * 0.45) * s))
-				finger.rotation = Vector3(0.0, side * (0.4 + bone * 0.35), side * PI / 2.0 - side * 0.15)
-		else:
-			var feather_mat := solid(Color("efe9da"), 0.25, 0.4)
-			var gold_mat := solid(Color("c9a65a"), 0.8, 0.3)
-			for feather in range(6):
-				var plume := mount(root, BoxMesh.new(), feather_mat if feather % 2 == 0 else gold_mat, Vector3.ZERO)
-				var length := (2.6 - feather * 0.25) * s
-				plume.scale = Vector3(length, 0.05 * s, 0.34 * s)
-				var fan: float = side * (0.15 + feather * 0.2)
-				plume.rotation = Vector3(0.0, -fan, side * 0.22)
-				plume.position = Vector3(side * 0.7 * s, (2.45 - feather * 0.06) * s, 0.35 * s) + Basis(Vector3.UP, plume.rotation.y) * Vector3(side * length * 0.5, 0, 0)
-			var halo := TorusMesh.new()
-			halo.inner_radius = 0.45 * s
-			halo.outer_radius = 0.55 * s
-			mount(root, halo, trim, Vector3(0, 3.35 * s, 0.1 * s))
+	var model: Node3D = load("res://assets/titans/titan_demon.glb" if kind == "demon" else "res://assets/titans/titan_seraph.glb").instantiate()
+	model.scale = Vector3.ONE * height / 3.2
+	root.add_child(model)
+	var tint := Color(1.0, 0.35, 0.1) if kind == "demon" else Color(0.65, 0.85, 1.0)
+	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		for index in mesh.mesh.get_surface_count():
+			var source := mesh.get_active_material(index) as StandardMaterial3D
+			if source != null and source.resource_name == "Rune":
+				var rune := source.duplicate() as StandardMaterial3D
+				rune.albedo_color = tint
+				rune.emission_enabled = true
+				rune.emission = tint
+				rune.emission_energy_multiplier = 2.6
+				mesh.set_surface_override_material(index, rune)
+	for node in model.find_children("*", "AnimationPlayer", true, false):
+		var player := node as AnimationPlayer
+		if player.has_animation(&"Idle"):
+			player.get_animation(&"Idle").loop_mode = Animation.LOOP_LINEAR
+			player.play(&"Idle")
 	return root
 
 

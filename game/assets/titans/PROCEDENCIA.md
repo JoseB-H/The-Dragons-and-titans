@@ -4,3 +4,4 @@
 
 - Tiene 11 huesos (Hips, Chest, Head, ArmL/R, ForearmL/R, ThighL/R, ShinL/R) con piezas rígidas y los clips Idle, Walk y Attack.
 - El material `Rune` se tiñe por equipo en `scripts/nether_effigy.gd`.
+- `titan_demon.glb` y `titan_seraph.glb` son variantes del mismo script (`python3 build_titan.py demon|seraph`), usadas en las jaulas por `scripts/pg_props.gd`.
