@@ -42,6 +42,14 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	_apply_profile(get_node("/root/DragonRoster").selected_profile())
 	original_controls = get_node("/root/DragonRoster").uses_original_controls()
+	if original_controls:
+		# Hechizos D y F del jinete, como en el original (solo con el esquema original:
+		# en el esquema WASD la D mueve). Selección provisional: Blink y Rejuvenate.
+		for pair in [["SpellD", &"blink"], ["SpellF", &"rejuvenate"]]:
+			var spell: Node3D = preload("res://scripts/spell.gd").new()
+			spell.name = pair[0]
+			spell.setup(pair[1])
+			add_child(spell)
 	super._ready()
 	facing.configure(self)
 	for action: StringName in ENTRY_ACTIONS:
@@ -137,6 +145,13 @@ func _unhandled_input(event: InputEvent) -> void:
 				camera.size = clampf(camera.size + step, 12.0, 27.0)
 			get_viewport().set_input_as_handled()
 	if not event is InputEventKey:
+		return
+	if original_controls and event.pressed and not event.echo and event.physical_keycode in [KEY_D, KEY_F]:
+		get_viewport().set_input_as_handled()
+		if can_act() and not waiting_for_release():
+			var spell: Node3D = get_node_or_null("SpellD" if event.physical_keycode == KEY_D else "SpellF")
+			if spell != null:
+				spell.try_cast(_cursor_direction(get_viewport().get_mouse_position()))
 		return
 	if event.is_action("ability_q"):
 		# Marcar antes de activar: los callbacks de daño pueden retirar la escena.

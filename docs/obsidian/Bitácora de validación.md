@@ -124,6 +124,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #17 Resistencia | ver PR #17 | — | `tools/qa/resistencia.gd` | 7 modos, 2 min solos y 6 min de MOBA: 0 errores de script; tabla en `docs/ESTADO.md` |
 | #18 Mejoras del MOBA | ver PR #18 | 33/33 | `test_moba_mejoras` 10/0 | Panel de mejora sobre la barra |
 | #19 Mejoras de Capture Points | ver PR #19 | 34/34 | `test_capture_mejoras` 6/0 | — |
+| #20 Hechizos | ver PR #20 | 35/35 | `test_hechizos` 10/0 | Barra con D (Blink) y F (Rejuvenate) |
 
 - En el #6, la primera ejecución dio 21/29 por el cambio de arma por defecto, y la segunda 28/29 por `test_v02_window`. Las causas y soluciones están en [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md).
 - `test_presentation` 49/0 con Cobre v2; `test_equipment` 225/0; `test_pulse` 78/0.

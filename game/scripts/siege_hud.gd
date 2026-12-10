@@ -189,10 +189,14 @@ func _draw_action_bar(viewport: Vector2) -> void:
 		KIT.slot(self, Rect2(left + step * i, y, size, size), slots[i][1], remaining, remaining / total,
 			slots[i][2], slots[i][3], player.can_act())
 	if original:
-		# Hechizos D y F del original: ranuras reservadas, aún sin hechizos (pendiente).
+		# Hechizos D y F del jinete (Blink y Rejuvenate, provisionales).
 		for i in 2:
-			KIT.slot(self, Rect2(left + step * (slots.size() + i), y, size, size), ["D", "F"][i], 0.0, 0.0, &"spell",
-				Color("#b9a27a"), false)
+			var spell: Node = player.get_node_or_null(["SpellD", "SpellF"][i])
+			var remaining: float = spell.cooldown_remaining if spell != null else 0.0
+			var total: float = maxf(0.01, spell.cooldown) if spell != null else 1.0
+			var glyph: StringName = (&"blink" if spell.kind == &"blink" else &"heal") if spell != null else &"spell"
+			KIT.slot(self, Rect2(left + step * (slots.size() + i), y, size, size), ["D", "F"][i], remaining, remaining / total,
+				glyph, Color("#8fd0ff") if glyph == &"blink" else Color("#7de08a"), spell != null and player.can_act())
 	var life: float = float(player.current_health) / maxf(1.0, player.max_health)
 	KIT.orb(self, Vector2(left - 46, y + 22), 34, life, KIT.LIFE, str(int(player.current_health)), false)
 	var mana: float = player.mana / 100.0 if player.uses_mana else 1.0
