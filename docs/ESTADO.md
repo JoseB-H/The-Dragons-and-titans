@@ -1,5 +1,17 @@
 # Estado del proyecto
 
+## Lobby de ARAM y duelo LAN · 10 de diciembre de 2026
+
+Rama `feat/pulido-menus`, creada sobre `feat/previa-carga-atlas` (PR #35).
+
+- **Lobby de ARAM:** ahora es la previa 3D del dragón sorteado, con el único nuevo sorteo (dato verificado) y la elección de arma. Antes era un formulario gris. Entra por la pantalla de carga.
+- **Duelo LAN:** se juega sobre la plaza del kit, ampliada a 34 × 24 m. Antes había una caja azul que la tapaba.
+- **Plaza** (`arena_presentation.gd`): admite otros tamaños con `half` y `play_half`.
+- **Fallo corregido:** `grab_focus` diferido sobre un botón que ya había salido de la escena.
+- **Pruebas:** `test_codex_modes` comprueba la previa del sorteo (24 comprobaciones).
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 44/44 pasan, incluido el duelo LAN.
+
 ## Previa, pantalla de carga y dragones en el atlas · 10 de diciembre de 2026
 
 Rama `feat/previa-carga-atlas`, creada sobre `feat/pantano-mire-bog` (PR #34). Pedido del usuario.

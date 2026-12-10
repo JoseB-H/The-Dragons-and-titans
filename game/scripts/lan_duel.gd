@@ -43,15 +43,11 @@ func _ready() -> void:
 	var world := WorldEnvironment.new()
 	world.environment = env
 	add_child(world)
-	var floor_node := MeshInstance3D.new()
-	var floor_mesh := BoxMesh.new()
-	floor_mesh.size = Vector3(33,1,22)
-	var floor_paint := StandardMaterial3D.new()
-	floor_paint.albedo_color = Color("#384a50")
-	floor_mesh.material = floor_paint
-	floor_node.mesh = floor_mesh
-	add_child(floor_node)
-	add_child(preload("res://scripts/arena_presentation.gd").new())
+	# Plaza del kit ampliada al campo del duelo (±15 × ±10 para los centros).
+	var plaza := preload("res://scripts/arena_presentation.gd").new()
+	plaza.half = Vector2(17.0, 12.0)
+	plaza.play_half = Vector2(15.0, 10.0)
+	add_child(plaza)
 	add_child(camera)
 	camera.position = Vector3(0,27,15)
 	camera.look_at(Vector3.ZERO)

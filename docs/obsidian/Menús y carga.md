@@ -23,6 +23,11 @@ Imagen de arranque → pantalla de carga → atlas → previa → pantalla de ca
 - **Sin previa:** la sala LAN, el lobby de ARAM (dragón al azar) y la práctica de vuelo van directos por la pantalla de carga.
 - **Ayudante compartido:** `scripts/dragon_showcase.gd` crea los dragones de exhibición, con el ciclo «Flight» en bucle sobre recursos duplicados y la jinete montada.
 
+## Lobby de ARAM y duelo LAN (PR #36)
+
+- **Lobby de ARAM** (`aram_lobby.gd`): extiende la previa. Muestra el dragón sorteado en 3D, el único «Repetir sorteo» (dato verificado: dragón aleatorio con 1 cambio) y la elección de arma. «Entrar en Halvalas» pasa por la pantalla de carga. La previa expone para esto los ganchos `_build_dragon_section()`, `_current_profile()` y `_play_text()`.
+- **Duelo LAN:** usa la plaza del kit ampliada a 34 × 24 m (`half = (17, 12)`, `play_half = (15, 10)`) en lugar de la caja azul.
+
 ## Pruebas
 
 - `test_previa`: 19 comprobaciones.

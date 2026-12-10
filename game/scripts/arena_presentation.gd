@@ -8,8 +8,10 @@ extends Node3D
 const P := preload("res://scripts/pg_props.gd")
 const STONE := preload("res://assets/pg/stone.gdshader")
 
-const HALF := 12.0
-const PLAY_HALF := 10.0
+## Medio ancho (x) y medio fondo (z) de la plaza y del área jugable. La Arena y el
+## Santuario usan 12 × 12 y ±10; el duelo LAN los amplía antes de añadir el nodo.
+var half := Vector2(12.0, 12.0)
+var play_half := Vector2(10.0, 10.0)
 
 var random := RandomNumberGenerator.new()
 
@@ -48,11 +50,12 @@ func _island() -> void:
 	# Adoquín horneado en un plano con UV propias (sin triplanar): el suelo llena la pantalla
 	# y el shader procedural costaba varias veces más por fotograma.
 	var plaza_mesh := PlaneMesh.new()
-	plaza_mesh.size = Vector2(HALF * 2.0, HALF * 2.0)
-	P.mount(self, plaza_mesh, P.cobble_baked(HALF * 2.0 / 4.0), Vector3.ZERO).name = "Plaza"
-	P.slab(self, Vector3(0, -0.15, 0), Vector3(HALF * 2.0, 0.3, HALF * 2.0), P.solid(Color("5f574a")))
+	plaza_mesh.size = half * 2.0
+	# Teselas de 4 m en cada eje.
+	P.mount(self, plaza_mesh, P.cobble_baked(half * 2.0 / 4.0), Vector3.ZERO).name = "Plaza"
+	P.slab(self, Vector3(0, -0.15, 0), Vector3(half.x * 2.0, 0.3, half.y * 2.0), P.solid(Color("5f574a")))
 	var body := P.shader(STONE, {"blocks": 1.0, "block_size": 0.9, "base": Color("857a62")})
-	P.slab(self, Vector3(0, -2.2, 0), Vector3(HALF * 2.0 + 0.6, 4.0, HALF * 2.0 + 0.6), body)
+	P.slab(self, Vector3(0, -2.2, 0), Vector3(half.x * 2.0 + 0.6, 4.0, half.y * 2.0 + 0.6), body)
 	# Raíz de roca que cuelga bajo la isla.
 	var rock := P.rock_material(Color("2a2620"), Color("5d5242"), Color("8f8366"))
 	for index in 9:
@@ -72,8 +75,8 @@ func _island() -> void:
 	# Franja dorada: límite de centros jugable.
 	var gold := P.solid(Color("b58a3a"), 0.6, 0.35)
 	for side in [-1.0, 1.0]:
-		P.slab(self, Vector3(side * PLAY_HALF, 0.01, 0), Vector3(0.12, 0.03, PLAY_HALF * 2.0 + 0.12), gold)
-		P.slab(self, Vector3(0, 0.01, side * PLAY_HALF), Vector3(PLAY_HALF * 2.0 + 0.12, 0.03, 0.12), gold)
+		P.slab(self, Vector3(side * play_half.x, 0.01, 0), Vector3(0.12, 0.03, play_half.y * 2.0 + 0.12), gold)
+		P.slab(self, Vector3(0, 0.01, side * play_half.y), Vector3(play_half.x * 2.0 + 0.12, 0.03, 0.12), gold)
 
 
 func _rim() -> void:
@@ -81,21 +84,25 @@ func _rim() -> void:
 	var wall := P.shader(STONE, {"blocks": 1.0, "block_size": 0.5, "base": Color("b0a283")})
 	for side in [-1.0, 1.0]:
 		for along in [-1.0, 1.0]:
-			var middle: float = along * 6.6
-			P.slab(self, Vector3(side * (HALF - 0.3), 0.25, middle), Vector3(0.6, 0.5, 9.0), wall)
-			P.slab(self, Vector3(middle, 0.25, side * (HALF - 0.3)), Vector3(9.0, 0.5, 0.6), wall)
+			# Muros a lo largo de z (lados ±x) y de x (lados ±z); cada lado, dos tramos.
+			var mid_z: float = along * half.y * 0.55
+			var len_z: float = half.y * 0.75
+			var mid_x: float = along * half.x * 0.55
+			var len_x: float = half.x * 0.75
+			P.slab(self, Vector3(side * (half.x - 0.3), 0.25, mid_z), Vector3(0.6, 0.5, len_z), wall)
+			P.slab(self, Vector3(mid_x, 0.25, side * (half.y - 0.3)), Vector3(len_x, 0.5, 0.6), wall)
 			for step in 4:
-				var offset: float = middle - 3.6 + step * 2.4
-				P.slab(self, Vector3(side * (HALF - 0.3), 0.7, offset), Vector3(0.66, 0.4, 0.9), wall)
-				P.slab(self, Vector3(offset, 0.7, side * (HALF - 0.3)), Vector3(0.9, 0.4, 0.66), wall)
+				var t: float = (step + 0.5) / 4.0 - 0.5
+				P.slab(self, Vector3(side * (half.x - 0.3), 0.7, mid_z + t * len_z), Vector3(0.66, 0.4, 0.9), wall)
+				P.slab(self, Vector3(mid_x + t * len_x, 0.7, side * (half.y - 0.3)), Vector3(0.9, 0.4, 0.66), wall)
 
 
 func _corners() -> void:
 	# Pilares rotos en las esquinas, fuera de los centros y de la envergadura del jugador.
 	var column := P.shader(STONE, {"blocks": 1.0, "block_size": 0.45, "base": Color("a89a7c")})
 	var cap := P.shader(STONE, {"blocks": 1.0, "block_size": 0.35, "base": Color("c2b593")})
-	for x in [-HALF, HALF]:
-		for z in [-HALF, HALF]:
+	for x in [-half.x, half.x]:
+		for z in [-half.y, half.y]:
 			var root := Node3D.new()
 			root.position = Vector3(x, 0, z)
 			add_child(root)
