@@ -4,13 +4,22 @@ extends Node3D
 ## hechizo tiene coste de maná y recarga propios. Efectos y cifras: provisionales del proyecto.
 ##   blink: salto instantáneo de 8 m hacia el cursor (recarga 12 s, 20 de maná).
 ##   rejuvenate: cura 40 de vida en 4 s (recarga 20 s, 25 de maná).
+##   iron_hide: recibe un 40 % menos de daño durante 4 s (recarga 18 s, 20 de maná).
+##   immunity: quita el aturdimiento y protege de él 2,5 s; se puede lanzar aturdido
+##     (recarga 24 s, 25 de maná).
 
 signal cast()
 
 const SPECS := {
 	&"blink": {"name": "Blink", "cooldown": 12.0, "mana": 20.0},
 	&"rejuvenate": {"name": "Rejuvenate", "cooldown": 20.0, "mana": 25.0},
+	&"iron_hide": {"name": "Iron Hide", "cooldown": 18.0, "mana": 20.0},
+	&"immunity": {"name": "Immunity", "cooldown": 24.0, "mana": 25.0},
 }
+const HIDE_MULTIPLIER := 0.6
+const HIDE_TIME := 4.0
+const IMMUNITY_TIME := 2.5
+var _hide_left := 0.0
 const BLINK_DISTANCE := 8.0
 const HEAL_TOTAL := 40.0
 const HEAL_TIME := 4.0
@@ -35,7 +44,9 @@ func display_name() -> String:
 
 func try_cast(direction := Vector3.ZERO) -> bool:
 	var actor := get_parent()
-	if cooldown_remaining > 0.0 or actor == null or not actor.can_act() or actor.is_stunned():
+	if cooldown_remaining > 0.0 or actor == null or not actor.can_act():
+		return false
+	if actor.is_stunned() and kind != &"immunity":
 		return false
 	if actor.uses_mana and actor.mana < mana_cost:
 		return false
@@ -51,6 +62,11 @@ func try_cast(direction := Vector3.ZERO) -> bool:
 		&"rejuvenate":
 			_healing = HEAL_TIME
 			_heal_owed = 0.0
+		&"iron_hide":
+			_hide_left = HIDE_TIME
+			actor.damage_taken_multiplier = HIDE_MULTIPLIER
+		&"immunity":
+			actor.cleanse(IMMUNITY_TIME)
 	if actor.uses_mana:
 		actor.mana -= mana_cost
 	cooldown_remaining = cooldown
@@ -61,6 +77,10 @@ func try_cast(direction := Vector3.ZERO) -> bool:
 
 func _physics_process(delta: float) -> void:
 	cooldown_remaining = maxf(cooldown_remaining - delta, 0.0)
+	if _hide_left > 0.0:
+		_hide_left = maxf(_hide_left - delta, 0.0)
+		if _hide_left == 0.0 and is_instance_valid(get_parent()):
+			get_parent().damage_taken_multiplier = 1.0
 	if _healing <= 0.0:
 		return
 	var actor := get_parent()

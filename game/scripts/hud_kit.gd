@@ -236,6 +236,19 @@ static func _glyph(ci: CanvasItem, area: Rect2, glyph: StringName, tint: Color) 
 			ci.draw_rect(Rect2(c - Vector2(r * 0.18, r * 0.7), Vector2(r * 0.36, r * 1.4)), tint.lightened(0.3))
 			ci.draw_rect(Rect2(c - Vector2(r * 0.7, r * 0.18), Vector2(r * 1.4, r * 0.36)), tint.lightened(0.3))
 			ci.draw_arc(c, r * 0.95, 0, TAU, 24, Color(tint, 0.6), 2.0, true)
+		&"hide":
+			var shield := PackedVector2Array([c + Vector2(-r * 0.7, -r * 0.7), c + Vector2(r * 0.7, -r * 0.7), c + Vector2(r * 0.7, r * 0.1), c + Vector2(0, r * 0.85), c + Vector2(-r * 0.7, r * 0.1)])
+			poly(ci, shield, tint.darkened(0.1))
+			shield.append(shield[0])
+			ci.draw_polyline(shield, tint.lightened(0.4), 2.0, true)
+			ci.draw_line(c + Vector2(0, -r * 0.55), c + Vector2(0, r * 0.6), tint.lightened(0.5), 2.0, true)
+		&"immune":
+			var star := PackedVector2Array()
+			for k in 10:
+				var radius := r * (0.85 if k % 2 == 0 else 0.38)
+				star.append(c + Vector2.from_angle(-PI * 0.5 + TAU * k / 10.0) * radius)
+			poly(ci, star, tint.lightened(0.2))
+			ci.draw_arc(c, r * 0.95, 0, TAU, 24, Color(tint, 0.6), 2.0, true)
 		&"spell":
 			ci.draw_rect(area.grow(-1), Color("#b9a27a"))
 			gradient_rect(ci, area.grow(-3), Color("#d5c29a"), Color("#8c7650"))

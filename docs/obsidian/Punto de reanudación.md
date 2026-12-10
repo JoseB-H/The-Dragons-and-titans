@@ -4,7 +4,7 @@
 
 ## Diciembre 2026 · Fidelidad al original y equipo por defecto (empieza aquí)
 
-**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay dieciocho PR abiertos **apilados**, que se fusionan en este orden:
+**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay diecinueve PR abiertos **apilados**, que se fusionan en este orden:
 
 | Orden | PR | Rama | Contenido | Nota |
 |---|---|---|---|---|
@@ -26,11 +26,12 @@
 | 16 | #18 | `feat/mejoras-moba` | Niveles (máximo 15) y puntos de mejora en el MOBA | [Niveles y mejoras del MOBA](Niveles%20y%20mejoras%20del%20MOBA.md) |
 | 17 | #19 | `feat/mejoras-capture` | Lo mismo en Capture Points y panel compartido | [Niveles y mejoras del MOBA](Niveles%20y%20mejoras%20del%20MOBA.md) |
 | 18 | #20 | `feat/hechizos` | Hechizos D y F: Blink y Rejuvenate | [Hechizos](Hechizos.md) |
+| 19 | #21 | `feat/selector-hechizos` | Selector de hechizos, Iron Hide e Immunity | [Hechizos](Hechizos.md) |
 
 Al fusionar uno, GitHub cambia la base del siguiente a `main`. El PR #1 (`integracion/v0.2-t02-a-t04`) está obsoleto: se recomienda cerrarlo sin fusionar.
 
 **Para retomar:**
-1. Trabaja sobre `feat/hechizos`, o sobre `main` si ya se fusionó todo.
+1. Trabaja sobre `feat/selector-hechizos`, o sobre `main` si ya se fusionó todo.
 2. Rama nueva y descriptiva; sin force push.
 3. Pruebas: `GODOT_BIN=<godot 4.6.3> xvfb-run -a bash tools/run_all_tests.sh` (hoy **32/32**) y `tools/qa/resistencia.gd` en los modos tocados.
 4. Antes de tocar nada, lee [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md) (sección «Lecciones para agentes»).
@@ -39,7 +40,7 @@ Al fusionar uno, GitHub cambia la base del siguiente a `main`. El PR #1 (`integr
 - ZIP v0.9 (`f67afe0`, PR #3 a #12) entregado y verificado; falta medir FPS reales en Windows.
 - Revisar en la wiki qué más falta de ARAM (tesoro, limpieza de estados).
 - Escuchar el sonido y la música, y medir FPS en Windows.
-- Hechizos: hay Blink y Rejuvenate (provisionales). Falta un selector en «Dragones y equipo» y los otros 11, cuando el usuario defina sus efectos.
+- Hechizos: Blink, Rejuvenate, Iron Hide e Immunity (provisionales), con selector. Faltan los otros 9, cuando el usuario defina sus efectos.
 - Prueba en Windows.
 
 Referencia del original (fuentes, reglas, colores y HUD): `docs/referencia/REFERENCIA_ORIGINAL.md`. Nunca se suben capturas ni recursos del original: el repo es público.

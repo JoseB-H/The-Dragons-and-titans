@@ -16,6 +16,14 @@ var _navigating := false
 var weapon_buttons: Array[Button] = []
 
 
+var spell_pickers: Array[OptionButton] = []
+
+
+func _sync_spell_pickers() -> void:
+	for slot in spell_pickers.size():
+		spell_pickers[slot].select(_roster.SPELLS.find(_roster.selected_spells[slot]))
+
+
 func _ready() -> void:
 	preload("res://scripts/sfx.gd").music(self, &"atlas")
 	copper_button.pressed.connect(func(): select_profile(&"cobre"))
@@ -36,6 +44,31 @@ func _ready() -> void:
 		button.pressed.connect(func(): select_weapon(item.id))
 		row.add_child(button)
 		weapon_buttons.append(button)
+	# Hechizos del jinete en D y F (se usan con el esquema de controles original).
+	# Van en la fila de las armas para no añadir altura a la pantalla.
+	var spells_row := HBoxContainer.new()
+	spells_row.name = "SpellRow"
+	row.add_child(spells_row)
+	var spell_script := preload("res://scripts/spell.gd")
+	for slot in 2:
+		var label := Label.new()
+		label.text = ["D", "F"][slot]
+		spells_row.add_child(label)
+		var picker := OptionButton.new()
+		picker.name = "Spell%s" % ["D", "F"][slot]
+		picker.focus_mode = Control.FOCUS_NONE
+		picker.custom_minimum_size = Vector2(120, 0)
+		for kind in _roster.SPELLS:
+			picker.add_item(spell_script.SPECS[kind].name)
+			picker.set_item_metadata(picker.item_count - 1, kind)
+		spells_row.add_child(picker)
+		spell_pickers.append(picker)
+		picker.item_selected.connect(func(index: int):
+			_roster.select_spell(slot, picker.get_item_metadata(index))
+			_sync_spell_pickers())
+	_sync_spell_pickers()
+	# Solo con el esquema original, que es el que usa D y F; así no ocupa sitio en WASD.
+	spells_row.visible = _roster.uses_original_controls()
 	var atlas := Button.new()
 	atlas.text = "Volver al atlas"
 	row.add_child(atlas)

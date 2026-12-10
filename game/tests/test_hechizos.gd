@@ -45,6 +45,46 @@ func run() -> void:
 	player.stun(1.0)
 	heal.cooldown_remaining = 0.0
 	expect(not heal.try_cast(), "Aturdido no puede lanzar hechizos")
+	# Iron Hide e Immunity, elegidos en el selector de «Dragones y equipo».
+	expect(roster.select_spell(0, &"iron_hide") and roster.select_spell(1, &"immunity"), "Se eligen Iron Hide e Immunity")
+	expect(roster.select_spell(0, &"immunity") and roster.selected_spells == [&"immunity", &"iron_hide"], "Elegir el de la otra ranura los intercambia")
+	expect(not roster.select_spell(0, &"inventado"), "Rechaza hechizos desconocidos")
+	change_scene_to_file("res://scenes/dragon_selection.tscn")
+	await scene_changed
+	expect(current_scene.find_child("SpellRow", true, false).visible, "Selector de hechizos visible con el esquema original")
+	var picker_d: OptionButton = current_scene.find_child("SpellD", true, false)
+	var picker_f: OptionButton = current_scene.find_child("SpellF", true, false)
+	expect(picker_d != null and picker_d.get_item_metadata(picker_d.selected) == &"immunity" and picker_f.get_item_metadata(picker_f.selected) == &"iron_hide", "El selector muestra la elección")
+	picker_f.select(0)
+	picker_f.item_selected.emit(0)
+	expect(roster.selected_spells == [&"immunity", &"blink"], "El selector cambia la ranura F")
+	roster.select_spell(0, &"iron_hide")
+	roster.select_spell(1, &"immunity")
+	change_scene_to_file("res://scenes/proving_grounds.tscn")
+	await scene_changed
+	game = current_scene
+	player = game.player
+	game._physics_process(1.7)
+	var hide = player.get_node("SpellD")
+	var immunity = player.get_node("SpellF")
+	expect(hide.kind == &"iron_hide" and immunity.kind == &"immunity", "El dragón usa los hechizos elegidos")
+	player.faction = 1
+	var full: int = player.current_health
+	player.take_damage(50, 2)
+	var normal_loss: int = full - player.current_health
+	expect(hide.try_cast(), "Iron Hide se lanza")
+	var before_hit: int = player.current_health
+	player.take_damage(50, 2)
+	expect(before_hit - player.current_health == 30 and normal_loss == 50, "Iron Hide reduce el daño un 40 %")
+	for i in 41:
+		hide._physics_process(0.1)
+	expect(is_equal_approx(player.damage_taken_multiplier, 1.0), "Iron Hide se acaba a los 4 s")
+	player.stun(3.0)
+	expect(player.is_stunned() and immunity.try_cast() and not player.is_stunned(), "Immunity se lanza aturdido y quita el aturdimiento")
+	player.stun(1.0)
+	expect(not player.is_stunned(), "Immunity protege de nuevos aturdimientos")
+	roster.select_spell(0, &"blink")
+	roster.select_spell(1, &"rejuvenate")
 	roster.set_control_scheme(&"mixto")
 	print("Hechizos: %d comprobaciones, %d fallos" % [checks, failures])
 	quit(1 if failures else 0)

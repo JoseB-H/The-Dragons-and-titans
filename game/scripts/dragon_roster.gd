@@ -157,3 +157,19 @@ func apply_volume() -> void:
 	var level := get_volume()
 	AudioServer.set_bus_mute(0, level <= 0.001)
 	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(level, 0.001)))
+
+
+## Hechizos del jinete en D y F (nombres del Códice; efectos provisionales, ver spell.gd).
+const SPELLS: Array[StringName] = [&"blink", &"rejuvenate", &"iron_hide", &"immunity"]
+var selected_spells: Array[StringName] = [&"blink", &"rejuvenate"]
+
+
+## Elige el hechizo de una ranura (0 = D, 1 = F). Si ya estaba en la otra, las intercambia.
+func select_spell(slot: int, kind: StringName) -> bool:
+	if slot < 0 or slot > 1 or not kind in SPELLS:
+		return false
+	var other := 1 - slot
+	if selected_spells[other] == kind:
+		selected_spells[other] = selected_spells[slot]
+	selected_spells[slot] = kind
+	return true

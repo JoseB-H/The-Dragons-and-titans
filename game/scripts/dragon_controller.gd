@@ -44,8 +44,9 @@ func _ready() -> void:
 	original_controls = get_node("/root/DragonRoster").uses_original_controls()
 	if original_controls:
 		# Hechizos D y F del jinete, como en el original (solo con el esquema original:
-		# en el esquema WASD la D mueve). Selección provisional: Blink y Rejuvenate.
-		for pair in [["SpellD", &"blink"], ["SpellF", &"rejuvenate"]]:
+		# en el esquema WASD la D mueve). Se eligen en «Dragones y equipo».
+		var chosen: Array = get_node("/root/DragonRoster").selected_spells
+		for pair in [["SpellD", chosen[0]], ["SpellF", chosen[1]]]:
 			var spell: Node3D = preload("res://scripts/spell.gd").new()
 			spell.name = pair[0]
 			spell.setup(pair[1])
