@@ -41,6 +41,10 @@ Cumple la regla de la wiki: en ARAM el tesoro solo limpia estados negativos. Qui
 
 La saeta era un prisma plano. Ahora tiene astil de madera, punta de hierro, tres plumas y una estela del color del equipo (`pg_props.ballista_bolt`). Al disparar, la ballesta de Halvalas retrocede, la saeta cargada desaparece y vuelve 1,2 s después (`halvalas_landscape.fire_ballista`). Suenan el disparo y cada impacto. El diseño es del proyecto: no hay imágenes de la balista original. Prueba `test_balista` (8 comprobaciones).
 
+## Pociones de ARAM (PR #30)
+
+Los esbirros sueltan pociones con forma de matraz: líquido verde (vida) o azul (maná), vidrio, cuello, corcho y una luz suave (`pg_props.potion_flask`). Flotan y giran para verse en el suelo. Se recogen a 1,8 m en horizontal, como antes. La forma es del proyecto. Prueba `test_pociones` (8 comprobaciones).
+
 ## Pendiente
 
 - Material de referencia real para ambos mapas.
