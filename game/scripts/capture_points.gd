@@ -14,6 +14,13 @@ var level := {}
 var pads: Array[Node3D] = []
 const PROPS := preload("res://scripts/pg_props.gd")
 const STONE_SHADER := preload("res://assets/pg/stone.gdshader")
+## Nivel máximo 15 y 1 punto de mejora por nivel (guía de runas, verificado), como en el MOBA.
+const MAX_LEVEL := 15
+const CLAW_DAMAGE := 4
+const SCALE_HEALTH := 20
+var points := {}
+var upgrades := {}
+var upgrade_panel: Control
 
 
 func _make_landscape() -> Node3D:
@@ -41,6 +48,8 @@ func _ready() -> void:
 			xp[dragon] = 0.
 			gold[dragon] = 0
 			level[dragon] = 1
+			points[dragon] = 0
+			upgrades[dragon] = {"claws": 0, "scales": 0}
 			dragon.position = base(side) + Vector3(0,0,teams[side].find(dragon)-2)
 			spawns[dragon] = dragon.position
 			dragon.reset_physics_interpolation()
@@ -63,6 +72,7 @@ func _ready() -> void:
 			label.position.y = .7
 			pad.add_child(label)
 			_set_pad(side,i)
+	_build_upgrades()
 	last_hp = player.current_health
 	player.health_changed.connect(_health_changed)
 
@@ -162,10 +172,17 @@ func _physics_process(delta: float) -> void:
 			if dragon.can_act() and gold[dragon] > 0 and _can_deposit(dragon,side):
 				xp[dragon] += gold[dragon]
 				gold[dragon] = 0
-			var rank := 1 + floori(xp[dragon]/30.)
+			var rank := mini(MAX_LEVEL, 1 + floori(xp[dragon]/30.))
 			if rank > level[dragon]:
-				dragon.max_health += (rank-int(level[dragon]))*5
+				var gained: int = rank-int(level[dragon])
+				dragon.max_health += gained*5
 				level[dragon] = rank
+				points[dragon] += gained
+				if dragon == player:
+					_refresh_upgrades()
+				else:
+					while points[dragon] > 0:
+						spend(dragon, "claws" if upgrades[dragon].claws <= upgrades[dragon].scales else "scales")
 	if home_time > 0:
 		home_time = maxf(0,home_time-delta)
 		if home_time == 0 and player.can_act():
@@ -209,3 +226,39 @@ func _unhandled_input(event: InputEvent) -> void:
 			_travel(event.physical_keycode-KEY_1)
 			return
 	super._unhandled_input(event)
+
+
+func spend(dragon: Node3D, kind: String) -> bool:
+	if int(points.get(dragon, 0)) <= 0 or not kind in ["claws", "scales"]:
+		return false
+	points[dragon] -= 1
+	upgrades[dragon][kind] += 1
+	if kind == "claws":
+		dragon.weapon.damage += CLAW_DAMAGE
+	else:
+		dragon.max_health += SCALE_HEALTH
+		dragon.current_health = mini(dragon.max_health, dragon.current_health + SCALE_HEALTH)
+		dragon.health_changed.emit(dragon.current_health, dragon.max_health)
+	if dragon == player:
+		_refresh_upgrades()
+	return true
+
+
+func _build_upgrades() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 5
+	add_child(layer)
+	upgrade_panel = preload("res://scripts/upgrade_panel.gd").new()
+	layer.add_child(upgrade_panel)
+	upgrade_panel.chosen.connect(func(kind: String): spend(player, kind))
+	_refresh_upgrades()
+
+
+func _refresh_upgrades() -> void:
+	if upgrade_panel != null:
+		upgrade_panel.show_points(points.get(player, 0), state == MatchState.PLAYING)
+
+
+func _finish_match(result: MatchState) -> void:
+	super._finish_match(result)
+	_refresh_upgrades()

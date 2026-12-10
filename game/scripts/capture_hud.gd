@@ -22,6 +22,8 @@ func _player_level() -> int:
 	return int(arena.level.get(arena.player,1))
 
 func _player_xp_fraction() -> float:
+	if int(arena.level.get(arena.player,1)) >= arena.MAX_LEVEL:
+		return 1.0
 	return fmod(float(arena.xp.get(arena.player,0)),30.)/30.
 
 func _player_score() -> int:

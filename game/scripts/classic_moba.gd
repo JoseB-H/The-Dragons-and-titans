@@ -265,52 +265,18 @@ func _build_upgrades() -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 5
 	add_child(layer)
-	upgrade_panel = VBoxContainer.new()
-	upgrade_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	upgrade_panel.offset_left = -150
-	upgrade_panel.offset_right = 150
-	upgrade_panel.offset_top = -138
-	upgrade_panel.offset_bottom = -78
+	upgrade_panel = preload("res://scripts/upgrade_panel.gd").new()
 	layer.add_child(upgrade_panel)
-	var font := preload("res://assets/fonts/Cinzel.ttf")
-	points_label = Label.new()
-	points_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	points_label.add_theme_font_override("font", font)
-	points_label.add_theme_font_size_override("font_size", 13)
-	points_label.add_theme_color_override("font_outline_color", Color.BLACK)
-	points_label.add_theme_constant_override("outline_size", 4)
-	upgrade_panel.add_child(points_label)
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	upgrade_panel.add_child(row)
-	upgrade_claws = Button.new()
-	upgrade_scales = Button.new()
-	for pair in [[upgrade_claws, "+ Garras (daño)", "claws"], [upgrade_scales, "+ Escamas (vida)", "scales"]]:
-		var button: Button = pair[0]
-		button.text = pair[1]
-		button.add_theme_font_override("font", font)
-		button.add_theme_font_size_override("font_size", 12)
-		for state_name in ["normal", "hover", "pressed", "focus"]:
-			var style := StyleBoxFlat.new()
-			style.bg_color = Color(0.1, 0.09, 0.08, 0.92) if state_name != "hover" else Color(0.2, 0.16, 0.1, 0.95)
-			style.border_color = Color("#b08d58")
-			style.set_border_width_all(2)
-			style.set_corner_radius_all(4)
-			style.content_margin_left = 10
-			style.content_margin_right = 10
-			button.add_theme_stylebox_override(state_name, style)
-		var kind: String = pair[2]
-		button.pressed.connect(func(): spend(player, kind))
-		row.add_child(button)
+	points_label = upgrade_panel.label
+	upgrade_claws = upgrade_panel.claws
+	upgrade_scales = upgrade_panel.scales
+	upgrade_panel.chosen.connect(func(kind: String): spend(player, kind))
 	_refresh_upgrades()
 
 
 func _refresh_upgrades() -> void:
-	if upgrade_panel == null:
-		return
-	var available: int = points.get(player, 0)
-	upgrade_panel.visible = available > 0 and state == MatchState.PLAYING
-	points_label.text = "Tienes %d punto%s de mejora" % [available, "" if available == 1 else "s"]
+	if upgrade_panel != null:
+		upgrade_panel.show_points(points.get(player, 0), state == MatchState.PLAYING)
 
 
 func _finish_match(result: MatchState) -> void:
