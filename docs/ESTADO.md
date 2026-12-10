@@ -1,5 +1,18 @@
 # Estado del proyecto
 
+## Saeta de la balista de ARAM · 10 de diciembre de 2026
+
+Rama `feat/saeta-balista`, creada sobre `feat/escudo-jaula` (PR #28).
+
+- **Fallo de aspecto:** la saeta era un prisma plano de un solo color.
+- **Ahora:** tiene astil, punta de hierro, tres plumas y una estela del color del equipo (`pg_props.ballista_bolt`).
+- **Ballesta:** la de Halvalas retrocede al disparar y se recarga en 1,2 s (`halvalas_landscape.fire_ballista`).
+- **Sonido:** suenan el disparo (`tiro_potente`) y cada impacto.
+- **Diseño:** propio; no hay imágenes de la balista original.
+- **Prueba nueva:** `test_balista`, 8 comprobaciones.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 38/38 pasan.
+
 ## Escudo de la jaula del MOBA · 10 de diciembre de 2026
 
 Rama `feat/escudo-jaula`, creada sobre `feat/tesoro-halvalas` (PR #27).

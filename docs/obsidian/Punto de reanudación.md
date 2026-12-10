@@ -4,7 +4,7 @@
 
 ## Diciembre 2026 · Fidelidad al original y equipo por defecto (empieza aquí)
 
-**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay veintiséis PR abiertos **apilados**, que se fusionan en este orden:
+**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay veintisiete PR abiertos **apilados**, que se fusionan en este orden:
 
 | Orden | PR | Rama | Contenido | Nota |
 |---|---|---|---|---|
@@ -34,11 +34,12 @@
 | 24 | #26 | `feat/lan-jinete` | La jinete en el duelo LAN | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 25 | #27 | `feat/tesoro-halvalas` | Tesoro de Halvalas que limpia estados | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
 | 26 | #28 | `feat/escudo-jaula` | Escudo de la jaula del MOBA como medidor | [Fidelidad MOBA](Fidelidad%20MOBA.md) |
+| 27 | #29 | `feat/saeta-balista` | Saeta de balista con modelo, retroceso y sonido | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
 
 Al fusionar uno, GitHub cambia la base del siguiente a `main`. El PR #1 (`integracion/v0.2-t02-a-t04`) está obsoleto: se recomienda cerrarlo sin fusionar.
 
 **Para retomar:**
-1. Trabaja sobre `feat/escudo-jaula`, o sobre `main` si ya se fusionó todo.
+1. Trabaja sobre `feat/saeta-balista`, o sobre `main` si ya se fusionó todo.
 2. Rama nueva y descriptiva; sin force push.
 3. Pruebas: `GODOT_BIN=<godot 4.6.3> xvfb-run -a bash tools/run_all_tests.sh` (hoy **32/32**) y `tools/qa/resistencia.gd` en los modos tocados.
 4. Antes de tocar nada, lee [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md) (sección «Lecciones para agentes»).

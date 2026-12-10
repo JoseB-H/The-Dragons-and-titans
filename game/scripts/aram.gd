@@ -13,6 +13,7 @@ var shrines := [[],[]]
 const HOARD_X := 35.0
 const HOARD_RADIUS := 2.4
 var hoards: Array[Vector3] = []
+var landscape: Node3D
 
 func _enter_tree() -> void:
 	for bot_name in ["Ally","Enemy","Raider"]:
@@ -31,7 +32,8 @@ func _tower_skin() -> String:
 	return "elemental"
 
 func _make_landscape() -> Node3D:
-	return preload("res://scripts/halvalas_landscape.gd").new()
+	landscape = preload("res://scripts/halvalas_landscape.gd").new()
+	return landscape
 
 func _ready() -> void:
 	super._ready()
@@ -161,15 +163,14 @@ func _physics_process(delta: float) -> void:
 	for side in 2:
 		if bank[side] >= 75:
 			bank[side] -= 75
-			var shot := MeshInstance3D.new()
-			var mesh := PrismMesh.new()
-			mesh.size = Vector3(2.3,.56,.56)
-			shot.mesh = mesh
-			var mat := StandardMaterial3D.new()
-			mat.albedo_color = [home_core.team_color,rival_core.team_color][side]
-			shot.material_override = mat
+			var shot := preload("res://scripts/pg_props.gd").ballista_bolt([home_core.team_color,rival_core.team_color][side])
 			shot.position = Vector3(-42 if side == 0 else 42,1.5,0)
+			shot.rotation.y = 0.0 if side == 0 else PI
+			shot.scale = Vector3.ONE * 1.35
 			$Effects.add_child(shot)
+			if landscape != null and landscape.has_method("fire_ballista"):
+				landscape.fire_ballista(side)
+			preload("res://scripts/sfx.gd").play_at(shot, &"tiro_potente", 2.0)
 			bolts.append({"shot":shot,"side":side,"hit":{}})
 	for bolt in bolts.duplicate():
 		var shot: Node3D = bolt.shot
@@ -180,6 +181,7 @@ func _physics_process(delta: float) -> void:
 			if unit.position.distance_to(Geometry3D.get_closest_point_to_segment(unit.position,start,shot.position)) <= 2.2:
 				bolt.hit[unit.get_instance_id()] = true
 				unit.take_damage(65,bolt.side+1)
+				preload("res://scripts/sfx.gd").play_at(unit, &"impacto", -2.0)
 		if absf(shot.position.x)>45:
 			shot.queue_free()
 			bolts.erase(bolt)

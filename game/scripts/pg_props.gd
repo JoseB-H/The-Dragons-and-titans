@@ -471,3 +471,38 @@ static func apply_environment(landscape: Node, env: Environment) -> void:
 	if sun != null:
 		sun.directional_shadow_max_distance = 60.0
 		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+
+
+## Saeta de balista: astil de madera, punta de hierro, tres plumas y estela del color del
+## equipo. Mira hacia +X. Diseño del proyecto (no hay imágenes del original).
+static func ballista_bolt(color: Color) -> Node3D:
+	var bolt := Node3D.new()
+	bolt.name = "Saeta"
+	var wood := solid(Color("6b4a2b"), 0.0, 0.75)
+	var iron := solid(Color("3a3734"), 0.7, 0.35)
+	var shaft := mount(bolt, cylinder(0.07, 0.07, 2.6, 8), wood)
+	shaft.rotation.z = PI * 0.5
+	var head := mount(bolt, cylinder(0.0, 0.2, 0.6, 8), iron, Vector3(1.6, 0, 0))
+	head.rotation.z = -PI * 0.5
+	var collar := mount(bolt, cylinder(0.11, 0.11, 0.16, 8), iron, Vector3(1.2, 0, 0))
+	collar.rotation.z = PI * 0.5
+	var fin := BoxMesh.new()
+	fin.size = Vector3(0.55, 0.32, 0.02)
+	for i in 3:
+		var holder := Node3D.new()
+		holder.rotation.x = TAU * i / 3.0
+		bolt.add_child(holder)
+		mount(holder, fin, solid(color.lightened(0.25), 0.0, 0.6), Vector3(-1.05, 0.2, 0))
+	var streak := QuadMesh.new()
+	streak.size = Vector2(3.2, 0.36)
+	var trail := glow(color, 3.0)
+	trail.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	trail.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	trail.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	trail.cull_mode = BaseMaterial3D.CULL_DISABLED
+	trail.albedo_color = Color(color, 0.55)
+	for angle in [0.0, PI * 0.5]:
+		var plane := mount(bolt, streak, trail, Vector3(-2.6, 0, 0))
+		plane.name = "Estela"
+		plane.rotation.x = angle
+	return bolt

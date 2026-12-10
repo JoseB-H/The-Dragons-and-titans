@@ -37,6 +37,10 @@ Toda la escenografía es **provisional** y reutiliza el kit de [Fidelidad Provin
 
 Cumple la regla de la wiki: en ARAM el tesoro solo limpia estados negativos. Quita el aturdimiento a su equipo y no cura. Está en x = ±35, reducido al 60 % para no encimarse con la jaula.
 
+## Saeta de la balista (PR #29)
+
+La saeta era un prisma plano. Ahora tiene astil de madera, punta de hierro, tres plumas y una estela del color del equipo (`pg_props.ballista_bolt`). Al disparar, la ballesta de Halvalas retrocede, la saeta cargada desaparece y vuelve 1,2 s después (`halvalas_landscape.fire_ballista`). Suenan el disparo y cada impacto. El diseño es del proyecto: no hay imágenes de la balista original. Prueba `test_balista` (8 comprobaciones).
+
 ## Pendiente
 
 - Material de referencia real para ambos mapas.
