@@ -50,4 +50,8 @@ Los tres son originales y se generan con código en Blender 5.3 (`bpy`); la proc
 - Sonido.
 - Hechizos D y F.
 
+## Armas a la espalda (PR #32)
+
+La jinete lleva a la espalda el arma equipada: Guitarra, Martillo astral (cabeza de piedra azul con runas que brillan y bandas de plata) o Ascua (vara de madera con garras de bronce y una brasa encendida). Las tres son modelos propios con el origen en la empuñadura y cuelgan con la misma postura (`dragon_presentation.WEAPON_MODELS`). Solo la guitarra se toca durante el aura. En dragones sin silla sigue el marcador genérico del arma. Prueba `test_armas_jinete` (13 comprobaciones).
+
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md)

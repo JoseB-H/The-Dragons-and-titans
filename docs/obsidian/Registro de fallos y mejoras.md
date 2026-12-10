@@ -62,6 +62,8 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Aspecto | Los portales de Capture Points eran tambores con un aro gris y un número casi invisible | Marcador provisional del PR #9 | Runa tallada (`rune_disc`), haz de energía cuando el punto es del equipo y número de 56 px | #31 |
 | 2026-12-10 | Distribución | La etiqueta «Teleporters» cruzaba la fila de portales y «Titan Cage» quedaba tapada por ella | La etiqueta estaba girada 90° sobre el eje de la fila, y la de la jaula, centrada demasiado cerca | «Teleporters» al pie de la fila, sin girar; «Titan Cage» 1,8 m más afuera. Revisado con captura | #31 |
 | 2026-12-10 | GDScript | «Cannot infer the type» en `test_portales` | Otra vez `:=` con `all()` y `map()` sobre un valor sin tipo (lección ya registrada) | Tipos explícitos (`var dark: bool = ...`) | #31 |
+| 2026-12-10 | Aspecto | Con Martillo o Ascua, la jinete no llevaba nada y flotaba un prisma de color junto al dragón | Solo la guitarra tenía modelo | Modelos propios (`tools/art/build_armas.py`) colgados con la misma postura que la guitarra; el prisma queda solo para dragones sin jinete | #32 |
+| 2026-12-10 | Herramientas | Al capturar con otra arma, la jinete seguía con la guitarra | `select_weapon()` se llamó en `_initialize()`, cuando aún no hay escena actual, y falló | Elegir el arma en un fotograma posterior, desde el menú | #32 |
 | 2026-12-10 | GDScript | «There is already a variable named hp» en `test_halvalas` | Se redeclaró una variable en el mismo ámbito al ampliar la prueba | Nombre propio (`hurt`) | #27 |
 | 2026-12-09 | Proceso | Los PR #3 a #6 se subieron sin actualizar esta bóveda | Solo se actualizaron `docs/ESTADO.md` y el README | Notas creadas a posteriori; ahora la bóveda forma parte del cierre de cada entrega | #6 |
 
@@ -103,6 +105,8 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Saeta de balista con modelo propio y estela; la ballesta de Halvalas retrocede, se recarga y suena | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
 | 2026-12-10 | Pociones de ARAM con forma de matraz (vida verde, maná azul) que flotan y giran | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
 | 2026-12-10 | Teletransportadores de Capture Points con runa tallada, haz de luz al activarse y número legible | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
+| 2026-12-10 | ZIP v1.1 (`8b1d7a4`, PR #3 a #31) verificado desde una extracción limpia | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
+| 2026-12-10 | Martillo astral y Ascua con modelo propio, a la espalda de la jinete como la guitarra | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-09 | Pruebas nuevas: `test_control_scheme` (11) y `test_guitar_aura` (18, luego 22); la suite pasó de 27 a 29 | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 
 ## Lecciones para agentes
