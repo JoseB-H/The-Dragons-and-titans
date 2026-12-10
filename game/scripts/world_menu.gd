@@ -25,6 +25,7 @@ var panel := VBoxContainer.new()
 
 
 func _ready() -> void:
+	preload("res://scripts/sfx.gd").music(self, &"atlas")
 	# Clic suave en todos los botones del atlas (se conectan al estar listos).
 	ready.connect(func():
 		for button: BaseButton in find_children("*", "BaseButton", true, false):

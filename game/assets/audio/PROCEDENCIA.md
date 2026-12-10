@@ -18,3 +18,7 @@ Todos los efectos son originales del proyecto y se generan con código. No usan 
 | `victoria.wav`, `derrota.wav` | Fin de la partida |
 | `viento.wav` | Ambiente en bucle de los escenarios recreados |
 | `clic.wav` | Botones del atlas |
+| `musica_atlas.ogg` | Tema del atlas: re menor, 80 ppm, 48 s en bucle (pad, arpa y melodía) |
+| `musica_batalla.ogg` | Tema de batalla: re menor, 126 ppm, 30,5 s en bucle (ostinato, metales, tambores y melodía) |
+
+La música es una composición original, sintetizada por `tools/audio/musica.c` y codificada a OGG con ffmpeg (libvorbis, calidad 4). Los comandos exactos están en la cabecera del archivo C.

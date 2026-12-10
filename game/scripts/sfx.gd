@@ -17,6 +17,11 @@ const STREAMS := {
 	&"clic": preload("res://assets/audio/clic.wav"),
 }
 const WIND := preload("res://assets/audio/viento.wav")
+## Música propia en bucle (tools/audio/musica.c): tema del atlas y tema de batalla.
+const MUSIC := {
+	&"atlas": preload("res://assets/audio/musica_atlas.ogg"),
+	&"batalla": preload("res://assets/audio/musica_batalla.ogg"),
+}
 
 
 static func play_at(source: Node3D, sound: StringName, volume_db := 0.0, follow := false) -> AudioStreamPlayer3D:
@@ -64,3 +69,29 @@ static func ambience(parent: Node, volume_db := -16.0) -> AudioStreamPlayer:
 	player.autoplay = true
 	parent.add_child(player)
 	return player
+
+
+## Música de fondo en bucle; una sola por escena (nodo «Musica»).
+static func music(parent: Node, track: StringName, volume_db := -9.0) -> AudioStreamPlayer:
+	var existing := parent.get_node_or_null("Musica") as AudioStreamPlayer
+	if existing != null:
+		return existing
+	var stream := MUSIC[track].duplicate() as AudioStreamOggVorbis
+	stream.loop = true
+	var player := AudioStreamPlayer.new()
+	player.name = "Musica"
+	player.stream = stream
+	player.volume_db = volume_db
+	player.autoplay = true
+	parent.add_child(player)
+	return player
+
+
+## Desvanece la música de la escena (al terminar la partida suena la fanfarria).
+static func fade_music(parent: Node, seconds := 1.2) -> void:
+	var player := parent.get_node_or_null("Musica") as AudioStreamPlayer
+	if player == null or not player.is_inside_tree():
+		return
+	var tween := player.create_tween()
+	tween.tween_property(player, "volume_db", -60.0, seconds)
+	tween.tween_callback(player.stop)

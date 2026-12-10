@@ -46,6 +46,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Pruebas | `test_presentation` falló: «Cada perfil conserva exactamente sus conexiones» | Se conectó el sonido como un oyente más de `Weapon.fired` y la prueba cuenta los oyentes | El sonido sale dentro de `weapon.gd` (`sound`) y `pulse_ability.gd`, sin conexiones nuevas | #14 |
 | 2026-12-10 | Pruebas | Error de análisis en `test_sfx`: «Cannot infer the type» | `:=` con `find_children()` sobre una variable sin tipo | Tipos explícitos (`var riffs: Array = ...`) | #14 |
 | 2026-12-10 | Interfaz | La cabecera del atlas se salía de la pantalla y «Dragones y equipo» quedaba cortado | Desde el PR #5, el botón «Controles: WASD + ratón» no cabía junto a un título de 29 px; no se revisó con captura | Título de 23 px y etiquetas más cortas; revisado con captura a 1280×720 | #15 |
+| 2026-12-10 | Música | Riesgo de clic en el empalme del tema del atlas (salto de 0,074) y tema de batalla bajo de volumen | La cola de la reverberación se sumaba sin fundido, y los bombos marcaban el pico al normalizar | Fundidos de 8 ms en los bordes (empalme 0) y compresión `tanh` ×2,2 en la batalla (0,21 de volumen medio) | #16 |
 | 2026-12-09 | Proceso | Los PR #3 a #6 se subieron sin actualizar esta bóveda | Solo se actualizaron `docs/ESTADO.md` y el README | Notas creadas a posteriori; ahora la bóveda forma parte del cierre de cada entrega | #6 |
 
 ## Mejoras
@@ -69,6 +70,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Santuarios de Halvalas: torres → 2 santuarios → jaula, como dice la wiki | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
 | 2026-12-10 | Primer sonido del juego: 11 efectos propios, riff de guitarra en el aura y viento ambiente | [Sonido propio](Sonido%20propio.md) |
 | 2026-12-10 | Control de volumen general en el atlas, guardado entre sesiones | [Sonido propio](Sonido%20propio.md) |
+| 2026-12-10 | Música original en bucle para el atlas y las partidas | [Sonido propio](Sonido%20propio.md) |
 | 2026-12-09 | Pruebas nuevas: `test_control_scheme` (11) y `test_guitar_aura` (18, luego 22); la suite pasó de 27 a 29 | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 
 ## Lecciones para agentes

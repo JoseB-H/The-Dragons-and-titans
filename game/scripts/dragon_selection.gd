@@ -17,6 +17,7 @@ var weapon_buttons: Array[Button] = []
 
 
 func _ready() -> void:
+	preload("res://scripts/sfx.gd").music(self, &"atlas")
 	copper_button.pressed.connect(func(): select_profile(&"cobre"))
 	jade_button.pressed.connect(func(): select_profile(&"jade"))
 	play_button.pressed.connect(start_match)

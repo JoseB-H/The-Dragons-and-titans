@@ -31,7 +31,7 @@ Extrae el ZIP, importa `game/project.godot` en Godot 4.6.3 y pulsa F5.
 - **HUD y controles:** el HUD tiene la distribución del original. El botón **Controles** del atlas activa el esquema original (clic derecho o Shift para volar, espacio para retroceder).
 - **Equipo por defecto:** Cobre v2 con la jinete y su guitarra. La **E** lanza el aura: daña y aturde a quien se queda cerca, mientras la jinete toca.
 - **Titanes:** el gólem de piedra y los titanes de las jaulas (demonio y serafín) tienen modelo propio.
-- **Sonido:** efectos propios generados con código, más viento ambiente. Para regenerarlos: `gcc -O2 -o /tmp/sintetizar tools/audio/sintetizar.c -lm && /tmp/sintetizar game/assets/audio`.
+- **Sonido y música:** efectos propios generados con código, viento ambiente y dos temas originales en bucle (atlas y batalla), con volumen en el atlas. Para regenerar la música: `gcc -O2 -o /tmp/musica tools/audio/musica.c -lm && /tmp/musica /tmp/musica_wav`, y después ffmpeg (ver la cabecera del archivo). Para regenerarlos: `gcc -O2 -o /tmp/sintetizar tools/audio/sintetizar.c -lm && /tmp/sintetizar game/assets/audio`.
 
 El historial de entregas, los fallos encontrados y sus soluciones están en la bóveda `docs/obsidian`. Empieza por `Punto de reanudación.md`.
 
