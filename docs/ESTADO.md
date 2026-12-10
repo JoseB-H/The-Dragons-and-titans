@@ -1,5 +1,22 @@
 # Estado del proyecto
 
+## Mire Bog como pantano · 10 de diciembre de 2026
+
+Rama `feat/pantano-mire-bog`, creada sobre `feat/arena-isla` (PR #33).
+
+- **Fallo de aspecto:** Mire Bog era un suelo gris con un anillo de árboles «piruleta» (cilindro y esfera), y el anciano era un cilindro con una esfera.
+- **Ahora** (`mire_landscape.gd`):
+  - claro de barro y musgo (textura horneada por `tools/art/hornear_lodo.py`) en medio de agua quieta, con charcas y juncos;
+  - corro de árboles retorcidos con raíces en zanco y musgo colgante;
+  - choza sobre pilotes en la aldea.
+- **Anciano de Morth:** modelo propio con capucha, barba y cayado con farol. Mira hacia el dragón cuando lo sigue.
+- **Modelos:** de `tools/art/build_pantano.py` (Blender 5.3). La procedencia está en `assets/pantano/PROCEDENCIA.md`. Mire Bog es del prototipo: todo el diseño es propio.
+- **Fallo de distribución corregido:** las copas tapaban al jugador y, después, la choza. Los árboles van ahora en el agua, a 15,5-17 m, y ninguno a menos de 7 m de la choza.
+- **Coste con renderizado por software:** 71 ms por fotograma, frente a 44 antes. Ninguna prueba de ventana usa esta escena.
+- **Prueba nueva:** `test_mire_bog`, 9 comprobaciones. `test_codex_modes` sigue pasando.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 43/43 pasan.
+
 ## Arena de vuelo y Santuario con el kit · 10 de diciembre de 2026
 
 Rama `feat/arena-isla`, creada sobre `feat/armas-jinete` (PR #32).

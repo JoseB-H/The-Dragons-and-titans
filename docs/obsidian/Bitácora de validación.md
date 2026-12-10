@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #34 Mire Bog pantano | ver PR #34 | 43/43 | `test_mire_bog` 9/0; `test_codex_modes` 23/0; `medir_escena` Mire Bog: 71 ms (antes 44) | Vista de la aldea y del anciano (capturas 1280×720) |
 | #33 Arena isla | ver PR #33 | 42/42 | `test_arena_isla` 10/0; `test_equipment_window` 1971/0 en 377 s; `medir_escena` arena: 67 ms (antes 48) | Arena de vuelo y Santuario (capturas 1280×720) |
 | #32 Armas de la jinete | ver PR #32 | 41/41 | `test_armas_jinete` 13/0; `test_guitar_aura` 22/0; `test_gallery` 84/0; `test_presentation` 49/0 | Jinete con martillo y con ascua (capturas 1280×720) |
 | ZIP v1.1 | `8b1d7a4` | `unzip -t` sin errores; importación limpia desde la extracción (0 errores); `test_moba_escudo` 10/0, `test_balista` 8/0, `test_pociones` 8/0 y `test_portales` 8/0 | — | — |
