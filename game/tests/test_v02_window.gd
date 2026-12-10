@@ -375,11 +375,15 @@ func return_to_menu(profile_id: StringName, method: String) -> bool:
 
 
 func open_equipment_from_atlas() -> bool:
+	# Desde el PR #35 el juego abre con la pantalla de carga, que lleva al atlas.
 	var entry: String = ProjectSettings.get_setting("application/run/main_scene")
-	expect(entry == ATLAS_SCENE, "La escena inicial es el atlas")
-	if entry != ATLAS_SCENE or change_scene_to_file(entry) != OK:
+	expect(entry == "res://scenes/loading.tscn" and preload("res://scripts/loading_screen.gd").MENU == ATLAS_SCENE, "La escena inicial es la pantalla de carga que lleva al atlas")
+	if change_scene_to_file(entry) != OK:
 		return false
-	await scene_changed
+	var arrived := await until(func(): return is_instance_valid(current_scene) and current_scene.scene_file_path == ATLAS_SCENE, 900)
+	expect(arrived, "La pantalla de carga abre el atlas")
+	if not arrived:
+		return false
 	await ticks(3)
 	for button: Button in current_scene.find_children("*", "Button", true, false):
 		if button.text == "Dragones y equipo":

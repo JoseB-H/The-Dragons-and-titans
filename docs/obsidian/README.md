@@ -28,3 +28,4 @@ tags: [indice]
 - [Inicio](Inicio.md): portada de la bóveda en Obsidian.
 
 Convención: enlaces de markdown relativos (`[Nota](Nota.md)`), que funcionan en Obsidian, GitHub y VS Code. Cada nota termina con una línea `Related:`.
+- [Menús y carga](Men%C3%BAs%20y%20carga.md): pantalla de carga, dragones del atlas y previa de dragón y arma.

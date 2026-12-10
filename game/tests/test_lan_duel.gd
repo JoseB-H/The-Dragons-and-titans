@@ -16,7 +16,7 @@ func run() -> void:
 			return
 	atlas.select_mode(5)
 	atlas.enter.pressed.emit()
-	await scene_changed
+	await arrive("lan_duel.tscn")
 	var room := current_scene
 	if host_side:
 		room.host_button.pressed.emit()
@@ -40,3 +40,13 @@ func run() -> void:
 	print("Duelo LAN ", "host" if host_side else "invitado", " movimiento=",moved," daño=",damaged," ganador=",room.won_by," resultado=",room.banner.text)
 	await create_timer(.5 if host_side else .15).timeout
 	quit(0 if ok else 1)
+
+
+## Espera a que la escena actual sea `ending` (el atlas pasa por la previa y la carga).
+func arrive(ending: String) -> void:
+	# Plazo en tiempo real: la carga va en otro hilo y no depende de los fotogramas.
+	var deadline := Time.get_ticks_msec() + 60000
+	while Time.get_ticks_msec() < deadline:
+		if current_scene != null and current_scene.scene_file_path.ends_with(ending):
+			return
+		await process_frame
