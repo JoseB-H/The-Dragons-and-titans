@@ -1,5 +1,23 @@
 # Estado del proyecto
 
+## Escudo de la jaula del MOBA · 10 de diciembre de 2026
+
+Rama `feat/escudo-jaula`, creada sobre `feat/tesoro-halvalas` (PR #27).
+
+- **Regla verificada (wiki y reseña):** destruir un obelisco quita de golpe un gran trozo del escudo de la jaula, y cada santuario destruido acelera mucho su desgaste. Antes el escudo era todo o nada: caía cuando caían las 6 estructuras.
+- **Ahora** (`scripts/classic_moba.gd`):
+  - escudo de 100 por equipo (`cage_shield`);
+  - cada obelisco caído resta 25 de golpe (`OBELISK_CHUNK`);
+  - cada santuario caído desgasta 1,5 por segundo (`SHRINE_DECAY`);
+  - al llegar a 0 la jaula pierde el escudo. Con las 6 estructuras caídas también lo pierde, como antes.
+- **HUD:** mientras hay escudo, el estandarte muestra su valor (como el «Titan Shield» del tutorial original); después, la vida de la jaula. `siege_hud.gd` gana `_banner_value()` y `_banner_fraction()`.
+- **Provisional:** las cifras 100, 25 y 1,5.
+- **Prueba nueva** `test_moba_escudo` (10 comprobaciones). `test_codex_modes` sigue pasando. Prueba de resistencia: 6 minutos de MOBA solo, sin errores, con victoria aliada.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 37/37 pasan.
+
+**Siguiente tarea:** escuchar el sonido y medir FPS en Windows. Los otros 9 hechizos y las runas cuando haya datos o los defina el usuario.
+
 ## Tesoro de Halvalas · 10 de diciembre de 2026
 
 Rama `feat/tesoro-halvalas`, creada sobre `feat/lan-jinete` (PR #26).

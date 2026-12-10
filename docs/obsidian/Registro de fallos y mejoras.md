@@ -91,6 +91,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | La galería 3D muestra a la jinete (y la guitarra) sobre Cobre y Jade | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-10 | La jinete también en el duelo LAN | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-10 | Tesoro de Halvalas que limpia el aturdimiento sin curar, como dice la wiki | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
+| 2026-12-10 | Escudo de la jaula del MOBA como medidor: trozo por obelisco y desgaste por santuario | [Fidelidad MOBA](Fidelidad%20MOBA.md) |
 | 2026-12-09 | Pruebas nuevas: `test_control_scheme` (11) y `test_guitar_aura` (18, luego 22); la suite pasó de 27 a 29 | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 
 ## Lecciones para agentes

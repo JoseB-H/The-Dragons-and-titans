@@ -7,6 +7,12 @@ const ENERGY := preload("res://assets/pg/energy.gdshader")
 ## Jaula detrás del tesoro central, como en la base del tutorial (provisional del proyecto).
 const CAGE_X := 45.0
 var links := [[],[]]
+## Escudo de la jaula (wiki, verificado): destruir un obelisco quita de golpe un gran trozo
+## y cada santuario destruido acelera mucho su desgaste. Cifras provisionales.
+const CAGE_SHIELD := 100.0
+const OBELISK_CHUNK := 25.0
+const SHRINE_DECAY := 1.5
+var cage_shield := [CAGE_SHIELD, CAGE_SHIELD]
 ## Progresión de la partida: 1 punto de mejora por nivel, nivel máximo 15 (guía de runas,
 ## verificado). Experiencia por nivel y valor de cada mejora: provisionales del proyecto.
 const XP_PER_LEVEL := 30
@@ -70,7 +76,7 @@ func _ready() -> void:
 				Color(1.0, 0.3, 0.12) if side == 1 else Color(0.45, 0.8, 1.0))
 			links[side].append(link)
 			tower.died.connect(link.hide)
-			actor.died.connect(_check_shields)
+			actor.died.connect(_on_structure_down.bind(side, shrine))
 			actor.died.connect(actor.hide)
 		for dragon in teams[side]:
 			wallets[dragon] = 0
@@ -117,10 +123,20 @@ func _veil(pos: Vector3, tint: Color) -> MeshInstance3D:
 		PROPS.mount(curtain, SphereMesh.new(), PROPS.glow(tint, 2.0), Vector3(0, 1.85, edge * 2.75)).scale = Vector3.ONE * 0.35
 	return curtain
 
+func _on_structure_down(side: int, shrine: bool) -> void:
+	if not shrine:
+		cage_shield[side] = maxf(0.0, cage_shield[side] - OBELISK_CHUNK)
+	_check_shields()
+
+func shrines_down(side: int) -> int:
+	return structures[side].filter(func(obj): return obj.skin == "shrine" and not obj.is_alive()).size()
+
 func _check_shields() -> void:
 	for side in 2:
 		var cage: Node3D = [home_core,rival_core][side]
-		if cage.shielded and structures[side].size()==6 and structures[side].all(func(obj): return not obj.is_alive()):
+		var all_down: bool = structures[side].size()==6 and structures[side].all(func(obj): return not obj.is_alive())
+		if cage.shielded and (cage_shield[side] <= 0.0 or all_down):
+			cage_shield[side] = 0.0
 			cage.drop_shield()
 
 func _match_actors() -> Array[Node3D]:
@@ -170,6 +186,12 @@ func _spawn_wave() -> void:
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	if state!=MatchState.PLAYING or _restart_pending: return
+	for side in 2:
+		var decaying := shrines_down(side)
+		if decaying > 0 and [home_core,rival_core][side].shielded:
+			cage_shield[side] = maxf(0.0, cage_shield[side] - SHRINE_DECAY * decaying * delta)
+			if cage_shield[side] <= 0.0:
+				_check_shields()
 	heal_clock += delta
 	var tick := heal_clock>=1
 	if tick: heal_clock -= 1
