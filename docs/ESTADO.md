@@ -1,5 +1,40 @@
 # Estado del proyecto
 
+## Rendimiento de los escenarios · 9 de diciembre de 2026
+
+Rama `perf/optimizar-escenarios`, creada sobre `feat/titanes-jaula` (PR #11).
+
+Con los mapas recreados, el MOBA llegaba a 1 563 llamadas de dibujo y 640 000 primitivas por fotograma, demasiado para una GPU de laptop. Hay tres causas:
+1. Cada pieza de decoración creaba su propia malla y su propio material.
+2. La decoración muy por debajo del plano de vuelo proyectaba sombras que no se ven.
+3. La sombra del sol tenía 4 divisiones, así que cada objeto con sombra se dibujaba 4 veces más.
+
+**Cambios en `scripts/pg_props.gd`:**
+- `shader()` y `solid()` comparten el material cuando los parámetros coinciden. `shader(..., unique = true)` crea uno propio para lo que cambia por pieza: las runas de Nethergate y Capture Points. `glow()` sigue siendo único, porque las luces de cada estructura se apagan por separado.
+- `cylinder()`, `boulder()` y `pillar()` comparten malla.
+- `mount()` desactiva la sombra de lo que queda por debajo de y = −2,5 (`SHADOW_FLOOR`).
+- `apply_environment()` limita la sombra del sol a 60 m con 2 divisiones.
+
+**Medición** (`tools/perf/medir_escena.gd`, 1280×720, promedio de 120 fotogramas):
+
+| Modo | Llamadas de dibujo antes → después | Primitivas antes → después |
+|---|---|---|
+| Proving Grounds | 756 → 456 | 258 801 → 104 309 |
+| Nethergate | 1 230 → 786 | 469 385 → 241 502 |
+| MOBA | 1 563 → 945 | 639 915 → 303 353 |
+| Capture Points | 900 → 631 | 387 850 → 190 928 |
+| ARAM | 1 055 → 719 | 388 941 → 219 955 |
+| Asedio | 1 042 → 1 042 | 127 831 → 127 853 |
+| Frontera | 517 → 517 | 67 029 → 67 029 |
+
+Asedio y Frontera no usan el kit y no cambian. Las capturas antes y después se ven iguales.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **30/30 pasan**.
+
+**Pendiente:** medir FPS reales en Windows con GPU; aquí el render es por software (llvmpipe).
+
+**Siguiente tarea:** ZIP v0.9 verificado con todo lo anterior. Hechizos D/F pendientes hasta que el usuario los defina.
+
 ## Titanes de las jaulas con modelo propio · 9 de diciembre de 2026
 
 Rama `feat/titanes-jaula`, creada sobre `feat/titan-modelo` (PR #10).

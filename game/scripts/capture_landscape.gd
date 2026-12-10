@@ -82,7 +82,7 @@ func _bastion(index: int) -> void:
 	# Runa de captura: verde neutral, azul o roja según el dueño.
 	P.mount(self, P.cylinder(2.9, 3.1, 0.3, 40), P.shader(STONE, {"blocks": 1.0, "block_size": 0.4, "base": Color("6b6655")}),
 		center + Vector3.UP * (TOP + 0.12))
-	var rune := P.shader(RUNE, {"radius": 2.7})
+	var rune := P.shader(RUNE, {"radius": 2.7}, true)
 	rune_materials.append(rune)
 	P.mount(self, P.cylinder(2.7, 2.7, 0.05, 64), rune, center + Vector3.UP * (TOP + 0.3))
 	var sign_node := Label3D.new()
