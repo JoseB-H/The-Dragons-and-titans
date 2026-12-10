@@ -1,5 +1,22 @@
 # Estado del proyecto
 
+## Santuarios de Halvalas · 10 de diciembre de 2026
+
+Rama `feat/santuarios-halvalas`, creada sobre `perf/optimizar-escenarios` (PR #12).
+
+- **Regla verificada en la wiki:** en ARAM, 2 santuarios por equipo alimentan la jaula. Ya está en el juego (`scripts/aram.gd`):
+  - dos santuarios (`siege_core` con aspecto `shrine`, 170 de vida) a los lados de la calle, en x = ±31 y z = ±3,6;
+  - tienen escudo mientras viva alguna torre de su equipo, y la torre más cercana a la base los enlaza con un rayo;
+  - la jaula solo pierde el escudo cuando han caído las torres y los dos santuarios;
+  - los bots atacan los santuarios expuestos antes que la jaula, y los santuarios cuentan en `_match_actors()` (barras y minimapa).
+- **Provisional:** posición, vida y protección por torres son decisiones del proyecto.
+- Etiqueta «Shrines» en el suelo de Halvalas.
+- **Prueba nueva** `test_halvalas` (10 comprobaciones): torres → santuarios → jaula, sin afectar al otro equipo.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **31/31 pasan**.
+
+**Siguiente tarea:** Halvalas no tiene tesoro ni Titán del Caos; revisar en la wiki qué más falta de ARAM. Hechizos D/F pendientes hasta que el usuario los defina.
+
 ## Rendimiento de los escenarios · 9 de diciembre de 2026
 
 Rama `perf/optimizar-escenarios`, creada sobre `feat/titanes-jaula` (PR #11).

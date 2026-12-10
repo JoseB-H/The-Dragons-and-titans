@@ -36,6 +36,6 @@ Toda la escenografía es **provisional** y reutiliza el kit de [Fidelidad Provin
 ## Pendiente
 
 - Material de referencia real para ambos mapas.
-- Santuarios de Halvalas: según la wiki, alimentan la jaula, pero aún no están en el juego.
+- ~~Santuarios de Halvalas~~: hechos en el PR #13 (`feat/santuarios-halvalas`). Torres → 2 santuarios → jaula, con la prueba `test_halvalas`.
 
 Related: [Fidelidad MOBA](Fidelidad%20MOBA.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)
