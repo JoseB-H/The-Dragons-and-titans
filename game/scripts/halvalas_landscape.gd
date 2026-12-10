@@ -142,6 +142,7 @@ func _gate(side: int) -> void:
 			Vector3(x, TOP + 9.0, edge * (STREET_HALF + 0.8)))
 	P.slab(self, Vector3(x, TOP + 7.4, 0), Vector3(2.4, 1.2, STREET_HALF * 2.0 + 4.0), stone)
 	P.ground_label(self, "Titan Cage", Vector3(s * 40.0, TOP + 0.1, 3.6), 1.0)
+	P.ground_label(self, "Shrines", Vector3(s * 31.0, TOP + 0.1, 0), 0.8)
 
 
 ## Ballesta gigante tras la jaula, en el eje de la calle (la de ARAM dispara desde x = ±42).

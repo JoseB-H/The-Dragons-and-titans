@@ -3,6 +3,11 @@ extends "res://scripts/frontier.gd"
 var bank := [0,0]
 var bolts: Array[Dictionary] = []
 var potions: Array[Node3D] = []
+## Santuarios de Halvalas: según la wiki, 2 por equipo alimentan la jaula (verificado).
+## Posición, vida y protección por torres: provisionales del proyecto.
+const SHRINE_X := 31.0
+const SHRINE_Z := 3.6
+var shrines := [[],[]]
 
 func _enter_tree() -> void:
 	for bot_name in ["Ally","Enemy","Raider"]:
@@ -41,13 +46,52 @@ func _ready() -> void:
 			dragon.reset_physics_interpolation()
 		for j in 3:
 			defenses[side][j].position = Vector3(sign_x*(15+7*j),1.5,0)
+		for edge in [-1.0, 1.0]:
+			var shrine := preload("res://scripts/siege_core.gd").new()
+			shrine.name = "Santuario%d%s" % [side, "N" if edge < 0 else "S"]
+			shrine.faction = side+1
+			shrine.max_health = 170
+			shrine.team_color = [home_core.team_color,rival_core.team_color][side]
+			shrine.skin = "shrine"
+			shrine.position = Vector3(sign_x*SHRINE_X,1.5,edge*SHRINE_Z)
+			var collider := CollisionShape3D.new()
+			var sphere := SphereShape3D.new()
+			sphere.radius = 1.2
+			collider.shape = sphere
+			shrine.add_child(collider)
+			add_child(shrine)
+			shrines[side].append(shrine)
+			shrine.died.connect(_check_shields)
+			shrine.died.connect(shrine.hide)
+			# Rayo desde la torre más cercana a la base: se apaga cuando cae.
+			var guard: Node3D = defenses[side][2]
+			var link := preload("res://scripts/pg_props.gd").link_beam(self, guard.position + Vector3.UP*.3, shrine.position - Vector3.UP*.3,
+				Color(1.0, 0.3, 0.12) if side == 1 else Color(0.45, 0.8, 1.0))
+			guard.died.connect(link.hide)
 
 func _frontier_target(dragon: Node3D,opponents: Array[Node3D],side: int) -> Node3D:
 	var near := _nearest_target(dragon,opponents,8)
 	if near != null: return near
 	for tower in defenses[1-side]:
 		if tower.can_act(): return tower
+	for shrine in shrines[1-side]:
+		if shrine.can_act() and not shrine.shielded: return shrine
 	return rival_core if side == 0 else home_core
+
+func _check_shields() -> void:
+	for side in 2:
+		var towers_down: bool = defenses[side].all(func(tower): return not tower.is_alive())
+		for shrine in shrines[side]:
+			if towers_down and shrine.shielded:
+				shrine.drop_shield()
+		var core: Node3D = [home_core,rival_core][side]
+		if core.shielded and towers_down and shrines[side].all(func(shrine): return not shrine.is_alive()):
+			core.drop_shield()
+
+func _match_actors() -> Array[Node3D]:
+	var actors := super._match_actors()
+	actors.append_array(shrines[0]+shrines[1])
+	return actors
 
 func _regroup(_dragon: Node3D,_delta: float) -> bool:
 	return false
