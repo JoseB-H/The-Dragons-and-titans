@@ -119,6 +119,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | ZIP v0.9 | `f67afe0` | `unzip -t` sin errores; importación limpia desde la extracción; `test_titan` 15/0, `test_guitar_aura` 22/0, `test_codex_modes` 23/0 y `test_nethergate` 13/0 | — | — |
 | #13 Santuarios de Halvalas | ver PR #13 | 31/31 | `test_halvalas` 10/0 | Santuarios de obsidiana a ambos lados de la calle |
 | #14 Sonido | ver PR #14 | 32/32 | `test_sfx` 15/0 | Envolventes de los WAV revisadas con script (sin escucha) |
+| #15 Volumen | ver PR #15 | 32/32 | `test_sfx` 21/0 | Cabecera del atlas a 1280×720, sin desbordes |
 
 - En el #6, la primera ejecución dio 21/29 por el cambio de arma por defecto, y la segunda 28/29 por `test_v02_window`. Las causas y soluciones están en [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md).
 - `test_presentation` 49/0 con Cobre v2; `test_equipment` 225/0; `test_pulse` 78/0.
