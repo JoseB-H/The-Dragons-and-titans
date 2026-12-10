@@ -1,5 +1,18 @@
 # Estado del proyecto
 
+## Control de volumen · 10 de diciembre de 2026
+
+Rama `feat/volumen`, creada sobre `feat/sonido` (PR #14).
+
+- **Deslizador «Vol.»** en la cabecera del atlas (nodo `Volume`). Controla el volumen general (bus Master) de 0 a 1; por defecto 0,8, y con 0 se silencia.
+- Se guarda en `user://ajustes.cfg` (sección `audio`) con `DragonRoster.set_volume()` y se aplica al iniciar (`DragonRoster._ready()`).
+- **Arreglo:** la cabecera del atlas se salía de la pantalla a 1280 px desde el PR #5, y «Dragones y equipo» quedaba cortado. Se redujo el título de 29 a 23 px y se acortaron las etiquetas: «Controles: WASD» u «Original», y «Vol.».
+- `test_sfx` sube a 21 comprobaciones: deslizador, bus, guardado, silencio y vuelta a subir.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **32/32 pasan**. Captura de la cabecera del atlas a 1280×720 (privada).
+
+**Siguiente tarea:** escuchar el sonido y medir FPS en Windows; música propia. Hechizos D/F pendientes hasta que el usuario los defina.
+
 ## Sonido propio · 10 de diciembre de 2026
 
 Rama `feat/sonido`, creada sobre `feat/santuarios-halvalas` (PR #13).

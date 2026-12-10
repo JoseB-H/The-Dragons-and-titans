@@ -45,7 +45,7 @@ func _ready() -> void:
 	page.add_child(header)
 	var heading := Label.new()
 	heading.text = "Dragons and Titans   /   Atlas de los reinos"
-	heading.add_theme_font_size_override("font_size", 29)
+	heading.add_theme_font_size_override("font_size", 23)
 	heading.size_flags_horizontal = SIZE_EXPAND_FILL
 	header.add_child(heading)
 	var lan := Button.new()
@@ -66,7 +66,7 @@ func _ready() -> void:
 	var controls := Button.new()
 	var roster := get_node("/root/DragonRoster")
 	var label_controls := func():
-		controls.text = "Controles: Original" if roster.uses_original_controls() else "Controles: WASD + ratón"
+		controls.text = "Controles: Original" if roster.uses_original_controls() else "Controles: WASD"
 		controls.tooltip_text = "Original: clic derecho o Shift vuela al cursor, espacio retrocede." if roster.uses_original_controls() else "WASD mueve; clic derecho, Shift y espacio también funcionan."
 	label_controls.call()
 	controls.name = "ControlScheme"
@@ -74,6 +74,20 @@ func _ready() -> void:
 	controls.pressed.connect(func():
 		roster.set_control_scheme(&"mixto" if roster.uses_original_controls() else &"original")
 		label_controls.call())
+	var volume_label := Label.new()
+	volume_label.text = "Vol."
+	header.add_child(volume_label)
+	var volume := HSlider.new()
+	volume.name = "Volume"
+	volume.min_value = 0.0
+	volume.max_value = 1.0
+	volume.step = 0.05
+	volume.custom_minimum_size = Vector2(80, 0)
+	volume.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	volume.value = roster.get_volume()
+	volume.tooltip_text = "Volumen general de efectos y ambiente"
+	header.add_child(volume)
+	volume.value_changed.connect(func(value: float): roster.set_volume(value))
 	var equipment := Button.new()
 	equipment.text = "Dragones y equipo"
 	header.add_child(equipment)

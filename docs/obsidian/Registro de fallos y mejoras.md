@@ -45,6 +45,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Sonido | El riff de guitarra no marcaba los golpes (volumen plano entre 0,45 y 0,51) | Saturación `tanh` ×3,5 y cuerdas que casi no decaían (×0,996 por vuelta) | Saturación ×1,8, caída ×0,985 por vuelta y corchea apagada con la palma (×0,95): ahora un golpe cada 0,5 s | #14 |
 | 2026-12-10 | Pruebas | `test_presentation` falló: «Cada perfil conserva exactamente sus conexiones» | Se conectó el sonido como un oyente más de `Weapon.fired` y la prueba cuenta los oyentes | El sonido sale dentro de `weapon.gd` (`sound`) y `pulse_ability.gd`, sin conexiones nuevas | #14 |
 | 2026-12-10 | Pruebas | Error de análisis en `test_sfx`: «Cannot infer the type» | `:=` con `find_children()` sobre una variable sin tipo | Tipos explícitos (`var riffs: Array = ...`) | #14 |
+| 2026-12-10 | Interfaz | La cabecera del atlas se salía de la pantalla y «Dragones y equipo» quedaba cortado | Desde el PR #5, el botón «Controles: WASD + ratón» no cabía junto a un título de 29 px; no se revisó con captura | Título de 23 px y etiquetas más cortas; revisado con captura a 1280×720 | #15 |
 | 2026-12-09 | Proceso | Los PR #3 a #6 se subieron sin actualizar esta bóveda | Solo se actualizaron `docs/ESTADO.md` y el README | Notas creadas a posteriori; ahora la bóveda forma parte del cierre de cada entrega | #6 |
 
 ## Mejoras
@@ -67,6 +68,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-09 | Escenarios entre un 30 % y un 60 % más ligeros de dibujar | [Rendimiento de escenarios](Rendimiento%20de%20escenarios.md) |
 | 2026-12-10 | Santuarios de Halvalas: torres → 2 santuarios → jaula, como dice la wiki | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
 | 2026-12-10 | Primer sonido del juego: 11 efectos propios, riff de guitarra en el aura y viento ambiente | [Sonido propio](Sonido%20propio.md) |
+| 2026-12-10 | Control de volumen general en el atlas, guardado entre sesiones | [Sonido propio](Sonido%20propio.md) |
 | 2026-12-09 | Pruebas nuevas: `test_control_scheme` (11) y `test_guitar_aura` (18, luego 22); la suite pasó de 27 a 29 | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 
 ## Lecciones para agentes
@@ -76,6 +78,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 - **Lanza las pruebas como el script.** `tools/run_all_tests.sh` usa `--fixed-fps 60`, una carpeta de datos temporal (`XDG_DATA_HOME`) y ventana con xvfb para las pruebas gráficas. Fuera de esas condiciones salen fallos falsos.
 - **No inventes cifras.** Lo que no venga del original ni del usuario se marca como provisional, o se deja neutro (×1,0).
 - **El arma por defecto es la Guitarra.** Una prueba que valide el pulso de la E debe fijar `selected_weapon_id = &"ascua"`.
+- **Revisa la interfaz con captura** cada vez que añadas un control a una barra; a 1280 px el espacio se acaba pronto.
 - **Arreglos tipados en GDScript:** un `[]` literal no sirve donde se espera `Array[Node3D]`; declara la variable con su tipo. Si una prueba no termina, busca un `SCRIPT ERROR` en la salida guardada en archivo.
 - **Recursos compartidos del kit:** no modifiques un material de `shader()` o `solid()`, ni una malla de `cylinder()`, después de crearlos: los comparten muchas piezas. Para cambiar uno, usa `unique = true` o `duplicate()`.
 - **El repo es público.** Nunca subas capturas, modelos, texturas, logos ni audio del juego original. Las comparaciones visuales se guardan fuera del repo.

@@ -25,6 +25,7 @@ PR #14 · rama `feat/sonido` · base `feat/santuarios-halvalas` (apilado sobre e
 
 - Aquí no se puede escuchar. Se comprobaron las envolventes de volumen y la frecuencia dominante con un script.
 - La primera versión del riff salía plana: la saturación era muy alta y las cuerdas casi no decaían. Ver [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md).
-- **Pendiente:** escuchar en Windows, ajustar volúmenes y poner un control de volumen en el atlas. No hay música.
+- Control de volumen: hecho en el PR #15 (`feat/volumen`), con el deslizador «Vol.» en el atlas guardado en `user://ajustes.cfg`.
+- **Pendiente:** escuchar en Windows y ajustar los volúmenes de cada efecto. No hay música.
 
 Related: [Equipo por defecto](Equipo%20por%20defecto.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

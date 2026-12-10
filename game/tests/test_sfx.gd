@@ -32,5 +32,20 @@ func run() -> void:
 	var loose = SFX.play_at(player, &"impacto")
 	expect(loose != null and loose.get_parent() == game, "Los efectos sueltos se cuelgan de la escena")
 	expect(loose.finished.is_connected(loose.queue_free), "Los reproductores se liberan al terminar")
+	# Volumen general: ajuste del atlas, guardado y aplicado al bus Master.
+	var roster = root.get_node("DragonRoster")
+	expect(is_equal_approx(roster.get_volume(), roster.DEFAULT_VOLUME), "Volumen por defecto")
+	change_scene_to_file("res://scenes/world_menu.tscn")
+	await scene_changed
+	var slider: HSlider = current_scene.find_child("Volume", true, false)
+	expect(slider != null and is_equal_approx(slider.value, roster.DEFAULT_VOLUME), "Deslizador de volumen en el atlas")
+	slider.value = 0.5
+	expect(is_equal_approx(roster.volume, 0.5) and is_equal_approx(AudioServer.get_bus_volume_db(0), linear_to_db(0.5)), "El deslizador cambia el volumen del bus")
+	var saved := ConfigFile.new()
+	expect(saved.load(roster.SETTINGS) == OK and is_equal_approx(float(saved.get_value("audio", "volumen", 0.0)), 0.5), "Volumen guardado")
+	slider.value = 0.0
+	expect(AudioServer.is_bus_mute(0), "Volumen cero silencia")
+	roster.set_volume(roster.DEFAULT_VOLUME)
+	expect(not AudioServer.is_bus_mute(0), "Se puede volver a subir")
 	print("Sonido: %d comprobaciones, %d fallos" % [checks, failures])
 	quit(1 if failures else 0)

@@ -121,3 +121,39 @@ func set_control_scheme(scheme: StringName) -> bool:
 
 func uses_original_controls() -> bool:
 	return get_control_scheme() == &"original"
+
+
+## Volumen general (0 a 1), guardado con los ajustes y aplicado al bus Master.
+const DEFAULT_VOLUME := 0.8
+var volume := DEFAULT_VOLUME
+var _volume_loaded := false
+
+
+func _ready() -> void:
+	apply_volume()
+
+
+func get_volume() -> float:
+	if not _volume_loaded:
+		_volume_loaded = true
+		var settings := ConfigFile.new()
+		if settings.load(SETTINGS) == OK:
+			volume = clampf(float(settings.get_value("audio", "volumen", DEFAULT_VOLUME)), 0.0, 1.0)
+	return volume
+
+
+func set_volume(value: float) -> void:
+	_volume_loaded = true
+	volume = clampf(value, 0.0, 1.0)
+	var settings := ConfigFile.new()
+	settings.load(SETTINGS)
+	settings.set_value("audio", "volumen", volume)
+	if settings.save(SETTINGS) != OK:
+		push_warning("No se pudo guardar el volumen.")
+	apply_volume()
+
+
+func apply_volume() -> void:
+	var level := get_volume()
+	AudioServer.set_bus_mute(0, level <= 0.001)
+	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(level, 0.001)))
