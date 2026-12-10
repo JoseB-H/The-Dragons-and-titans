@@ -233,6 +233,9 @@ func _draw_world_bars() -> void:
 		if camera.is_position_behind(anchor):
 			continue
 		var point := camera.unproject_position(anchor)
+		# Fuera de pantalla la proyección da coordenadas enormes que no se pueden dibujar.
+		if not get_viewport_rect().grow(80.0).has_point(point):
+			continue
 		var title: String = arena.player.profile_name if unit == arena.player else ""
 		KIT.nameplate(self, point, float(unit.current_health) / maxf(1.0, unit.max_health),
 			KIT.LIFE if unit.faction == 1 else KIT.TEAM_RED, title, _player_level() if unit == arena.player else 0,

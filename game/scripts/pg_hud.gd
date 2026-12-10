@@ -92,7 +92,10 @@ func _draw_world_bars() -> void:
 		if camera.is_position_behind(anchor):
 			continue
 		var is_player: bool = unit == arena.player
-		KIT.nameplate(self, camera.unproject_position(anchor), float(unit.current_health) / maxf(1.0, unit.max_health),
+		var point := camera.unproject_position(anchor)
+		if not get_viewport_rect().grow(80.0).has_point(point):
+			continue
+		KIT.nameplate(self, point, float(unit.current_health) / maxf(1.0, unit.max_health),
 			KIT.LIFE if unit.faction == 1 else KIT.TEAM_RED, arena.player.profile_name if is_player else "",
 			_player_level() if is_player else 0)
 

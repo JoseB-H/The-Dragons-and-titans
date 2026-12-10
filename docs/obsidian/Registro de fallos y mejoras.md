@@ -33,6 +33,9 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-09 | Combate | Riesgo de que un aturdido dejara de ser objetivo | Los enemigos solo atacan a quien tiene `can_act()` | El aturdimiento va aparte: `is_stunned()` solo bloquea moverse y disparar | #6 |
 | 2026-12-09 | Pruebas | 8 pruebas fallaron al poner la Guitarra como arma por defecto | Multiplicadores de 0,9 inventados y pruebas antiguas que esperan el pulso en la E | Guitarra a ×1,0 (no se inventan cifras); `test_match_state`, `test_t04`, `test_t04_window` y `test_v02_window` fijan Ascua al empezar | #6 |
 | 2026-12-09 | Pruebas | Fallos falsos de movimiento en `test_v02_window` | Se lanzó a mano sin `--fixed-fps 60` | Usar siempre los argumentos de `tools/run_all_tests.sh` | #6 |
+| 2026-12-09 | HUD | `Triangulation failed` en el MOBA | Las placas de vida de unidades muy fuera de pantalla daban coordenadas enormes con la cámara en perspectiva | `_draw_world_bars` solo dibuja las placas dentro de la pantalla (con 80 px de margen) | #8 |
+| 2026-12-09 | Arte | La base rival del MOBA, toda de lava, se veía chillona | Se copió la meseta de lava del tutorial a toda la plaza | Agua oscura y una sola franja de lava detrás de la jaula | #8 |
+| 2026-12-09 | Distribución | El tesoro central se encimaba con la jaula | Tesoro en x = ±36 (radio 3 m) y jaula en x = ±40 (radio 2,8 m) | Jaulas en x = ±45 (provisional) | #8 |
 | 2026-12-09 | Proceso | Los PR #3 a #6 se subieron sin actualizar esta bóveda | Solo se actualizaron `docs/ESTADO.md` y el README | Notas creadas a posteriori; ahora la bóveda forma parte del cierre de cada entrega | #6 |
 
 ## Mejoras
@@ -47,6 +50,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-09 | Cobre v2, jinete y guitarra integrados como equipo por defecto | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-09 | Aura de la guitarra y aturdimiento en el combate | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-09 | La jinete toca la guitarra durante el aura (animación procedimental) y la vuelve a colgar al terminar | [Equipo por defecto](Equipo%20por%20defecto.md) |
+| 2026-12-09 | MOBA vestido con las piezas del tutorial: bases, santuarios, obeliscos, torres con rayos, velos de energía y cámara en perspectiva | [Fidelidad MOBA](Fidelidad%20MOBA.md) |
 | 2026-12-09 | Pruebas nuevas: `test_control_scheme` (11) y `test_guitar_aura` (18, luego 22); la suite pasó de 27 a 29 | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 
 ## Lecciones para agentes
