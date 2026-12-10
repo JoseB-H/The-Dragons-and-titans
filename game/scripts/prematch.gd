@@ -132,15 +132,7 @@ func _build_panel() -> Control:
 	format.modulate = Color("#e4c88b")
 	format.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(format)
-	_section(column, "Dragón")
-	var dragons := HBoxContainer.new()
-	column.add_child(dragons)
-	for profile in roster.get_profiles():
-		var button := _choice(profile.display_name)
-		button.pressed.connect(_pick_dragon.bind(profile.id))
-		button.set_meta("id", profile.id)
-		dragons.add_child(button)
-		dragon_buttons.append(button)
+	_build_dragon_section(column)
 	_section(column, "Arma")
 	var weapons := HBoxContainer.new()
 	column.add_child(weapons)
@@ -188,8 +180,30 @@ func _build_panel() -> Control:
 	back_button.text = "Volver al atlas"
 	back_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/world_menu.tscn"))
 	column.add_child(back_button)
-	play_button.grab_focus.call_deferred()
+	(func(): if play_button.is_inside_tree(): play_button.grab_focus()).call_deferred()
 	return frame
+
+
+## Sección de dragón; el lobby de ARAM la sustituye por el sorteo.
+func _build_dragon_section(column: Control) -> void:
+	_section(column, "Dragón")
+	var dragons := HBoxContainer.new()
+	column.add_child(dragons)
+	for profile in roster.get_profiles():
+		var button := _choice(profile.display_name)
+		button.pressed.connect(_pick_dragon.bind(profile.id))
+		button.set_meta("id", profile.id)
+		dragons.add_child(button)
+		dragon_buttons.append(button)
+
+
+## Dragón que se muestra y con el que se jugará.
+func _current_profile() -> Resource:
+	return roster.selected_profile()
+
+
+func _play_text(profile: Resource) -> String:
+	return "Jugar con %s" % profile.display_name
 
 
 func _choice(text: String) -> Button:
@@ -227,7 +241,7 @@ func _pick_weapon(id: StringName) -> void:
 
 
 func _refresh() -> void:
-	var profile: Resource = roster.selected_profile()
+	var profile: Resource = _current_profile()
 	var weapon: Resource = roster.selected_weapon()
 	for button in dragon_buttons:
 		button.set_pressed_no_signal(button.get_meta("id") == profile.id)
@@ -239,7 +253,7 @@ func _refresh() -> void:
 		profile.description, profile.max_health, String.num(profile.movement_speed, 1),
 		weapon.display_name, weapon.damage_for(profile), weapon.cooldown_for(profile),
 		profile.power_damage, "aura de la Guitarra" if weapon.ability == &"aura" else "pulso de %d daño" % profile.pulse_damage]
-	play_button.text = "Jugar con %s" % profile.display_name
+	play_button.text = _play_text(profile)
 	if shop != null:
 		var record: ConfigFile = roster.training_record()
 		var balance := int(record.get_value("mission", "crystals", 0))

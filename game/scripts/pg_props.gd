@@ -543,7 +543,7 @@ static func potion_flask(color: Color) -> Node3D:
 ## Adoquín horneado en textura (tools/art/hornear_adoquin.py): mismo dibujo que
 ## cobble.gdshader pero varias veces más barato de pintar, para suelos que ocupan
 ## toda la pantalla. Una tesela = 10 adoquines; `repeats` = teselas por lado de la malla.
-static func cobble_baked(repeats := 1.0) -> StandardMaterial3D:
+static func cobble_baked(repeats := Vector2.ONE) -> StandardMaterial3D:
 	var key := "cobble_baked_%s" % repeats
 	if _materials.has(key):
 		return _materials[key]
@@ -552,8 +552,8 @@ static func cobble_baked(repeats := 1.0) -> StandardMaterial3D:
 	material.normal_enabled = true
 	material.normal_texture = preload("res://assets/pg/cobble_normal.png")
 	material.roughness = 0.88
-	# UV de la malla repetidas `repeats` veces (un PlaneMesh de 24 m con 6 = teselas de 4 m).
-	material.uv1_scale = Vector3(repeats, repeats, 1.0)
+	# UV de la malla repetidas `repeats` veces por eje (un PlaneMesh de 24 m con 6 = teselas de 4 m).
+	material.uv1_scale = Vector3(repeats.x, repeats.y, 1.0)
 	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	_materials[key] = material
 	return material

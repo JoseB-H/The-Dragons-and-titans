@@ -65,11 +65,9 @@ func run() -> void:
 	var first: StringName=current_scene.chosen
 	current_scene.reroll.pressed.emit()
 	check(current_scene.chosen!=first and current_scene.reroll.disabled,"Un nuevo sorteo")
-	for btn in current_scene.find_children("*","Button",true,false):
-		if btn.text=="Entrar en Halvalas":
-			btn.pressed.emit()
-			break
-	await scene_changed
+	check(current_scene.model != null and current_scene.play_button.text=="Entrar en Halvalas","Previa del dragón sorteado")
+	current_scene.play_button.pressed.emit()
+	await arrive("aram.tscn")
 	a=current_scene
 	check(a.bots.size()==9 and a.player.uses_mana,"ARAM 5v5")
 	a._spawn_wave()
