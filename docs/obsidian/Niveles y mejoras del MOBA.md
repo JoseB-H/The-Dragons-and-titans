@@ -23,6 +23,10 @@ Según la guía de runas del original (verificado), cada subida de nivel da 1 pu
 - `classic_hud.gd`: nivel con tope y barra de experiencia llena en 15.
 - Prueba `game/tests/test_moba_mejoras.gd`, con 10 comprobaciones.
 
+## Capture Points
+
+En el PR #19 (`feat/mejoras-capture`), la misma regla se aplica en Capture Points. El panel pasó a `game/scripts/upgrade_panel.gd`, compartido por ambos modos. Prueba: `game/tests/test_capture_mejoras.gd`, con 6 comprobaciones.
+
 ## Pendiente
 
 - Mejoras por habilidad, como en el original (Q, E y armas). Hacen falta datos verificados.

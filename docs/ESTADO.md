@@ -1,5 +1,20 @@
 # Estado del proyecto
 
+## Niveles y mejoras en Capture Points · 10 de diciembre de 2026
+
+Rama `feat/mejoras-capture`, creada sobre `feat/mejoras-moba` (PR #18).
+
+- La regla del PR #18 (nivel máximo 15 y 1 punto de mejora por nivel, verificada en la guía de runas) se aplica también en Capture Points (`scripts/capture_points.gd`):
+  - el nivel por experiencia pasiva y por depósitos tiene tope en 15;
+  - cada nivel da 1 punto, que se gasta en Garras (+4 de daño) o Escamas (+20 de vida); los bots gastan solos;
+  - el HUD muestra la barra de experiencia llena en 15.
+- **Componente nuevo** `scripts/upgrade_panel.gd`: el panel «Tienes N puntos de mejora» con sus dos botones, compartido por el MOBA y Capture Points. El MOBA conserva los nombres `upgrade_panel`, `upgrade_claws`, `upgrade_scales` y `points_label`.
+- **Prueba nueva** `test_capture_mejoras` (6 comprobaciones). `test_moba_mejoras` sigue pasando con el componente.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **34/34 pasan**.
+
+**Siguiente tarea:** escuchar el sonido y la música, y medir FPS en Windows. Hechizos D/F pendientes hasta que el usuario los defina.
+
 ## Niveles y mejoras en el MOBA · 10 de diciembre de 2026
 
 Rama `feat/mejoras-moba`, creada sobre `qa/resistencia` (PR #17).

@@ -73,6 +73,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Música original en bucle para el atlas y las partidas | [Sonido propio](Sonido%20propio.md) |
 | 2026-12-10 | Prueba de resistencia de los 7 modos (bots solos, 2 a 6 minutos): 0 errores de script | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 | 2026-12-10 | MOBA: 1 punto de mejora por nivel, nivel máximo 15, y mejoras de Garras y Escamas | [Niveles y mejoras del MOBA](Niveles%20y%20mejoras%20del%20MOBA.md) |
+| 2026-12-10 | Capture Points: nivel máximo 15 y puntos de mejora, con el panel compartido | [Niveles y mejoras del MOBA](Niveles%20y%20mejoras%20del%20MOBA.md) |
 | 2026-12-09 | Pruebas nuevas: `test_control_scheme` (11) y `test_guitar_aura` (18, luego 22); la suite pasó de 27 a 29 | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 
 ## Lecciones para agentes
