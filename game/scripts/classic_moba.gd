@@ -211,6 +211,7 @@ func _summon(side: int) -> void:
 	var body:=EFFIGY.new()
 	chaos.add_child(body)
 	body.sculpt(side+1)
+	body.play(&"Walk")
 	chaos.died.connect(chaos.queue_free)
 
 func _heal(dragon: Node3D, amount: int) -> void:

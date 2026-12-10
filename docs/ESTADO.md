@@ -1,5 +1,25 @@
 # Estado del proyecto
 
+## Titán con modelo propio · 9 de diciembre de 2026
+
+Rama `feat/titan-modelo`, creada sobre `feat/fidelidad-capture-aram` (PR #9).
+
+- **Modelo** `assets/titans/titan.glb`, generado por `tools/art/build_titan.py`: gólem de piedra violácea con joroba de púas, cabeza con cuernos y brazos que casi tocan el suelo.
+  - Tiene grietas de runa en pecho, vientre, hombros, puños y ojos.
+  - 5 620 triángulos, 11 huesos con piezas rígidas y los clips Idle, Walk y Attack.
+  - Procedencia en `assets/titans/PROCEDENCIA.md`.
+- **`scripts/nether_effigy.gd` reescrito:** carga el modelo, tiñe las runas (cian aliado `#45edec`, rojo rival `#ff6748`) y ofrece `play(clip)`. Se sustituye la figura de esferas.
+- **Usos:**
+  - El Titán del Nether camina hacia la puerta (Walk) y golpea (Attack) en cada impacto.
+  - El Titán del Caos del MOBA camina.
+  - El titán liberado en Nethergate golpea al emerger.
+- **Prueba nueva** `test_titan` (11 comprobaciones): modelo, esqueleto, clips, tinte de runas por equipo y materiales aislados.
+- **Provisional:** el aspecto del titán es del proyecto; no hay referencia del Titán del Nether ni del Caos del original. Los titanes de las jaulas de Proving Grounds (demonio y serafín) siguen siendo primitivas.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **30/30 pasan** (con `test_titan`). Capturas de frente del titán aliado y del rival (privadas).
+
+**Siguiente tarea:** titanes de las jaulas (demonio y serafín) con modelo propio. Hechizos D/F pendientes hasta que el usuario los defina.
+
 ## Fidelidad visual · Capture Points y Halvalas (ARAM) · 9 de diciembre de 2026
 
 Rama `feat/fidelidad-capture-aram`, creada sobre `feat/fidelidad-moba` (PR #8).

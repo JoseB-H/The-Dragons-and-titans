@@ -1,37 +1,48 @@
 extends Node3D
+## Cuerpo del titán (Nether, Caos y el liberado de Nethergate): gólem de piedra con
+## grietas de runa, modelo propio `assets/titans/titan.glb` (tools/art/build_titan.py).
+## Las runas se tiñen por equipo: cian aliado, rojo rival. Clips: Idle, Walk, Attack.
 
-var arms: Array[MeshInstance3D] = []
+const MODEL := preload("res://assets/titans/titan.glb")
+const RUNE_TINTS := {1: Color("#45edec"), 2: Color("#ff6748")}
+## El origen del modelo está en el suelo; el del actor, a la altura del torso.
+const FEET_OFFSET := -1.55
+
+var model: Node3D
+var animation: AnimationPlayer
+var rune_material: StandardMaterial3D
 
 
 func sculpt(side: int) -> void:
-	var rock := StandardMaterial3D.new()
-	rock.albedo_color = Color("#514857")
-	rock.metallic = 0.45
-	var rune := StandardMaterial3D.new()
-	rune.albedo_color = Color("#45edec") if side == 1 else Color("#ff6748")
-	rune.emission_enabled = true
-	rune.emission = rune.albedo_color
-	_block(Vector3.ZERO, Vector3(1.05, 1.1, .76), rock)
-	_block(Vector3(0, 1.26, -.16), Vector3(.54, .61, .54), rock)
-	_block(Vector3(0, .12, -.68), Vector3(.38, .52, .16), rune)
-	_block(Vector3(0, 1.34, -.62), Vector3(.41, .09, .10), rune)
-	for s in [-1, 1]:
-		_block(Vector3(s * 1.12, .60, 0), Vector3(.74, .69, .73), rock)
-		arms.append(_block(Vector3(s * 1.43, -.15, -.14), Vector3(.55, .90, .56), rock))
-		_block(Vector3(s * .55, -.95, .07), Vector3(.47, .64, .54), rock)
-		_block(Vector3(s * 1.23, .89, -.38), Vector3(.30, .13, .35), rune)
+	model = MODEL.instantiate()
+	model.position.y = FEET_OFFSET
+	add_child(model)
+	var tint: Color = RUNE_TINTS.get(side, RUNE_TINTS[2])
+	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		for index in mesh.mesh.get_surface_count():
+			var source := mesh.get_active_material(index) as StandardMaterial3D
+			if source == null or source.resource_name != "Rune":
+				continue
+			rune_material = source.duplicate() as StandardMaterial3D
+			rune_material.albedo_color = tint
+			rune_material.emission_enabled = true
+			rune_material.emission = tint
+			rune_material.emission_energy_multiplier = 3.0
+			mesh.set_surface_override_material(index, rune_material)
+	for node in model.find_children("*", "AnimationPlayer", true, false):
+		animation = node
+	if animation != null:
+		for clip in [&"Idle", &"Walk"]:
+			if animation.has_animation(clip):
+				animation.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+		play(&"Idle")
 
 
-func _block(point: Vector3, dims: Vector3, material: Material) -> MeshInstance3D:
-	var node := MeshInstance3D.new()
-	var mesh := SphereMesh.new()
-	mesh.radial_segments = 6
-	mesh.rings = 3
-	node.mesh = mesh
-	node.material_override = material
-	node.position = point
-	node.scale = dims * 2
-	add_child(node)
-	return node
-
-
+func play(clip: StringName) -> void:
+	if animation == null or not animation.has_animation(clip):
+		return
+	if animation.current_animation == clip and clip != &"Attack":
+		return
+	animation.play(clip, 0.15)
+	if clip == &"Attack":
+		animation.queue(&"Walk")
