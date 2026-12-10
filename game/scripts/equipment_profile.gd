@@ -7,6 +7,8 @@ extends Resource
 @export var cooldown_multiplier: float = 1.0
 @export var tint: Color = Color(1, 0.65, 0.2)
 @export var visual_scale: float = 1.0
+## Habilidad de la tecla E que aporta el arma. Vacío: el pulso del dragón.
+@export var ability: StringName = &""
 
 func damage_for(dragon: Resource) -> int:
 	return maxi(1, roundi(dragon.basic_damage * damage_multiplier))

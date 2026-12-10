@@ -4,6 +4,7 @@ extends CharacterBody3D
 
 signal health_changed(current: int, maximum: int)
 signal died()
+signal stunned(seconds: float)
 
 @export_range(1, 10000, 1, "or_greater") var max_health: int = 100:
 	set(value):
@@ -19,6 +20,8 @@ signal died()
 var current_health: int = 0
 var combat_enabled := true
 var hoard_protection := false
+## Aturdimiento: no impide ser objetivo (can_act sigue verdadero), solo moverse y disparar.
+var _stunned_until_frame := 0
 
 
 func _ready() -> void:
@@ -44,3 +47,15 @@ func take_damage(amount: int, attacker_faction: int) -> bool:
 	if killed:
 		died.emit()
 	return true
+
+
+func stun(seconds: float) -> void:
+	if not is_alive() or seconds <= 0.0:
+		return
+	var frames := ceili(seconds * Engine.physics_ticks_per_second)
+	_stunned_until_frame = maxi(_stunned_until_frame, Engine.get_physics_frames() + frames)
+	stunned.emit(seconds)
+
+
+func is_stunned() -> bool:
+	return Engine.get_physics_frames() < _stunned_until_frame

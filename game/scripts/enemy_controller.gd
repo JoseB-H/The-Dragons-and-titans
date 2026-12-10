@@ -26,7 +26,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	velocity = Vector3.ZERO
-	if not can_act():
+	if not can_act() or is_stunned():
 		return
 	if rally_position is Vector3:
 		var offset: Vector3 = rally_position - position

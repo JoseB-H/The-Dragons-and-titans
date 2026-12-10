@@ -28,16 +28,18 @@ func select_dragon(id: StringName) -> bool:
 
 const EMBER := preload("res://data/weapons/ascua.tres")
 const HAMMER := preload("res://data/weapons/martillo.tres")
-var selected_weapon_id: StringName = &"ascua"
+const GUITAR := preload("res://data/weapons/guitarra.tres")
+## La guitarra de la jinete es el arma por defecto del proyecto.
+var selected_weapon_id: StringName = &"guitarra"
 
 func get_weapons() -> Array[Resource]:
-	return [EMBER, HAMMER]
+	return [EMBER, HAMMER, GUITAR]
 
 func selected_weapon() -> Resource:
 	for item: Resource in get_weapons():
 		if item.id == selected_weapon_id:
 			return item
-	return EMBER
+	return GUITAR
 
 func select_weapon(id: StringName) -> bool:
 	# Solo el selector permite equipar. El combate utiliza una instantánea.
