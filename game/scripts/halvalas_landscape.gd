@@ -15,6 +15,8 @@ const HALF_LENGTH := 54.0
 const STREET_HALF := 6.4
 
 var random := RandomNumberGenerator.new()
+## Ballestas de cada lado; ARAM llama a fire_ballista() al disparar.
+var ballistas: Array[Node3D] = []
 
 
 func _ready() -> void:
@@ -165,9 +167,26 @@ func _ballista(side: int) -> void:
 	for edge in [-1.0, 1.0]:
 		var arm := P.mount(root, P.cylinder(0.08, 0.14, 2.4, 6), wood, Vector3(-1.6, 0.3, edge * 1.1))
 		arm.rotation = Vector3(edge * 1.25, 0, 0.35)
+	ballistas.append(root)
 	var bow_string := BoxMesh.new()
 	bow_string.size = Vector3(0.04, 0.04, 4.2)
 	P.mount(root, bow_string, iron, Vector3(-0.6, 0.45, 0))
 	var bolt := P.mount(root, P.cylinder(0.06, 0.06, 3.0, 6), iron, Vector3(-1.3, 0.5, 0))
+	bolt.name = "Cargada"
 	bolt.rotation.z = PI * 0.5
 	P.ground_label(self, "Ballista", Vector3(s * 45.0, TOP + 0.1, -3.6), 0.8)
+
+
+## Retroceso al disparar: la culata salta hacia atrás, la saeta cargada desaparece y se
+## recarga en 1,2 s.
+func fire_ballista(side: int) -> void:
+	var root := ballistas[side]
+	var loaded := root.get_node("Cargada") as Node3D
+	loaded.visible = false
+	var tween := root.create_tween()
+	var rest := root.position
+	var back := rest + Vector3(0.6 if side == 1 else -0.6, 0, 0)
+	tween.tween_property(root, "position", back, 0.06)
+	tween.tween_property(root, "position", rest, 0.5).set_trans(Tween.TRANS_SINE)
+	tween.tween_interval(0.64)
+	tween.tween_callback(loaded.show)
