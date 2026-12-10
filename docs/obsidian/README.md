@@ -13,6 +13,7 @@ tags: [indice]
 - [Mapa de desarrollo](Mapa%20de%20desarrollo.md): sistemas, estado y alcance pendiente.
 - [Equipo por defecto](Equipo%20por%20defecto.md): Cobre v2, jinete, guitarra, aura y aturdimiento (PR #6).
 - [Controles y HUD original](Controles%20y%20HUD%20original.md): esquema de controles y métodos del HUD por modo (PR #5).
+- [Fidelidad MOBA](Fidelidad%20MOBA.md): bases, estructuras, velos y cámara del MOBA (PR #8).
 - [Fidelidad Nethergate](Fidelidad%20Nethergate.md): cañón, pedestales y Keep Gate (PR #4).
 - [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md): escenario, estructuras y cámara del tutorial (PR #3).
 - [Práctica de vuelo](Pr%C3%A1ctica%20de%20vuelo.md): escena aislada de movimiento y cámara (v0.7.1).

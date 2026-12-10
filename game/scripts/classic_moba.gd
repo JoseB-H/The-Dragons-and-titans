@@ -2,6 +2,11 @@ extends "res://scripts/frontier.gd"
 
 const OBJECTIVE := preload("res://scripts/siege_core.gd")
 const EFFIGY := preload("res://scripts/nether_effigy.gd")
+const PROPS := preload("res://scripts/pg_props.gd")
+const ENERGY := preload("res://assets/pg/energy.gdshader")
+## Jaula detrás del tesoro central, como en la base del tutorial (provisional del proyecto).
+const CAGE_X := 45.0
+var links := [[],[]]
 var structures := [[],[]]
 var hoards := [[],[]]
 var veils := [[],[]]
@@ -19,6 +24,13 @@ func _create_tactical_hud() -> Control:
 func _ready() -> void:
 	super._ready()
 	player.uses_mana = true
+	home_core.position.x = -CAGE_X
+	rival_core.position.x = CAGE_X
+	player.camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	player.camera.fov = 40.0
+	player.camera.far = 260.0
+	player.camera.position = Vector3(0, 14.5, 9)
+	player.camera.look_at(player.global_position)
 	for side in 2:
 		var sign_x := -1 if side == 0 else 1
 		for i in 6:
@@ -29,6 +41,7 @@ func _ready() -> void:
 			actor.faction = side+1
 			actor.max_health = 170 if shrine else 120
 			actor.team_color = [home_core.team_color,rival_core.team_color][side]
+			actor.skin = "shrine" if shrine else "obelisk"
 			actor.position = Vector3(sign_x*(27+5*floori(i/3.0)),1.5,LANES[lane])
 			var collider := CollisionShape3D.new()
 			var sphere := SphereShape3D.new()
@@ -36,16 +49,14 @@ func _ready() -> void:
 			collider.shape = sphere
 			actor.add_child(collider)
 			add_child(actor)
-			if not shrine: actor.scale = Vector3(.85,1.35,.85)
-			var label := Label3D.new()
-			label.text = "Santuario" if shrine else "Obelisco"
-			label.position.y = 2.15
-			label.pixel_size = .01
-			label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-			actor.add_child(label)
 			structures[side].append(actor)
 			var tower: Node3D = defenses[side][[1,0,2][lane]]
 			tower.died.connect(actor.drop_shield)
+			# Rayo de la torre elemental a la estructura que protege; se apaga al caer la torre.
+			var link := PROPS.link_beam(self, tower.position + Vector3.UP * 0.3, actor.position - Vector3.UP * 0.3,
+				Color(1.0, 0.3, 0.12) if side == 1 else Color(0.45, 0.8, 1.0))
+			links[side].append(link)
+			tower.died.connect(link.hide)
 			actor.died.connect(_check_shields)
 			actor.died.connect(actor.hide)
 		for dragon in teams[side]:
@@ -55,22 +66,41 @@ func _ready() -> void:
 		for lane in 3:
 			var point := Vector3(sign_x*36,1.5,LANES[lane])
 			hoards[side].append(point)
-			_marker(point,Vector3(3,1,3),Color("#efb83b"),true)
-			var veil := _marker(Vector3(sign_x*19,1.4,LANES[lane]),Vector3(.4,2.4,5),[home_core.team_color,rival_core.team_color][side],false)
+			var veil := _veil(Vector3(sign_x*19,1.4,LANES[lane]),[home_core.team_color,rival_core.team_color][side])
 			veils[side].append(veil)
 			defenses[side][[1,0,2][lane]].died.connect(veil.hide)
 
-func _marker(pos: Vector3, dims: Vector3, tint: Color, ring: bool) -> MeshInstance3D:
-	var instance := MeshInstance3D.new()
-	var mat := StandardMaterial3D.new()
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color = Color(tint,.75 if ring else .36)
-	instance.mesh = TorusMesh.new() if ring else BoxMesh.new()
-	instance.material_override = mat
-	instance.scale = dims
-	instance.position = pos-Vector3.UP*1.3 if ring else pos
-	add_child(instance)
-	return instance
+func _tower_skin() -> String:
+	return "elemental"
+
+func _make_landscape() -> Node3D:
+	var scenery := preload("res://scripts/moba_landscape.gd").new()
+	scenery.lanes = LANES
+	scenery.cage_x = CAGE_X
+	return scenery
+
+## Velo de Disrupción: cortina de energía del color del equipo entre dos postes.
+## Ralentiza al rival que lo cruza mientras viva la torre del carril.
+func _veil(pos: Vector3, tint: Color) -> MeshInstance3D:
+	var curtain := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = Vector3(0.12, 3.2, 5.2)
+	curtain.mesh = mesh
+	var material := ShaderMaterial.new()
+	material.shader = ENERGY
+	material.set_shader_parameter("color", tint)
+	material.set_shader_parameter("intensity", 0.75)
+	material.set_shader_parameter("mode", 2)
+	curtain.material_override = material
+	curtain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	curtain.position = pos
+	add_child(curtain)
+	var post_material := PROPS.solid(Color("1d1820"), 0.4, 0.4)
+	for edge in [-1.0, 1.0]:
+		var post := PROPS.mount(curtain, PROPS.cylinder(0.14, 0.22, 4.2, 8), post_material, Vector3(0, -0.4, edge * 2.75))
+		post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		PROPS.mount(curtain, SphereMesh.new(), PROPS.glow(tint, 2.0), Vector3(0, 1.85, edge * 2.75)).scale = Vector3.ONE * 0.35
+	return curtain
 
 func _check_shields() -> void:
 	for side in 2:

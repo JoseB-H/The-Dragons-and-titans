@@ -1,5 +1,31 @@
 # Estado del proyecto
 
+## Fidelidad visual · MOBA (El Pacto) · 9 de diciembre de 2026
+
+Rama `feat/fidelidad-moba`, creada sobre `feat/jinete-toca-guitarra` (PR #7).
+
+No hay fotogramas de una partida MOBA del original. Proving Grounds es el tutorial del MOBA y usa las mismas piezas, así que el MOBA se viste con el kit ya recreado y sigue la distribución que da la wiki (verificada): por equipo, 2 santuarios en el carril central, 4 obeliscos en los laterales, torres elementales que los protegen y la jaula del titán.
+
+- **Escenario** (`scripts/moba_landscape.gd`, nuevo):
+  - Mar de nubes y dos plazas de base con acantilado.
+  - Pasarelas por carril, medallones bajo cada estructura, tesoros, fachadas y etiquetas en el suelo (Hoard, Titan Cage, Shrine, Obelisk).
+  - Base aliada de arenisca con agua y torres de cúpula.
+  - Base rival de basalto con agua oscura, una franja de lava y agujas rojas.
+  - Islas flotantes bajo los tres carriles y rocas entre ellos.
+- **Estructuras:**
+  - Santuarios con aspecto `shrine` y obeliscos con `obelisk`.
+  - Jaulas `cage_demon` (aliada) y `cage_seraph` (rival), en `classic_moba.tscn`.
+  - Torres `elemental` con un rayo hacia cada estructura que protegen; el rayo se apaga al caer la torre.
+  - Se quitaron los rótulos flotantes y la escala deformada de los obeliscos.
+- **Velos de Disrupción:** cortina de energía del color del equipo entre dos postes, en lugar de la caja translúcida. Misma lógica de ralentización.
+- **Cámara en perspectiva** (FOV 40), como en Proving Grounds y Nethergate.
+- **Cambio provisional de distribución:** las jaulas pasan de x = ±40 a x = ±45, para no encimarse con el tesoro del carril central (x = ±36).
+- **Arreglo:** el HUD ya no dibuja placas de vida de unidades fuera de pantalla. Con la cámara en perspectiva daban coordenadas enormes y errores de triangulación.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **29/29 pasan** (incluida `test_codex_modes`, que cubre estructuras, tesoros y escudos del MOBA). Capturas de la vista general, ambas bases y un carril (privadas).
+
+**Siguiente tarea:** fidelidad visual de Capture Points y ARAM (Halvalas); buscar antes material de referencia. Hechizos D/F pendientes hasta que el usuario los defina.
+
 ## La jinete toca la guitarra · 9 de diciembre de 2026
 
 Rama `feat/jinete-toca-guitarra`, creada sobre `feat/equipo-cobre-jinete` (PR #6).
