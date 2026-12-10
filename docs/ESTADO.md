@@ -1,5 +1,20 @@
 # Estado del proyecto
 
+## Recordar la elección entre sesiones · 10 de diciembre de 2026
+
+Rama `feat/guardar-eleccion`, creada sobre `feat/selector-hechizos` (PR #21).
+
+- **Ahora se recuerdan entre sesiones** el dragón, el arma y los dos hechizos, en `user://ajustes.cfg` (sección `eleccion`), junto a los controles y el volumen.
+  - `DragonRoster` guarda al elegir (`select_dragon`, `select_weapon`, `select_spell`) y carga al iniciar (`_load_choices`).
+  - Ignora los valores no válidos, como un dragón inexistente o dos hechizos iguales.
+- **`tools/run_all_tests.sh`:** cada prueba usa su propia carpeta de datos (`$logs/data/<prueba>`). Así lo que guarda una (por ejemplo, Jade y Martillo en `test_gallery`) no cambia los valores por defecto que espera otra.
+- **Prueba nueva** `test_guardar_eleccion` (6 comprobaciones).
+- **Arreglo durante el desarrollo:** se asignaba un literal sin tipo a `selected_spells` (`Array[StringName]`). Ahora se usa `assign()`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **36/36 pasan**, cada prueba con su propia carpeta de datos.
+
+**Siguiente tarea:** escuchar el sonido y medir FPS en Windows. Los otros 9 hechizos cuando el usuario defina sus efectos.
+
 ## Selector de hechizos, Iron Hide e Immunity · 10 de diciembre de 2026
 
 Rama `feat/selector-hechizos`, creada sobre `feat/hechizos` (PR #20).

@@ -27,7 +27,7 @@ nombres y reglas concretas del contenido nuevo se desarrollan para este proyecto
 - ARAM: oro automático, recuperación por pociones, apoyo de equipo y evento
   de artillería. Validar primero el modo con bots.
 - Aventura: misiones, estrellas, recompensas y tres actos como meta de escala.
-- Runas: 15 clases de referencia, tres grados y ascenso por combinación;
+- Runas: 15 clases de referencia (nombres en el Códice; se activan al subir de nivel en la partida), tres grados y ascenso por combinación. **Pendiente:** cuántas se eligen, en qué niveles y su valor, para no inventarlo;
   considerar coste y recarga, daño, oro, salud, maná, pociones y reaparición.
 - Hechizos: movilidad, control, revelación, defensa y recuperación. Su coste
   y recargas necesitan una economía de maná estable.

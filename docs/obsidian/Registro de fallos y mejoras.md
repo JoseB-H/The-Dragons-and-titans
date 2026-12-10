@@ -49,6 +49,8 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Música | Riesgo de clic en el empalme del tema del atlas (salto de 0,074) y tema de batalla bajo de volumen | La cola de la reverberación se sumaba sin fundido, y los bombos marcaban el pico al normalizar | Fundidos de 8 ms en los bordes (empalme 0) y compresión `tanh` ×2,2 en la batalla (0,21 de volumen medio) | #16 |
 | 2026-12-10 | Hechizos | Rejuvenate curaba 39 en vez de 40 | Al sumar 40 pasos de 0,1 s quedaban 0,99999 sin convertir a vida entera | `floori(_heal_owed + 0.0001)` | #20 |
 | 2026-12-10 | Interfaz | `test_equipment_window` falló 16 veces: «Menú muestra Margin dentro de ventana» | Una fila nueva para el selector de hechizos hizo crecer la pantalla de selección más allá de 720 px | Los desplegables van en la fila de las armas y solo con el esquema original | #21 |
+| 2026-12-10 | Pruebas | Riesgo de que unas pruebas contaminen a otras al guardar la elección | Toda la suite compartía una carpeta de datos de usuario | `run_all_tests.sh` da una carpeta propia a cada prueba | #22 |
+| 2026-12-10 | GDScript | «Invalid assignment… selected_spells» | Se asignaba un literal sin tipo a un `Array[StringName]` | `selected_spells.assign([...])` | #22 |
 | 2026-12-09 | Proceso | Los PR #3 a #6 se subieron sin actualizar esta bóveda | Solo se actualizaron `docs/ESTADO.md` y el README | Notas creadas a posteriori; ahora la bóveda forma parte del cierre de cada entrega | #6 |
 
 ## Mejoras
@@ -78,6 +80,8 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Capture Points: nivel máximo 15 y puntos de mejora, con el panel compartido | [Niveles y mejoras del MOBA](Niveles%20y%20mejoras%20del%20MOBA.md) |
 | 2026-12-10 | Hechizos D y F: Blink y Rejuvenate (nombres del Códice, cifras provisionales) | [Hechizos](Hechizos.md) |
 | 2026-12-10 | Selector de hechizos D/F en «Dragones y equipo», con Iron Hide e Immunity | [Hechizos](Hechizos.md) |
+| 2026-12-10 | Se recuerdan dragón, arma y hechizos entre sesiones; cada prueba tiene su propia carpeta de datos | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
+| 2026-12-10 | ZIP v1.0 (`bd79d27`, PR #3 a #21) verificado desde una extracción limpia | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 | 2026-12-09 | Pruebas nuevas: `test_control_scheme` (11) y `test_guitar_aura` (18, luego 22); la suite pasó de 27 a 29 | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 
 ## Lecciones para agentes
@@ -89,7 +93,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 - **El arma por defecto es la Guitarra.** Una prueba que valide el pulso de la E debe fijar `selected_weapon_id = &"ascua"`.
 - **Antes de entregar, corre `tools/qa/resistencia.gd`** en los modos que tocaste: detecta errores que solo salen tras minutos de juego.
 - **Revisa la interfaz con captura** cada vez que añadas un control a una barra; a 1280 px el espacio se acaba pronto.
-- **Arreglos tipados en GDScript:** un `[]` literal no sirve donde se espera `Array[Node3D]`; declara la variable con su tipo. Si una prueba no termina, busca un `SCRIPT ERROR` en la salida guardada en archivo.
+- **Arreglos tipados en GDScript:** un `[]` literal no sirve donde se espera `Array[Node3D]`; declara la variable con su tipo, o usa `assign()` para rellenar un arreglo tipado. Si una prueba no termina, busca un `SCRIPT ERROR` en la salida guardada en archivo.
 - **Recursos compartidos del kit:** no modifiques un material de `shader()` o `solid()`, ni una malla de `cylinder()`, después de crearlos: los comparten muchas piezas. Para cambiar uno, usa `unique = true` o `duplicate()`.
 - **El repo es público.** Nunca subas capturas, modelos, texturas, logos ni audio del juego original. Las comparaciones visuales se guardan fuera del repo.
 - **PR en GitHub:** usa la API REST; GraphQL, etiquetas y releases están bloqueados aquí.

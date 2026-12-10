@@ -23,6 +23,7 @@ func select_dragon(id: StringName) -> bool:
 	for profile: Resource in get_profiles():
 		if profile.id == id:
 			selected_id = id
+			_save_choices()
 			return true
 	return false
 
@@ -48,6 +49,7 @@ func select_weapon(id: StringName) -> bool:
 	for item: Resource in get_weapons():
 		if item.id == id:
 			selected_weapon_id = id
+			_save_choices()
 			return true
 	return false
 
@@ -131,6 +133,35 @@ var _volume_loaded := false
 
 func _ready() -> void:
 	apply_volume()
+	_load_choices()
+
+
+## La elección de dragón, arma y hechizos se recuerda entre sesiones (user://ajustes.cfg).
+func _load_choices() -> void:
+	var settings := ConfigFile.new()
+	if settings.load(SETTINGS) != OK:
+		return
+	var dragon := StringName(settings.get_value("eleccion", "dragon", String(selected_id)))
+	for profile: Resource in get_profiles():
+		if profile.id == dragon:
+			selected_id = dragon
+	var weapon := StringName(settings.get_value("eleccion", "arma", String(selected_weapon_id)))
+	for item: Resource in get_weapons():
+		if item.id == weapon:
+			selected_weapon_id = weapon
+	var spells: Array = settings.get_value("eleccion", "hechizos", [])
+	if spells.size() == 2 and StringName(spells[0]) in SPELLS and StringName(spells[1]) in SPELLS and spells[0] != spells[1]:
+		selected_spells.assign([StringName(spells[0]), StringName(spells[1])])
+
+
+func _save_choices() -> void:
+	var settings := ConfigFile.new()
+	settings.load(SETTINGS)
+	settings.set_value("eleccion", "dragon", String(selected_id))
+	settings.set_value("eleccion", "arma", String(selected_weapon_id))
+	settings.set_value("eleccion", "hechizos", [String(selected_spells[0]), String(selected_spells[1])])
+	if settings.save(SETTINGS) != OK:
+		push_warning("No se pudo guardar la elección.")
 
 
 func get_volume() -> float:
@@ -172,4 +203,5 @@ func select_spell(slot: int, kind: StringName) -> bool:
 	if selected_spells[other] == kind:
 		selected_spells[other] = selected_spells[slot]
 	selected_spells[slot] = kind
+	_save_choices()
 	return true
