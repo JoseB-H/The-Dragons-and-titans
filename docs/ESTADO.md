@@ -1,5 +1,22 @@
 # Estado del proyecto
 
+## Selector de hechizos, Iron Hide e Immunity · 10 de diciembre de 2026
+
+Rama `feat/selector-hechizos`, creada sobre `feat/hechizos` (PR #20).
+
+- **Dos hechizos más del Códice**, con efecto deducido del nombre y cifras **provisionales**:
+  - **Iron Hide:** recibe un 40 % menos de daño durante 4 s; recarga 18 s, 20 de maná.
+  - **Immunity:** quita el aturdimiento y protege de él 2,5 s; se puede lanzar aturdido. Recarga 24 s, 25 de maná.
+- **`combat_actor.gd`:** `damage_taken_multiplier` (1 por defecto, así que el daño no cambia en ningún otro caso) y `cleanse(seconds)` con inmunidad temporal al aturdimiento.
+- **Selector en «Dragones y equipo»:** «D» y «F» con desplegables en la fila de las armas. Solo se ven con el esquema original. `DragonRoster.select_spell()` intercambia si eliges el hechizo de la otra ranura. El dragón usa los elegidos.
+- **HUD:** iconos de escudo (Iron Hide) y estrella (Immunity).
+- **Arreglo durante el desarrollo:** una fila aparte para el selector sacaba el contenido de la ventana a 960×540 (`test_equipment_window`, 16 fallos). Ahora los desplegables van en la fila de las armas y solo con el esquema original.
+- `test_hechizos` sube a 22 comprobaciones.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **35/35 pasan**. Capturas del selector a 1280×720 y 960×540 (privadas).
+
+**Siguiente tarea:** escuchar el sonido y medir FPS en Windows; los otros 9 hechizos cuando el usuario defina sus efectos.
+
 ## Hechizos D y F · 10 de diciembre de 2026
 
 Rama `feat/hechizos`, creada sobre `feat/mejoras-capture` (PR #19).

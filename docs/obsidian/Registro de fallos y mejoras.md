@@ -48,6 +48,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Interfaz | La cabecera del atlas se salía de la pantalla y «Dragones y equipo» quedaba cortado | Desde el PR #5, el botón «Controles: WASD + ratón» no cabía junto a un título de 29 px; no se revisó con captura | Título de 23 px y etiquetas más cortas; revisado con captura a 1280×720 | #15 |
 | 2026-12-10 | Música | Riesgo de clic en el empalme del tema del atlas (salto de 0,074) y tema de batalla bajo de volumen | La cola de la reverberación se sumaba sin fundido, y los bombos marcaban el pico al normalizar | Fundidos de 8 ms en los bordes (empalme 0) y compresión `tanh` ×2,2 en la batalla (0,21 de volumen medio) | #16 |
 | 2026-12-10 | Hechizos | Rejuvenate curaba 39 en vez de 40 | Al sumar 40 pasos de 0,1 s quedaban 0,99999 sin convertir a vida entera | `floori(_heal_owed + 0.0001)` | #20 |
+| 2026-12-10 | Interfaz | `test_equipment_window` falló 16 veces: «Menú muestra Margin dentro de ventana» | Una fila nueva para el selector de hechizos hizo crecer la pantalla de selección más allá de 720 px | Los desplegables van en la fila de las armas y solo con el esquema original | #21 |
 | 2026-12-09 | Proceso | Los PR #3 a #6 se subieron sin actualizar esta bóveda | Solo se actualizaron `docs/ESTADO.md` y el README | Notas creadas a posteriori; ahora la bóveda forma parte del cierre de cada entrega | #6 |
 
 ## Mejoras
@@ -76,6 +77,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | MOBA: 1 punto de mejora por nivel, nivel máximo 15, y mejoras de Garras y Escamas | [Niveles y mejoras del MOBA](Niveles%20y%20mejoras%20del%20MOBA.md) |
 | 2026-12-10 | Capture Points: nivel máximo 15 y puntos de mejora, con el panel compartido | [Niveles y mejoras del MOBA](Niveles%20y%20mejoras%20del%20MOBA.md) |
 | 2026-12-10 | Hechizos D y F: Blink y Rejuvenate (nombres del Códice, cifras provisionales) | [Hechizos](Hechizos.md) |
+| 2026-12-10 | Selector de hechizos D/F en «Dragones y equipo», con Iron Hide e Immunity | [Hechizos](Hechizos.md) |
 | 2026-12-09 | Pruebas nuevas: `test_control_scheme` (11) y `test_guitar_aura` (18, luego 22); la suite pasó de 27 a 29 | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 
 ## Lecciones para agentes

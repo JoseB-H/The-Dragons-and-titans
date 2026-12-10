@@ -13,6 +13,9 @@ const INK := Color(0.06, 0.07, 0.10, 0.94)
 const EDGE := Color(0.56, 0.43, 0.32)
 const GOLD := Color(0.98, 0.86, 0.68)
 
+const SPELL_GLYPHS := {&"blink": &"blink", &"rejuvenate": &"heal", &"iron_hide": &"hide", &"immunity": &"immune"}
+const SPELL_TINTS := {&"blink": Color("#8fd0ff"), &"heal": Color("#7de08a"), &"hide": Color("#c9b08a"), &"immune": Color("#f2e27a")}
+
 var arena: Node3D
 var _font := KIT.FONT
 
@@ -194,9 +197,9 @@ func _draw_action_bar(viewport: Vector2) -> void:
 			var spell: Node = player.get_node_or_null(["SpellD", "SpellF"][i])
 			var remaining: float = spell.cooldown_remaining if spell != null else 0.0
 			var total: float = maxf(0.01, spell.cooldown) if spell != null else 1.0
-			var glyph: StringName = (&"blink" if spell.kind == &"blink" else &"heal") if spell != null else &"spell"
+			var glyph: StringName = SPELL_GLYPHS.get(spell.kind, &"spell") if spell != null else &"spell"
 			KIT.slot(self, Rect2(left + step * (slots.size() + i), y, size, size), ["D", "F"][i], remaining, remaining / total,
-				glyph, Color("#8fd0ff") if glyph == &"blink" else Color("#7de08a"), spell != null and player.can_act())
+				glyph, SPELL_TINTS.get(glyph, Color("#b9a27a")), spell != null and player.can_act())
 	var life: float = float(player.current_health) / maxf(1.0, player.max_health)
 	KIT.orb(self, Vector2(left - 46, y + 22), 34, life, KIT.LIFE, str(int(player.current_health)), false)
 	var mana: float = player.mana / 100.0 if player.uses_mana else 1.0

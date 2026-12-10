@@ -22,6 +22,9 @@ var combat_enabled := true
 var hoard_protection := false
 ## Aturdimiento: no impide ser objetivo (can_act sigue verdadero), solo moverse y disparar.
 var _stunned_until_frame := 0
+var _stun_immune_until_frame := 0
+## Multiplicador del daño recibido (Iron Hide lo baja mientras dura). 1 = normal.
+var damage_taken_multiplier := 1.0
 
 
 func _ready() -> void:
@@ -41,6 +44,8 @@ func can_act() -> bool:
 func take_damage(amount: int, attacker_faction: int) -> bool:
 	if hoard_protection or not combat_enabled or amount <= 0 or attacker_faction == faction or not is_alive():
 		return false
+	if damage_taken_multiplier != 1.0:
+		amount = maxi(1, roundi(amount * damage_taken_multiplier))
 	current_health = clampi(current_health - amount, 0, max_health)
 	var killed := not is_alive()
 	health_changed.emit(current_health, max_health)
@@ -50,7 +55,7 @@ func take_damage(amount: int, attacker_faction: int) -> bool:
 
 
 func stun(seconds: float) -> void:
-	if not is_alive() or seconds <= 0.0:
+	if not is_alive() or seconds <= 0.0 or Engine.get_physics_frames() < _stun_immune_until_frame:
 		return
 	var frames := ceili(seconds * Engine.physics_ticks_per_second)
 	_stunned_until_frame = maxi(_stunned_until_frame, Engine.get_physics_frames() + frames)
@@ -59,3 +64,9 @@ func stun(seconds: float) -> void:
 
 func is_stunned() -> bool:
 	return Engine.get_physics_frames() < _stunned_until_frame
+
+
+## Quita el aturdimiento y protege de nuevos durante `seconds` (Immunity).
+func cleanse(seconds := 0.0) -> void:
+	_stunned_until_frame = 0
+	_stun_immune_until_frame = Engine.get_physics_frames() + ceili(seconds * Engine.physics_ticks_per_second)
