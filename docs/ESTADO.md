@@ -1,5 +1,16 @@
 # Estado del proyecto
 
+## Guía del juego en el atlas · 10 de diciembre de 2026
+
+Rama `feat/guia-juego`, creada sobre `feat/guardar-eleccion` (PR #22).
+
+- La «Guía de modos» del atlas empieza ahora con un bloque **«Cómo jugar»**: disparo, Q y E (pulso o aura), los dos esquemas de controles, los hechizos D y F, niveles y puntos de mejora, volumen y que la elección se recuerda.
+- **Arreglo:** el diálogo medía 834 px de alto y se salía de la pantalla a 720 px, incluso antes de este cambio. Ahora el texto va en una zona con desplazamiento de 900×520; con esto el diálogo mide 577 px. Revisado con captura.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **36/36 pasan**. Captura de la guía abierta (privada).
+
+**Siguiente tarea:** escuchar el sonido y medir FPS en Windows. Los otros 9 hechizos y las runas cuando haya datos o los defina el usuario.
+
 ## Recordar la elección entre sesiones · 10 de diciembre de 2026
 
 Rama `feat/guardar-eleccion`, creada sobre `feat/selector-hechizos` (PR #21).

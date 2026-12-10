@@ -55,10 +55,28 @@ func _ready() -> void:
 	lan.pressed.connect(func(): select_mode(5))
 	var guide := AcceptDialog.new()
 	guide.title = "Guía de modos"
-	var summaries := PackedStringArray()
+	var summaries := PackedStringArray([
+		"CÓMO JUGAR\n"
+		+ "Clic izquierdo dispara · Q tiro potente · E pulso, o el aura con la Guitarra (daña y aturde a quien se queda cerca).\n"
+		+ "Controles WASD: WASD mueve; clic derecho o Shift vuela al cursor; Espacio retrocede.\n"
+		+ "Controles Original: solo ratón, Shift y Espacio; D y F lanzan los hechizos elegidos en «Dragones y equipo».\n"
+		+ "MOBA y Capture Points: deposita oro en el tesoro para subir de nivel (máximo 15) y gasta los puntos en Garras o Escamas.\n"
+		+ "«Vol.» ajusta el volumen; la elección de dragón, arma y hechizos se recuerda.",
+	])
 	for destination in MODES:
 		summaries.append("%s · %s" % [destination[0], destination[2]])
-	guide.dialog_text = "\n\n".join(summaries)
+	# Texto con desplazamiento: la guía completa no cabe en 720 px de alto.
+	var scroll := ScrollContainer.new()
+	scroll.name = "GuideScroll"
+	scroll.custom_minimum_size = Vector2(900, 520)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var guide_text := Label.new()
+	guide_text.name = "GuideText"
+	guide_text.text = "\n\n".join(summaries)
+	guide_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	guide_text.custom_minimum_size = Vector2(880, 0)
+	scroll.add_child(guide_text)
+	guide.add_child(scroll)
 	add_child(guide)
 	var help := Button.new()
 	help.text = "Guía de modos"
