@@ -117,8 +117,9 @@ func _base(side: int) -> void:
 		else:
 			P.pillar(self, Vector3(s * 46.0, 0, edge * 10.0), TOP + 4.0, 6.0, 1.3,
 				P.rock_material(Color("120a0b"), Color("2c1a1d"), Color("3d2b2a"), 0.0, 0.4))
-	P.ground_label(self, "Titan Cage", Vector3(s * 40.0, TOP + 0.08, 4.3), 1.0)
-	P.ground_label(self, "Teleporters", Vector3(s * 34.2, TOP + 0.08, 0), 0.8).rotation.y = s * PI * 0.5
+	P.ground_label(self, "Titan Cage", Vector3(s * 41.8, TOP + 0.08, 4.3), 1.0)
+	# Al pie de la fila de portales, legible desde la cámara (antes cruzaba la fila).
+	P.ground_label(self, "Teleporters", Vector3(s * 37.0, TOP + 0.08, 6.6), 0.8)
 	for edge in [-1.0, 1.0]:
 		var cliff := P.rock_material(Color("2a2620"), Color("5d5242"), Color("8f8366"))
 		for z in range(-12, 13, 4):

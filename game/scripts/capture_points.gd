@@ -1,4 +1,8 @@
 extends "res://scripts/frontier.gd"
+const RUNE_SHADER := preload("res://assets/pg/rune_disc.gdshader")
+const ENERGY_SHADER := preload("res://assets/pg/energy.gdshader")
+## Color de los teletransportadores activos (provisional).
+const PAD_COLOR := Color("#52e5c5")
 
 const POINTS := [Vector3(-21,1.5,-14),Vector3(18,1.5,-15),Vector3(0,1.5,0),Vector3(-18,1.5,15),Vector3(21,1.5,14)]
 var owners := [0,0,0,0,0]
@@ -64,12 +68,22 @@ func _ready() -> void:
 			add_child(pad)
 			pads.append(pad)
 			PROPS.mount(pad, PROPS.cylinder(.95, 1.05, .9, 16), PROPS.shader(STONE_SHADER, {"blocks": 1.0, "block_size": .4, "base": Color("8f8770")}), Vector3.DOWN * .45)
+			# Runa tallada en la cara del tambor y haz de luz cuando el portal está activo.
+			var rune := PROPS.shader(RUNE_SHADER, {"radius": .8}, true)
+			PROPS.mount(pad, PROPS.cylinder(.8, .8, .04, 32), rune, Vector3.UP * .02).name = "Runa"
+			pad.set_meta("rune", rune)
+			var column := PROPS.mount(pad, PROPS.cylinder(.62, .7, 2.6, 16), PROPS.shader(ENERGY_SHADER, {"color": PAD_COLOR, "mode": 1, "intensity": 1.0}), Vector3.UP * 1.3)
+			column.name = "Haz"
+			column.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			var label := Label3D.new()
+			label.name = "Numero"
 			label.text = str(i+1)
 			label.font = PROPS.FONT
-			label.outline_size = 10
+			label.font_size = 56
+			label.pixel_size = .008
+			label.outline_size = 14
 			label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-			label.position.y = .7
+			label.position.y = 1.5
 			pad.add_child(label)
 			_set_pad(side,i)
 	_build_upgrades()
@@ -114,8 +128,14 @@ func _frontier_target(dragon: Node3D, opponents: Array[Node3D], side: int) -> No
 
 func _set_pad(side: int,i: int) -> void:
 	var active: bool = owners[i] == side+1
-	var mat := PROPS.glow(Color("#52e5c5"), 2.2) if active else PROPS.solid(Color("#535461"), .3, .5)
-	pads[side*5+i].material_override = mat
+	var pad: Node3D = pads[side*5+i]
+	pad.material_override = PROPS.glow(PAD_COLOR, 2.2) if active else PROPS.solid(Color("#535461"), .3, .5)
+	var rune: ShaderMaterial = pad.get_meta("rune")
+	rune.set_shader_parameter("rune_color", PAD_COLOR if active else Color("#6d6f7a"))
+	rune.set_shader_parameter("lit", 1.0 if active else 0.05)
+	pad.get_node("Haz").visible = active
+	var number := pad.get_node("Numero") as Label3D
+	number.modulate = Color("#c9fff3") if active else Color("#9a9aa3")
 
 
 func _occupy(i: int, faction: int) -> void:

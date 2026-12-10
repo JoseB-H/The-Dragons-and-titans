@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #31 Portales de Capture Points | ver PR #31 | 40/40 | `test_portales` 8/0; `test_codex_modes` 23/0; `test_capture_mejoras` 6/0 | Base aliada y portales de lado (capturas 1280×720) |
 | #30 Pociones de ARAM | ver PR #30 | 39/39 | `test_pociones` 8/0; `test_codex_modes` 23/0 | Matraces verdes y azules (captura 1280×720) |
 | #29 Saeta de la balista | ver PR #29 | 38/38 | `test_balista` 8/0; `test_halvalas` 14/0 | Saeta en vuelo con estela (captura 1280×720) |
 | #28 Escudo de la jaula | ver PR #28 | 37/37 | `test_moba_escudo` 10/0; resistencia de 6 min sin errores | — |

@@ -45,6 +45,10 @@ La saeta era un prisma plano. Ahora tiene astil de madera, punta de hierro, tres
 
 Los esbirros sueltan pociones con forma de matraz: líquido verde (vida) o azul (maná), vidrio, cuello, corcho y una luz suave (`pg_props.potion_flask`). Flotan y giran para verse en el suelo. Se recogen a 1,8 m en horizontal, como antes. La forma es del proyecto. Prueba `test_pociones` (8 comprobaciones).
 
+## Teletransportadores (PR #31)
+
+Cada base tiene 5 portales (dato verificado). Antes eran tambores con un aro gris. Ahora cada uno tiene una runa tallada propia, un haz de energía que se enciende solo cuando el equipo controla ese punto y un número grande del 1 al 5. La etiqueta «Teleporters» ya no cruza la fila. Forma y color son del proyecto. Prueba `test_portales` (8 comprobaciones).
+
 ## Pendiente
 
 - Material de referencia real para ambos mapas.
