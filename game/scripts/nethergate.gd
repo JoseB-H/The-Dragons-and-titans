@@ -27,6 +27,7 @@ func _free_titan(gate: Node3D, winner: int) -> void:
 	effigy.name = "LiberatedTitan"
 	add_child(effigy)
 	effigy.sculpt(winner)
+	effigy.play(&"Attack")
 	effigy.rotation.y = PI
 	effigy.position = gate.position + Vector3.DOWN * 2.4
 	effigy.scale = Vector3.ONE * .55

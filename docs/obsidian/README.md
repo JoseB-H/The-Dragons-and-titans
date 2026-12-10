@@ -13,6 +13,7 @@ tags: [indice]
 - [Mapa de desarrollo](Mapa%20de%20desarrollo.md): sistemas, estado y alcance pendiente.
 - [Equipo por defecto](Equipo%20por%20defecto.md): Cobre v2, jinete, guitarra, aura y aturdimiento (PR #6).
 - [Controles y HUD original](Controles%20y%20HUD%20original.md): esquema de controles y métodos del HUD por modo (PR #5).
+- [Titán con modelo propio](Tit%C3%A1n%20con%20modelo%20propio.md): gólem de piedra para los titanes del Nether y del Caos (PR #10).
 - [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md): islas-bastión, torretas, teletransportadores y la calle de Halvalas (PR #9).
 - [Fidelidad MOBA](Fidelidad%20MOBA.md): bases, estructuras, velos y cámara del MOBA (PR #8).
 - [Fidelidad Nethergate](Fidelidad%20Nethergate.md): cañón, pedestales y Keep Gate (PR #4).

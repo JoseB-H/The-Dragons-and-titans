@@ -113,6 +113,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #8 MOBA | ver PR #8 | 29/29 | — (`test_codex_modes` cubre el MOBA) | Vista general, ambas bases y un carril |
 | ZIP v0.8 | `ece740f` | `unzip -t` sin errores; importación limpia desde la extracción; `test_guitar_aura` 22/0, `test_codex_modes` y `test_proving_grounds` sin errores | — | — |
 | #9 Capture Points y ARAM | ver PR #9 | 29/29 | — | Vista general, bases y carril de ambos mapas |
+| #10 Titán | ver PR #10 | 30/30 | `test_titan` 11/0 | Titán aliado y rival de frente, en reposo y golpeando |
 
 - En el #6, la primera ejecución dio 21/29 por el cambio de arma por defecto, y la segunda 28/29 por `test_v02_window`. Las causas y soluciones están en [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md).
 - `test_presentation` 49/0 con Cobre v2; `test_equipment` 225/0; `test_pulse` 78/0.
