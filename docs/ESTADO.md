@@ -22,7 +22,9 @@ Rama `feat/equipo-cobre-jinete`, creada sobre `feat/controles-hud-original` (PR 
 
 **Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **29/29 pasan**, con la prueba nueva `test_guitar_aura` (18 comprobaciones). Capturas revisadas de la jinete montada, la guitarra y el aura con súbditos aturdidos (privadas).
 
-**Siguiente tarea:** hechizos D/F (pendiente: definirlos) o un modelo de jinete con animación propia (tocar la guitarra al activar el aura).
+**Bóveda:** las entregas #3 a #6 quedan documentadas en `docs/obsidian` (notas por entrega, bitácora y [Registro de fallos y mejoras](obsidian/Registro%20de%20fallos%20y%20mejoras.md)). Los wikilinks pasaron a enlaces de markdown para que se vean en GitHub.
+
+**Siguiente tarea:** animación de la jinete tocando la guitarra al activar el aura; después, la fidelidad visual de Capture Points, ARAM y MOBA. Hechizos D/F pendientes hasta que el usuario los defina.
 
 ## Controles y HUD del original · 8 de diciembre de 2026
 

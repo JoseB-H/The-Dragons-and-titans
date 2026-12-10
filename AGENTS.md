@@ -8,6 +8,7 @@ DRAGONS AND TITANS. Recreación independiente y progresiva del juego de referenc
 2. docs/PLAN_INICIAL.md
 3. docs/IMPLEMENTACION.md
 4. docs/ESTADO.md
+5. docs/obsidian/Punto de reanudación.md y docs/obsidian/Registro de fallos y mejoras.md (bóveda de Obsidian compartida por todas las IA; índice en docs/obsidian/README.md)
 
 ## Ejecución
 - Implementa la primera tarea pendiente del hito autorizado, verificando antes el estado real del código. El primer hito es el prototipo offline.
@@ -25,6 +26,7 @@ DRAGONS AND TITANS. Recreación independiente y progresiva del juego de referenc
 - Ejecuta importación y comprobaciones con la versión de Godot fijada; prueba la escena principal cuando exista.
 - Prueba daño, recargas, fin de partida y reinicio cuando esos sistemas se modifiquen.
 - Si no puedes ejecutar Godot o una prueba visual, informa la limitación y no declares validación completa.
+- Actualiza la bóveda docs/obsidian en cada entrega: Punto de reanudación, Bitácora de validación y Registro de fallos y mejoras (cada fallo con causa y solución, y cada mejora). Usa enlaces de markdown relativos.
 - Actualiza docs/ESTADO.md con tareas terminadas, archivos relevantes, pruebas realizadas, limitaciones y siguiente tarea.
 - Añade instrucciones de ejecución al README cuando haya código ejecutable.
 - No marques una tarea terminada sin evidencia. Un commit no prueba que el juego funcione.

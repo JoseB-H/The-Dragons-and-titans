@@ -3,7 +3,7 @@ tags: [validacion, godot]
 ---
 # Bitácora de validación
 
-[[Inicio]] · [[Punto de reanudación]]
+[Inicio](Inicio.md) · [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md)
 
 ## V0.3 T03 · Torres y vuelo
 
@@ -98,3 +98,19 @@ Extrae el ZIP, importa `game/project.godot` en Godot 4.6.3 y pulsa F5. El Códic
 Consulta `docs/obsidian/Wiki y cobertura jugable.md` para ver las fuentes, las diferencias y el alcance por modo.
 
 Código local probado `edb41fe` en `feat/wiki-capture`. Godot 4.6.3 en Linux sin ventana. 23 comprobaciones del códice y los modos, 35 de Frontera, 13 de Nethergate, 51 del núcleo y 225 de equipamiento. En la simulación sin intervención, Captura y ARAM llegaron a derrota. El Pacto seguía en combate tras 179 segundos. Pendiente verificación gráfica y balance con jugadores en Windows.
+
+## V0.8 · Fidelidad al original y equipo por defecto (PR #3 a #6)
+
+Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh` completo y carpeta de datos temporal.
+
+| PR | Commit | Suite | Pruebas nuevas | Evidencia visual |
+|---|---|---|---|---|
+| #3 Proving Grounds | `942876c` | 27/27 | — | Comparación con el original por zonas (privada) |
+| #4 Nethergate | `d2f5db5` | 27/27 | — | Comparación con el original (privada) |
+| #5 Controles y HUD | `629421b` | 28/28 | `test_control_scheme` 11/0 | HUD en PG, Nethergate, Capture Points y MOBA |
+| #6 Equipo por defecto | `a5184de` | 29/29 | `test_guitar_aura` 18/0 | Jinete montada, guitarra y aura con aturdidos |
+
+- En el #6, la primera ejecución dio 21/29 por el cambio de arma por defecto, y la segunda 28/29 por `test_v02_window`. Las causas y soluciones están en [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md).
+- `test_presentation` 49/0 con Cobre v2; `test_equipment` 225/0; `test_pulse` 78/0.
+- Pendiente: Windows nativo, rendimiento en GPU de laptop y balance del aura con jugadores.
+
