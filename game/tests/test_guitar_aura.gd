@@ -39,6 +39,9 @@ func run() -> void:
 	var far_health: int = far.current_health
 	expect(aura.try_activate() and aura.is_active() and aura.get_node("AuraVisual").visible, "El aura se activa y se ve")
 	expect(not aura.try_activate() and is_equal_approx(aura.cooldown_remaining, 14.0), "Recarga de 14 s; no se reactiva")
+	expect(presentation.playing_guitar, "La jinete pasa la guitarra al frente y toca")
+	presentation._process(0.1)
+	expect(presentation.rider.position.y >= presentation._rider_rest.y, "La jinete marca el ritmo")
 	var stuns := []
 	aura.stunned_target.connect(func(target): stuns.append(target))
 	for i in 16:
@@ -69,5 +72,10 @@ func run() -> void:
 	for i in 30:
 		aura._physics_process(0.1)
 	expect(not aura.is_active() and not aura.get_node("AuraVisual").visible, "El aura dura 4 s")
+	presentation._process(0.1)
+	expect(not presentation.playing_guitar and presentation.rider.position == presentation._rider_rest, "Al terminar, la guitarra vuelve a la espalda")
+	for i in 40:
+		await process_frame
+	expect(presentation.guitar.transform.is_equal_approx(presentation.guitar_slung), "La guitarra queda colgada otra vez")
 	print("Guitarra y aura: %d comprobaciones, %d fallos" % [checks, failures])
 	quit(1 if failures else 0)

@@ -12,6 +12,18 @@ const SADDLES := {&"cobre": Vector3(0, 0.535, -0.30), &"jade": Vector3(0, 0.66, 
 var enabled := false
 var rider: Node3D
 var guitar: Node3D
+var playing_guitar := false
+var _guitar_tween: Tween
+var _beat := 0.0
+var _rider_rest := Vector3.ZERO
+## Colgada en diagonal a la espalda: cuerpo abajo (+Z del modelo) y mástil sobre el hombro.
+var guitar_slung := Transform3D(
+	(Basis(Vector3.BACK, 0.6) * Basis(Vector3.RIGHT, PI * 0.5)).scaled(Vector3.ONE * 0.8), Vector3(0.02, 0.6, 0.22))
+## Al frente, cruzada sobre el regazo: cuerpo a la derecha, mástil a la izquierda
+## inclinado hacia arriba y cuerdas hacia delante.
+var guitar_playing := Transform3D(
+	(Basis(Vector3.BACK, -0.45) * Basis(Vector3(0, -1, 0), Vector3(0, 0, -1), Vector3(1, 0, 0))).scaled(Vector3.ONE * 0.8),
+	Vector3(0.08, 0.42, -0.24))
 var bank_enabled := false
 var actor: Node3D
 var model: Node3D
@@ -98,6 +110,8 @@ func _play(clip: StringName, restart := false) -> void:
 func _process(delta: float) -> void:
 	if not enabled or not is_instance_valid(actor):
 		return
+	if playing_guitar:
+		_animate_guitar(delta)
 	attack_time = maxf(0, attack_time - delta)
 	hit_time = maxf(0, hit_time - delta)
 	if not actor.is_alive():
@@ -169,12 +183,48 @@ func _mount_rider() -> void:
 	rider = RIDER.instantiate()
 	rider.name = "Rider"
 	rider.transform = skeleton.get_bone_global_rest(bone).affine_inverse() * Transform3D(Basis(), saddle)
+	_rider_rest = rider.position
 	mount.add_child(rider)
 	if actor.get("equipment_id") == &"guitarra":
 		guitar = GUITAR.instantiate()
 		guitar.name = "Guitar"
-		# Colgada en diagonal sobre la espalda: cuerpo abajo (+Z del modelo) y mástil
-		# asomando sobre el hombro derecho.
-		var slung := Basis(Vector3.BACK, 0.6) * Basis(Vector3.RIGHT, PI * 0.5)
-		guitar.transform = Transform3D(slung.scaled(Vector3.ONE * 0.8), Vector3(0.02, 0.6, 0.22))
+		guitar.transform = guitar_slung
 		rider.add_child(guitar)
+		var aura: Node = actor.get_node_or_null("GuitarAura")
+		if aura != null:
+			aura.activated.connect(_play_guitar)
+
+
+## Al activar el aura, la jinete pasa la guitarra al frente y toca al compás;
+## al terminar, la cuelga de nuevo. Animación procedimental: el modelo no tiene huesos.
+func _play_guitar() -> void:
+	if guitar == null or not is_instance_valid(guitar):
+		return
+	if _guitar_tween != null and _guitar_tween.is_valid():
+		_guitar_tween.kill()
+	_guitar_tween = create_tween()
+	_guitar_tween.tween_property(guitar, "transform", guitar_playing, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	playing_guitar = true
+	_beat = 0.0
+
+
+func _stow_guitar() -> void:
+	playing_guitar = false
+	rider.position = _rider_rest
+	if _guitar_tween != null and _guitar_tween.is_valid():
+		_guitar_tween.kill()
+	_guitar_tween = create_tween()
+	_guitar_tween.tween_property(guitar, "transform", guitar_slung, 0.35).set_trans(Tween.TRANS_SINE)
+
+
+func _animate_guitar(delta: float) -> void:
+	var aura: Node = actor.get_node_or_null("GuitarAura")
+	if aura == null or not aura.is_active() or not actor.is_alive():
+		_stow_guitar()
+		return
+	_beat += delta
+	# Dos golpes por segundo: la jinete marca el ritmo y la guitarra vibra al rasguear.
+	var strum := sin(_beat * TAU * 2.0)
+	rider.position = _rider_rest + Vector3.UP * 0.025 * absf(strum)
+	if _guitar_tween == null or not _guitar_tween.is_running():
+		guitar.transform = guitar_playing.rotated_local(Vector3.FORWARD, 0.06 * strum)

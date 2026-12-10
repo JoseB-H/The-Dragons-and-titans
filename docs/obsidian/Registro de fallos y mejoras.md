@@ -46,7 +46,8 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-08 | HUD con la distribución original en todos los modos de asedio y en Proving Grounds | [Controles y HUD original](Controles%20y%20HUD%20original.md) |
 | 2026-12-09 | Cobre v2, jinete y guitarra integrados como equipo por defecto | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-09 | Aura de la guitarra y aturdimiento en el combate | [Equipo por defecto](Equipo%20por%20defecto.md) |
-| 2026-12-09 | Pruebas nuevas: `test_control_scheme` (11) y `test_guitar_aura` (18); la suite pasó de 27 a 29 | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
+| 2026-12-09 | La jinete toca la guitarra durante el aura (animación procedimental) y la vuelve a colgar al terminar | [Equipo por defecto](Equipo%20por%20defecto.md) |
+| 2026-12-09 | Pruebas nuevas: `test_control_scheme` (11) y `test_guitar_aura` (18, luego 22); la suite pasó de 27 a 29 | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 
 ## Lecciones para agentes
 

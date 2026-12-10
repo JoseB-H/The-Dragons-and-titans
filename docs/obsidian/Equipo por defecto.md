@@ -44,7 +44,7 @@ Los tres son originales y se generan con código en Blender 5.3 (`bpy`); la proc
 
 ## Pendiente
 
-- Animación de la jinete tocando la guitarra al activar el aura.
+- ~~Animación de la jinete tocando la guitarra al activar el aura~~: hecha en el PR #7 (`feat/jinete-toca-guitarra`). La guitarra pasa al frente, la jinete marca el ritmo y al final la vuelve a colgar.
 - Sonido.
 - Hechizos D y F.
 
