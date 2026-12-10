@@ -28,6 +28,10 @@ No hay fotogramas de una partida MOBA del original. Proving Grounds es el tutori
   - `_tower_skin()` → `elemental` y `_make_landscape()` → el escenario nuevo.
 - `game/scenes/classic_moba.tscn`: aspectos de las jaulas y de las torres del carril central.
 
+## Escudo de la jaula (PR #28)
+
+Sigue la regla de la wiki: cada obelisco quita 25 de golpe y cada santuario desgasta 1,5 por segundo, sobre un escudo de 100 (cifras provisionales). El estandarte muestra el escudo mientras existe. Código en `classic_moba.gd` (`cage_shield`, `_on_structure_down`, `shrines_down`); prueba `test_moba_escudo`.
+
 ## Pendiente
 
 - Material de referencia de una partida MOBA real para afinar colores y escenografía.

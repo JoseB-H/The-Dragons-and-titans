@@ -1,5 +1,5 @@
 # Siguiente tarea
 
-Abre [Punto de reanudación](obsidian/Punto%20de%20reanudaci%C3%B3n.md). Ahí están el estado actual, el orden de los PR apilados (#3 → #4 → #5 → #6 → #7 → #8 → #9 → #10 → #11 → #12 → #13 → #14 → #15 → #16 → #17 → #18 → #19 → #20 → #21 → #22 → #23 → #24 → #25 → #26 → #27) y el siguiente trabajo. Antes de programar, lee [Registro de fallos y mejoras](obsidian/Registro%20de%20fallos%20y%20mejoras.md).
+Abre [Punto de reanudación](obsidian/Punto%20de%20reanudaci%C3%B3n.md). Ahí están el estado actual, el orden de los PR apilados (#3 → #4 → #5 → #6 → #7 → #8 → #9 → #10 → #11 → #12 → #13 → #14 → #15 → #16 → #17 → #18 → #19 → #20 → #21 → #22 → #23 → #24 → #25 → #26 → #27 → #28) y el siguiente trabajo. Antes de programar, lee [Registro de fallos y mejoras](obsidian/Registro%20de%20fallos%20y%20mejoras.md).
 
 Al 9 de diciembre de 2026 sigue escuchar el sonido y la música, y medir FPS en Windows. Los hechizos D/F siguen pendientes hasta que el usuario los defina.

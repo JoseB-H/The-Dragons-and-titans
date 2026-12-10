@@ -67,6 +67,17 @@ func _banner_actor(side: int) -> Node3D:
 	return arena.home_core if side == 0 else arena.rival_core
 
 
+## Valor y fracción del estandarte; por defecto, la vida de la estructura.
+func _banner_value(side: int) -> String:
+	var actor := _banner_actor(side)
+	return str(int(actor.current_health)) if is_instance_valid(actor) else "0"
+
+
+func _banner_fraction(side: int) -> float:
+	var actor := _banner_actor(side)
+	return float(actor.current_health) / maxf(1.0, actor.max_health) if is_instance_valid(actor) else 0.0
+
+
 ## Colores de las gemas entre los estandartes (runas, puntos). Vacío: sin gemas.
 func _center_gems() -> Array:
 	return []
@@ -112,8 +123,8 @@ func _draw_objective_bar(viewport: Vector2) -> void:
 	for side in 2:
 		var actor := _banner_actor(side)
 		var rect := Rect2(Vector2(center - gap - 292 if side == 0 else center + gap, 6), Vector2(292, 36))
-		var fraction := float(actor.current_health) / maxf(1.0, actor.max_health) if is_instance_valid(actor) else 0.0
-		var value := str(int(actor.current_health)) if is_instance_valid(actor) else "0"
+		var fraction := _banner_fraction(side)
+		var value := _banner_value(side)
 		KIT.banner(self, rect, _banner_title(side), value, fraction, KIT.TEAM_BLUE if side == 0 else KIT.TEAM_RED, side == 1)
 	var bars := _titan_bars()
 	for side in bars.size():

@@ -23,3 +23,15 @@ func _player_score() -> int:
 
 func _extra_lines() -> Array:
 	return ["Oro %d · Tesoro %d/60" % [arena.wallets.get(arena.player,0),arena.team_gold[0]], "Oleada %d · M vista táctica" % arena.wave_number]
+
+
+## Mientras la jaula tiene escudo, el estandarte muestra el escudo (como «Titan Shield» del original).
+func _banner_value(side: int) -> String:
+	if _banner_actor(side).shielded:
+		return str(ceili(arena.cage_shield[side]))
+	return super._banner_value(side)
+
+func _banner_fraction(side: int) -> float:
+	if _banner_actor(side).shielded:
+		return arena.cage_shield[side] / arena.CAGE_SHIELD
+	return super._banner_fraction(side)
