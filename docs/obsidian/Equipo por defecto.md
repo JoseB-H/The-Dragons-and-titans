@@ -21,6 +21,8 @@ Los tres son originales y se generan con código en Blender 5.3 (`bpy`); la proc
 - `dragon_presentation.gd` monta a la jinete con un `BoneAttachment3D` en el hueso `Spine`, en la silla de `SADDLES`: Cobre (0, 0.535, −0.30) y Jade (0, 0.66, −0.30). Sentinela no la lleva.
 - La guitarra cuelga a la espalda solo si el arma equipada es `guitarra`.
 
+- Desde el PR #25, `dragon_presentation.mount_rider_on()` es estática y la galería 3D la usa para mostrar a Cobre y Jade con la jinete.
+
 ## Guitarra y aura
 
 - `game/data/weapons/guitarra.tres` es el **arma por defecto** (`DragonRoster.selected_weapon_id`), con daño y recarga ×1,0. Ascua y Martillo conservan los índices 0 y 1.

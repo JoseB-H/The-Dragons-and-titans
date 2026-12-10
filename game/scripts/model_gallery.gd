@@ -11,8 +11,8 @@ const DRAGON_ACTIONS := [[&"Flight", "Vuelo"], [&"Attack", "Ataque"], [&"Hit", "
 const TITAN_ACTIONS := [[&"Walk", "Caminar"], [&"Attack", "Golpe"], [&"Idle", "Reposo"]]
 const NAMES := {&"cobre": "Cobre", &"jade": "Jade", &"sentinela": "Sentinela", &"titan": "Titán de piedra", &"demonio": "Titán demonio", &"serafin": "Titán serafín"}
 const NOTES := {
-	&"cobre": "Coraza de bronce y alas carmesí.",
-	&"jade": "Cuerpo esbelto, alas de hoz y aletas de aurora.",
+	&"cobre": "Coraza de bronce y alas carmesí. Con la jinete.",
+	&"jade": "Cuerpo esbelto, alas de hoz y aletas de aurora. Con la jinete.",
 	&"sentinela": "Guardián de armadura glacial y ojos de hielo.",
 	&"titan": "Gólem de piedra con grietas de runa: Nether y Caos.",
 	&"demonio": "Titán de la jaula aliada: alas de murciélago y cuernos.",
@@ -130,6 +130,10 @@ func show_model(id: StringName) -> void:
 	chosen = id
 	model = (TITANS[id] if TITANS.has(id) else ASSETS[id]).instantiate()
 	add_child(model)
+	# Cobre y Jade se muestran con la jinete; con la Guitarra equipada, también ella.
+	var roster := get_node_or_null("/root/DragonRoster")
+	var guitar_on: bool = roster != null and roster.selected_weapon_id == &"guitarra"
+	preload("res://scripts/dragon_presentation.gd").mount_rider_on(model, id, guitar_on)
 	animation = model.find_children("*", "AnimationPlayer", true, false)[0]
 	# Duplicar cada Animation evita modificar recursos de partida o de otra vista.
 	var source := animation.get_animation_library(&"")

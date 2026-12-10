@@ -1,5 +1,17 @@
 # Estado del proyecto
 
+## La jinete en la galería 3D · 10 de diciembre de 2026
+
+Rama `feat/galeria-jinete`, creada sobre `feat/galeria-titanes` (PR #24).
+
+- **Función compartida `dragon_presentation.mount_rider_on(model, kind, with_guitar)`**: monta a la jinete sobre el hueso Spine y, si se pide, la guitarra colgada. Devuelve `{rider, guitar}`. La usan la partida (`_mount_rider`) y la galería.
+- **Galería:** Cobre y Jade se ven con la jinete, y con la guitarra a la espalda si es el arma elegida.
+- `GUITAR_SLUNG` pasa a ser constante, con la misma base exacta que antes, para poder usarla sin instancia.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **36/36 pasan**. `test_guitar_aura` (22) y `test_presentation` (49) siguen pasando. Captura de Cobre con la jinete en la galería (privada).
+
+**Siguiente tarea:** escuchar el sonido y medir FPS en Windows. Los otros 9 hechizos y las runas cuando haya datos o los defina el usuario.
+
 ## Titanes en la galería 3D · 10 de diciembre de 2026
 
 Rama `feat/galeria-titanes`, creada sobre `feat/guia-juego` (PR #23).
