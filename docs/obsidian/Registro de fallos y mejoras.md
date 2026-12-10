@@ -53,6 +53,8 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | GDScript | «Invalid assignment… selected_spells» | Se asignaba un literal sin tipo a un `Array[StringName]` | `selected_spells.assign([...])` | #22 |
 | 2026-12-10 | Interfaz | La «Guía de modos» se salía de la pantalla (834 px de alto en una ventana de 720) | El diálogo mostraba todo el texto sin desplazamiento y crecía con cada modo | Texto en un `ScrollContainer` de 900×520 (el diálogo mide 577 px) | #23 |
 | 2026-12-10 | Galería | El titán salía cortado por arriba en la galería | El encuadre estaba pensado para dragones (centro en el origen); los titanes miden 3 m y tienen el origen en los pies | Foco a 1,5 m y distancia ×1,45 para los titanes | #24 |
+| 2026-12-10 | Distribución | El tesoro de Halvalas se encimaba con la jaula | Tesoro de 3 m de radio en x = 37 y jaula de 2,8 m en x = 40 | Tesoro en x = 35 al 60 % (1,8 m de radio) | #27 |
+| 2026-12-10 | GDScript | «There is already a variable named hp» en `test_halvalas` | Se redeclaró una variable en el mismo ámbito al ampliar la prueba | Nombre propio (`hurt`) | #27 |
 | 2026-12-09 | Proceso | Los PR #3 a #6 se subieron sin actualizar esta bóveda | Solo se actualizaron `docs/ESTADO.md` y el README | Notas creadas a posteriori; ahora la bóveda forma parte del cierre de cada entrega | #6 |
 
 ## Mejoras
@@ -88,6 +90,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Titanes en la galería 3D con sus propias acciones | [Titán con modelo propio](Tit%C3%A1n%20con%20modelo%20propio.md) |
 | 2026-12-10 | La galería 3D muestra a la jinete (y la guitarra) sobre Cobre y Jade | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-10 | La jinete también en el duelo LAN | [Equipo por defecto](Equipo%20por%20defecto.md) |
+| 2026-12-10 | Tesoro de Halvalas que limpia el aturdimiento sin curar, como dice la wiki | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
 | 2026-12-09 | Pruebas nuevas: `test_control_scheme` (11) y `test_guitar_aura` (18, luego 22); la suite pasó de 27 a 29 | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 
 ## Lecciones para agentes

@@ -33,6 +33,10 @@ Toda la escenografía es **provisional** y reutiliza el kit de [Fidelidad Provin
   - puertas con arco y ballestas en el eje del disparo (x = ±45).
 - `game/scripts/aram.gd` y `aram.tscn`: torres `elemental`, jaulas y cámara en perspectiva.
 
+## Tesoro de Halvalas (PR #27)
+
+Cumple la regla de la wiki: en ARAM el tesoro solo limpia estados negativos. Quita el aturdimiento a su equipo y no cura. Está en x = ±35, reducido al 60 % para no encimarse con la jaula.
+
 ## Pendiente
 
 - Material de referencia real para ambos mapas.

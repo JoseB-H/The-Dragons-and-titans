@@ -37,5 +37,19 @@ func run() -> void:
 	await process_frame
 	expect(not a.rival_core.shielded, "Sin santuarios, la jaula pierde el escudo")
 	expect(a.home_core.shielded and a.shrines[0].all(func(s): return s.shielded), "El equipo aliado no se ve afectado")
+	# Tesoro: limpia el aturdimiento pero no cura (wiki: en ARAM solo limpia estados).
+	var dragon = a.player
+	expect(a.hoards.size() == 2, "Un tesoro por base")
+	dragon.position = a.hoards[0]
+	dragon.current_health = dragon.max_health - 30
+	var hurt: int = dragon.current_health
+	dragon.stun(3.0)
+	a._physics_process(0.016)
+	expect(not dragon.is_stunned(), "El tesoro propio quita el aturdimiento")
+	expect(dragon.current_health == hurt, "En ARAM el tesoro no cura")
+	dragon.position = a.hoards[1]
+	dragon.stun(3.0)
+	a._physics_process(0.016)
+	expect(dragon.is_stunned(), "El tesoro rival no limpia")
 	print("Halvalas: %d comprobaciones, %d fallos" % [checks, failures])
 	quit(1 if failures else 0)

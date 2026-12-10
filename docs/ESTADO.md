@@ -1,5 +1,18 @@
 # Estado del proyecto
 
+## Tesoro de Halvalas · 10 de diciembre de 2026
+
+Rama `feat/tesoro-halvalas`, creada sobre `feat/lan-jinete` (PR #26).
+
+- **Regla verificada en la wiki:** en ARAM el oro se deposita solo, y el tesoro únicamente limpia estados negativos; no cura. Ya está en `scripts/aram.gd`: un tesoro por base (`hoards`, x = ±35) quita el aturdimiento a los dragones de su equipo que están a menos de 2,4 m. El tesoro rival no limpia.
+- **Escenario:** tesoro dorado reducido al 60 % entre los santuarios y la jaula, con la etiqueta «Hoard». Con el tamaño completo en x = 37 se encimaba con la jaula (x = 40), así que se movió y se redujo.
+- **Provisional:** posición y radio.
+- `test_halvalas` sube a 14 comprobaciones: limpia, no cura y el tesoro rival no limpia.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **36/36 pasan**. Captura de la base rival (privada).
+
+**Siguiente tarea:** escuchar el sonido y medir FPS en Windows. Los otros 9 hechizos y las runas cuando haya datos o los defina el usuario.
+
 ## La jinete en el duelo LAN · 10 de diciembre de 2026
 
 Rama `feat/lan-jinete`, creada sobre `feat/galeria-jinete` (PR #25).

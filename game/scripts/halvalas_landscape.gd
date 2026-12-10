@@ -143,6 +143,10 @@ func _gate(side: int) -> void:
 	P.slab(self, Vector3(x, TOP + 7.4, 0), Vector3(2.4, 1.2, STREET_HALF * 2.0 + 4.0), stone)
 	P.ground_label(self, "Titan Cage", Vector3(s * 40.0, TOP + 0.1, 3.6), 1.0)
 	P.ground_label(self, "Shrines", Vector3(s * 31.0, TOP + 0.1, 0), 0.8)
+	# Tesoro de la base (limpia estados negativos en ARAM).
+	# Reducido al 60 %: entre la jaula (x = 40) y los santuarios (x = 31) no cabe el de tamaño completo.
+	P.hoard(self, Vector3(s * 35.0, 0, 0), TOP + 0.1).scale = Vector3.ONE * 0.6
+	P.ground_label(self, "Hoard", Vector3(s * 35.0, TOP + 0.12, 2.6), 0.7)
 
 
 ## Ballesta gigante tras la jaula, en el eje de la calle (la de ARAM dispara desde x = ±42).
