@@ -151,7 +151,7 @@ marcados con ≈ son estimación visual.
 | Nethergate | Cañón con pilares y pedestales tallados | Recreado en `feat/fidelidad-nethergate` |
 | Etiquetas | Serif en el suelo | Label3D estándar |
 | Controles | Clic derecho o Shift para volar al cursor; espacio hacia atrás | Ajuste «Original» en el atlas (`feat/controles-hud-original`); por defecto WASD + ratón |
-| HUD | Distribución descrita arriba | Recreada en `feat/controles-hud-original`; hechizos D/F pendientes |
+| HUD | Distribución descrita arriba | Recreada en `feat/controles-hud-original`; hechizos D/F (Blink y Rejuvenate, provisionales) en `feat/hechizos` |
 
 ## Orden de trabajo
 

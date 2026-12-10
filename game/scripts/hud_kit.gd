@@ -227,6 +227,15 @@ static func _glyph(ci: CanvasItem, area: Rect2, glyph: StringName, tint: Color) 
 			ci.draw_circle(head, r * 0.22, tint.lightened(0.45))
 			ci.draw_line(head + Vector2(r * 0.2, 0), head + Vector2(r * 0.2, -r * 0.85), tint.lightened(0.45), 2.5, true)
 			ci.draw_line(head + Vector2(r * 0.2, -r * 0.85), head + Vector2(r * 0.55, -r * 0.55), tint.lightened(0.45), 2.5, true)
+		&"blink":
+			for i in 3:
+				var x0 := c.x - r * 0.9 + i * r * 0.32
+				ci.draw_line(Vector2(x0, c.y), Vector2(x0 + r * 0.18, c.y), Color(tint, 0.4 + 0.2 * i), 2.5, true)
+			poly(ci, PackedVector2Array([c + Vector2(r * 0.05, -r * 0.55), c + Vector2(r * 0.85, 0), c + Vector2(r * 0.05, r * 0.55)]), tint.lightened(0.3))
+		&"heal":
+			ci.draw_rect(Rect2(c - Vector2(r * 0.18, r * 0.7), Vector2(r * 0.36, r * 1.4)), tint.lightened(0.3))
+			ci.draw_rect(Rect2(c - Vector2(r * 0.7, r * 0.18), Vector2(r * 1.4, r * 0.36)), tint.lightened(0.3))
+			ci.draw_arc(c, r * 0.95, 0, TAU, 24, Color(tint, 0.6), 2.0, true)
 		&"spell":
 			ci.draw_rect(area.grow(-1), Color("#b9a27a"))
 			gradient_rect(ci, area.grow(-3), Color("#d5c29a"), Color("#8c7650"))

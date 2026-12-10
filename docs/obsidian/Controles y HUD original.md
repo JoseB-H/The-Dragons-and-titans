@@ -38,7 +38,7 @@ PR #5 · rama `feat/controles-hud-original` · commit `629421b` · base `feat/fi
 
 - La cinta muestra el modo en lugar de los menús «Help / Options / Score», que no existen en el proyecto.
 - En Proving Grounds, la barra amarilla es la bolsa de oro.
-- Las ranuras D y F solo aparecen con el esquema original y están vacías: los hechizos están **pendientes**.
+- Las ranuras D y F solo aparecen con el esquema original. Desde el PR #20 llevan Blink y Rejuvenate (ver [Hechizos](Hechizos.md)).
 
 ## Pruebas
 

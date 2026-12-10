@@ -1,5 +1,23 @@
 # Estado del proyecto
 
+## Hechizos D y F · 10 de diciembre de 2026
+
+Rama `feat/hechizos`, creada sobre `feat/mejoras-capture` (PR #19).
+
+- **Verificado (Códice, a partir de la wiki):** existen 13 hechizos (Snare, Minion Hunter, Recall, Elemental, Totem, Reveal, Rejuvenate, Iron Hide, Dragon Roar, Mana Strike, Immunity, Immobilize, Blink). Cada uno tiene coste de maná y recarga propios, y en la sala se eligen dos.
+- **Implementado** (`scripts/spell.gd`) con dos cuyo efecto se deduce del nombre; efectos y cifras son **provisionales**:
+  - **D · Blink:** salto instantáneo de 8 m hacia el cursor. Recarga 12 s, 20 de maná.
+  - **F · Rejuvenate:** cura 40 de vida en 4 s. Recarga 20 s, 25 de maná.
+- **Solo con el esquema de controles original:** en el esquema WASD, la D mueve. `dragon_controller.gd` crea `SpellD` y `SpellF` y escucha D y F. El maná solo se cobra en los modos que lo usan. Aturdido no se puede lanzar.
+- **HUD:** las ranuras D y F muestran el icono (flecha con estela o cruz) y la recarga.
+- **Arreglo:** Rejuvenate curaba 39 en vez de 40 por el error de redondeo al sumar fracciones. Ahora tolera un margen de 0,0001.
+- **Prueba nueva** `test_hechizos` (10 comprobaciones).
+- **Pendiente:** elegir los dos hechizos en «Dragones y equipo» e implementar los otros 11, cuando el usuario defina sus efectos.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **35/35 pasan**. Captura de la barra con D y F (privada).
+
+**Siguiente tarea:** selector de hechizos en «Dragones y equipo»; escuchar el sonido y medir FPS en Windows.
+
 ## Niveles y mejoras en Capture Points · 10 de diciembre de 2026
 
 Rama `feat/mejoras-capture`, creada sobre `feat/mejoras-moba` (PR #18).
