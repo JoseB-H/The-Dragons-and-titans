@@ -216,6 +216,7 @@ func _physics_process(delta: float) -> void:
 func _end(won: bool) -> void:
 	if phase >= Phase.WON: return
 	phase = Phase.WON if won else Phase.LOST
+	preload("res://scripts/sfx.gd").play_ui(self, &"victoria" if won else &"derrota", -4.0)
 	player.camera.h_offset = 0
 	if won:
 		cage.shatter()

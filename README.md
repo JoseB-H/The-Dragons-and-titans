@@ -23,6 +23,18 @@ Validación de Fase 0 en Linux con Godot 4.6.3 y pantalla X11 virtual: **27 de 2
 <details>
 <summary>Historial de versiones anteriores</summary>
 
+## V0.9 — Fidelidad al original, equipo por defecto y sonido
+
+Extrae el ZIP, importa `game/project.godot` en Godot 4.6.3 y pulsa F5.
+
+- **Escenarios:** Proving Grounds, Nethergate, El Pacto (MOBA), Capture Points y Halvalas (ARAM) se recrearon con el estilo del original. El tutorial y Nethergate se basaron en videos de referencia; los otros tres, en las reglas de la wiki.
+- **HUD y controles:** el HUD tiene la distribución del original. El botón **Controles** del atlas activa el esquema original (clic derecho o Shift para volar, espacio para retroceder).
+- **Equipo por defecto:** Cobre v2 con la jinete y su guitarra. La **E** lanza el aura: daña y aturde a quien se queda cerca, mientras la jinete toca.
+- **Titanes:** el gólem de piedra y los titanes de las jaulas (demonio y serafín) tienen modelo propio.
+- **Sonido:** efectos propios generados con código, más viento ambiente. Para regenerarlos: `gcc -O2 -o /tmp/sintetizar tools/audio/sintetizar.c -lm && /tmp/sintetizar game/assets/audio`.
+
+El historial de entregas, los fallos encontrados y sus soluciones están en la bóveda `docs/obsidian`. Empieza por `Punto de reanudación.md`.
+
 ## V0.6 — Códice y modos del atlas
 
 Extrae el ZIP, importa `game/project.godot` en Godot 4.6.3 y pulsa F5. El Códice de los jinetes ofrece búsqueda por sección. El Pacto, Cinco bastiones, Halvalas y Mire Bog se seleccionan directamente en el mapa. Las cantidades de oro, tiempos y balance son provisionales.

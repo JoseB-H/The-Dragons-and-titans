@@ -64,4 +64,5 @@ func try_activate() -> bool:
 	if is_instance_valid(self):
 		_activating = false
 		activated.emit()
+		preload("res://scripts/sfx.gd").play_at(actor, &"pulso", -3.0)
 	return true

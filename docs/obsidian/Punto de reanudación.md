@@ -4,7 +4,7 @@
 
 ## Diciembre 2026 · Fidelidad al original y equipo por defecto (empieza aquí)
 
-**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay once PR abiertos **apilados**, que se fusionan en este orden:
+**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay doce PR abiertos **apilados**, que se fusionan en este orden:
 
 | Orden | PR | Rama | Contenido | Nota |
 |---|---|---|---|---|
@@ -19,11 +19,12 @@
 | 9 | #11 | `feat/titanes-jaula` | Titanes de las jaulas (demonio y serafín) | [Titán con modelo propio](Tit%C3%A1n%20con%20modelo%20propio.md) |
 | 10 | #12 | `perf/optimizar-escenarios` | Escenarios más ligeros de dibujar | [Rendimiento de escenarios](Rendimiento%20de%20escenarios.md) |
 | 11 | #13 | `feat/santuarios-halvalas` | Santuarios que alimentan la jaula en ARAM | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
+| 12 | #14 | `feat/sonido` | Primer sonido: efectos propios y viento | [Sonido propio](Sonido%20propio.md) |
 
 Al fusionar uno, GitHub cambia la base del siguiente a `main`. El PR #1 (`integracion/v0.2-t02-a-t04`) está obsoleto: se recomienda cerrarlo sin fusionar.
 
 **Para retomar:**
-1. Trabaja sobre `feat/santuarios-halvalas`, o sobre `main` si ya se fusionó todo.
+1. Trabaja sobre `feat/sonido`, o sobre `main` si ya se fusionó todo.
 2. Rama nueva y descriptiva; sin force push.
 3. Pruebas: `GODOT_BIN=<godot 4.6.3> xvfb-run -a bash tools/run_all_tests.sh` → hoy **29/29**.
 4. Antes de tocar nada, lee [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md) (sección «Lecciones para agentes»).
@@ -31,6 +32,7 @@ Al fusionar uno, GitHub cambia la base del siguiente a `main`. El PR #1 (`integr
 **Siguiente trabajo:**
 - ZIP v0.9 (`f67afe0`, PR #3 a #12) entregado y verificado; falta medir FPS reales en Windows.
 - Revisar en la wiki qué más falta de ARAM (tesoro, limpieza de estados).
+- Control de volumen en el atlas y escuchar el sonido en Windows.
 - Hechizos D/F: **pendiente** que el usuario los defina; no hay datos verificados del original.
 - Prueba en Windows.
 

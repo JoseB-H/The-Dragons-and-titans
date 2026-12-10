@@ -5,6 +5,7 @@ const MODELS := {
 	&"jade": preload("res://assets/dragons/jade.glb"),
 	&"sentinela": preload("res://assets/dragons/sentinela.glb"),
 }
+const SFX := preload("res://scripts/sfx.gd")
 const RIDER := preload("res://assets/riders/jinete.glb")
 const GUITAR := preload("res://assets/weapons/guitarra.glb")
 ## Punto de la silla en el espacio del modelo, medido sobre el lomo de cada dragón.
@@ -95,6 +96,7 @@ func _on_attack() -> void:
 
 func _on_health_changed(current: int, _maximum: int) -> void:
 	if current < last_health:
+		SFX.play_at(actor, &"impacto", -8.0)
 		hit_time = animation.get_animation(&"Hit").length
 		if current > 0:
 			_play(&"Hit", true)
@@ -193,6 +195,7 @@ func _mount_rider() -> void:
 		var aura: Node = actor.get_node_or_null("GuitarAura")
 		if aura != null:
 			aura.activated.connect(_play_guitar)
+			aura.activated.connect(func(): SFX.play_at(actor, &"aura_guitarra", -2.0, true))
 
 
 ## Al activar el aura, la jinete pasa la guitarra al frente y toca al compás;

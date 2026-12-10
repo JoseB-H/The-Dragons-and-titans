@@ -24,6 +24,7 @@ func take_damage(amount: int, attacker_faction: int) -> bool:
 
 func _ready() -> void:
 	super._ready()
+	died.connect(func(): preload("res://scripts/sfx.gd").play_at(self, &"derrumbe", 0.0))
 	if skin != "":
 		_build_skin()
 		return

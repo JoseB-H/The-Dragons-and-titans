@@ -101,6 +101,7 @@ func _finish_match(result: MatchState) -> void:
 	for flash in get_tree().get_nodes_in_group("equipment_impacts"):
 		flash.queue_free()
 	_update_hud()
+	preload("res://scripts/sfx.gd").play_ui(self, &"victoria" if state == MatchState.VICTORY else &"derrota", -4.0)
 	match_finished.emit(state)
 
 

@@ -28,6 +28,7 @@ func _ready() -> void:
 	collider.shape = sphere
 	add_child(collider)
 	weapon = WEAPON.new()
+	weapon.sound = &""
 	weapon.damage = 5
 	weapon.cooldown = 1.3
 	weapon.spawn_distance = 0.52
