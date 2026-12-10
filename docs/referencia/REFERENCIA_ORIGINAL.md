@@ -144,6 +144,8 @@ marcados con ≈ son estimación visual.
 | --- | --- | --- |
 | Cámara | Perspectiva | Perspectiva en Proving Grounds y Nethergate; ortográfica en el resto |
 | Proving Grounds | Plaza ornamentada → nubes → obelisco → santuario → lava | Recreado en `feat/fidelidad-proving-grounds` |
+| Capture Points | 5 puntos, 4 torretas por captura, 5 teletransportadores (wiki) | Islas-bastión y torretas de tambor en `feat/fidelidad-capture-aram`; sin imágenes del original |
+| ARAM (Halvalas) | Un carril por calles de ciudad, ballestas (wiki) | Calle de ciudad con ballestas en `feat/fidelidad-capture-aram`; sin imágenes del original |
 | MOBA (El Pacto) | 2 santuarios + 4 obeliscos por equipo, torres elementales, jaula, tesoro (wiki) | Vestido con el kit del tutorial en `feat/fidelidad-moba`; sin fotogramas de una partida MOBA real |
 | Estructuras | Cada tipo con forma propia (tesoro, obelisco, santuario, jaula) | Un solo modelo genérico (`siege_core.gd`) con cristal de color |
 | Nethergate | Cañón con pilares y pedestales tallados | Recreado en `feat/fidelidad-nethergate` |

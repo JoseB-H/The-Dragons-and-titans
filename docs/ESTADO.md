@@ -1,5 +1,32 @@
 # Estado del proyecto
 
+## Fidelidad visual · Capture Points y Halvalas (ARAM) · 9 de diciembre de 2026
+
+Rama `feat/fidelidad-capture-aram`, creada sobre `feat/fidelidad-moba` (PR #8).
+
+No hay imágenes de estos mapas del original. Las reglas sí están verificadas en la wiki:
+- **Capture Points:** 5 puntos neutrales, 4 torretas por punto capturado y 5 teletransportadores por base.
+- **ARAM:** un solo carril por las calles de Halvalas, con ballestas gigantes.
+
+La escenografía es del proyecto (**provisional**) y reutiliza el kit del tutorial.
+
+- **Capture Points** (`scripts/capture_landscape.gd`, nuevo; sustituye al cañón de Nethergate):
+  - Cinco islas-bastión flotantes sobre nubes, con plaza de adoquín, muralla almenada con cuatro accesos y runa de captura (verde neutral, azul o roja).
+  - Mantiene la interfaz `points`, `signs` y `show_rune()`.
+  - Bases con plaza y canal de agua, jaulas `cage_demon` y `cage_seraph`, y cinco teletransportadores: anillo de energía sobre tambor de piedra, con número en Cinzel.
+  - Torretas de punto con el nuevo aspecto `turret` de `siege_tower.gd`: el tambor con domo de energía del tutorial.
+- **Halvalas** (`scripts/halvalas_landscape.gd`, reescrito):
+  - Calle empedrada con bordillos, faroles y plazoletas.
+  - Lado lejano: fachadas de arenisca con ventanas, cúpulas y estandartes del color de cada equipo.
+  - Lado cercano: construcciones bajas con tejas, para no tapar la calle desde la cámara.
+  - Puertas con arco en los extremos y una ballesta gigante en cada base, en el eje del disparo.
+  - Jaulas y torres `elemental` (`aram.tscn` y `_tower_skin()`).
+- **Cámara en perspectiva** en ambos modos.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **29/29 pasan**. Capturas de la vista general, bases y carril de ambos mapas (privadas).
+
+**Siguiente tarea:** titanes con modelo propio (Titán del Caos, Titán del Nether y los de las jaulas), que hoy son primitivas. Hechizos D/F pendientes hasta que el usuario los defina.
+
 ## Fidelidad visual · MOBA (El Pacto) · 9 de diciembre de 2026
 
 Rama `feat/fidelidad-moba`, creada sobre `feat/jinete-toca-guitarra` (PR #7).
