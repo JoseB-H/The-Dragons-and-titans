@@ -5,3 +5,15 @@
 
 [node name="Halvalas" instance=ExtResource("1")]
 script = ExtResource("2")
+
+[node name="HomeCore" parent="." index="11"]
+skin = "cage_demon"
+
+[node name="RivalCore" parent="." index="12"]
+skin = "cage_seraph"
+
+[node name="HomeTower" parent="." index="14"]
+skin = "elemental"
+
+[node name="RivalTower" parent="." index="15"]
+skin = "elemental"

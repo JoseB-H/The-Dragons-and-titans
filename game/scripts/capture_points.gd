@@ -12,10 +12,12 @@ var xp := {}
 var gold := {}
 var level := {}
 var pads: Array[Node3D] = []
+const PROPS := preload("res://scripts/pg_props.gd")
+const STONE_SHADER := preload("res://assets/pg/stone.gdshader")
 
 
 func _make_landscape() -> Node3D:
-	land = preload("res://scripts/nether_landscape.gd").new()
+	land = preload("res://scripts/capture_landscape.gd").new()
 	land.points = POINTS
 	return land
 
@@ -26,6 +28,11 @@ func _create_tactical_hud() -> Control:
 
 func _ready() -> void:
 	super._ready()
+	player.camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	player.camera.fov = 40.0
+	player.camera.far = 240.0
+	player.camera.position = Vector3(0, 14.5, 9)
+	player.camera.look_at(player.global_position)
 	for side in 2:
 		for tower in defenses[side]:
 			tower.queue_free()
@@ -38,18 +45,22 @@ func _ready() -> void:
 			spawns[dragon] = dragon.position
 			dragon.reset_physics_interpolation()
 		for i in POINTS.size():
+			# Teletransportador: anillo de energía sobre un tambor de piedra (provisional).
 			var pad := MeshInstance3D.new()
 			var ring := TorusMesh.new()
-			ring.inner_radius = .65
-			ring.outer_radius = .85
+			ring.inner_radius = .62
+			ring.outer_radius = .82
 			pad.mesh = ring
 			pad.position = base(side) + Vector3(0,-1.3,(i-2)*2.15)
 			add_child(pad)
 			pads.append(pad)
+			PROPS.mount(pad, PROPS.cylinder(.95, 1.05, .9, 16), PROPS.shader(STONE_SHADER, {"blocks": 1.0, "block_size": .4, "base": Color("8f8770")}), Vector3.DOWN * .45)
 			var label := Label3D.new()
 			label.text = str(i+1)
+			label.font = PROPS.FONT
+			label.outline_size = 10
 			label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-			label.position.y = .6
+			label.position.y = .7
 			pad.add_child(label)
 			_set_pad(side,i)
 	last_hp = player.current_health
@@ -92,8 +103,8 @@ func _frontier_target(dragon: Node3D, opponents: Array[Node3D], side: int) -> No
 
 
 func _set_pad(side: int,i: int) -> void:
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color("#52e5c5") if owners[i] == side+1 else Color("#535461")
+	var active: bool = owners[i] == side+1
+	var mat := PROPS.glow(Color("#52e5c5"), 2.2) if active else PROPS.solid(Color("#535461"), .3, .5)
 	pads[side*5+i].material_override = mat
 
 
@@ -109,6 +120,7 @@ func _occupy(i: int, faction: int) -> void:
 		tower.position = POINTS[i] + Vector3(cos(angle),0,sin(angle))*3.2
 		tower.faction = faction
 		tower.max_health = 55
+		tower.skin = "turret"
 		tower.team_color = [home_core.team_color,rival_core.team_color][faction-1]
 		add_child(tower)
 		tower.weapon.projectile_parent = $Projectiles

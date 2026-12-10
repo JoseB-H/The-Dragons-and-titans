@@ -13,7 +13,7 @@
 | Progresión | Salud y recargas | Maná, oro, experiencia, runas y guardado |
 | Logros | Estados de victoria y derrota | Telemetría de bajas, asistencias, curación y estructuras antes de persistir logros |
 | Controles | WASD + ratón por defecto; esquema «Original» elegible en el atlas | Hechizos en D/F |
-| Arte | GLB propios (Cobre v2, jinete, guitarra), Proving Grounds, Nethergate y MOBA como el original, HUD con la distribución original | Mayor variedad de siluetas, efectos de área y rutas distinguibles desde la cámara |
+| Arte | GLB propios (Cobre v2, jinete, guitarra), Proving Grounds, Nethergate, MOBA, Capture Points y Halvalas con el estilo del original, HUD con la distribución original | Mayor variedad de siluetas, efectos de área y rutas distinguibles desde la cámara |
 
 Tamaño de referencia documentado en [Catálogo de referencia](Cat%C3%A1logo%20de%20referencia.md). Los diseños,
 nombres y reglas concretas del contenido nuevo se desarrollan para este proyecto.
