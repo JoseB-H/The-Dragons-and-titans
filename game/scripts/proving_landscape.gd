@@ -6,6 +6,8 @@ extends Node3D
 ## Forma y paleta recreadas con recursos propios (docs/referencia/REFERENCIA_ORIGINAL.md).
 
 const P := preload("res://scripts/pg_props.gd")
+const FACADE := preload("res://assets/pg/modelos/fachada.glb")
+const DOME_TOWER := preload("res://assets/pg/modelos/torre_cupula.glb")
 const CLOUDS := preload("res://assets/pg/clouds.gdshader")
 const WATER := preload("res://assets/pg/water.gdshader")
 const LAVA := preload("res://assets/pg/lava.gdshader")
@@ -84,14 +86,18 @@ func _plaza() -> void:
 		var radius := 3.4 if index < 2 else (2.6 if index < 9 else 1.6)
 		P.medallion(self, spots[index], radius, PLAZA_TOP)
 	# Fachadas de arenisca y torres con cúpula al norte y al sur, como en la base original.
-	var facade := P.shader(STONE, {"blocks": 1.0, "block_size": 0.9, "base": Color("c4b48a")})
+	# Modelos de Blender (tools/art/build_base_pg.py): fachada con ventanas de arco, almenas y
+	# contrafuertes; torre con tambor de pilastras y cúpula verde de 12 nervios.
 	for side in [-1.0, 1.0]:
-		P.slab(self, Vector3(-40.0, 1.0, side * 17.0), Vector3(22, 5.0, 5.0), facade)
-		P.slab(self, Vector3(-40.0, 3.7, side * 17.0), Vector3(22.6, 0.5, 5.6), P.solid(Color("8a7d5e")))
-		for x in range(-48, -30, 3):
-			P.slab(self, Vector3(x, 1.4, side * 14.45), Vector3(0.9, 1.6, 0.2), P.solid(Color("2b2418")))
-		P.dome_tower(self, Vector3(-46.5, 0, side * 12.0), PLAZA_TOP, 3.6)
-		P.dome_tower(self, Vector3(-31.0, 0, side * 14.5), PLAZA_TOP, 2.4)
+		var facade: Node3D = FACADE.instantiate()
+		facade.position = Vector3(-40.0, PLAZA_TOP - 0.5, side * 17.0)
+		add_child(facade)
+		for spot in [[Vector3(-46.5, 0, side * 12.0), 3.6], [Vector3(-31.0, 0, side * 14.5), 2.4]]:
+			var tower: Node3D = DOME_TOWER.instantiate()
+			tower.position = Vector3(spot[0].x, PLAZA_TOP, spot[0].z)
+			tower.scale = Vector3.ONE * (spot[1] / 3.0)
+			tower.rotation.y = side * 0.4 + spot[1]  # giro fijo: las ventanas no se alinean entre torres
+			add_child(tower)
 	# Tesoro y torretas aliadas.
 	P.hoard(self, Vector3(-34.0, 0, 0), PLAZA_TOP)
 	P.ground_label(self, "Hoard", Vector3(-34.0, PLAZA_TOP + 0.08, 4.2), 1.1)

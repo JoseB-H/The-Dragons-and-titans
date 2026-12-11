@@ -1,5 +1,17 @@
 # Estado del proyecto
 
+## Base de Proving Grounds modelada · 10 de diciembre de 2026
+
+Rama `feat/base-proving-grounds`, creada sobre `feat/pilares-nethergate` (PR #39).
+
+- **Fallo de aspecto:** la fachada era una caja con rectángulos oscuros por ventanas, y las torres, un cilindro con media esfera.
+- **Modelos nuevos**, de Blender (`tools/art/build_base_pg.py`), según el video A del original:
+  - **Fachada de arenisca:** ventanas de arco, contrafuertes y almenas.
+  - **Torre:** tambor con pilastras y ventanas, y cúpula verde de 12 nervios con linterna y aguja dorada.
+- **Coste:** el mismo, 213 ms por fotograma con renderizado por software frente a 208.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 44/44 pasan.
+
 ## Cañón de Nethergate con pilares de roca modelados · 10 de diciembre de 2026
 
 Rama `feat/pilares-nethergate`, creada sobre `feat/torres-caldera` (PR #38). Pedido del usuario: usar toda la información del original y modelos para recrear mejor los mapas.
