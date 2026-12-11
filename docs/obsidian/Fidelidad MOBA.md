@@ -32,6 +32,10 @@ No hay fotogramas de una partida MOBA del original. Proving Grounds es el tutori
 
 Sigue la regla de la wiki: cada obelisco quita 25 de golpe y cada santuario desgasta 1,5 por segundo, sobre un escudo de 100 (cifras provisionales). El estandarte muestra el escudo mientras existe. Código en `classic_moba.gd` (`cage_shield`, `_on_structure_down`, `shrines_down`); prueba `test_moba_escudo`.
 
+## Torres en otros modos (PR #38)
+
+Asedio de la Caldera y Frontera de Ceniza usan ya la torre de obsidiana con cristal del color del equipo (`skin = "elemental"`), en lugar del cono con esfera del prototipo.
+
 ## Pendiente
 
 - Material de referencia de una partida MOBA real para afinar colores y escenografía.
