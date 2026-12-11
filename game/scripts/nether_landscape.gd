@@ -25,12 +25,16 @@ var signs: Array[Label3D] = []
 var random := RandomNumberGenerator.new()
 var cliff: ShaderMaterial
 var mossy: ShaderMaterial
+var cliff_flat: ShaderMaterial
 
 
 func _ready() -> void:
 	random.seed = 81472
 	cliff = P.rock_material(Color("121610"), Color("232c1f"), Color("3f4a37"), 0.55, 0.35)
 	mossy = P.rock_material(Color("1a1f14"), Color("2f3a24"), Color("4d5a3c"), 0.95, 0.3)
+	# Para pilares con algo encima (meseta, pedestales): casi sin relieve, porque el relieve
+	# se escala con la altura del pilar y asomaba por encima del empedrado.
+	cliff_flat = P.rock_material(Color("121610"), Color("232c1f"), Color("3f4a37"), 0.55, 0.04)
 	_environment()
 	_canyon()
 	for edge in [-1.0, 1.0]:
@@ -74,7 +78,8 @@ func _canyon() -> void:
 			var x := -60.0 + index * 8.0 + random.randf_range(-1.5, 1.5)
 			var z: float = edge * random.randf_range(30.0, 34.0)
 			var top := random.randf_range(-0.5, 4.5)
-			P.pillar(self, Vector3(x, 0, z), top, top - CANYON_FLOOR, random.randf_range(4.5, 6.5), cliff)
+			P.rock_pillar(self, Vector3(x, 0, z), top, top - CANYON_FLOOR, random.randf_range(4.5, 6.5), cliff, index)
+			_last_rotate()
 			P.boulder(self, Vector3(x, top, z), Vector3(4.8, 1.4, 4.6), mossy, random.randf() * TAU)
 	# Pilares sueltos que suben del cañón entre los carriles, por debajo del vuelo.
 	for index in range(18):
@@ -87,7 +92,8 @@ func _canyon() -> void:
 			continue
 		var top := random.randf_range(-7.0, -2.5)
 		var width := random.randf_range(1.8, 3.4)
-		P.pillar(self, spot, top, top - CANYON_FLOOR, width, cliff)
+		P.rock_pillar(self, spot, top, top - CANYON_FLOOR, width, cliff, index).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_last_rotate()
 		P.boulder(self, Vector3(spot.x, top, spot.z), Vector3(width * 1.1, 0.8, width), mossy, random.randf() * TAU)
 
 
@@ -95,7 +101,7 @@ func _plateau(edge: float) -> void:
 	var team := Color(0.32, 0.8, 1.0) if edge < 0 else Color(1.0, 0.36, 0.25)
 	var center_x := edge * 41.0
 	# Meseta de roca que cae al cañón, con empedrado de losas oscuras encima.
-	P.pillar(self, Vector3(center_x, 0, 0), PLATEAU_TOP - 0.2, PLATEAU_TOP - CANYON_FLOOR, 13.0, cliff)
+	P.rock_pillar(self, Vector3(center_x, 0, 0), PLATEAU_TOP - 0.2, PLATEAU_TOP - CANYON_FLOOR, 13.0, cliff_flat, 1 if edge > 0 else 2)
 	var paving := CylinderMesh.new()
 	paving.top_radius = 12.6
 	paving.bottom_radius = 12.6
@@ -130,7 +136,8 @@ func _plateau(edge: float) -> void:
 func _pedestal(index: int) -> void:
 	var center: Vector3 = points[index]
 	center.y = 0
-	P.pillar(self, center, PEDESTAL_TOP - 0.9, PEDESTAL_TOP - CANYON_FLOOR, 4.6, cliff)
+	P.rock_pillar(self, center, PEDESTAL_TOP - 0.9, PEDESTAL_TOP - CANYON_FLOOR, 4.6, cliff_flat, index)
+	_last_rotate()
 	P.boulder(self, center + Vector3.UP * (PEDESTAL_TOP - 1.0), Vector3(5.6, 1.3, 5.6), mossy, index * 1.7)
 	# Tambor de piedra con borde tallado y cara superior de nudos que brillan.
 	P.mount(self, P.cylinder(3.9, 4.2, 1.0, 40), P.shader(STONE, {"blocks": 1.0, "block_size": 0.5, "base": Color("6b6655")}),
@@ -153,6 +160,11 @@ func show_rune(index: int, owner_id: int, progress: float) -> void:
 	material.set_shader_parameter("rune_color", RUNE_COLORS[owner_id])
 	material.set_shader_parameter("lit", 1.0 if owner_id != 0 else absf(progress) * 0.8 + 0.15)
 	signs[index].text = "%s · %s %d%%" % [String.chr(65 + index), ["Neutral", "Aliada", "Rival"][owner_id], roundi(absf(progress) * 100)]
+
+
+## Gira el último pilar añadido para que no se repita el mismo contorno.
+func _last_rotate() -> void:
+	(get_child(get_child_count() - 1) as Node3D).rotation.y = random.randf() * TAU
 
 
 func _plane(size: Vector2, at: Vector3, material: Material) -> MeshInstance3D:
