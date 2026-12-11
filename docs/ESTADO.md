@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## Columnas de humo en Proving Grounds · 11 de diciembre de 2026
+
+Rama `feat/humo-proving-grounds`, creada sobre `feat/casas-halvalas` (PR #41).
+
+- **Detalle que faltaba:** las columnas de humo blanco que suben de las nubes junto al borde de la plaza, en el video A (6:40) del original.
+- **Ahora:** tres emisores de partículas sin sombra. Suben como mucho 13,5 m, así que no tapan el plano de vuelo.
+- **Prueba nueva:** `test_humo`, 7 comprobaciones.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 45/45 pasan.
+
 ## Calles de Halvalas con casas modeladas · 10 de diciembre de 2026
 
 Rama `feat/casas-halvalas`, creada sobre `feat/base-proving-grounds` (PR #40).
