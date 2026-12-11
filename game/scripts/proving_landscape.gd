@@ -18,6 +18,8 @@ const PLAZA_TOP := -1.0
 const WATER_Y := -1.55
 const PLAZA_END := -25.0
 const CLOUD_Y := -14.0
+## Columnas de humo que suben de las nubes, fuera de la plaza y de la ruta de vuelo.
+const SMOKE_SPOTS := [Vector3(-13.0, CLOUD_Y, 7.0), Vector3(-5.0, CLOUD_Y, -11.0), Vector3(9.0, CLOUD_Y, 13.0)]
 
 var random := RandomNumberGenerator.new()
 
@@ -26,6 +28,7 @@ func _ready() -> void:
 	random.seed = 7120
 	_environment()
 	_clouds()
+	_smoke_columns()
 	_plaza()
 	_sky_rocks()
 	_shrine_isle()
@@ -57,6 +60,57 @@ func _clouds() -> void:
 	_plane(Vector2(260, 160), Vector3(0, CLOUD_Y, 0), P.shader(CLOUDS))
 	var wisps := P.shader(CLOUDS, {"wisp": 1.0, "scale": 0.07, "drift": 0.03, "high": Color(0.80, 0.84, 0.90)})
 	_plane(Vector2(220, 140), Vector3(0, -7.5, 0), wisps)
+
+
+## Columnas de humo blanco que suben del mar de nubes junto al borde de la plaza, como en
+## el video A del original (6:40). Partículas por CPU, pocas y grandes, sin sombra.
+func _smoke_columns() -> void:
+	var puff := GradientTexture2D.new()
+	puff.fill = GradientTexture2D.FILL_RADIAL
+	puff.fill_from = Vector2(0.5, 0.5)
+	puff.fill_to = Vector2(1.0, 0.5)
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1, 1, 1, 0.55))
+	fade.set_color(1, Color(1, 1, 1, 0.0))
+	puff.gradient = fade
+	var material := StandardMaterial3D.new()
+	material.albedo_texture = puff
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	material.vertex_color_use_as_albedo = true
+	material.albedo_color = Color(0.92, 0.94, 0.97)
+	var quad := QuadMesh.new()
+	quad.size = Vector2(7, 7)
+	quad.material = material
+	var grow := Curve.new()
+	grow.add_point(Vector2(0, 0.5))
+	grow.add_point(Vector2(1, 1.6))
+	var alpha := Gradient.new()
+	alpha.set_color(0, Color(1, 1, 1, 0))
+	alpha.add_point(0.2, Color(1, 1, 1, 0.9))
+	alpha.set_color(alpha.get_point_count() - 1, Color(1, 1, 1, 0))
+	for index in SMOKE_SPOTS.size():
+		var at: Vector3 = SMOKE_SPOTS[index]
+		var smoke := CPUParticles3D.new()
+		smoke.name = "Humo%d" % index
+		smoke.mesh = quad
+		smoke.amount = 18
+		smoke.lifetime = 9.0
+		smoke.preprocess = 9.0
+		smoke.direction = Vector3.UP
+		smoke.spread = 8.0
+		smoke.gravity = Vector3(0.25, 0.0, 0.0)
+		# Sube como mucho 13,5 m: se queda por debajo del plano de vuelo y no tapa la partida.
+		smoke.initial_velocity_min = 1.1
+		smoke.initial_velocity_max = 1.5
+		smoke.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+		smoke.emission_sphere_radius = 1.5
+		smoke.scale_amount_curve = grow
+		smoke.color_ramp = alpha
+		smoke.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		smoke.position = at
+		add_child(smoke)
 
 
 func _plaza() -> void:
