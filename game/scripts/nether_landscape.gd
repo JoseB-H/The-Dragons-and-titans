@@ -116,6 +116,20 @@ func _plateau(edge: float) -> void:
 		if absf(sin(angle)) < 0.35 and cos(angle) * edge < 0:
 			continue  # boca de la meseta hacia el centro del mapa
 		P.boulder(self, at, Vector3(1.6, random.randf_range(1.0, 2.2), 1.6), cliff, random.randf() * TAU)
+	# Muros con runas en el arco trasero de la meseta (video B, 2:40-3:20): sillares
+	# oscuros con un glifo del color del equipo en la cara interior.
+	var wall := P.shader(STONE, {"blocks": 1.0, "block_size": 0.45, "base": Color("4a4032")})
+	var glyph := P.glow(team, 1.6)
+	for index in range(7):
+		var angle := (-0.95 + index * 0.317) + (0.0 if edge > 0 else PI)
+		var out := Vector3(cos(angle), 0, sin(angle))
+		var segment := P.slab(self, Vector3(center_x, PLATEAU_TOP + 0.6, 0) + out * 11.6, Vector3(0.6, 1.4, 3.3), wall)
+		segment.rotation.y = -angle
+		segment.name = "MuroRunas%d" % index
+		var rune := P.mount(self, P.cylinder(0.36, 0.36, 0.04, 6), glyph, Vector3(center_x, PLATEAU_TOP + 0.75, 0) + out * 11.27)
+		rune.rotation = Vector3(0, -angle, PI / 2.0)
+		var bar := P.slab(self, Vector3(center_x, PLATEAU_TOP + 0.75, 0) + out * 11.27, Vector3(0.03, 0.9, 0.08), glyph)
+		bar.rotation.y = -angle
 	# Portal dorado al fondo y campos de cristal azul a los lados.
 	P.portal(self, Vector3(edge * 49.0, PLATEAU_TOP, 0), -PI / 2.0 * edge, 4.0)
 	for z in [-8.0, 8.0]:

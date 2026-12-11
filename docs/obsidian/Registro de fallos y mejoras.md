@@ -129,6 +129,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Martillo astral y Ascua con modelo propio, a la espalda de la jinete como la guitarra | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-10 | Arena de vuelo y Santuario sobre una isla de adoquín del kit; balizas con runa y haz; panel de estado con la paleta del HUD | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 2026-12-10 | Mire Bog como pantano: claro de barro, charcas, juncos, árboles retorcidos con raíces y musgo, choza de la aldea y anciano con modelo propio | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
+| 2026-12-11 | Muros con runas del color del equipo en el arco trasero de las mesetas de Nethergate (video B, 2:40-3:20) | [Fidelidad Nethergate](Fidelidad%20Nethergate.md) |
 | 2026-12-11 | Base enemiga de Proving Grounds con placas de costra negra y la lava en las grietas (video A, 10:25) | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 2026-12-11 | Obelisco de Proving Grounds sobre roca alta modelada con una espiral de piedra (video A, 7:25) | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 2026-12-11 | Columnas de humo blanco que suben de las nubes en Proving Grounds (video A, 6:40) | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
