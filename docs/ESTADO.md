@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## Muros con runas en Nethergate · 11 de diciembre de 2026
+
+Rama `feat/muros-runas-nethergate`, creada sobre `feat/costra-lava` (PR #44).
+
+- **Detalle que faltaba:** los «muros con runas» del interior de la base, que se ven en el video B (2:40-3:20) del original.
+- **Ahora:** cada meseta tiene 7 tramos de muro de sillares oscuros en el arco trasero, con un glifo del color del equipo en la cara interior.
+- **Juego:** los muros quedan por debajo del plano de vuelo y no tapan la boca de la meseta.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 45/45 pasan.
+
 ## Costra de lava en la base enemiga de Proving Grounds · 11 de diciembre de 2026
 
 Rama `feat/costra-lava`, creada sobre `feat/obelisco-pg` (PR #43).
