@@ -1,5 +1,14 @@
 # Estado del proyecto
 
+## «Dragones y equipo» con la paleta del HUD · 10 de diciembre de 2026
+
+Rama `feat/estilo-seleccion`, creada sobre `feat/pulido-menus` (PR #36).
+
+- **Paleta:** fondo de tinta, filete y título en bronce y oro, y botones de arma y de modo en tinta y bronce.
+- **Disposición:** cada botón usa una copia de la caja del tema por defecto con otros colores, así que los tamaños no cambian. Las pruebas de ventana miden esta pantalla al píxel y siguen pasando.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 44/44 pasan.
+
 ## Lobby de ARAM y duelo LAN · 10 de diciembre de 2026
 
 Rama `feat/pulido-menus`, creada sobre `feat/previa-carga-atlas` (PR #35).

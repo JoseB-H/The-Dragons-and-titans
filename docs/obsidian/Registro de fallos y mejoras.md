@@ -119,6 +119,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Martillo astral y Ascua con modelo propio, a la espalda de la jinete como la guitarra | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-10 | Arena de vuelo y Santuario sobre una isla de adoquín del kit; balizas con runa y haz; panel de estado con la paleta del HUD | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 2026-12-10 | Mire Bog como pantano: claro de barro, charcas, juncos, árboles retorcidos con raíces y musgo, choza de la aldea y anciano con modelo propio | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
+| 2026-12-10 | Pantalla «Dragones y equipo» con la paleta del HUD (tinta y bronce) sin mover la disposición | [Menús y carga](Men%C3%BAs%20y%20carga.md) |
 | 2026-12-10 | Lobby de ARAM como previa 3D del dragón sorteado (con su único nuevo sorteo) y duelo LAN sobre la plaza del kit | [Menús y carga](Men%C3%BAs%20y%20carga.md) |
 | 2026-12-10 | ZIP v1.2 (`f44f621`, PR #3 a #35) verificado desde una extracción limpia | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 | 2026-12-10 | Pedido del usuario: previa 3D para elegir dragón y arma antes de cada modalidad, pantalla de carga al abrir y al entrar, y dragones semitransparentes sobre el atlas | [Menús y carga](Men%C3%BAs%20y%20carga.md) |
