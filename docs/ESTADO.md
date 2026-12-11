@@ -1,5 +1,14 @@
 # Estado del proyecto
 
+## Torres de la Caldera y de Frontera · 10 de diciembre de 2026
+
+Rama `feat/torres-caldera`, creada sobre `feat/estilo-seleccion` (PR #37).
+
+- **Fallo de aspecto:** las torres de Asedio de la Caldera y de Frontera de Ceniza seguían siendo un cono con una esfera, del prototipo.
+- **Ahora:** usan la torre de obsidiana con cristal del color del equipo, la misma del MOBA (`skin = "elemental"`).
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 44/44 pasan.
+
 ## «Dragones y equipo» con la paleta del HUD · 10 de diciembre de 2026
 
 Rama `feat/estilo-seleccion`, creada sobre `feat/pulido-menus` (PR #36).

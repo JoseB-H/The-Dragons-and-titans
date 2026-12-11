@@ -85,9 +85,10 @@ func _ready() -> void:
 	player.camera.size = 17.2
 
 
-## Forma de las torres de carril; Nethergate usa torres de cristal.
+## Forma de las torres de carril: obsidiana con cristal del color del equipo (la misma
+## que el MOBA); Nethergate usa torres de cristal.
 func _tower_skin() -> String:
-	return ""
+	return "elemental"
 
 
 func _bot_model(index: int,side: int) -> StringName:

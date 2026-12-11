@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #38 Torres de la Caldera | ver PR #38 | 44/44 | — | Caldera y Frontera (capturas 1280×720) |
 | ZIP v1.3 | `112d2cf` | `unzip -t` sin errores; importación limpia desde la extracción (0 errores); `test_previa` 19/0 (ventana), `test_codex_modes` 24/0 | — | — |
 | #37 Estilo de la selección | ver PR #37 | 44/44 | `test_equipment_window`, `test_t04_window` y `test_v02_window` sin cambios de disposición | Pantalla de selección (captura 1280×720) |
 | #36 Lobby ARAM y LAN | ver PR #36 | 44/44 | `test_codex_modes` 24/0 (incluye la previa del sorteo) | Lobby de ARAM y duelo LAN (capturas 1280×720) |
