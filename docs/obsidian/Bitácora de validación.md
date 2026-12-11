@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #41 Casas de Halvalas | ver PR #41 | 44/44 | `medir_escena` ARAM: 252 ms (antes 239) | Vista general de la calle (captura 1280×720) |
 | #40 Base de Proving Grounds | ver PR #40 | 44/44 | `medir_escena` Proving Grounds: 213 ms (antes 208) | Base norte y sur (capturas 1280×720) |
 | #39 Pilares de Nethergate | ver PR #39 | 44/44 | `medir_escena` Nethergate: 268 ms (antes 227) | Base, cañón y pedestales (capturas 1280×720) |
 | #38 Torres de la Caldera | ver PR #38 | 44/44 | — | Caldera y Frontera (capturas 1280×720) |
