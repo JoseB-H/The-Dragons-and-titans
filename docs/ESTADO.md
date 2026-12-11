@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## Obelisco de Proving Grounds con espiral · 11 de diciembre de 2026
+
+Rama `feat/obelisco-pg`, creada sobre `feat/humo-proving-grounds` (PR #42).
+
+- **Roca:** la roca alta del obelisco es ahora el pilar modelado (`rock_pillar`), en lugar de un cilindro liso.
+- **Espiral:** 20 peldaños de piedra bajan en espiral alrededor de la roca, como en el video A (7:25) del original.
+- **Fallo corregido:** la primera espiral parecía una rueda dentada vista desde arriba. Ahora es más abierta, con los peldaños tangentes, y empieza bajo la corona.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 45/45 pasan.
+
 ## Columnas de humo en Proving Grounds · 11 de diciembre de 2026
 
 Rama `feat/humo-proving-grounds`, creada sobre `feat/casas-halvalas` (PR #41).

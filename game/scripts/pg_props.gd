@@ -260,7 +260,21 @@ static func skin(core: Node3D, kind: String, team_color: Color) -> Dictionary:
 	match kind:
 		"obelisk":
 			var rock := rock_material(Color("302b21"), Color("6e5f42"), Color("a39474"), 0.0, 0.3)
-			pillar(core, Vector3.ZERO, floor_y + 0.9, 12.0, 1.9, rock)
+			# Roca alta modelada (casi sin relieve: el pilar se escala ×2 en altura) con una
+			# espiral de piedra que la rodea, como en el video A (7:25).
+			var column := rock_material(Color("302b21"), Color("6e5f42"), Color("a39474"), 0.0, 0.06)
+			rock_pillar(core, Vector3.ZERO, floor_y + 0.9, 12.0, 1.7, column, 1)
+			var step_stone := rock_material(Color("3b3427"), Color("80704f"), Color("b3a582"), 0.0, 0.04)
+			var step := BoxMesh.new()
+			# Peldaños con el lado largo tangente; empiezan bajo la corona para que se lea
+			# como una rampa que baja en espiral, no como una rueda dentada.
+			step.size = Vector3(0.7, 0.26, 1.15)
+			for index in range(20):
+				var angle := index * 0.42
+				var down := 1.0 + index * 0.5
+				var reach := 1.8 + down * 0.08
+				var stair := mount(core, step, step_stone, Vector3(cos(angle) * reach, floor_y + 0.55 - down, sin(angle) * reach))
+				stair.rotation.y = -angle
 			boulder(core, Vector3(0, floor_y + 0.8, 0), Vector3(2.3, 0.9, 2.3), rock)
 			var crystal := glow(GOLD_CRYSTAL, 1.25, 0.2, 0.2)
 			lights.append(crystal)
