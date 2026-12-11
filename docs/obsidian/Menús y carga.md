@@ -28,6 +28,10 @@ Imagen de arranque → pantalla de carga → atlas → previa → pantalla de ca
 - **Lobby de ARAM** (`aram_lobby.gd`): extiende la previa. Muestra el dragón sorteado en 3D, el único «Repetir sorteo» (dato verificado: dragón aleatorio con 1 cambio) y la elección de arma. «Entrar en Halvalas» pasa por la pantalla de carga. La previa expone para esto los ganchos `_build_dragon_section()`, `_current_profile()` y `_play_text()`.
 - **Duelo LAN:** usa la plaza del kit ampliada a 34 × 24 m (`half = (17, 12)`, `play_half = (15, 10)`) en lugar de la caja azul.
 
+## Dragones y equipo (PR #37)
+
+La pantalla del prototipo pasa a la paleta del HUD: fondo de tinta, filete y título en bronce y oro, y botones de arma y de modo en tinta y bronce. Para no tocar la disposición (las pruebas de ventana la miden al píxel), cada botón usa una copia de la caja del tema por defecto con otros colores, conservando sus márgenes.
+
 ## Pruebas
 
 - `test_previa`: 19 comprobaciones.

@@ -4,7 +4,7 @@
 
 ## Diciembre 2026 · Fidelidad al original y equipo por defecto (empieza aquí)
 
-**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay treinta y cuatro PR abiertos **apilados**, que se fusionan en este orden:
+**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay treinta y cinco PR abiertos **apilados**, que se fusionan en este orden:
 
 | Orden | PR | Rama | Contenido | Nota |
 |---|---|---|---|---|
@@ -42,11 +42,12 @@
 | 32 | #34 | `feat/pantano-mire-bog` | Mire Bog como pantano con modelos propios | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 33 | #35 | `feat/previa-carga-atlas` | Previa de dragón y arma, pantalla de carga y dragones en el atlas | [Menús y carga](Men%C3%BAs%20y%20carga.md) |
 | 34 | #36 | `feat/pulido-menus` | Lobby de ARAM con previa 3D; duelo LAN sobre la plaza del kit | [Menús y carga](Men%C3%BAs%20y%20carga.md) |
+| 35 | #37 | `feat/estilo-seleccion` | «Dragones y equipo» con la paleta del HUD | [Menús y carga](Men%C3%BAs%20y%20carga.md) |
 
 Al fusionar uno, GitHub cambia la base del siguiente a `main`. El PR #1 (`integracion/v0.2-t02-a-t04`) está obsoleto: se recomienda cerrarlo sin fusionar.
 
 **Para retomar:**
-1. Trabaja sobre `feat/pulido-menus`, o sobre `main` si ya se fusionó todo.
+1. Trabaja sobre `feat/estilo-seleccion`, o sobre `main` si ya se fusionó todo.
 2. Rama nueva y descriptiva; sin force push.
 3. Pruebas: `GODOT_BIN=<godot 4.6.3> xvfb-run -a bash tools/run_all_tests.sh` (hoy **32/32**) y `tools/qa/resistencia.gd` en los modos tocados.
 4. Antes de tocar nada, lee [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md) (sección «Lecciones para agentes»).
