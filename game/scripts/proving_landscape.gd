@@ -186,7 +186,7 @@ func _shrine_isle() -> void:
 func _lava_plateau() -> void:
 	var basalt := P.rock_material(Color("160d0f"), Color("2c1a1d"), Color("3d2b2a"), 0.0, 0.4)
 	P.slab(self, Vector3(41.0, -8.0, 0), Vector3(20, 14.0, 52), P.rock_material(Color("120a0b"), Color("24161a"), Color("38262a"), 0.0, 0.0))
-	var lava := _plane(Vector2(17, 40), Vector3(41.0, -0.95, 0), P.shader(LAVA))
+	var lava := _plane(Vector2(17, 40), Vector3(41.0, -0.95, 0), P.shader(LAVA, {"plates": 1.0, "crust": Color("1f1413"), "scale": 0.7, "glow": 2.2}))
 	lava.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# Bordes de roca negra alrededor del río de lava y losas sueltas.
 	for index in range(26):

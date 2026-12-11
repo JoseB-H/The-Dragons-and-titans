@@ -1,5 +1,14 @@
 # Estado del proyecto
 
+## Costra de lava en la base enemiga de Proving Grounds · 11 de diciembre de 2026
+
+Rama `feat/costra-lava`, creada sobre `feat/obelisco-pg` (PR #43).
+
+- **Fallo de fidelidad:** la lava estaba al revés que en el original. Era casi todo lava con una red fina de costra, y el video A (10:25) muestra costra negra en celdas con la lava en las grietas.
+- **Ahora:** `lava.gdshader` tiene un modo `plates` con placas de costra negra y grietas al rojo. La Caldera sigue como antes.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 45/45 pasan.
+
 ## Obelisco de Proving Grounds con espiral · 11 de diciembre de 2026
 
 Rama `feat/obelisco-pg`, creada sobre `feat/humo-proving-grounds` (PR #42).

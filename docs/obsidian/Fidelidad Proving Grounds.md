@@ -57,4 +57,8 @@ Tres columnas de humo blanco suben del mar de nubes junto al borde de la plaza, 
 
 La roca alta del obelisco es ahora el pilar modelado de Nethergate (`rock_pillar`), con roca arenosa casi sin relieve, y la rodea una espiral de 20 peldaños de piedra que baja desde la corona, como en el video A (7:25). El racimo de cristales dorados no cambia.
 
+## Costra de la base enemiga (PR #44)
+
+La lava de la base enemiga usa el modo `plates` de `lava.gdshader`: placas de costra negra (`#1f1413`) con tonos algo distintos por celda, y la lava al rojo (emisión ×2,2) solo en las grietas. Así coincide con el video A (10:25). La Caldera conserva el modo anterior (lava con red de costra).
+
 Related: [Fidelidad Nethergate](Fidelidad%20Nethergate.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md)
