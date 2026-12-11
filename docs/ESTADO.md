@@ -1,5 +1,19 @@
 # Estado del proyecto
 
+## Cañón de Nethergate con pilares de roca modelados · 10 de diciembre de 2026
+
+Rama `feat/pilares-nethergate`, creada sobre `feat/torres-caldera` (PR #38). Pedido del usuario: usar toda la información del original y modelos para recrear mejor los mapas.
+
+- **Fallo de aspecto:** las paredes del cañón eran cilindros lisos que parecían troncos.
+- **Ahora:** tres pilares modelados en Blender (`tools/art/build_pilares.py`), con contorno irregular, cornisas y ensanche hacia el fondo.
+  - El sombreado de roca pone el musgo en las cornisas, como en el video B del original.
+  - Se usan en las paredes del cañón, en los pilares sueltos, bajo la meseta y bajo los pedestales.
+- **Fallos corregidos:**
+  - la roca asomaba por el empedrado: tapa plana y roca casi sin relieve bajo la meseta y los pedestales;
+  - el coste subió a 320 ms por fotograma con renderizado por software: modelo de 1080 triángulos y sin sombra en los pilares del fondo, 268 ms frente a 227.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 44/44 pasan.
+
 ## Torres de la Caldera y de Frontera · 10 de diciembre de 2026
 
 Rama `feat/torres-caldera`, creada sobre `feat/estilo-seleccion` (PR #37).

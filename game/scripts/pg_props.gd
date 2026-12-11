@@ -557,3 +557,24 @@ static func cobble_baked(repeats := Vector2.ONE) -> StandardMaterial3D:
 	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	_materials[key] = material
 	return material
+
+
+## Pilar de roca modelado (tools/art/build_pilares.py): contorno irregular con cornisas
+## donde el sombreado de roca pone el musgo. Mismos parámetros que pillar(); `variant`
+## elige uno de los tres modelos. El modelo mide 1 m de radio arriba y 6 m de alto.
+const ROCK_PILLARS := [
+	preload("res://assets/nethergate/pilar_roca_a.glb"),
+	preload("res://assets/nethergate/pilar_roca_b.glb"),
+	preload("res://assets/nethergate/pilar_roca_c.glb"),
+]
+
+static func rock_pillar(parent: Node3D, at: Vector3, top: float, depth: float, radius: float, material: Material, variant := 0) -> MeshInstance3D:
+	var key := "rock_pillar|%d" % (variant % ROCK_PILLARS.size())
+	if not _meshes.has(key):
+		var source: Node = ROCK_PILLARS[variant % ROCK_PILLARS.size()].instantiate()
+		var found := source.find_children("*", "MeshInstance3D", true, false)
+		_meshes[key] = (found[0] as MeshInstance3D).mesh
+		source.free()
+	var piece := mount(parent, _meshes[key], material, Vector3(at.x, top, at.z))
+	piece.scale = Vector3(radius, depth / 6.0, radius)
+	return piece

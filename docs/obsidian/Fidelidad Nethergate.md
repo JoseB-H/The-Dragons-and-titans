@@ -22,4 +22,8 @@ PR #4 · rama `feat/fidelidad-nethergate` · commit `d2f5db5` · base `feat/fide
 - Agua con reflejos.
 - Titán del Nether con modelo propio.
 
+## Pilares de roca modelados (PR #39)
+
+Las paredes del cañón, los pilares sueltos, la meseta y los pilares de los pedestales usan tres modelos de Blender (`tools/art/build_pilares.py`, `pg_props.rock_pillar()`). Tienen contorno irregular, cornisas horizontales y ensanche hacia el fondo. El sombreado de roca del kit pone el musgo en las cornisas, como las paredes con musgo del video B. Bajo la meseta y los pedestales va una roca casi sin relieve, para que no asome por el empedrado.
+
 Related: [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md)
