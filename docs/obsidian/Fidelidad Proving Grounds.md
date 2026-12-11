@@ -53,4 +53,8 @@ La base usa dos modelos de Blender (`tools/art/build_base_pg.py`), hechos a part
 
 Tres columnas de humo blanco suben del mar de nubes junto al borde de la plaza, como en el video A (6:40). Son emisores `CPUParticles3D` con bocanadas radiales, sin sombra, que suben como mucho 13,5 m y no llegan al plano de vuelo. Prueba `test_humo`.
 
+## Obelisco con espiral (PR #43)
+
+La roca alta del obelisco es ahora el pilar modelado de Nethergate (`rock_pillar`), con roca arenosa casi sin relieve, y la rodea una espiral de 20 peldaños de piedra que baja desde la corona, como en el video A (7:25). El racimo de cristales dorados no cambia.
+
 Related: [Fidelidad Nethergate](Fidelidad%20Nethergate.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md)
