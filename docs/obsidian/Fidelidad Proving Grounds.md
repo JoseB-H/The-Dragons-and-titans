@@ -45,4 +45,8 @@ Estos dos modos son del prototipo (no existen en el original), pero usaban un su
 
 Misión del prototipo (no existe en el original). Ahora es un claro de barro y musgo (textura horneada) en medio de agua quieta, con charcas y juncos. Alrededor hay un corro de árboles retorcidos con raíces en zanco y musgo colgante, y en la esquina de la aldea, una choza sobre pilotes. El anciano de Morth tiene modelo propio (capucha, barba, cayado con farol) y mira hacia el dragón al seguirlo. Modelos de `tools/art/build_pantano.py`; sin colisiones nuevas. Coste con renderizado por software: 71 ms por fotograma, frente a 44 antes (ninguna prueba de ventana usa esta escena). Prueba `test_mire_bog` (9 comprobaciones).
 
+## Base aliada modelada (PR #40)
+
+La base usa dos modelos de Blender (`tools/art/build_base_pg.py`), hechos a partir de la descripción del video A: una fachada de arenisca de 22 × 5 m con ventanas de arco, alféizares, contrafuertes y almenas, y una torre con tambor de pilastras y ventanas de arco, coronada por una cúpula verde de 12 nervios con linterna y aguja dorada. Las cuatro torres (dos de 3,6 m y dos de 2,4 m de radio) se escalan del mismo modelo.
+
 Related: [Fidelidad Nethergate](Fidelidad%20Nethergate.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md)
