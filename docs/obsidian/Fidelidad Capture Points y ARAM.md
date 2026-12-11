@@ -49,6 +49,16 @@ Los esbirros sueltan pociones con forma de matraz: líquido verde (vida) o azul 
 
 Cada base tiene 5 portales (dato verificado). Antes eran tambores con un aro gris. Ahora cada uno tiene una runa tallada propia, un haz de energía que se enciende solo cuando el equipo controla ese punto y un número grande del 1 al 5. La etiqueta «Teleporters» ya no cruza la fila. Forma y color son del proyecto. Prueba `test_portales` (8 comprobaciones).
 
+## Casas de Halvalas (PR #41)
+
+El lado lejano de la calle usa tres casas modeladas en Blender (`tools/art/build_halvalas.py`):
+
+- casa de planta de arenisca y piso de entramado volado;
+- casa alta con piñón a la calle y balcón de madera;
+- casa con torreón redondo de tejado cónico.
+
+Todas tienen tejados de terracota y algunas ventanas encendidas. Cada cuarta parcela lleva detrás una torre con cúpula del kit. No hay imágenes de Halvalas en las fuentes: el diseño es propio.
+
 ## Pendiente
 
 - Material de referencia real para ambos mapas.

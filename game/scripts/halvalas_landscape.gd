@@ -6,6 +6,12 @@ extends Node3D
 ## La cámara mira desde +Z: del lado +Z solo hay construcciones bajas para no tapar la calle.
 
 const P := preload("res://scripts/pg_props.gd")
+const HOUSES := [
+	preload("res://assets/halvalas/casa_a.glb"),
+	preload("res://assets/halvalas/casa_b.glb"),
+	preload("res://assets/halvalas/casa_c.glb"),
+]
+const DOME_TOWER := preload("res://assets/pg/modelos/torre_cupula.glb")
 const COBBLE := preload("res://assets/pg/cobble.gdshader")
 const STONE := preload("res://assets/pg/stone.gdshader")
 const CLOUDS := preload("res://assets/pg/clouds.gdshader")
@@ -94,19 +100,19 @@ func _far_side() -> void:
 		var height := random.randf_range(4.5, 8.5)
 		var depth := random.randf_range(6.0, 9.0)
 		var center := Vector3(x + width * 0.5, TOP + height * 0.5, -(STREET_HALF + 0.7 + depth * 0.5))
-		var tone := Color("c4b48a").lerp(Color("a89470"), random.randf())
-		P.slab(self, center, Vector3(width - 0.3, height, depth), P.shader(STONE, {"blocks": 1.0, "block_size": 0.8, "base": tone}))
-		P.slab(self, center + Vector3(0, height * 0.5 + 0.15, 0), Vector3(width, 0.3, depth + 0.4), P.solid(Color("7e7258")))
-		# Ventanas oscuras en la fachada que da a la calle.
-		var front := -(STREET_HALF + 0.68)
-		for row in int(height / 2.4):
-			for column in int(width / 1.8):
-				var at := Vector3(x + 0.9 + column * 1.8, TOP + 1.6 + row * 2.4, front)
-				P.slab(self, at, Vector3(0.7, 1.2, 0.1), P.solid(Color("2b2418")))
-		if index % 3 == 1:
-			P.dome_tower(self, center + Vector3(0, 0, -1.0), TOP + height - 3.3, minf(width, depth) * 0.32)
+		# Casas modeladas (tools/art/build_halvalas.py): 6 × 7 m, fachada hacia la calle.
+		var house: Node3D = HOUSES[index % HOUSES.size()].instantiate()
+		house.position = Vector3(center.x, TOP, center.z)
+		house.scale = Vector3((width - 0.3) / 6.0, random.randf_range(0.85, 1.15), depth / 7.0)
+		add_child(house)
+		var front := -(STREET_HALF + 0.1)
+		if index % 4 == 3:
+			var dome: Node3D = DOME_TOWER.instantiate()
+			dome.position = Vector3(center.x, TOP, center.z - 2.0)
+			dome.scale = Vector3.ONE * (minf(width, depth) * 0.3 / 3.0)
+			add_child(dome)
 		if index % 2 == 0:
-			_banner(Vector3(x + width * 0.5, TOP + height - 1.6, front + 0.12), Color("2a5fb0") if x < 0 else Color("a8282a"))
+			_banner(Vector3(x + width * 0.5 + 1.6, TOP + 3.0, front), Color("2a5fb0") if x < 0 else Color("a8282a"))
 		x += width
 		index += 1
 

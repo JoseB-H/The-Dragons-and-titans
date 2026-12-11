@@ -1,5 +1,20 @@
 # Estado del proyecto
 
+## Calles de Halvalas con casas modeladas · 10 de diciembre de 2026
+
+Rama `feat/casas-halvalas`, creada sobre `feat/base-proving-grounds` (PR #40).
+
+- **Fallo de aspecto:** las casas de ARAM eran cajas con rectángulos oscuros por ventanas.
+- **Ahora:** tres casas modeladas en Blender (`tools/art/build_halvalas.py`), con tejados de terracota y ventanas encendidas:
+  - con entramado;
+  - alta, con balcón;
+  - con torreón.
+- **Cúpulas:** cada cuarta parcela lleva detrás una torre con la cúpula del kit.
+- **Diseño:** propio. Las fuentes del original solo hablan de «calles de Halvalas», sin imágenes.
+- **Coste:** 252 ms por fotograma con renderizado por software, frente a 239.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 44/44 pasan.
+
 ## Base de Proving Grounds modelada · 10 de diciembre de 2026
 
 Rama `feat/base-proving-grounds`, creada sobre `feat/pilares-nethergate` (PR #39).
