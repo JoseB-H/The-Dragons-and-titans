@@ -11,6 +11,11 @@ const CLOUDS := preload("res://assets/pg/clouds.gdshader")
 const COBBLE := preload("res://assets/pg/cobble.gdshader")
 const STONE := preload("res://assets/pg/stone.gdshader")
 const RUNE := preload("res://assets/pg/rune_disc.gdshader")
+const FOLIAGE := preload("res://scripts/foliage.gd")
+## Copas del original (video B): verde hoja con luces lima, algo más amarillas en lo alto.
+const CROWN_TINT := Color(1.12, 1.08, 0.72)
+## Lado de cada pedestal por el que cae la mata (ángulo desde +Z, hacia la cámara).
+const HANGING_SIDES := [0.55, -0.35, 0.85]
 
 const CANYON_FLOOR := -24.0
 const PLATEAU_TOP := -0.6
@@ -81,6 +86,9 @@ func _canyon() -> void:
 			P.rock_pillar(self, Vector3(x, 0, z), top, top - CANYON_FLOOR, random.randf_range(4.5, 6.5), cliff, index)
 			_last_rotate()
 			P.boulder(self, Vector3(x, top, z), Vector3(4.8, 1.4, 4.6), mossy, random.randf() * TAU)
+			# Copas de árbol sobre la pared, como en el video B (una de cada tres).
+			if index % 3 == 1:
+				FOLIAGE.place(self, &"copa", Vector3(x, top + 0.3, z - edge * 0.8), random.randf() * TAU, random.randf_range(0.85, 1.25), CROWN_TINT)
 	# Pilares sueltos que suben del cañón entre los carriles, por debajo del vuelo.
 	for index in range(18):
 		var spot := Vector3(random.randf_range(-28.0, 28.0), 0, random.randf_range(-25.0, 25.0))
@@ -95,6 +103,8 @@ func _canyon() -> void:
 		P.rock_pillar(self, spot, top, top - CANYON_FLOOR, width, cliff, index).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_last_rotate()
 		P.boulder(self, Vector3(spot.x, top, spot.z), Vector3(width * 1.1, 0.8, width), mossy, random.randf() * TAU)
+		if index % 2 == 0:
+			FOLIAGE.place(self, &"redonda", Vector3(spot.x, top + 0.2, spot.z), random.randf() * TAU, width * 0.55)
 
 
 func _plateau(edge: float) -> void:
@@ -153,6 +163,13 @@ func _pedestal(index: int) -> void:
 	P.rock_pillar(self, center, PEDESTAL_TOP - 0.9, PEDESTAL_TOP - CANYON_FLOOR, 4.6, cliff_flat, index)
 	_last_rotate()
 	P.boulder(self, center + Vector3.UP * (PEDESTAL_TOP - 1.0), Vector3(5.6, 1.3, 5.6), mossy, index * 1.7)
+	# Mata que cubre un costado del pedestal y cae por la cara del pilar (video B, 1:10-2:00).
+	var side: float = HANGING_SIDES[index % HANGING_SIDES.size()]
+	var out := Vector3(sin(side), 0, cos(side))
+	FOLIAGE.place(self, &"colgante", center + out * 4.4 + Vector3.UP * (PEDESTAL_TOP - 0.95), side, 1.35)
+	var beside := out.rotated(Vector3.UP, 0.75)
+	FOLIAGE.place(self, &"colgante", center + beside * 4.4 + Vector3.UP * (PEDESTAL_TOP - 1.05), side + 0.75, 1.05)
+	FOLIAGE.place(self, &"redonda", center - out.rotated(Vector3.UP, 0.9) * 4.4 + Vector3.UP * (PEDESTAL_TOP - 0.9), side, 0.9)
 	# Tambor de piedra con borde tallado y cara superior de nudos que brillan.
 	P.mount(self, P.cylinder(3.9, 4.2, 1.0, 40), P.shader(STONE, {"blocks": 1.0, "block_size": 0.5, "base": Color("6b6655")}),
 		center + Vector3.UP * (PEDESTAL_TOP - 0.5))

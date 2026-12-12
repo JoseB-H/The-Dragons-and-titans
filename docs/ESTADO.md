@@ -1,5 +1,21 @@
 # Estado del proyecto
 
+## Follaje de Nethergate · 12 de diciembre de 2026
+
+Rama `feat/follaje-nethergate`, creada sobre `feat/jinete-vivo` (PR #50).
+
+- **Antes:** el cañón solo tenía rocas con musgo.
+- **Ahora** tiene el follaje del video B:
+  - dos matas que cubren un costado de cada pedestal y caen por el pilar;
+  - copas de árbol sobre las paredes;
+  - matas en los pilares sueltos.
+- **Modelos:** `tools/art/build_follaje.py` (Blender) y texturas de `tools/art/hornear_hojas.py`.
+- **Sombreado:** hojas triplanares, oclusión en el color de vértice y balanceo con el viento (`scripts/foliage.gd`).
+- **Coste:** prácticamente el mismo (llvmpipe: 291-298 ms frente a 286-294 ms).
+- **Prueba:** nueva `test_follaje`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 47/47 pasan.
+
 ## Jinete viva · 12 de diciembre de 2026
 
 Rama `feat/jinete-vivo`, creada sobre `feat/titanes-movimiento` (PR #49).

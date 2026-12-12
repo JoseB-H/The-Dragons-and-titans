@@ -1,3 +1,5 @@
 # Procedencia · Nethergate (assets/nethergate)
 
 - `pilar_roca_a.glb`, `pilar_roca_b.glb` y `pilar_roca_c.glb`: pilares de roca generados con código por `tools/art/build_pilares.py` (Blender 5.3, `bpy`). No traen materiales: el juego les pone el sombreado de roca con musgo del kit. La forma (cañón de paredes de roca con cornisas y musgo) sigue la descripción del video B del original en `docs/referencia/REFERENCIA_ORIGINAL.md`; no se copió ningún recurso del original.
+- `mata_colgante.glb`, `copa_arbol.glb` y `mata_redonda.glb`: follaje generado con código por `tools/art/build_follaje.py` (Blender 5.3, `bpy`): racimos de bolas de hojas con relieve, tarjetas de hojas y, en la copa, tronco y ramas. El color de vértice guarda la oclusión y el peso del balanceo. El juego pone encima `follaje.gdshader` y `follaje_hojas.gdshader` (`scripts/foliage.gd`).
+- `hojas.png` y `hojas_racimo.png`: texturas de hojas dibujadas con código por `tools/art/hornear_hojas.py` (Pillow). Paleta tomada a ojo del follaje del video B; sin recursos del original ni de terceros.

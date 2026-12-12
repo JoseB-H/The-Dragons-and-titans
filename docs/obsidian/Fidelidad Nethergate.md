@@ -30,4 +30,25 @@ Las paredes del cañón, los pilares sueltos, la meseta y los pilares de los ped
 
 En el arco trasero de cada meseta (lejos de la boca hacia el centro) hay 7 tramos de muro de sillares oscuros, de 1,4 m de alto, con un glifo del color del equipo en la cara interior: un hexágono con una barra vertical. Así se recrean los «muros con runas» del interior de la base del video B. Quedan por debajo del plano de vuelo.
 
+## Follaje (PR #51)
+
+En el video B, una mata de hojas cubre un costado de cada pedestal y cae por la cara del pilar, y hay copas de árbol de un verde lima sobre las paredes del cañón. Ahora:
+
+- **Modelos** (`tools/art/build_follaje.py`):
+  - `mata_colgante`: tapiz sobre el borde que cae 3 m por la cara;
+  - `copa_arbol`: copa de unos 5 m con tronco y cuatro ramas;
+  - `mata_redonda`: mata baja.
+  Son racimos de bolas de hojas con relieve, con tarjetas de hojas que rompen el contorno.
+- **Sombreado** (`follaje.gdshader`, `follaje_hojas.gdshader`, `scripts/foliage.gd`):
+  - hojas en proyección triplanar, sin costuras;
+  - el color de vértice oscurece los huecos y las caras de abajo;
+  - las puntas se mecen con el viento.
+- **Colocación:**
+  - dos matas colgantes y una redonda por pedestal, del lado de la cámara;
+  - una copa en una de cada tres columnas de las paredes del cañón;
+  - matas en la mitad de los pilares sueltos.
+  Dentro del mapa nada pasa de 1,3 m, por debajo del vuelo.
+
+**Coste:** con llvmpipe, `medir_escena` da 291-298 ms frente a 286-294 ms sin follaje. **Prueba:** `test_follaje` (5 comprobaciones).
+
 Related: [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md)
