@@ -12,6 +12,7 @@ const HOUSES := [
 	preload("res://assets/halvalas/casa_c.glb"),
 ]
 const DOME_TOWER := preload("res://assets/pg/modelos/torre_cupula.glb")
+const LOW_HOUSES := [preload("res://assets/halvalas/tejado_a.glb"), preload("res://assets/halvalas/tejado_b.glb")]
 const COBBLE := preload("res://assets/pg/cobble.gdshader")
 const STONE := preload("res://assets/pg/stone.gdshader")
 const CLOUDS := preload("res://assets/pg/clouds.gdshader")
@@ -131,11 +132,13 @@ func _near_side() -> void:
 	while x < HALF_LENGTH:
 		var width := random.randf_range(6.0, 10.0)
 		var depth := random.randf_range(5.0, 8.0)
-		var height := random.randf_range(0.6, 1.8)
-		var center := Vector3(x + width * 0.5, TOP + height * 0.5, STREET_HALF + 2.0 + depth * 0.5)
-		P.slab(self, center, Vector3(width - 0.4, height, depth), P.shader(STONE, {"blocks": 1.0, "block_size": 0.9, "base": Color("a8996f")}))
-		var roof := P.slab(self, center + Vector3(0, height * 0.5 + 0.1, 0), Vector3(width - 0.2, 0.2, depth + 0.2), P.solid(Color("8c4a32"), 0.0, 0.8))
-		roof.rotation.x = -0.08
+		# Casas bajas modeladas (tools/art/build_halvalas.py): la cámara las ve desde arriba,
+		# así que el detalle está en el tejado. Miran hacia la calle (giradas 180°).
+		var low: Node3D = LOW_HOUSES[int(x) % 2 if int(x) >= 0 else (-int(x)) % 2].instantiate()
+		low.position = Vector3(x + width * 0.5, TOP, STREET_HALF + 2.0 + depth * 0.5)
+		low.scale = Vector3((width - 0.3) / 6.0, random.randf_range(0.8, 1.15), depth / 6.0)
+		low.rotation.y = PI
+		add_child(low)
 		x += width
 
 
