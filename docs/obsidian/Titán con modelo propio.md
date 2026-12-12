@@ -26,4 +26,14 @@ PR #10 · rama `feat/titan-modelo` · base `feat/fidelidad-capture-aram` (apilad
 
 - Galería 3D: desde el PR #24, la fila «Titanes» muestra los tres modelos con sus clips (Caminar, Golpe y Reposo).
 
+## Movimiento v2 (PR #49)
+
+`build_titan.py` hornea ahora las claves en cada fotograma, a 30 fps:
+
+- **Idle** (2 s): respiración que hincha el pecho, hombros que suben, cabeza que otea y brazos con retraso.
+- **Walk** (1,2 s): la cadera baja al apoyar y se inclina hacia la pierna de apoyo, el pecho gira al contrario y la cabeza queda estable.
+- **Attack** (1 s): anticipación lenta con los puños arriba, golpe rápido contra el suelo, temblor del impacto y recuperación.
+
+El demonio y el serafín tienen huesos de ala propios (`WingL`, `WingR`): baten despacio en reposo y al andar, se abren en la carga y golpean hacia abajo con el puño.
+
 Related: [Equipo por defecto](Equipo%20por%20defecto.md) · [Fidelidad Nethergate](Fidelidad%20Nethergate.md) · [Fidelidad MOBA](Fidelidad%20MOBA.md)

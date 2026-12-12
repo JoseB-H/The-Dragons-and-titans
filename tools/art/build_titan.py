@@ -9,6 +9,8 @@ Uso: python3 build_titan.py [stone|demon|seraph]
   demon  → titan_demon.glb: piel rojiza, cuernos grandes y alas de murciélago.
   seraph → titan_seraph.glb: mármol pálido con oro, alas de plumas y halo.
 Escribe el .glb y el .blend junto al script, o en OUT_DIR.
+Movimiento v2 (diciembre de 2026): claves en cada fotograma a 30 fps, con hundimiento
+de cadera al pisar, retrasos en brazos, temblor del golpe y alas con hueso propio.
 Ejes de Blender: Z arriba, +Y al frente (el exportador lo convierte en -Z, el frente de Godot).
 Origen en el suelo, entre los pies. Altura aproximada: 3,2 m.
 """
@@ -30,6 +32,7 @@ np.random.seed(11)
 rng = np.random.default_rng(11)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.context.scene.render.fps = 30  # movimiento v2 horneado a 30 fps
 
 
 # ---------------------------------------------------------------- texturas
@@ -244,9 +247,9 @@ def membrane_wing(side):
     bm.free()
     ob = new_obj("Wing" + side, me)
     ob.data.materials.append(MAT["Membrane"])
-    parts.append((ob, "Chest"))
+    parts.append((ob, "Wing" + side))
     for i, t in enumerate(tips):
-        cone(f"Finger{side}{i}", tuple(root), tuple(t), 0.06, "Chest", "RockDark", 5)
+        cone(f"Finger{side}{i}", tuple(root), tuple(t), 0.06, "Wing" + side, "RockDark", 5)
 
 
 def feather_wing(side):
@@ -258,7 +261,7 @@ def feather_wing(side):
             ang = math.radians(-20 + i * 16)
             out = Vector((s * math.cos(ang), -0.35, math.sin(ang) + 0.25)).normalized()
             tip = root + out * (length - i * 0.08) + Vector((0, 0, lift * 0.3))
-            f = rock(f"Feather{side}{row}{i}", tuple((root + tip) * 0.5), (0.5, 0.06, 0.14), "Chest",
+            f = rock(f"Feather{side}{row}{i}", tuple((root + tip) * 0.5), (0.5, 0.06, 0.14), "Wing" + side,
                      "Rock" if row != 1 else "RockDark", 0.02, 2)
             d = tip - root
             f.scale = (d.length * 0.5, 0.05, 0.16 - row * 0.03)
@@ -345,6 +348,9 @@ for s, side in ((-1, "L"), (1, "R")):
     bone("Forearm" + side, (s * 1.3, 0.22, 1.25), (s * 1.36, 0.34, 0.4), "Arm" + side, True)
     bone("Thigh" + side, (s * 0.42, 0, 1.0), (s * 0.45, 0.03, 0.55), "Hips")
     bone("Shin" + side, (s * 0.45, 0.03, 0.55), (s * 0.45, 0.06, 0.0), "Thigh" + side, True)
+    if VARIANT in ("demon", "seraph"):
+        # Hueso del ala con el pivote en el hombro, para que aletee.
+        bone("Wing" + side, (s * 0.55, -0.45, 2.28), (s * 2.0, -0.9, 2.9), "Chest")
 bpy.ops.object.mode_set(mode="OBJECT")
 BONES = [b.name for b in arm_data.bones]
 
@@ -377,6 +383,7 @@ def rot_world(bname, axis, deg):
 
 
 def key(frame, poses):
+    """Claves de rotación de todos los huesos y, si se da «drop», hunde la cadera (m)."""
     for bname in BONES:
         pb = rig.pose.bones[bname]
         pb.rotation_mode = "QUATERNION"
@@ -385,6 +392,10 @@ def key(frame, poses):
             q = rot_world(bname, axis, deg) @ q
         pb.rotation_quaternion = q
         pb.keyframe_insert("rotation_quaternion", frame=frame)
+    hips = rig.pose.bones["Hips"]
+    # El eje Y local de la cadera apunta hacia arriba en el mundo.
+    hips.location = Vector((0, -poses.get("drop", 0.0), 0))
+    hips.keyframe_insert("location", frame=frame)
 
 
 rig.animation_data_create()
@@ -400,34 +411,107 @@ def make_action(name, builder):
 
 # Convenio de signos (ejes del mundo): +X adelanta lo que cuelga hacia abajo
 # (brazos y piernas) y echa hacia atrás lo que apunta arriba (pecho).
+# Movimiento v2: claves en cada fotograma (30 fps), con peso, retrasos y rebotes.
+WINGED = VARIANT in ("demon", "seraph")
+
+
+def smooth(t):
+    t = max(0.0, min(1.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def wings(pose, lift, sweep=0.0):
+    if WINGED:
+        pose["WingL"] = [(Y, lift), (Z, sweep)]
+        pose["WingR"] = [(Y, -lift), (Z, -sweep)]
+
+
 def idle():
-    for f in range(0, 49, 6):
-        ph = f / 48 * 2 * math.pi
-        key(f, {"Chest": [(X, -2 - 2 * math.sin(ph))], "Head": [(X, 2 * math.sin(ph))],
-                "ArmL": [(X, 4 + 3 * math.sin(ph)), (Y, -6)], "ArmR": [(X, 4 + 3 * math.sin(ph)), (Y, 6)],
-                "ForearmL": [(X, 8)], "ForearmR": [(X, 8)]})
+    """Respiración de 2 s: el pecho se hincha, los hombros suben, la cabeza otea y
+    los brazos se balancean con retraso; el peso pasa de una pierna a otra."""
+    n = 60
+    for f in range(n + 1):
+        c = 2 * math.pi * f / n
+        breath = math.sin(c)
+        pose = {"Hips": [(Y, 1.2 * math.sin(c))],
+                "Chest": [(X, -2 - 2.5 * breath), (Z, 1.5 * math.sin(c + 0.8))],
+                "Head": [(X, 2.5 * math.sin(c - 0.6)), (Z, 5 * math.sin(c + 1.6))],
+                "ArmL": [(X, 4 + 3 * math.sin(c - 0.7)), (Y, -6 - 2 * breath)],
+                "ArmR": [(X, 4 + 3 * math.sin(c - 0.9)), (Y, 6 + 2 * breath)],
+                "ForearmL": [(X, 8 + 3 * math.sin(c - 1.3))], "ForearmR": [(X, 8 + 3 * math.sin(c - 1.5))],
+                "drop": 0.02 * (1 + breath) * 0.5}
+        wings(pose, 6 + 7 * math.sin(c - 0.4), 3 * math.sin(c))
+        key(f, pose)
 
 
 def walk():
-    # Paso pesado de 32 fotogramas: piernas y brazos alternos, torso que gira.
-    for f in range(0, 33, 4):
-        ph = f / 32 * 2 * math.pi
-        sw = math.sin(ph)
-        key(f, {"ThighL": [(X, 24 * sw)], "ThighR": [(X, -24 * sw)],
-                "ShinL": [(X, -18 * max(0.0, -sw))], "ShinR": [(X, -18 * max(0.0, sw))],
-                "ArmL": [(X, -18 * sw + 4), (Y, -6)], "ArmR": [(X, 18 * sw + 4), (Y, 6)],
-                "ForearmL": [(X, 10)], "ForearmR": [(X, 10)],
-                "Chest": [(Z, 5 * sw), (X, -6)], "Hips": [(Z, -3 * sw)], "Head": [(X, 3)]})
+    """Paso pesado de 1,2 s: la cadera baja al apoyar y se inclina hacia la pierna de
+    apoyo, el pecho gira al contrario, los brazos se balancean con retraso y la cabeza
+    se mantiene estable."""
+    n = 36
+    for f in range(n + 1):
+        c = 2 * math.pi * f / n
+        sw = math.sin(c)
+        lift_l = max(0.0, -math.sin(c - 0.3))
+        lift_r = max(0.0, math.sin(c - 0.3))
+        stomp = abs(math.cos(c))  # 1 en cada apoyo
+        pose = {"ThighL": [(X, 26 * sw)], "ThighR": [(X, -26 * sw)],
+                "ShinL": [(X, -34 * lift_l)], "ShinR": [(X, -34 * lift_r)],
+                "Hips": [(Z, -4 * sw), (Y, 4 * math.sin(c + 0.4))],
+                "Chest": [(Z, 7 * sw), (X, -7 - 2 * stomp), (Y, -3 * math.sin(c + 0.4))],
+                "Head": [(Z, -5 * sw), (X, 4 + 2 * stomp)],
+                "ArmL": [(X, -20 * math.sin(c - 0.5) + 4), (Y, -6)],
+                "ArmR": [(X, 20 * math.sin(c - 0.5) + 4), (Y, 6)],
+                "ForearmL": [(X, 12 + 8 * max(0.0, -math.sin(c - 1.0)))],
+                "ForearmR": [(X, 12 + 8 * max(0.0, math.sin(c - 1.0)))],
+                "drop": 0.08 * smooth(stomp)}
+        wings(pose, 4 + 5 * math.sin(2 * c - 0.8), 2)
+        key(f, pose)
 
 
 def attack():
-    # Alza ambos puños y golpea el suelo.
-    key(0, {"Chest": [(X, -4)], "ArmL": [(X, 4)], "ArmR": [(X, 4)]})
-    key(10, {"Chest": [(X, 14)], "Head": [(X, -10)], "ArmL": [(X, 160), (Y, 10)], "ArmR": [(X, 160), (Y, -10)],
-             "ForearmL": [(X, 30)], "ForearmR": [(X, 30)]})
-    key(16, {"Chest": [(X, -24)], "Head": [(X, 12)], "ArmL": [(X, 55)], "ArmR": [(X, 55)],
-             "ForearmL": [(X, -10)], "ForearmR": [(X, -10)], "ThighL": [(X, 8)], "ThighR": [(X, 8)]})
-    key(24, {"Chest": [(X, -4)], "ArmL": [(X, 4)], "ArmR": [(X, 4)]})
+    """Golpe de 1 s: anticipación lenta (se echa atrás con los puños arriba), golpe
+    rápido contra el suelo, temblor del impacto y recuperación."""
+    rest = {"Chest": [(X, -4)], "ArmL": [(X, 4)], "ArmR": [(X, 4)], "drop": 0.0}
+    raised = {"Chest": [(X, 16)], "Head": [(X, -12)], "ArmL": [(X, 165), (Y, 12)], "ArmR": [(X, 165), (Y, -12)],
+              "ForearmL": [(X, 34)], "ForearmR": [(X, 34)], "ThighL": [(X, -6)], "ThighR": [(X, -6)], "drop": -0.05}
+    slam = {"Chest": [(X, -28)], "Head": [(X, 14)], "ArmL": [(X, 58)], "ArmR": [(X, 58)],
+            "ForearmL": [(X, -12)], "ForearmR": [(X, -12)], "ThighL": [(X, 14)], "ThighR": [(X, 14)],
+            "ShinL": [(X, -14)], "ShinR": [(X, -14)], "drop": 0.22}
+    keys = [(0, rest), (13, raised), (17, slam), (30, rest)]
+
+    def mix(a, b, t):
+        out = {}
+        for bone_name in set(a) | set(b):
+            if bone_name == "drop":
+                out["drop"] = a.get("drop", 0.0) * (1 - t) + b.get("drop", 0.0) * t
+                continue
+            ra = dict(a.get(bone_name, []))
+            rb = dict(b.get(bone_name, []))
+            out[bone_name] = [(axis, ra.get(axis, 0.0) * (1 - t) + rb.get(axis, 0.0) * t) for axis in (X, Y, Z)]
+        return out
+
+    for f in range(31):
+        for (f0, a), (f1, b) in zip(keys[:-1], keys[1:]):
+            if f0 <= f <= f1:
+                t = (f - f0) / (f1 - f0)
+                # anticipación con aceleración suave, golpe con aceleración brusca
+                t = smooth(t) if f1 != 17 else t * t
+                pose = mix(a, b, t)
+                break
+        if 17 <= f <= 24:
+            shake = math.exp(-(f - 17) * 0.5) * math.sin((f - 17) * 2.4) * 4
+            pose.setdefault("Chest", []).append((Z, shake))
+            pose.setdefault("Head", []).append((X, -shake))
+        # Alas: se abren arriba en la carga, baten hacia abajo con el golpe y vuelven.
+        if f <= 13:
+            lift = 30 * smooth(f / 13)
+        elif f <= 17:
+            lift = 30 - 42 * smooth((f - 13) / 4)
+        else:
+            lift = -12 + 16 * smooth((f - 17) / 13)
+        wings(pose, lift, 0)
+        key(f, pose)
 
 
 for name, fn in (("Idle", idle), ("Walk", walk), ("Attack", attack)):

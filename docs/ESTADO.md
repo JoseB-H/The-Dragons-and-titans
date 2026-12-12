@@ -1,5 +1,18 @@
 # Estado del proyecto
 
+## Titanes con movimiento v2 · 12 de diciembre de 2026
+
+Rama `feat/titanes-movimiento`, creada sobre `feat/dragones-v3` (PR #48).
+
+- **Fallo de animación:** los titanes se movían a saltos, con claves cada 4-6 fotogramas, un ataque de 4 poses y alas rígidas.
+- **Ahora,** horneados en cada fotograma a 30 fps:
+  - **reposo** con respiración;
+  - **paso pesado** en el que la cadera se hunde al pisar;
+  - **golpe** con anticipación, temblor del impacto y recuperación.
+- **Alas articuladas:** el demonio y el serafín tienen huesos de ala propios.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 45/45 pasan.
+
 ## Dragones v3 · 12 de diciembre de 2026
 
 Rama `feat/dragones-v3`, creada sobre `feat/tejados-halvalas` (PR #47). Pedido del usuario: dragones con arte y movimiento más nítidos y reales.
