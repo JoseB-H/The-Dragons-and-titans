@@ -1,5 +1,20 @@
 # Estado del proyecto
 
+## Tesoro modelado · 12 de diciembre de 2026
+
+Rama `feat/tesoro-modelado`, creada sobre `feat/pedestales-medallones` (PR #53).
+
+- **Antes:** el tesoro (Hoard) era un octógono liso con postes y haces casi verticales.
+- **Ahora** es como en el video A:
+  - borde de bloques pardos;
+  - cuatro colmillos de cristal cuyos haces cian se abren hacia fuera;
+  - monedas desparramadas alrededor.
+  Modelo de `tools/art/build_tesoro.py`; sirve a Proving Grounds, al MOBA y a Halvalas.
+- **Prueba:** nueva `test_tesoro`.
+- **Coste:** sin cambio (el modelo no proyecta sombra).
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 50/50 pasan.
+
 ## Pedestales con medallones · 12 de diciembre de 2026
 
 Rama `feat/pedestales-medallones`, creada sobre `feat/agua-nethergate` (PR #52).

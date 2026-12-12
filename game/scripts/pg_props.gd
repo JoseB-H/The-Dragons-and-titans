@@ -12,6 +12,7 @@ const ENERGY := preload("res://assets/pg/energy.gdshader")
 const FONT := preload("res://assets/fonts/Cinzel.ttf")
 
 const GOLD_CRYSTAL := Color("e9d54a")
+const HOARD_MODEL := preload("res://assets/pg/modelos/tesoro.glb")
 const RED_GLOW := Color(1.0, 0.18, 0.08)
 const BLUE_ENERGY := Color(0.37, 0.78, 1.0)
 
@@ -141,22 +142,39 @@ static func slab(parent: Node3D, at: Vector3, size: Vector3, material: Material)
 	return mount(parent, mesh, material, at)
 
 
-## Tesoro (Hoard): pila octogonal con estanque de oro y cuatro haces cian.
+## Tesoro (Hoard), como en el video A (5:05-5:20): estanque de oro dentro de un borde de
+## bloques pardos, cuatro colmillos de cristal que lanzan haces cian hacia fuera y monedas
+## desparramadas alrededor. Borde, colmillos y monedas: tools/art/build_tesoro.py.
 static func hoard(parent: Node3D, at: Vector3, top: float) -> Node3D:
 	var root := Node3D.new()
 	root.position = Vector3(at.x, top, at.z)
 	parent.add_child(root)
-	var stone := shader(STONE, {"blocks": 1.0, "block_size": 0.6, "base": Color("b6ad8c")})
-	mount(root, cylinder(2.7, 3.0, 0.7, 8), stone, Vector3.UP * 0.2)
-	var pool := cylinder(2.25, 2.25, 0.08, 8)
-	mount(root, pool, shader(GOLD), Vector3.UP * 0.58)
+	var model: Node3D = HOARD_MODEL.instantiate()
+	model.name = "TesoroModelo"
+	root.add_child(model)
+	var looks := {
+		"Borde": shader(STONE, {"blocks": 1.0, "block_size": 0.45, "base": Color("7a5f3d")}),
+		"Cristal": glow(Color(0.3, 0.82, 1.0), 0.9, 0.0, 0.15),
+		"Moneda": _coin_material(),
+	}
+	for found in model.find_children("*", "MeshInstance3D", true, false):
+		var mesh_node := found as MeshInstance3D
+		# Sin sombra: cientos de monedas y bloques encarecen el pase de sombras para nada.
+		mesh_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		for surface in mesh_node.mesh.get_surface_count():
+			var source := mesh_node.mesh.surface_get_material(surface)
+			if source != null and looks.has(source.resource_name):
+				mesh_node.set_surface_override_material(surface, looks[source.resource_name])
+	mount(root, cylinder(2.3, 2.3, 0.08, 8), shader(GOLD), Vector3.UP * 0.56)
+	# Haces cian desde la punta de cada colmillo, abiertos hacia fuera.
+	var beam_material := shader(ENERGY, {"color": Color(0.25, 0.85, 1.0), "mode": 1, "intensity": 1.3})
 	for side in range(4):
 		var angle := PI / 8.0 + side * TAU / 4.0
-		var corner := Vector3(cos(angle), 0, sin(angle)) * 2.55
-		mount(root, cylinder(0.22, 0.32, 1.1, 8), stone, corner + Vector3.UP * 0.75)
-		var beam := mount(root, cylinder(0.28, 0.22, 7.0, 12), shader(ENERGY, {"color": Color(0.25, 0.85, 1.0), "mode": 1, "intensity": 0.5}), corner + Vector3.UP * 4.6)
-		beam.rotation.z = 0.12 * cos(angle)
-		beam.rotation.x = -0.12 * sin(angle)
+		var out := Vector3(cos(angle), 0, sin(angle))
+		var tip := out * 3.32 + Vector3.UP * 2.1
+		var direction := (out * 0.38 + Vector3.UP).normalized()
+		var beam := mount(root, cylinder(0.34, 0.1, 7.0, 12), beam_material, tip + direction * 3.5)
+		beam.basis = Basis(Quaternion(Vector3.UP, direction))
 		beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var light := OmniLight3D.new()
 	light.light_color = Color(1.0, 0.92, 0.35)
@@ -165,6 +183,17 @@ static func hoard(parent: Node3D, at: Vector3, top: float) -> Node3D:
 	light.position = Vector3.UP * 1.6
 	root.add_child(light)
 	return root
+
+
+static func _coin_material() -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(1.0, 0.78, 0.22)
+	material.metallic = 0.6
+	material.roughness = 0.35
+	material.emission_enabled = true
+	material.emission = Color(0.75, 0.52, 0.08)
+	material.emission_energy_multiplier = 0.85
+	return material
 
 
 ## Torreta aliada: tambor de piedra con domo de energía azul.

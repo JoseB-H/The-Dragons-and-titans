@@ -61,4 +61,16 @@ La roca alta del obelisco es ahora el pilar modelado de Nethergate (`rock_pillar
 
 La lava de la base enemiga usa el modo `plates` de `lava.gdshader`: placas de costra negra (`#1f1413`) con tonos algo distintos por celda, y la lava al rojo (emisión ×2,2) solo en las grietas. Así coincide con el video A (10:25). La Caldera conserva el modo anterior (lava con red de costra).
 
+## Tesoro modelado (PR #54)
+
+En el video A (5:05-5:20), el tesoro es un estanque de oro dentro de un borde de bloques pardos. Cuatro colmillos de cristal cian lanzan haces de luz hacia fuera y hay monedas desparramadas por el empedrado. Ahora `pg_props.hoard()` usa `tesoro.glb` (`tools/art/build_tesoro.py`):
+
+- zócalo octogonal y 16 bloques biselados;
+- cuatro colmillos curvos que se abren hacia fuera;
+- unas 310 monedas, en cuatro montones y sueltas.
+
+Los haces nacen en la punta de cada colmillo y se inclinan hacia fuera. El modelo no proyecta sombra. Sirve a Proving Grounds, al MOBA (6 tesoros) y a Halvalas (al 60 %).
+
+**Coste:** con llvmpipe, Proving Grounds da 231 ms (antes 232) y el MOBA, 272-283 ms (antes 277-280). **Prueba:** `test_tesoro` (6 comprobaciones).
+
 Related: [Fidelidad Nethergate](Fidelidad%20Nethergate.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md)
