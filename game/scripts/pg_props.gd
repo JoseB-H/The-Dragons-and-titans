@@ -16,6 +16,8 @@ const HOARD_MODEL := preload("res://assets/pg/modelos/tesoro.glb")
 const CAGE_MODEL := preload("res://assets/pg/modelos/jaula.glb")
 const KEEP_WALL := preload("res://assets/nethergate/keep_muro.glb")
 const KEEP_DOOR := preload("res://assets/nethergate/keep_puerta.glb")
+const CRYSTAL_FIELD := preload("res://assets/nethergate/campo_cristales.glb")
+const CRYSTAL_SHADER := preload("res://assets/nethergate/cristal.gdshader")
 const RED_GLOW := Color(1.0, 0.18, 0.08)
 const BLUE_ENERGY := Color(0.37, 0.78, 1.0)
 
@@ -485,17 +487,27 @@ static func crystal_tower(tower: Node3D, color: Color) -> Node3D:
 	return cluster
 
 
-## Racimo de cristales azules del suelo (referencia: video B 2:50).
-static func crystal_patch(parent: Node3D, at: Vector3, count: int, seed_value: int, color := Color(0.3, 0.55, 1.0)) -> void:
-	var random := RandomNumberGenerator.new()
-	random.seed = seed_value
-	var mat := glow(color, 1.1, 0.3, 0.12)
-	for index in range(count):
-		var offset := Vector3(random.randf_range(-1.6, 1.6), 0, random.randf_range(-1.6, 1.6))
-		var tall := random.randf_range(0.6, 1.8)
-		var shard := mount(parent, cylinder(0.02, random.randf_range(0.1, 0.22), tall, 5), mat, Vector3.ZERO)
-		shard.basis = Basis(Vector3.UP, random.randf() * TAU) * Basis(Vector3.RIGHT, random.randf_range(0.0, 0.5))
-		shard.position = at + offset + shard.basis * Vector3.UP * tall * 0.5
+## Campo de cristales de Nethergate (video B 2:50): cientos de púas azules en abanico sobre
+## un montículo, con una roca oscura en medio. Modelo de tools/art/build_cristales.py.
+static func crystal_field(parent: Node3D, at: Vector3, yaw: float, size := 1.0) -> Node3D:
+	var field: Node3D = CRYSTAL_FIELD.instantiate()
+	field.name = "CampoCristales%d" % parent.get_child_count()
+	field.position = at
+	field.rotation.y = yaw
+	field.scale = Vector3.ONE * size
+	parent.add_child(field)
+	var crystal := ShaderMaterial.new()
+	crystal.shader = CRYSTAL_SHADER
+	override_materials(field, {"Cristal": crystal, "Roca": rock_material(Color("1c1a17"), Color("34302a"), Color("4e483e"), 0.0, 0.1)})
+	for found in field.find_children("*", "MeshInstance3D", true, false):
+		(found as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var light := OmniLight3D.new()
+	light.light_color = Color(0.45, 0.7, 1.0)
+	light.light_energy = 1.2
+	light.omni_range = 5.0
+	light.position = Vector3.UP * 1.2
+	field.add_child(light)
+	return field
 
 
 ## Portal de fuego dorado en un marco de piedra, de pie y mirando a `facing`.

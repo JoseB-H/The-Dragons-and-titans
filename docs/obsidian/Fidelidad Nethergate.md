@@ -94,4 +94,15 @@ La puerta y la runa del equipo forman la pieza principal: al caer la Keep Gate s
 
 **Coste:** con llvmpipe, `medir_escena` da 276-294 ms frente a 281-291 ms antes, con 61 llamadas de dibujo menos. **Prueba:** `test_keep_gate` (7 comprobaciones).
 
+## Campos de cristales (PR #59)
+
+En el video B (2:50), junto a cada base hay un macizo de cientos de púas de cristal azul claro que salen en abanico de un montículo, alrededor de una roca oscura. Ahora `pg_props.crystal_field()` coloca `campo_cristales.glb` (`tools/art/build_cristales.py`):
+
+- unas 230 púas hexagonales, más largas en el centro y tumbadas hacia fuera en el borde;
+- una roca facetada en medio.
+
+`cristal.gdshader` pone azul en la base y casi blanco en la punta, según el color de vértice, con brillo de contorno. Cada campo lleva una luz azul suave y no proyecta sombra. Hay dos por meseta, al 85 %, en lugar de los racimos de 9 púas (`crystal_patch()`, retirada).
+
+**Coste:** con llvmpipe, `medir_escena` da 278-279 ms frente a 275-278 ms antes, con 43 llamadas de dibujo menos. **Prueba:** `test_cristales` (4 comprobaciones).
+
 Related: [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md)

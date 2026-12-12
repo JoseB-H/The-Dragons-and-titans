@@ -150,7 +150,7 @@ func _plateau(edge: float) -> void:
 	# Portal dorado al fondo y campos de cristal azul a los lados.
 	P.portal(self, Vector3(edge * 49.0, PLATEAU_TOP, 0), -PI / 2.0 * edge, 5.2, true)
 	for z in [-8.0, 8.0]:
-		P.crystal_patch(self, Vector3(edge * 45.0, PLATEAU_TOP, z), 9, int(z * 10 + edge * 3))
+		P.crystal_field(self, Vector3(edge * 45.0, PLATEAU_TOP, z), z * 0.3 + edge, 0.85)
 	# Dintel de la Keep Gate: nethergate.gd lo derriba cuando cae el muro.
 	# Misma roca gris que los bloques del muro (keep_muro.glb).
 	var lintel := P.slab(self, Vector3(edge * 40.0, 3.0, 0), Vector3(1.5, 0.8, 4.6),

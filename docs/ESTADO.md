@@ -1,5 +1,18 @@
 # Estado del proyecto
 
+## Campos de cristales de Nethergate · 12 de diciembre de 2026
+
+Rama `feat/cristales-nethergate`, creada sobre `feat/keep-gate-modelada` (PR #58).
+
+- **Antes:** cada racimo tenía 9 púas sueltas.
+- **Ahora** cada meseta tiene dos macizos de cientos de púas azules en abanico alrededor de una roca, como en el video B. Las puntas son claras y el contorno brilla.
+  - Modelo: `tools/art/build_cristales.py`.
+  - Sombreador: `cristal.gdshader`.
+- **Prueba:** nueva `test_cristales`.
+- **Coste:** sin cambio apreciable.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 55/55 pasan.
+
 ## Keep Gate modelada · 12 de diciembre de 2026
 
 Rama `feat/keep-gate-modelada`, creada sobre `feat/meseta-nethergate` (PR #57).
