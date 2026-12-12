@@ -1,5 +1,16 @@
 # Estado del proyecto
 
+## Medallones de adoquín y agua con ondas · 12 de diciembre de 2026
+
+Rama `feat/adoquin-medallones`, creada sobre `feat/tesoro-modelado` (PR #54).
+
+- **Medallones:** de adoquín menudo y gris en anillos, con abombado simulado, como en el video A (`cobble.gdshader`: `setts`, `dome`). Las calles y la arena no cambian.
+- **Agua:** azul media con muchas ondas pequeñas (`water.gdshader`: `ripples` y paleta nueva).
+- **Prueba:** nueva `test_adoquin_medallones`.
+- **ZIP v1.6** (`c475292`, PR #3 a #54): entregado y verificado desde una extracción limpia.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 51/51 pasan.
+
 ## Tesoro modelado · 12 de diciembre de 2026
 
 Rama `feat/tesoro-modelado`, creada sobre `feat/pedestales-medallones` (PR #53).

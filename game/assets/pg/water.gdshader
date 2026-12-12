@@ -2,12 +2,15 @@ shader_type spatial;
 // Agua azul ondulada de los canales de la plaza (referencia: Proving Grounds 5:05).
 #include "res://assets/pg/noise.gdshaderinc"
 
-uniform vec3 deep : source_color = vec3(0.09, 0.18, 0.33);
-uniform vec3 shallow : source_color = vec3(0.19, 0.32, 0.50);
-uniform vec3 crest : source_color = vec3(0.58, 0.74, 0.90);
+// Azul medio con muchas ondas pequeñas de cresta clara, como los canales del video A (5:20).
+uniform vec3 deep : source_color = vec3(0.12, 0.25, 0.48);
+uniform vec3 shallow : source_color = vec3(0.22, 0.40, 0.68);
+uniform vec3 crest : source_color = vec3(0.78, 0.88, 0.98);
 uniform float speed = 0.35;
 // Destellos del sol en las crestas (Nethergate, video B): 0 los apaga.
 uniform float glints = 0.0;
+// Ondas menudas: líneas claras donde se cruzan dos campos de ruido que se mueven.
+uniform float ripples = 1.0;
 uniform vec3 glint_color : source_color = vec3(0.86, 0.93, 0.96);
 
 varying vec3 world_pos;
@@ -26,7 +29,14 @@ void fragment() {
 	float w = (n1 + n2) * 0.5;
 	vec3 col = mix(deep, shallow, smoothstep(0.32, 0.72, w));
 	float lines = smoothstep(0.6, 0.7, n1 * 0.62 + n2 * 0.62 - 0.08);
-	col = mix(col, crest, lines * 0.35);
+	col = mix(col, crest, lines * 0.35 * (1.0 - ripples * 0.7));
+	if (ripples > 0.0) {
+		vec2 rp = p * 3.2;
+		float r1 = pg_noise(rp + vec2(t * 1.4, t * 0.6));
+		float r2 = pg_noise(rp * 1.6 + vec2(-t * 1.0, t * 1.2) + 13.0);
+		float wavelet = smoothstep(0.07, 0.0, abs(r1 - r2)) * smoothstep(0.35, 0.6, r1);
+		col = mix(col, crest, wavelet * 0.75 * ripples);
+	}
 	ALBEDO = col;
 	ROUGHNESS = 0.1;
 	SPECULAR = 0.7;

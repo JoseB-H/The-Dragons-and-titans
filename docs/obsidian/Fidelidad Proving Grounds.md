@@ -73,4 +73,16 @@ Los haces nacen en la punta de cada colmillo y se inclinan hacia fuera. El model
 
 **Coste:** con llvmpipe, Proving Grounds da 231 ms (antes 232) y el MOBA, 272-283 ms (antes 277-280). **Prueba:** `test_tesoro` (6 comprobaciones).
 
+## Medallones de adoquín y agua con ondas (PR #55)
+
+En el video A (5:20), los medallones de la plaza son discos algo abombados de adoquín menudo y gris, colocado en anillos. El agua de los canales es azul media, con muchas ondas pequeñas de cresta clara.
+
+- **`cobble.gdshader`** gana `setts`: adoquín de cantos redondeados, con hileras desfasadas y un número entero de piezas por anillo, sin costura. También gana `dome`, un abombado simulado: la normal se abre hacia el borde y el borde se oscurece. `P.medallion()` lo usa en gris (`#6d6b66`-`#b9b6ad`) con 7 piezas por metro. Las calles y la arena conservan su adoquín (`setts` = 0 por defecto).
+- **`water.gdshader`:**
+  - paleta azul media por defecto;
+  - parámetro `ripples` (1 por defecto): líneas claras donde se cruzan dos campos de ruido en movimiento.
+  Afecta a Proving Grounds, a los lados aliados del MOBA y de Capture Points y, con sus propios colores, a Nethergate y a los lados rivales.
+
+**Coste:** con llvmpipe, Proving Grounds da 224-249 ms (antes 227-232) y el MOBA, 291-337 ms (antes 275-298); la diferencia está dentro del ruido de la medición. **Prueba:** `test_adoquin_medallones` (7 comprobaciones).
+
 Related: [Fidelidad Nethergate](Fidelidad%20Nethergate.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md)

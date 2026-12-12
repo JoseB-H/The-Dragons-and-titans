@@ -131,7 +131,9 @@ static func medallion(parent: Node3D, at: Vector3, radius: float, top: float, de
 	parent.add_child(root)
 	mount(root, cylinder(radius + 0.35, radius + 0.5, depth, 40), shader(STONE, {"blocks": 1.0, "block_size": 0.7}), Vector3.DOWN * depth * 0.5)
 	var floor_mesh := cylinder(radius, radius, 0.06, 48)
-	mount(root, floor_mesh, shader(COBBLE, {"polar": 1.0, "cells_per_meter": 3.2}), Vector3.UP * 0.02)
+	# Adoquín menudo y gris en anillos, abombado a la vista (video A 5:20).
+	mount(root, floor_mesh, shader(COBBLE, {"polar": 1.0, "cells_per_meter": 7.0, "setts": 1.0, "dome": 0.45,
+		"disc_radius": radius, "stone_a": Color("6d6b66"), "stone_b": Color("b9b6ad"), "mortar": Color("2b2925")}), Vector3.UP * 0.02)
 	return root
 
 
