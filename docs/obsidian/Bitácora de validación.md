@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #53 Pedestales con medallones | ver PR #53 | 49/49 | `test_pedestales` 4/0; `medir_escena` Nethergate: 289-292 ms | Pedestal neutral y capturado (capturas 1280×720) |
 | #52 Agua de Nethergate | ver PR #52 | 48/48 | `test_agua_nethergate` 5/0; `medir_escena` Nethergate: mediana 302 ms (antes 291-298) | Vista del cañón con agua y bruma (captura 1280×720) |
 | #51 Follaje de Nethergate | ver PR #51 | 47/47 | `test_follaje` 5/0; `medir_escena` Nethergate: 291-298 ms (antes 286-294) | Pedestales, centro y pared del cañón (capturas 1280×720) |
 | #50 Jinete viva | ver PR #50 | 46/46 | `test_jinete_vivo` 4/0; `test_guitar_aura` 22/0 | — |

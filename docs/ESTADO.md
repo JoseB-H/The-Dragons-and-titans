@@ -1,5 +1,18 @@
 # Estado del proyecto
 
+## Pedestales con medallones · 12 de diciembre de 2026
+
+Rama `feat/pedestales-medallones`, creada sobre `feat/agua-nethergate` (PR #52).
+
+- **Antes:** los pedestales de Nethergate usaban el disco trenzado de Capture Points, que al capturarse se veía casi blanco.
+- **Ahora** se parecen al video B:
+  - piedra oscura con cuatro medallones de nudos y gemas (`rune_disc.gdshader`, `style = 1`);
+  - aro de 24 tachones modelado en Blender (`tools/art/build_aro_pedestal.py`).
+- **Prueba:** nueva `test_pedestales`.
+- **Coste:** sin cambio apreciable.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 49/49 pasan.
+
 ## Agua y bruma de Nethergate · 12 de diciembre de 2026
 
 Rama `feat/agua-nethergate`, creada sobre `feat/follaje-nethergate` (PR #51).

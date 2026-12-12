@@ -11,6 +11,7 @@ const CLOUDS := preload("res://assets/pg/clouds.gdshader")
 const COBBLE := preload("res://assets/pg/cobble.gdshader")
 const STONE := preload("res://assets/pg/stone.gdshader")
 const RUNE := preload("res://assets/pg/rune_disc.gdshader")
+const STUDDED_RIM := preload("res://assets/nethergate/aro_pedestal.glb")
 const FOLIAGE := preload("res://scripts/foliage.gd")
 ## Copas del original (video B): verde hoja con luces lima, algo más amarillas en lo alto.
 const CROWN_TINT := Color(1.12, 1.08, 0.72)
@@ -178,7 +179,17 @@ func _pedestal(index: int) -> void:
 	# Tambor de piedra con borde tallado y cara superior de nudos que brillan.
 	P.mount(self, P.cylinder(3.9, 4.2, 1.0, 40), P.shader(STONE, {"blocks": 1.0, "block_size": 0.5, "base": Color("6b6655")}),
 		center + Vector3.UP * (PEDESTAL_TOP - 0.5))
-	var rune := P.shader(RUNE, {"radius": 3.6}, true)
+	# Aro de tachones alrededor del disco (video B 0:35): modelo de build_aro_pedestal.py.
+	var rim: Node3D = STUDDED_RIM.instantiate()
+	rim.name = "AroPedestal%d" % index
+	rim.position = center + Vector3.UP * (PEDESTAL_TOP + 0.05)
+	rim.scale = Vector3(3.95, 1.0, 3.95)
+	add_child(rim)
+	var rim_stone := P.shader(STONE, {"blocks": 1.0, "block_size": 0.35, "base": Color("5a4c38")})
+	for found in rim.find_children("*", "MeshInstance3D", true, false):
+		(found as MeshInstance3D).material_override = rim_stone
+	var rune := P.shader(RUNE, {"radius": 3.6, "style": 1, "glow": 0.9,
+		"stone": Color("3d3d30"), "carve": Color("15160f")}, true)
 	rune_materials.append(rune)
 	P.mount(self, P.cylinder(3.6, 3.6, 0.06, 64), rune, center + Vector3.UP * (PEDESTAL_TOP + 0.03))
 	var sign_node := Label3D.new()

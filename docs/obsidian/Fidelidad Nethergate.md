@@ -61,4 +61,17 @@ En el video B (0:35, 1:10), el agua del fondo es gris azulada, con muchos destel
 
 **Coste:** con llvmpipe, `medir_escena` da 290-332 ms (mediana 302), frente a 291-298 ms antes. **Prueba:** `test_agua_nethergate` (5 comprobaciones).
 
+## Pedestales con medallones (PR #53)
+
+En el video B (0:35), el disco de cada pedestal es de piedra oscura, con cuatro medallones de nudos que brillan en verde, gemas entre ellos y un aro de tachones alrededor.
+
+- **Disco:** `rune_disc.gdshader` gana `style = 1`:
+  - cuatro medallones (aro, nudo de cuatro lazos y punto) y uno pequeño en el centro;
+  - cuatro gemas en el anillo exterior;
+  - juntas de losa en el borde.
+  La emisión es moderada (`glow` 0,9, mínimo 0,4), así que el color del equipo no se satura a blanco. Capture Points, el faro y la vitrina siguen con el estilo 0.
+- **Aro:** `aro_pedestal.glb` (`tools/art/build_aro_pedestal.py`), con 24 tachones abombados y moldura, en piedra tallada.
+
+**Coste:** con llvmpipe, `medir_escena` da 289-292 ms, sin cambio apreciable. **Prueba:** `test_pedestales` (4 comprobaciones).
+
 Related: [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md)
