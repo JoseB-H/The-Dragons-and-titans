@@ -1,5 +1,17 @@
 # Estado del proyecto
 
+## Bases del MOBA y de Capture Points modeladas · 11 de diciembre de 2026
+
+Rama `feat/bases-modeladas`, creada sobre `feat/muros-runas-nethergate` (PR #45).
+
+- **Fallo de aspecto:** las bases conservaban fachadas en caja y torres de primitivas.
+- **Ahora** usan los modelos de Blender del tutorial (PR #40) y dos variantes rivales nuevas:
+  - **Aliada:** arenisca con cúpulas verdes.
+  - **Rival:** basalto con ventanas al rojo y torres con corona de púas (`fachada_basalto.glb`, `torre_puas.glb`).
+- **Coste:** 254 ms por fotograma en el MOBA con renderizado por software, frente a 243.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 45/45 pasan.
+
 ## Muros con runas en Nethergate · 11 de diciembre de 2026
 
 Rama `feat/muros-runas-nethergate`, creada sobre `feat/costra-lava` (PR #44).

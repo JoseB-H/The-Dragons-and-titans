@@ -6,6 +6,10 @@ extends Node3D
 ## Mantiene la interfaz de nether_landscape: `points`, `signs` y `show_rune()`.
 
 const P := preload("res://scripts/pg_props.gd")
+const BASE_FACADE := preload("res://assets/pg/modelos/fachada.glb")
+const RIVAL_FACADE := preload("res://assets/pg/modelos/fachada_basalto.glb")
+const DOME_TOWER := preload("res://assets/pg/modelos/torre_cupula.glb")
+const SPIKE_TOWER := preload("res://assets/pg/modelos/torre_puas.glb")
 const CLOUDS := preload("res://assets/pg/clouds.gdshader")
 const WATER := preload("res://assets/pg/water.gdshader")
 const STONE := preload("res://assets/pg/stone.gdshader")
@@ -109,14 +113,17 @@ func _base(side: int) -> void:
 	P.slab(self, Vector3(s * 37.0, TOP - 0.45, 0), Vector3(3.2, 0.9, 13.0), walk)
 	P.slab(self, Vector3(s * 40.0, TOP - 0.45, 0), Vector3(8.0, 0.9, 2.4), walk)
 	P.medallion(self, Vector3(s * 40.0, 0, 0), 3.4, TOP)
-	var facade := P.shader(STONE, {"blocks": 1.0, "block_size": 0.9, "base": Color("c4b48a") if ally else Color("4a3632")})
+	# Modelos de tools/art/build_base_pg.py (arenisca y cúpula / basalto y púas).
 	for edge in [-1.0, 1.0]:
-		P.slab(self, Vector3(s * 41.0, 1.0, edge * 14.5), Vector3(12, 5.0, 3.0), facade)
-		if ally:
-			P.dome_tower(self, Vector3(s * 46.0, 0, edge * 10.0), TOP, 2.4)
-		else:
-			P.pillar(self, Vector3(s * 46.0, 0, edge * 10.0), TOP + 4.0, 6.0, 1.3,
-				P.rock_material(Color("120a0b"), Color("2c1a1d"), Color("3d2b2a"), 0.0, 0.4))
+		var facade: Node3D = (BASE_FACADE if ally else RIVAL_FACADE).instantiate()
+		facade.position = Vector3(s * 41.0, TOP - 0.5, edge * 14.5)
+		facade.scale = Vector3(12.0 / 22.0, 1.0, 3.0 / 5.0)
+		add_child(facade)
+		var tower: Node3D = (DOME_TOWER if ally else SPIKE_TOWER).instantiate()
+		tower.position = Vector3(s * 46.0, TOP, edge * 10.0)
+		tower.scale = Vector3.ONE * (2.4 / 3.0)
+		tower.rotation.y = edge * 0.5
+		add_child(tower)
 	P.ground_label(self, "Titan Cage", Vector3(s * 41.8, TOP + 0.08, 4.3), 1.0)
 	# Al pie de la fila de portales, legible desde la cámara (antes cruzaba la fila).
 	P.ground_label(self, "Teleporters", Vector3(s * 37.0, TOP + 0.08, 6.6), 0.8)
