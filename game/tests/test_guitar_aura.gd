@@ -26,7 +26,7 @@ func run() -> void:
 	var presentation = player.get_node("Facing")
 	expect(presentation.rider != null and presentation.rider.get_parent() is BoneAttachment3D, "La jinete va sujeta al hueso del lomo")
 	expect(presentation.guitar != null and presentation.guitar.get_parent() == presentation.rider, "La guitarra cuelga de la jinete")
-	expect(presentation.skeleton.get_bone_count() == 16 and presentation.animation.has_animation(&"Flight"), "Cobre v2 con 16 huesos y clips")
+	expect(presentation.skeleton.get_bone_count() == 27 and presentation.skeleton.find_bone("Finger3L") >= 0 and presentation.animation.has_animation(&"Flight"), "Dragón v3 con 27 huesos (ala de cuatro dedos) y clips")
 	game._physics_process(1.7)
 	player.position = game.OBELISK
 	game._physics_process(0.01)

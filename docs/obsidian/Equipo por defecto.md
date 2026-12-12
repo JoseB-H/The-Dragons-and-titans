@@ -54,4 +54,24 @@ Los tres son originales y se generan con código en Blender 5.3 (`bpy`); la proc
 
 La jinete lleva a la espalda el arma equipada: Guitarra, Martillo astral (cabeza de piedra azul con runas que brillan y bandas de plata) o Ascua (vara de madera con garras de bronce y una brasa encendida). Las tres son modelos propios con el origen en la empuñadura y cuelgan con la misma postura (`dragon_presentation.WEAPON_MODELS`). Solo la guitarra se toca durante el aura. En dragones sin silla sigue el marcador genérico del arma. Prueba `test_armas_jinete` (13 comprobaciones).
 
+## Dragones v3 (PR #48)
+
+Pedido del usuario: arte y movimiento nítidos, más reales. Los tres dragones salen de `tools/art/build_dragon_v3.py`:
+
+- **Esqueleto de 27 huesos:**
+  - cuello: `Neck` y `Neck2`;
+  - cola: `Tail1` a `Tail5`;
+  - cada ala: `Wing` (húmero), `Fore` (antebrazo), `Tip` (dedo guía) y `Finger1` a `Finger3`, a los que va pesada la membrana.
+- **Animación horneada a 30 fps:**
+  - **Vuelo:** 1,2 s, con la bajada en el 45 % del ciclo, la subida con el ala plegada y las puntas atrasadas, la cabeza estabilizada y una onda que recorre la cola.
+  - **Ataque:** carga y latigazo con la boca abierta.
+  - **Impacto:** rebote amortiguado.
+  - **Muerte:** derrumbe en espiral.
+- **Detalle:** dientes, arcos superciliares, fosas nasales y nudillos.
+- **Rasgos de cada especie:**
+  - **Cobre:** cuernos de carnero y hoja en la cola.
+  - **Jade:** cuernos rectos, crestas foliadas y aletas en la cola.
+  - **Sentinela:** dos pares de cuernos y cristales de hielo en alas, pecho y cola.
+- **Silla:** Jade comparte cuerpo con Cobre y usa la misma posición (`SADDLES`).
+
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md)

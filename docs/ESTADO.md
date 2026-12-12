@@ -1,5 +1,23 @@
 # Estado del proyecto
 
+## Dragones v3 · 12 de diciembre de 2026
+
+Rama `feat/dragones-v3`, creada sobre `feat/tejados-halvalas` (PR #47). Pedido del usuario: dragones con arte y movimiento más nítidos y reales.
+
+- **Generador:** Cobre, Jade y Sentinela salen del mismo `tools/art/build_dragon_v3.py`.
+- **Esqueleto de 27 huesos.** El ala tiene seis: húmero, antebrazo, dedo guía y tres dedos de membrana.
+- **Animaciones horneadas fotograma a fotograma a 30 fps:**
+  - aleteo asimétrico con el ala plegada en la subida;
+  - cabeza estabilizada y onda en la cola;
+  - ataque con carga, impacto con rebote y muerte en espiral.
+- **Detalle:** dientes, cejas, fosas nasales y nudillos, más rasgos de cada especie.
+- **Fallos corregidos durante el trabajo:**
+  - alas que colgaban arrugadas al empezar la subida;
+  - escamas tan finas que parecían un tejido de punto.
+- **Ajustes:** Jade usa la misma silla que Cobre. Se borraron las texturas de los modelos anteriores.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 45/45 pasan.
+
 ## Tejados del lado cercano de Halvalas · 12 de diciembre de 2026
 
 Rama `feat/tejados-halvalas`, creada sobre `feat/bases-modeladas` (PR #46).
