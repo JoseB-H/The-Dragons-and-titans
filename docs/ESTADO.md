@@ -1,5 +1,18 @@
 # Estado del proyecto
 
+## Agua y bruma de Nethergate · 12 de diciembre de 2026
+
+Rama `feat/agua-nethergate`, creada sobre `feat/follaje-nethergate` (PR #51).
+
+- **Antes:** el agua del cañón era casi negra y el fondo se hundía en negro.
+- **Ahora:**
+  - el agua es gris azulada, con destellos que laten sobre las crestas (`water.gdshader`, parámetro `glints`, apagado en los demás mapas);
+  - una bruma de altura gris azulada aclara la profundidad del cañón, como en el video B.
+- **Prueba:** nueva `test_agua_nethergate`.
+- **Coste con llvmpipe:** mediana de 302 ms frente a 291-298 ms antes.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 48/48 pasan.
+
 ## Follaje de Nethergate · 12 de diciembre de 2026
 
 Rama `feat/follaje-nethergate`, creada sobre `feat/jinete-vivo` (PR #50).

@@ -51,4 +51,14 @@ En el video B, una mata de hojas cubre un costado de cada pedestal y cae por la 
 
 **Coste:** con llvmpipe, `medir_escena` da 291-298 ms frente a 286-294 ms sin follaje. **Prueba:** `test_follaje` (5 comprobaciones).
 
+## Agua y bruma (PR #52)
+
+En el video B (0:35, 1:10), el agua del fondo es gris azulada, con muchos destellos pequeños, y la bruma aclara la profundidad del cañón.
+
+- **Agua:** `water.gdshader` gana el parámetro `glints`. Pone dos capas de celdas; en la mitad se enciende un destello alargado que late y brilla más sobre las crestas. Sale como emisión, así que el resplandor lo hace brillar. En Nethergate vale 2,2 y en los demás mapas sigue apagado (0).
+- **Colores del agua:** de `#161b1e`/`#2c353a` a `#1f272a`/`#3b474b`.
+- **Bruma:** de altura, gris azulada (0,15-0,19), desde −7 m.
+
+**Coste:** con llvmpipe, `medir_escena` da 290-332 ms (mediana 302), frente a 291-298 ms antes. **Prueba:** `test_agua_nethergate` (5 comprobaciones).
+
 Related: [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md)

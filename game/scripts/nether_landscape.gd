@@ -62,17 +62,22 @@ func _environment() -> void:
 	env.glow_intensity = 0.7
 	env.glow_hdr_threshold = 1.0
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.07, 0.085, 0.095)
-	env.fog_density = 0.0012
-	env.fog_height = -9.0
-	env.fog_height_density = 0.04
+	# Bruma gris azulada que sube del agua: el fondo del cañón se aclara con la
+	# profundidad, como en el video B, en vez de hundirse en negro.
+	env.fog_light_color = Color(0.15, 0.18, 0.19)
+	env.fog_density = 0.0015
+	env.fog_height = -7.0
+	env.fog_height_density = 0.07
 	P.apply_environment(self, env)
 
 
 func _canyon() -> void:
 	# Agua oscura en el fondo y una capa de bruma a media altura.
+	# Gris azulado con destellos, como el agua del cañón en el video B (0:35, 1:10).
 	var water := _plane(Vector2(240, 170), Vector3(0, CANYON_FLOOR, 0), P.shader(WATER, {
-		"deep": Color("161b1e"), "shallow": Color("2c353a"), "crest": Color("6a7a82"), "speed": 0.2}))
+		"deep": Color("1f272a"), "shallow": Color("3b474b"), "crest": Color("8c9da3"), "speed": 0.2,
+		"glints": 2.2}))
+	water.name = "AguaCanon"
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_plane(Vector2(220, 150), Vector3(0, -12.0, 0), P.shader(CLOUDS, {
 		"wisp": 1.0, "scale": 0.06, "drift": 0.02,
