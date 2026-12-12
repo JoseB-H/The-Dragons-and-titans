@@ -36,6 +36,13 @@ Sigue la regla de la wiki: cada obelisco quita 25 de golpe y cada santuario desg
 
 Asedio de la Caldera y Frontera de Ceniza usan ya la torre de obsidiana con cristal del color del equipo (`skin = "elemental"`), en lugar del cono con esfera del prototipo.
 
+## Bases modeladas (PR #46)
+
+Las bases del MOBA y de Capture Points usan los modelos de `tools/art/build_base_pg.py`:
+
+- **Aliada:** fachada de arenisca y torres con cúpula verde nervada, como el tutorial.
+- **Rival:** fachada de basalto con ventanas al rojo y torres de basalto con corona de púas, por el santuario enemigo «negro y rojo con púas» del video A.
+
 ## Pendiente
 
 - Material de referencia de una partida MOBA real para afinar colores y escenografía.

@@ -8,6 +8,10 @@ extends Node3D
 const P := preload("res://scripts/pg_props.gd")
 const CLOUDS := preload("res://assets/pg/clouds.gdshader")
 const WATER := preload("res://assets/pg/water.gdshader")
+const BASE_FACADE := preload("res://assets/pg/modelos/fachada.glb")
+const RIVAL_FACADE := preload("res://assets/pg/modelos/fachada_basalto.glb")
+const DOME_TOWER := preload("res://assets/pg/modelos/torre_cupula.glb")
+const SPIKE_TOWER := preload("res://assets/pg/modelos/torre_puas.glb")
 const LAVA := preload("res://assets/pg/lava.gdshader")
 const STONE := preload("res://assets/pg/stone.gdshader")
 
@@ -97,18 +101,19 @@ func _base(side: int) -> void:
 		P.medallion(self, Vector3(s * hoard_x, 0, z), 3.3, TOP)
 	P.medallion(self, Vector3(s * cage_x, 0, 0), 3.6, TOP)
 	# Fachadas y torres con cúpula a los lados, como la base del tutorial.
-	var facade := P.shader(STONE, {"blocks": 1.0, "block_size": 0.9, "base": Color("c4b48a") if ally else Color("4a3632")})
+	# Modelos de tools/art/build_base_pg.py: arenisca y cúpulas verdes en la base aliada;
+	# basalto con ventanas al rojo y torres de púas en la rival.
 	for edge in [-1.0, 1.0]:
-		P.slab(self, Vector3(s * 41.0, 1.0, edge * (BASE_HALF_DEPTH + 1.5)), Vector3(16, 5.0, 4.0), facade)
-		P.slab(self, Vector3(s * 41.0, 3.7, edge * (BASE_HALF_DEPTH + 1.5)), Vector3(16.6, 0.5, 4.6),
-			P.solid(Color("8a7d5e") if ally else Color("241718")))
-		if ally:
-			P.dome_tower(self, Vector3(s * 48.0, 0, edge * 21.0), TOP, 3.0)
-			P.dome_tower(self, Vector3(s * 30.0, 0, edge * 22.5), TOP, 2.0)
-		else:
-			for x in [30.0, 48.0]:
-				P.pillar(self, Vector3(s * x, 0, edge * 21.5), TOP + 4.5, 6.0, 1.4, cliff)
-				P.mount(self, P.cylinder(0.05, 0.6, 2.4, 7), P.glow(P.RED_GLOW, 1.6), Vector3(s * x, TOP + 5.9, edge * 21.5))
+		var facade: Node3D = (BASE_FACADE if ally else RIVAL_FACADE).instantiate()
+		facade.position = Vector3(s * 41.0, TOP - 0.5, edge * (BASE_HALF_DEPTH + 1.5))
+		facade.scale = Vector3(16.0 / 22.0, 1.0, 4.0 / 5.0)
+		add_child(facade)
+		for spot in [[s * 48.0, edge * 21.0, 3.0], [s * 30.0, edge * 22.5, 2.0]]:
+			var tower: Node3D = (DOME_TOWER if ally else SPIKE_TOWER).instantiate()
+			tower.position = Vector3(spot[0], TOP, spot[1])
+			tower.scale = Vector3.ONE * (spot[2] / 3.0)
+			tower.rotation.y = edge * 0.4 + spot[2]
+			add_child(tower)
 	# Tesoros de cada carril y etiquetas en el suelo.
 	for z in lanes:
 		P.hoard(self, Vector3(s * hoard_x, 0, z), TOP)

@@ -233,32 +233,58 @@ tower.append(cone("Spire", (0, 0, base_z + R * 1.05 + 0.45), (0, 0, base_z + R *
 tower_ob = finish(tower, "TorreCupula", tc)
 
 # ======================================================================= FACHADA
-fc = collection("Fachada")
-fac = []
-W, H, D = 22.0, 5.0, 5.0
-fac.append(box("Wall", (0, 0, H / 2), (W, D, H), "Sand", fc, bevel=0.04))
-fac.append(box("Base", (0, 0, 0.3), (W + 0.4, D + 0.4, 0.6), "SandDark", fc, bevel=0.03))
-fac.append(box("Cornice", (0, 0, H + 0.12), (W + 0.6, D + 0.6, 0.24), "Trim", fc, bevel=0.03))
-# Almenas.
-for k in range(12):
-    x = -W / 2 + 0.9 + k * (W - 1.8) / 11
-    for side in (-1, 1):
-        fac.append(box(f"Merlon{k}{side}", (x, side * (D / 2 + 0.1), H + 0.6), (0.9, 0.5, 0.8), "Sand", fc, bevel=0.02))
-# Ventanas con arco en ambas caras largas y contrafuertes.
-for k in range(6):
-    x = -W / 2 + 2.2 + k * (W - 4.4) / 5
-    for side in (-1, 1):
-        y = side * (D / 2 + 0.01)
-        fac.append(box(f"FWin{k}{side}", (x, y, 2.2), (0.9, 0.06, 1.6), "Window", fc, bevel=0.0))
-        fac.append(cylinder(f"FArch{k}{side}", (x, y, 3.0), 0.45, 0.06, (0, 1, 0), "Window", fc, 14))
-        fac.append(box(f"FSill{k}{side}", (x, y + side * 0.06, 1.35), (1.2, 0.18, 0.12), "Trim", fc, bevel=0.01))
-for k in range(7):
-    x = -W / 2 + 0.6 + k * (W - 1.2) / 6
-    for side in (-1, 1):
-        fac.append(box(f"Butt{k}{side}", (x, side * (D / 2 + 0.25), 1.6), (0.5, 0.5, 3.2), "SandDark", fc, bevel=0.03))
-facade_ob = finish(fac, "Fachada", fc)
+def build_facade(tag):
+    fc = collection("Fachada" + tag)
+    fac = []
+    W, H, D = 22.0, 5.0, 5.0
+    fac.append(box("Wall", (0, 0, H / 2), (W, D, H), "Sand", fc, bevel=0.04))
+    fac.append(box("Base", (0, 0, 0.3), (W + 0.4, D + 0.4, 0.6), "SandDark", fc, bevel=0.03))
+    fac.append(box("Cornice", (0, 0, H + 0.12), (W + 0.6, D + 0.6, 0.24), "Trim", fc, bevel=0.03))
+    # Almenas.
+    for k in range(12):
+        x = -W / 2 + 0.9 + k * (W - 1.8) / 11
+        for side in (-1, 1):
+            fac.append(box(f"Merlon{k}{side}", (x, side * (D / 2 + 0.1), H + 0.6), (0.9, 0.5, 0.8), "Sand", fc, bevel=0.02))
+    # Ventanas con arco en ambas caras largas y contrafuertes.
+    for k in range(6):
+        x = -W / 2 + 2.2 + k * (W - 4.4) / 5
+        for side in (-1, 1):
+            y = side * (D / 2 + 0.01)
+            fac.append(box(f"FWin{k}{side}", (x, y, 2.2), (0.9, 0.06, 1.6), "Window", fc, bevel=0.0))
+            fac.append(cylinder(f"FArch{k}{side}", (x, y, 3.0), 0.45, 0.06, (0, 1, 0), "Window", fc, 14))
+            fac.append(box(f"FSill{k}{side}", (x, y + side * 0.06, 1.35), (1.2, 0.18, 0.12), "Trim", fc, bevel=0.01))
+    for k in range(7):
+        x = -W / 2 + 0.6 + k * (W - 1.2) / 6
+        for side in (-1, 1):
+            fac.append(box(f"Butt{k}{side}", (x, side * (D / 2 + 0.25), 1.6), (0.5, 0.5, 3.2), "SandDark", fc, bevel=0.03))
+    return finish(fac, "Fachada" + tag, fc)
 
-for ob, fname in ((tower_ob, "torre_cupula.glb"), (facade_ob, "fachada.glb")):
+
+facade_ob = build_facade("")
+
+# ======================================================================= BASE RIVAL (basalto)
+# Misma fachada con basalto y ventanas al rojo, y torre de basalto con corona de púas,
+# como el santuario enemigo del video A («negro y rojo con púas»).
+MAT["Sand"] = material("Basalt", (59, 44, 42), 0.85, var=0.08, grad=0.2)
+MAT["SandDark"] = material("BasaltDark", (36, 26, 25), 0.9, var=0.06)
+MAT["Trim"] = material("BasaltTrim", (74, 54, 50), 0.8, var=0.05)
+MAT["Window"] = material("Ember", (255, 70, 30), 0.5, emit=2.2)
+facade_dark = build_facade("Basalto")
+sc = collection("TorrePuas")
+spiky = []
+spiky.append(cylinder("SPlinth", (0, 0, 0.25), R * 1.15, 0.5, (0, 0, 1), "SandDark", sc, 24))
+spiky.append(cylinder("SDrum", (0, 0, DRUM / 2 + 0.5), R * 0.95, DRUM + 1.0, (0, 0, 1), "Sand", sc, 24))
+spiky.append(cylinder("SCornice", (0, 0, DRUM + 1.1), R * 1.08, 0.3, (0, 0, 1), "Trim", sc, 24))
+for k in range(8):
+    a = k / 8 * math.tau
+    c, s_ = math.cos(a), math.sin(a)
+    spiky.append(box(f"SWin{k}", (c * R * 0.95, s_ * R * 0.95, 2.0), (0.1, 0.45, 1.0), "Window", sc, bevel=0.0))
+    tip = (c * R * 1.25, s_ * R * 1.25, DRUM + 3.4 + (k % 2) * 0.9)
+    spiky.append(cone(f"Spike{k}", (c * R * 0.8, s_ * R * 0.8, DRUM + 1.2), tip, 0.38, "SandDark", sc, 6))
+spiky.append(cone("SCore", (0, 0, DRUM + 1.2), (0, 0, DRUM + 4.6), 0.6, "Window", sc, 8))
+spiky_ob = finish(spiky, "TorrePuas", sc)
+
+for ob, fname in ((tower_ob, "torre_cupula.glb"), (facade_ob, "fachada.glb"), (facade_dark, "fachada_basalto.glb"), (spiky_ob, "torre_puas.glb")):
     tris = sum(len(p.vertices) - 2 for p in ob.data.polygons)
     print(f"{ob.name}: TRIANGULOS {tris}")
     bpy.ops.object.select_all(action="DESELECT")
