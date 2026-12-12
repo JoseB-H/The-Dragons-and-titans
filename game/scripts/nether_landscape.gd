@@ -152,8 +152,9 @@ func _plateau(edge: float) -> void:
 	for z in [-8.0, 8.0]:
 		P.crystal_patch(self, Vector3(edge * 45.0, PLATEAU_TOP, z), 9, int(z * 10 + edge * 3))
 	# Dintel de la Keep Gate: nethergate.gd lo derriba cuando cae el muro.
+	# Misma roca gris que los bloques del muro (keep_muro.glb).
 	var lintel := P.slab(self, Vector3(edge * 40.0, 3.0, 0), Vector3(1.5, 0.8, 4.6),
-		P.shader(STONE, {"blocks": 1.0, "block_size": 0.5, "base": Color("6d6656")}))
+		P.rock_material(Color("2a2721"), Color("5a5446"), Color("8c8470"), 0.15, 0.12))
 	lintels.append(lintel)
 	P.ground_label(self, "Keep Gate", Vector3(edge * 36.5, PLATEAU_TOP + 0.05, 5.5), 1.1)
 	var brazier := OmniLight3D.new()

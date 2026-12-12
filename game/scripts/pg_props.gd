@@ -14,6 +14,8 @@ const FONT := preload("res://assets/fonts/Cinzel.ttf")
 const GOLD_CRYSTAL := Color("e9d54a")
 const HOARD_MODEL := preload("res://assets/pg/modelos/tesoro.glb")
 const CAGE_MODEL := preload("res://assets/pg/modelos/jaula.glb")
+const KEEP_WALL := preload("res://assets/nethergate/keep_muro.glb")
+const KEEP_DOOR := preload("res://assets/nethergate/keep_puerta.glb")
 const RED_GLOW := Color(1.0, 0.18, 0.08)
 const BLUE_ENERGY := Color(0.37, 0.78, 1.0)
 
@@ -423,27 +425,40 @@ static func link_beam(parent: Node3D, from: Vector3, to: Vector3, color: Color) 
 	return beam
 
 
-## Keep Gate de Nethergate: muro de bloques de piedra redondeados con una puerta
-## central y runa del equipo (referencia: video B 2:20). Devuelve la runa.
+## Keep Gate de Nethergate: muro de bloques de piedra facetados con pilares y una puerta
+## de tablones con la runa del equipo (referencia: video B 2:20 y 6:25). Devuelve la puerta.
 static func keep_gate(core: Node3D, color: Color) -> Dictionary:
 	var floor_y := -2.1
-	var stone := rock_material(Color("2a2721"), Color("5a5446"), Color("8c8470"), 0.15, 0.12)
-	var random := RandomNumberGenerator.new()
-	random.seed = 4040
-	for row in range(3):
-		for index in range(-5, 6):
-			if abs(index) <= 1 and row < 2:
-				continue
-			var z := index * 1.55 + (0.75 if row % 2 else 0.0)
-			var size := Vector3(2.3, 1.2, 1.4) * random.randf_range(0.9, 1.15)
-			boulder(core, Vector3(random.randf_range(-0.25, 0.25), floor_y + 0.7 + row * 1.1, z), size, stone, random.randf() * TAU)
-	for side in [-1.0, 1.0]:
-		var post := mount(core, cylinder(0.85, 1.1, 4.6, 10), shader(STONE, {"blocks": 1.0, "block_size": 0.55, "base": Color("6d6656")}), Vector3(0, floor_y + 2.2, side * 1.75))
-		post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	# Muro de bloques facetados y pilares (tools/art/build_keep_gate.py).
+	var wall: Node3D = KEEP_WALL.instantiate()
+	wall.name = "KeepMuro"
+	wall.position = Vector3(0, floor_y, 0)
+	core.add_child(wall)
+	override_materials(wall, {"Roca": rock_material(Color("2a2721"), Color("5a5446"), Color("8c8470"), 0.15, 0.12)})
+	# Puerta de tablones con herrajes y la runa del equipo: se oculta entera cuando cae
+	# la Keep Gate y deja pasar al titán.
+	var door := Node3D.new()
+	door.name = "PuertaKeep"
+	core.add_child(door)
+	var planks: Node3D = KEEP_DOOR.instantiate()
+	planks.position = Vector3(0, floor_y, 0)
+	door.add_child(planks)
+	override_materials(planks, {"Madera": solid(Color("3d2817"), 0.0, 0.9), "Hierro": solid(Color("26272a"), 0.7, 0.4)})
 	var rune := glow(color, 1.8)
-	var mark := mount(core, cylinder(0.55, 0.55, 0.12, 6), rune, Vector3(0, floor_y + 1.6, 0))
+	var mark := mount(door, cylinder(0.55, 0.55, 0.34, 6), rune, Vector3(0, floor_y + 1.6, 0))
 	mark.rotation.z = PI / 2.0
-	return {"main": mark, "lights": [rune]}
+	return {"main": door, "lights": [rune]}
+
+
+## Pone a cada superficie de un modelo importado el material del juego según el nombre de
+## su material en Blender.
+static func override_materials(model: Node3D, looks: Dictionary) -> void:
+	for found in model.find_children("*", "MeshInstance3D", true, false):
+		var mesh_node := found as MeshInstance3D
+		for surface in mesh_node.mesh.get_surface_count():
+			var source := mesh_node.mesh.surface_get_material(surface)
+			if source != null and looks.has(source.resource_name):
+				mesh_node.set_surface_override_material(surface, looks[source.resource_name])
 
 
 ## Torre de cristal (Nethergate): roca, tambor de piedra y cristal del equipo.

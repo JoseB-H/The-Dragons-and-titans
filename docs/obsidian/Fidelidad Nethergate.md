@@ -83,4 +83,15 @@ En el video B (3:20), el suelo de cada base es tierra oscura con losas grises su
 
 **Coste:** con llvmpipe, `medir_escena` da 282-292 ms frente a 292-297 ms antes. **Prueba:** `test_meseta_nethergate` (4 comprobaciones).
 
+## Keep Gate modelada (PR #58)
+
+En el video B (2:20 y 6:25), la Keep Gate es un muro de grandes bloques de piedra gris, angulosos y de caras planas, con pilares a los lados de una puerta de tablones con herrajes. Ahora `pg_props.keep_gate()` usa dos modelos de `tools/art/build_keep_gate.py`:
+
+- `keep_muro.glb`: tres hileras de bloques facetados (vértices movidos al azar y bisel corto), con hueco para la puerta en las dos de abajo, y dos pilares que se afinan hacia arriba;
+- `keep_puerta.glb`: siete tablones con punta, dos bandas y clavos de hierro.
+
+La puerta y la runa del equipo forman la pieza principal: al caer la Keep Gate se ocultan y queda el hueco por el que sale el titán. El dintel que cae usa la misma roca gris. `override_materials()` reparte los materiales por nombre.
+
+**Coste:** con llvmpipe, `medir_escena` da 276-294 ms frente a 281-291 ms antes, con 61 llamadas de dibujo menos. **Prueba:** `test_keep_gate` (7 comprobaciones).
+
 Related: [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md)

@@ -1,5 +1,19 @@
 # Estado del proyecto
 
+## Keep Gate modelada · 12 de diciembre de 2026
+
+Rama `feat/keep-gate-modelada`, creada sobre `feat/meseta-nethergate` (PR #57).
+
+- **Antes:** la Keep Gate eran bloques redondeados pardos y postes cilíndricos, sin puerta.
+- **Ahora** es como en el video B:
+  - muro de bloques grises facetados con pilares;
+  - puerta de tablones con herrajes, que desaparece al caer y deja pasar al titán.
+  Modelos de `tools/art/build_keep_gate.py`.
+- **Prueba:** nueva `test_keep_gate`.
+- **Coste:** sin empeorar, con 61 llamadas de dibujo menos.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 54/54 pasan.
+
 ## Mesetas de Nethergate · 12 de diciembre de 2026
 
 Rama `feat/meseta-nethergate`, creada sobre `feat/jaula-modelada` (PR #56).
