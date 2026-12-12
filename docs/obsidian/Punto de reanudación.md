@@ -4,7 +4,7 @@
 
 ## Diciembre 2026 · Fidelidad al original y equipo por defecto (empieza aquí)
 
-**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay cuarenta y cuatro PR abiertos **apilados**, que se fusionan en este orden:
+**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay cuarenta y cinco PR abiertos **apilados**, que se fusionan en este orden:
 
 | Orden | PR | Rama | Contenido | Nota |
 |---|---|---|---|---|
@@ -52,11 +52,12 @@
 | 42 | #44 | `feat/costra-lava` | Base enemiga con placas de costra y lava en las grietas | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 43 | #45 | `feat/muros-runas-nethergate` | Muros con runas en las mesetas de Nethergate | [Fidelidad Nethergate](Fidelidad%20Nethergate.md) |
 | 44 | #46 | `feat/bases-modeladas` | Bases del MOBA y de Capture Points con fachadas y torres modeladas | [Fidelidad MOBA](Fidelidad%20MOBA.md) |
+| 45 | #47 | `feat/tejados-halvalas` | Casas bajas modeladas en el lado cercano de Halvalas | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
 
 Al fusionar uno, GitHub cambia la base del siguiente a `main`. El PR #1 (`integracion/v0.2-t02-a-t04`) está obsoleto: se recomienda cerrarlo sin fusionar.
 
 **Para retomar:**
-1. Trabaja sobre `feat/bases-modeladas`, o sobre `main` si ya se fusionó todo.
+1. Trabaja sobre `feat/tejados-halvalas`, o sobre `main` si ya se fusionó todo.
 2. Rama nueva y descriptiva; sin force push.
 3. Pruebas: `GODOT_BIN=<godot 4.6.3> xvfb-run -a bash tools/run_all_tests.sh` (hoy **32/32**) y `tools/qa/resistencia.gd` en los modos tocados.
 4. Antes de tocar nada, lee [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md) (sección «Lecciones para agentes»).

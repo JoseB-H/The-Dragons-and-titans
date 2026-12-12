@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #47 Tejados de Halvalas | ver PR #47 | 45/45 | — | Vista general de la calle (captura 1280×720) |
 | #46 Bases modeladas | ver PR #46 | 45/45 | `medir_escena` MOBA: 254 ms (antes 243) | Bases aliada y rival del MOBA y de Capture Points (capturas 1280×720) |
 | ZIP v1.4 | `36fcba8` | `unzip -t` sin errores; importación limpia desde la extracción (0 errores); `test_humo`, `test_nethergate`, `test_proving_grounds` y `test_halvalas` pasan | — | — |
 | #45 Muros con runas | ver PR #45 | 45/45 | — | Meseta rival con portal (captura 1280×720) |

@@ -1,5 +1,14 @@
 # Estado del proyecto
 
+## Tejados del lado cercano de Halvalas · 12 de diciembre de 2026
+
+Rama `feat/tejados-halvalas`, creada sobre `feat/bases-modeladas` (PR #46).
+
+- **Fallo de aspecto:** el lado cercano de la calle eran cajas con una losa inclinada por tejado.
+- **Ahora:** dos casas bajas de Blender (`tejado_a.glb`, `tejado_b.glb`), con hileras de teja, chimeneas y buhardillas. Son bajas para no tapar la cámara.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 45/45 pasan.
+
 ## Bases del MOBA y de Capture Points modeladas · 11 de diciembre de 2026
 
 Rama `feat/bases-modeladas`, creada sobre `feat/muros-runas-nethergate` (PR #45).

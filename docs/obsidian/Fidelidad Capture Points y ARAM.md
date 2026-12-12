@@ -59,6 +59,10 @@ El lado lejano de la calle usa tres casas modeladas en Blender (`tools/art/build
 
 Todas tienen tejados de terracota y algunas ventanas encendidas. Cada cuarta parcela lleva detrás una torre con cúpula del kit. No hay imágenes de Halvalas en las fuentes: el diseño es propio.
 
+## Tejados del lado cercano (PR #47)
+
+El lado cercano de la calle usa dos casas bajas de Blender: una con tejado a cuatro aguas, hileras de teja y chimenea, y otra con tejado a dos aguas y buhardilla con la ventana encendida. Sus muros miden 1,4 m, para no tapar la cámara.
+
 ## Pendiente
 
 - Material de referencia real para ambos mapas.

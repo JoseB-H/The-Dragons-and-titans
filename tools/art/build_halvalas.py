@@ -5,7 +5,8 @@ es propio, con la paleta de arenisca y terracota del resto del kit.
 Uso: python3 build_halvalas.py   (módulo bpy 5.3)  o  blender -b --python build_halvalas.py
 Cada casa mide 6 m de ancho y 7 m de fondo; el origen está en el centro de la base y la
 fachada mira a -Y de Blender (+Z en Godot), hacia la calle.
-Salidas: casa_a.glb, casa_b.glb, casa_c.glb. Sin recursos de terceros.
+Salidas: casa_a.glb, casa_b.glb, casa_c.glb, tejado_a.glb y tejado_b.glb (casas bajas
+del lado cercano). Sin recursos de terceros.
 """
 import math
 import os
@@ -287,7 +288,64 @@ def house_c():
     return finish(p, "CasaC", c)
 
 
-for build, fname in ((house_a, "casa_a.glb"), (house_b, "casa_b.glb"), (house_c, "casa_c.glb")):
+def hip_roof(name, z, height, width, depth, overhang, coll, ridge_ratio=0.45):
+    """Tejado a cuatro aguas con caballete paralelo a X."""
+    bm = bmesh.new()
+    hw, hd = width / 2 + overhang, depth / 2 + overhang
+    rx = hw * ridge_ratio
+    pts = [(-hw, -hd, z), (hw, -hd, z), (hw, hd, z), (-hw, hd, z), (-rx, 0, z + height), (rx, 0, z + height)]
+    faces = [(0, 1, 5, 4), (2, 3, 4, 5), (1, 2, 5), (3, 0, 4), (0, 3, 2, 1)]
+    vs = [bm.verts.new(p) for p in pts]
+    for f in faces:
+        bm.faces.new([vs[i] for i in f])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    ob = new_obj(name, me, coll)
+    ob.data.materials.append(MAT["Roof"])
+    return ob
+
+
+def tile_rows(parts, coll, tag, z, height, width, depth, overhang, rows=5):
+    """Hileras de teja: listones oscuros sobre los dos faldones largos."""
+    hd = depth / 2 + overhang
+    for r in range(1, rows):
+        t = r / rows
+        for side in (-1, 1):
+            y = side * hd * (1 - t)
+            parts.append(box(f"{tag}Tile{r}{side}", (0, y, z + height * t + 0.03), (width * (1 - 0.35 * t), 0.08, 0.06), "RoofDark", coll, bevel=0.0))
+
+
+## Casas bajas del lado cercano de la calle: muros de 1,4 m y tejado; la cámara las ve
+## desde arriba, así que el detalle está en el tejado. Huella de 6 × 6 m.
+def low_a():
+    c = collection("TejadoA")
+    p = []
+    p.append(box("Walls", (0, 0, 0.7), (6.0, 6.0, 1.4), "Sand", c, bevel=0.02))
+    p.append(hip_roof("Roof", 1.4, 1.6, 6.0, 6.0, 0.35, c))
+    tile_rows(p, c, "A", 1.4, 1.6, 6.0, 6.0, 0.35)
+    p.append(box("Chimney", (1.6, 1.0, 2.6), (0.55, 0.55, 1.3), "SandDark", c, bevel=0.02))
+    p.append(box("Ridge", (0, 0, 3.02), (2.8, 0.18, 0.1), "RoofDark", c, bevel=0.0))
+    return finish(p, "TejadoA", c)
+
+
+def low_b():
+    c = collection("TejadoB")
+    p = []
+    p.append(box("Walls", (0, 0, 0.7), (6.0, 6.0, 1.4), "Plaster", c, bevel=0.02))
+    p.append(gable_roof("Roof", 1.4, 1.8, 6.0, 6.0, 0.35, c))
+    tile_rows(p, c, "B", 1.4, 1.8, 6.0, 6.0, 0.35)
+    p.append(box("Ridge", (0, 0, 3.22), (6.7, 0.18, 0.1), "RoofDark", c, bevel=0.0))
+    # Buhardilla con ventana encendida hacia la calle (-Y).
+    p.append(box("Dormer", (-1.2, -1.6, 2.2), (1.1, 1.0, 0.9), "Plaster", c, bevel=0.01))
+    p.append(gable_roof("DormerRoof", 2.65, 0.45, 1.1, 1.0, 0.1, c, ridge_x=False))
+    p[-1].location = (-1.2, -1.6, 0)
+    p.append(box("DormerWin", (-1.2, -2.12, 2.2), (0.5, 0.06, 0.55), "Glow", c, bevel=0.0))
+    return finish(p, "TejadoB", c)
+
+
+for build, fname in ((house_a, "casa_a.glb"), (house_b, "casa_b.glb"), (house_c, "casa_c.glb"), (low_a, "tejado_a.glb"), (low_b, "tejado_b.glb")):
     ob = build()
     print(f"{ob.name}: TRIANGULOS {sum(len(p.vertices) - 2 for p in ob.data.polygons)}")
     bpy.ops.object.select_all(action="DESELECT")
