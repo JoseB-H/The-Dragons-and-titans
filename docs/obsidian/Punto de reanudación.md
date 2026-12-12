@@ -4,7 +4,7 @@
 
 ## Diciembre 2026 · Fidelidad al original y equipo por defecto (empieza aquí)
 
-**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay cuarenta y siete PR abiertos **apilados**, que se fusionan en este orden:
+**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay cuarenta y ocho PR abiertos **apilados**, que se fusionan en este orden:
 
 | Orden | PR | Rama | Contenido | Nota |
 |---|---|---|---|---|
@@ -55,11 +55,12 @@
 | 45 | #47 | `feat/tejados-halvalas` | Casas bajas modeladas en el lado cercano de Halvalas | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
 | 46 | #48 | `feat/dragones-v3` | Dragones v3: 27 huesos y animación horneada | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 47 | #49 | `feat/titanes-movimiento` | Titanes con movimiento v2 y alas articuladas | [Titán con modelo propio](Tit%C3%A1n%20con%20modelo%20propio.md) |
+| 48 | #50 | `feat/jinete-vivo` | Jinete que se inclina, rebota y da un respingo | [Equipo por defecto](Equipo%20por%20defecto.md) |
 
 Al fusionar uno, GitHub cambia la base del siguiente a `main`. El PR #1 (`integracion/v0.2-t02-a-t04`) está obsoleto: se recomienda cerrarlo sin fusionar.
 
 **Para retomar:**
-1. Trabaja sobre `feat/titanes-movimiento`, o sobre `main` si ya se fusionó todo.
+1. Trabaja sobre `feat/jinete-vivo`, o sobre `main` si ya se fusionó todo.
 2. Rama nueva y descriptiva; sin force push.
 3. Pruebas: `GODOT_BIN=<godot 4.6.3> xvfb-run -a bash tools/run_all_tests.sh` (hoy **32/32**) y `tools/qa/resistencia.gd` en los modos tocados.
 4. Antes de tocar nada, lee [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md) (sección «Lecciones para agentes»).

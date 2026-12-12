@@ -1,5 +1,18 @@
 # Estado del proyecto
 
+## Jinete viva · 12 de diciembre de 2026
+
+Rama `feat/jinete-vivo`, creada sobre `feat/titanes-movimiento` (PR #49).
+
+- **Antes:** la jinete iba rígida sobre la silla.
+- **Ahora** se mueve por código (`_animate_rider`):
+  - se inclina hacia el giro y hacia delante con la velocidad;
+  - rebota con un leve retraso respecto al aleteo;
+  - da un respingo al recibir un golpe.
+- **Pruebas:** nueva `test_jinete_vivo`. `test_guitar_aura` tolera el rebote al guardar la guitarra.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 46/46 pasan.
+
 ## Titanes con movimiento v2 · 12 de diciembre de 2026
 
 Rama `feat/titanes-movimiento`, creada sobre `feat/dragones-v3` (PR #48).

@@ -74,4 +74,15 @@ Pedido del usuario: arte y movimiento nítidos, más reales. Los tres dragones s
   - **Sentinela:** dos pares de cuernos y cristales de hielo en alas, pecho y cola.
 - **Silla:** Jade comparte cuerpo con Cobre y usa la misma posición (`SADDLES`).
 
+## Jinete viva (PR #50)
+
+La jinete no tiene huesos, así que `dragon_presentation._animate_rider()` la mueve por código:
+
+- se inclina hacia el giro, el 70 % del alabeo del dragón (como mucho 0,22 rad);
+- se inclina hacia delante con la velocidad, hasta 0,16 rad;
+- da un respingo hacia atrás al recibir un golpe;
+- rebota 1,8 cm con un leve retraso respecto al aleteo.
+
+Mientras toca la guitarra manda la animación del rasgueo. Prueba `test_jinete_vivo`.
+
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md)

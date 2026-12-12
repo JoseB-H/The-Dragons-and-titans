@@ -142,6 +142,26 @@ func _process(delta: float) -> void:
 	else:
 		_play(&"Flight")
 	animation.speed_scale = 1.0 + minf(speed / 24.0, 0.35) if active_clip == &"Flight" else 1.0
+	_animate_rider(delta, speed)
+
+
+## La jinete no tiene huesos: se mueve por código encima de la silla. Se inclina hacia
+## el giro y hacia delante con la velocidad, rebota con un leve retraso respecto al
+## aleteo y da un respingo al recibir un golpe. No actúa mientras toca la guitarra.
+func _animate_rider(delta: float, speed: float) -> void:
+	if rider == null or not is_instance_valid(rider) or playing_guitar:
+		return
+	var lean_turn := clampf(model.rotation.z * 0.7, -0.22, 0.22)
+	var lean_forward := -minf(speed / 24.0, 1.0) * 0.16
+	if hit_time > 0:
+		lean_forward += 0.22 * hit_time / maxf(hit_time, 0.35)
+	var phase := 0.0
+	if active_clip == &"Flight" and animation.current_animation_length > 0:
+		phase = animation.current_animation_position / animation.current_animation_length * TAU
+	var weight := 1.0 - exp(-10.0 * delta)
+	rider.rotation.z = lerpf(rider.rotation.z, lean_turn, weight)
+	rider.rotation.x = lerpf(rider.rotation.x, lean_forward, weight)
+	rider.position = _rider_rest + Vector3.UP * 0.018 * sin(phase - 0.9)
 
 func _setup_breath() -> void:
 	breath = CPUParticles3D.new()
@@ -248,6 +268,7 @@ func _play_guitar() -> void:
 func _stow_guitar() -> void:
 	playing_guitar = false
 	rider.position = _rider_rest
+	rider.rotation = Vector3.ZERO
 	if _guitar_tween != null and _guitar_tween.is_valid():
 		_guitar_tween.kill()
 	_guitar_tween = create_tween()

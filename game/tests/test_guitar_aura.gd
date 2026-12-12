@@ -73,7 +73,7 @@ func run() -> void:
 		aura._physics_process(0.1)
 	expect(not aura.is_active() and not aura.get_node("AuraVisual").visible, "El aura dura 4 s")
 	presentation._process(0.1)
-	expect(not presentation.playing_guitar and presentation.rider.position == presentation._rider_rest, "Al terminar, la guitarra vuelve a la espalda")
+	expect(not presentation.playing_guitar and presentation.rider.position.distance_to(presentation._rider_rest) < 0.03, "Al terminar, la guitarra vuelve a la espalda (la jinete solo conserva el leve rebote del vuelo)")
 	for i in 40:
 		await process_frame
 	expect(presentation.guitar.transform.is_equal_approx(presentation.guitar_slung), "La guitarra queda colgada otra vez")

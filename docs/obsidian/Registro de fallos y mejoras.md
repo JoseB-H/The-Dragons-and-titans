@@ -135,6 +135,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Martillo astral y Ascua con modelo propio, a la espalda de la jinete como la guitarra | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-10 | Arena de vuelo y Santuario sobre una isla de adoquín del kit; balizas con runa y haz; panel de estado con la paleta del HUD | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 2026-12-10 | Mire Bog como pantano: claro de barro, charcas, juncos, árboles retorcidos con raíces y musgo, choza de la aldea y anciano con modelo propio | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
+| 2026-12-12 | La jinete cobra vida: se inclina hacia el giro y hacia delante con la velocidad, rebota con el aleteo y da un respingo al recibir un golpe | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-12 | Titanes con movimiento v2: claves en cada fotograma a 30 fps, la cadera se hunde al pisar, brazos con retraso, golpe con anticipación y temblor, y alas con hueso propio | [Titán con modelo propio](Tit%C3%A1n%20con%20modelo%20propio.md) |
 | 2026-12-12 | ZIP v1.5 (`e8c4f37`, PR #3 a #48) verificado desde una extracción limpia | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 | 2026-12-12 | Pedido del usuario: dragones v3 (Cobre, Jade y Sentinela) con más detalle y movimiento más real: 27 huesos y clips horneados fotograma a fotograma | [Equipo por defecto](Equipo%20por%20defecto.md) |
