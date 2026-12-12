@@ -85,4 +85,16 @@ En el video A (5:20), los medallones de la plaza son discos algo abombados de ad
 
 **Coste:** con llvmpipe, Proving Grounds da 224-249 ms (antes 227-232) y el MOBA, 291-337 ms (antes 275-298); la diferencia está dentro del ruido de la medición. **Prueba:** `test_adoquin_medallones` (7 comprobaciones).
 
+## Jaula del titán modelada (PR #56)
+
+En el video A (6:15), el titán aliado está encerrado entre grandes barrotes curvos, como cuernos o costillas, con rayos azules que chisporrotean. Ahora los aspectos `cage_demon` y `cage_seraph` usan `jaula.glb` (`tools/art/build_jaula.py`):
+
+- zócalo con moldura y ocho dados;
+- ocho barrotes estriados que suben y se cierran hacia dentro, con la punta ladeada como una garra;
+- doce arcos quebrados de rayo, con la UV a lo largo del arco para que parpadeen.
+
+Los barrotes son pardo rojizos en la jaula aliada y casi negros en la rival. Siguen el disco azul, la luz y el titán dentro. Sirve a Proving Grounds, al MOBA, a Capture Points y a ARAM.
+
+**Coste:** con llvmpipe, Proving Grounds da 240-269 ms frente a 268-274 ms antes, sin empeorar. **Prueba:** `test_jaula` (12 comprobaciones).
+
 Related: [Fidelidad Nethergate](Fidelidad%20Nethergate.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md)

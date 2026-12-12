@@ -13,6 +13,7 @@ const FONT := preload("res://assets/fonts/Cinzel.ttf")
 
 const GOLD_CRYSTAL := Color("e9d54a")
 const HOARD_MODEL := preload("res://assets/pg/modelos/tesoro.glb")
+const CAGE_MODEL := preload("res://assets/pg/modelos/jaula.glb")
 const RED_GLOW := Color(1.0, 0.18, 0.08)
 const BLUE_ENERGY := Color(0.37, 0.78, 1.0)
 
@@ -358,20 +359,28 @@ static func skin(core: Node3D, kind: String, team_color: Color) -> Dictionary:
 			light.position = Vector3(0, floor_y + 2.4, 0)
 			core.add_child(light)
 		"cage_demon", "cage_seraph":
-			var stone := shader(STONE, {"blocks": 1.0, "block_size": 0.6, "base": Color("9d967e") if kind == "cage_demon" else Color("4a3c3a")})
-			mount(core, cylinder(2.5, 2.8, 0.6, 32), stone, Vector3(0, floor_y + 0.3, 0))
-			mount(core, cylinder(2.15, 2.15, 0.06, 32), glow(BLUE_ENERGY, 1.2), Vector3(0, floor_y + 0.64, 0))
-			main = titan(core, "demon" if kind == "cage_demon" else "seraph", Vector3(0, floor_y + 0.6, 0), 3.6)
-			var bolt := shader(ENERGY, {"color": Color(0.3, 0.62, 1.0), "mode": 2, "intensity": 0.7})
-			for index in range(10):
-				var angle := index * TAU / 10.0
-				var bar := mount(core, cylinder(0.045, 0.045, 4.6, 6), bolt, Vector3(cos(angle) * 1.95, floor_y + 2.9, sin(angle) * 1.95))
-				bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			var crown := TorusMesh.new()
-			crown.inner_radius = 1.85
-			crown.outer_radius = 2.05
-			crown.rings = 40
-			mount(core, crown, bolt, Vector3(0, floor_y + 5.2, 0))
+			# Jaula del video A (6:15): barrotes curvos como cuernos que se cierran sobre el
+			# titán y rayos azules entre ellos. Modelo de tools/art/build_jaula.py.
+			var ally := kind == "cage_demon"
+			var bolt := shader(ENERGY, {"color": Color(0.55, 0.85, 1.0), "mode": 2, "intensity": 1.7})
+			var looks := {
+				"Piedra": shader(STONE, {"blocks": 1.0, "block_size": 0.6, "base": Color("9d967e") if ally else Color("4a3c3a")}),
+				"Cuerno": solid(Color("6e3d24") if ally else Color("2b2127"), 0.45, 0.35),
+				"Rayo": bolt,
+			}
+			var model: Node3D = CAGE_MODEL.instantiate()
+			model.name = "JaulaModelo"
+			model.position = Vector3(0, floor_y, 0)
+			core.add_child(model)
+			for found in model.find_children("*", "MeshInstance3D", true, false):
+				var mesh_node := found as MeshInstance3D
+				mesh_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				for surface in mesh_node.mesh.get_surface_count():
+					var source := mesh_node.mesh.surface_get_material(surface)
+					if source != null and looks.has(source.resource_name):
+						mesh_node.set_surface_override_material(surface, looks[source.resource_name])
+			mount(core, cylinder(2.0, 2.0, 0.06, 32), glow(BLUE_ENERGY, 1.2), Vector3(0, floor_y + 0.61, 0))
+			main = titan(core, "demon" if ally else "seraph", Vector3(0, floor_y + 0.6, 0), 3.6)
 			var light := OmniLight3D.new()
 			light.light_color = BLUE_ENERGY
 			light.light_energy = 2.0

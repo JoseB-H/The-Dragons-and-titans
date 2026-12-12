@@ -1,5 +1,19 @@
 # Estado del proyecto
 
+## Jaula del titán modelada · 12 de diciembre de 2026
+
+Rama `feat/jaula-modelada`, creada sobre `feat/adoquin-medallones` (PR #55).
+
+- **Antes:** la jaula eran diez barras de energía rectas y un aro.
+- **Ahora** es como en el video A:
+  - ocho barrotes curvos, como cuernos, que se cierran sobre el titán;
+  - rayos azules quebrados entre ellos.
+  Modelo de `tools/art/build_jaula.py`; sirve a PG, al MOBA, a Capture Points y a ARAM.
+- **Prueba:** nueva `test_jaula`.
+- **Coste:** sin empeorar.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 52/52 pasan.
+
 ## Medallones de adoquín y agua con ondas · 12 de diciembre de 2026
 
 Rama `feat/adoquin-medallones`, creada sobre `feat/tesoro-modelado` (PR #54).
