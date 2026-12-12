@@ -13,6 +13,9 @@ uniform float polar = 0.0;
 uniform float setts = 0.0;
 uniform float dome = 0.0;
 uniform float disc_radius = 3.3;
+// gaps: fracción de losas que faltan (tierra entre ellas), como el suelo de las mesetas de
+// Nethergate en el video B (3:20).
+uniform float gaps = 0.0;
 
 varying vec3 world_pos;
 varying vec3 local_pos;
@@ -59,12 +62,23 @@ void fragment() {
 		vec2 f = fract(q) - 0.5;
 		float h = pg_hash1(cell);
 		f += (pg_hash2(cell) - 0.5) * 0.06;
-		float d = round_box(f, vec2(0.4), 0.16);
+		if (gaps > 0.0) {
+			// Losas sueltas: cada una algo girada, desplazada y de tamaño distinto.
+			float turn = (pg_hash1(cell + 9.2) - 0.5) * 0.6;
+			f = mat2(vec2(cos(turn), sin(turn)), vec2(-sin(turn), cos(turn))) * f;
+			f += (pg_hash2(cell + 2.4) - 0.5) * 0.14;
+		}
+		vec2 half_size = vec2(0.4) - gaps * vec2(pg_hash1(cell + 5.7), pg_hash1(cell + 6.1)) * 0.3;
+		float d = round_box(f, half_size, 0.16 - gaps * 0.2);
 		float stone_mask = 1.0 - smoothstep(-0.05, 0.01, d);
+		if (gaps > 0.0) {
+			stone_mask *= step(gaps, pg_hash1(cell + 3.1));
+		}
 		float bulge = sqrt(max(0.0, 1.0 - dot(f, f) * 3.2));
 		vec3 col = mix(stone_a, stone_b, h) * (0.72 + 0.38 * bulge);
 		col *= 0.85 + 0.25 * pg_fbm(world_pos.xz * 1.1);
-		vec3 albedo = mix(mortar, col, stone_mask);
+		vec3 dirt = mortar * (0.7 + 0.6 * pg_fbm(world_pos.xz * 0.9 + 4.0));
+		vec3 albedo = mix(dirt, col, stone_mask);
 		// Inclinación de la normal hacia fuera de cada adoquín (y del disco, si se abomba),
 		// en el plano local. En el modo polar, f va en (radial, tangencial).
 		vec2 tilt = f * 1.3 * stone_mask;

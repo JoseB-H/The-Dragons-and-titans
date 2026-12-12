@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #57 Meseta de Nethergate | ver PR #57 | 53/53 | `test_meseta_nethergate` 4/0; `medir_escena` Nethergate 282-292 ms (antes 292-297) | Meseta aliada con portal (capturas 1280×720) |
 | #56 Jaula modelada | ver PR #56 | 52/52 | `test_jaula` 12/0; `medir_escena` PG 240-269 ms (antes 268-274) | Jaulas aliada y rival de PG (capturas 1280×720) |
 | #55 Adoquín de medallones | ver PR #55 | 51/51 | `test_adoquin_medallones` 7/0; `medir_escena` PG 224-249 ms, MOBA 291-337 ms | Plaza de PG, bases del MOBA y cañón de Nethergate (capturas 1280×720) |
 | ZIP v1.6 | `c475292` | `unzip -t` sin errores; importación limpia desde la extracción (0 errores); `test_follaje`, `test_tesoro`, `test_pedestales` y `test_agua_nethergate` pasan | — | — |

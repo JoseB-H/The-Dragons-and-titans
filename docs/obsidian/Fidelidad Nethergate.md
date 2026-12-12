@@ -74,4 +74,13 @@ En el video B (0:35), el disco de cada pedestal es de piedra oscura, con cuatro 
 
 **Coste:** con llvmpipe, `medir_escena` da 289-292 ms, sin cambio apreciable. **Prueba:** `test_pedestales` (4 comprobaciones).
 
+## Mesetas: losas sueltas y portal en llamas (PR #57)
+
+En el video B (3:20), el suelo de cada base es tierra oscura con losas grises sueltas, y el portal es un vórtice dorado grande rodeado de llamas.
+
+- **Suelo:** `cobble.gdshader` gana `gaps`. Falta la fracción indicada de losas y se ve la tierra con algo de variación; cada losa va algo girada, desplazada y con su propio tamaño. Las mesetas usan `setts` 1, `gaps` 0,32 y 0,7 losas por metro, en grises oscuros.
+- **Portal:** `P.portal()` gana `flames`, con 90 partículas en un anillo alrededor del aro. Cada partícula es una lengua de fuego dibujada por código, que sube y se apaga de amarillo a rojo. En Nethergate el portal mide 5,2 m (antes 4); en los demás mapas no cambia.
+
+**Coste:** con llvmpipe, `medir_escena` da 282-292 ms frente a 292-297 ms antes. **Prueba:** `test_meseta_nethergate` (4 comprobaciones).
+
 Related: [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md)

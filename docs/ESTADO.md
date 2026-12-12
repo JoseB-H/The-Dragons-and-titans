@@ -1,5 +1,16 @@
 # Estado del proyecto
 
+## Mesetas de Nethergate · 12 de diciembre de 2026
+
+Rama `feat/meseta-nethergate`, creada sobre `feat/jaula-modelada` (PR #56).
+
+- **Suelo:** losas grises sueltas sobre tierra oscura, en vez del enlosado pardo continuo (`cobble.gdshader`: `gaps`).
+- **Portal:** de 5,2 m, con llamas que suben por el aro (`P.portal(..., flames)`), como en el video B.
+- **Prueba:** nueva `test_meseta_nethergate`.
+- **Coste:** sin empeorar.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 53/53 pasan.
+
 ## Jaula del titán modelada · 12 de diciembre de 2026
 
 Rama `feat/jaula-modelada`, creada sobre `feat/adoquin-medallones` (PR #55).

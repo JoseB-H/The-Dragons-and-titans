@@ -123,9 +123,10 @@ func _plateau(edge: float) -> void:
 	paving.bottom_radius = 12.6
 	paving.height = 0.3
 	paving.radial_segments = 40
+	# Losas grises sueltas sobre tierra oscura, como el suelo de la base del video B (3:20).
 	P.mount(self, paving, P.shader(COBBLE, {
-		"stone_a": Color("36271c"), "stone_b": Color("65532d"), "mortar": Color("1a130c"),
-		"cells_per_meter": 1.2}), Vector3(center_x, PLATEAU_TOP - 0.15, 0))
+		"setts": 1.0, "gaps": 0.32, "cells_per_meter": 0.7,
+		"stone_a": Color("2c2a25"), "stone_b": Color("4e4a42"), "mortar": Color("1d1a15")}), Vector3(center_x, PLATEAU_TOP - 0.15, 0))
 	for index in range(22):
 		var angle := index * TAU / 22.0
 		var at := Vector3(center_x + cos(angle) * 12.6, PLATEAU_TOP, sin(angle) * 12.6)
@@ -147,7 +148,7 @@ func _plateau(edge: float) -> void:
 		var bar := P.slab(self, Vector3(center_x, PLATEAU_TOP + 0.75, 0) + out * 11.27, Vector3(0.03, 0.9, 0.08), glyph)
 		bar.rotation.y = -angle
 	# Portal dorado al fondo y campos de cristal azul a los lados.
-	P.portal(self, Vector3(edge * 49.0, PLATEAU_TOP, 0), -PI / 2.0 * edge, 4.0)
+	P.portal(self, Vector3(edge * 49.0, PLATEAU_TOP, 0), -PI / 2.0 * edge, 5.2, true)
 	for z in [-8.0, 8.0]:
 		P.crystal_patch(self, Vector3(edge * 45.0, PLATEAU_TOP, z), 9, int(z * 10 + edge * 3))
 	# Dintel de la Keep Gate: nethergate.gd lo derriba cuando cae el muro.

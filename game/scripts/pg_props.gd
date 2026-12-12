@@ -484,7 +484,8 @@ static func crystal_patch(parent: Node3D, at: Vector3, count: int, seed_value: i
 
 
 ## Portal de fuego dorado en un marco de piedra, de pie y mirando a `facing`.
-static func portal(parent: Node3D, at: Vector3, facing: float, size := 3.2) -> Node3D:
+## `flames`: llamas que suben por el aro, como el portal de la base de Nethergate (video B 3:20).
+static func portal(parent: Node3D, at: Vector3, facing: float, size := 3.2, flames := false) -> Node3D:
 	var root := Node3D.new()
 	root.position = at
 	root.rotation.y = facing
@@ -504,7 +505,68 @@ static func portal(parent: Node3D, at: Vector3, facing: float, size := 3.2) -> N
 	light.omni_range = 7.0
 	light.position = Vector3(0, size * 0.55, 0.8)
 	root.add_child(light)
+	if flames:
+		root.add_child(_portal_flames(size))
 	return root
+
+
+static func _portal_flames(size: float) -> CPUParticles3D:
+	var fire := CPUParticles3D.new()
+	fire.name = "LlamasPortal"
+	fire.amount = 90
+	fire.lifetime = 0.9
+	fire.position = Vector3.UP * size * 0.55
+	fire.emission_shape = CPUParticles3D.EMISSION_SHAPE_RING
+	fire.emission_ring_axis = Vector3(0, 0, 1)
+	fire.emission_ring_radius = size * 0.5 + 0.3
+	fire.emission_ring_inner_radius = size * 0.5
+	fire.emission_ring_height = 0.2
+	fire.direction = Vector3.UP
+	fire.spread = 25.0
+	fire.gravity = Vector3(0, 2.5, 0)
+	fire.initial_velocity_min = 0.6
+	fire.initial_velocity_max = 1.4
+	fire.scale_amount_min = 0.5
+	fire.scale_amount_max = 1.0
+	var curve := Curve.new()
+	curve.add_point(Vector2(0, 0.4))
+	curve.add_point(Vector2(0.3, 1.0))
+	curve.add_point(Vector2(1, 0))
+	fire.scale_amount_curve = curve
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(1.0, 0.85, 0.35))
+	ramp.set_color(1, Color(0.9, 0.25, 0.05, 0.0))
+	fire.color_ramp = ramp
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.9, 1.3)
+	var flame := StandardMaterial3D.new()
+	flame.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	flame.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	flame.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	flame.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	flame.vertex_color_use_as_albedo = true
+	flame.albedo_texture = _flame_texture()
+	quad.material = flame
+	fire.mesh = quad
+	fire.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return fire
+
+
+## Lengua de fuego suave dibujada por código (64×96): más ancha abajo, punta arriba.
+static func _flame_texture() -> ImageTexture:
+	if _meshes.has("flame_texture"):
+		return _meshes["flame_texture"]
+	var image := Image.create(64, 96, false, Image.FORMAT_RGBA8)
+	for y in 96:
+		for x in 64:
+			var v := 1.0 - y / 95.0
+			var half := 0.5 * pow(1.0 - v, 0.6) * (0.9 if v < 0.85 else 0.9 - (v - 0.85) * 4.0)
+			var dx := absf((x - 31.5) / 32.0)
+			var a := clampf(1.0 - dx / maxf(half, 0.01), 0.0, 1.0) * clampf(v * 3.0, 0.0, 1.0)
+			image.set_pixel(x, y, Color(1, 1, 1, a * a))
+	var texture := ImageTexture.create_from_image(image)
+	_meshes["flame_texture"] = texture
+	return texture
 
 
 ## Aplica el entorno al WorldEnvironment que ya tenga la escena (Godot usa uno solo).
