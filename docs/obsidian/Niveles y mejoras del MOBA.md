@@ -49,6 +49,13 @@ Verificado en la wiki: los puntos se gastan en cualquiera de las cuatro habilida
 - `frontier_hud.gd` muestra nivel, experiencia y rangos cuando el modo tiene `level_of()`. Halvalas solo añade la barra de la balista.
 - **Prueba:** `test_nethergate_niveles`, con 6 comprobaciones.
 
+## Subida de nivel (PR #85)
+
+- Al subir de nivel, bajo el dragón se abre un anillo dorado con destellos (`game/scripts/level_up_fx.gd`). Funciona en el MOBA, Capture Points, Halvalas y Nethergate.
+- Si es el jugador, la banda de anuncios dice «¡Has subido a nivel N!» y suena un arpegio propio (`nivel.wav`).
+- Dibujo y sonido propios.
+- **Prueba:** `test_subida_nivel`, con 5 comprobaciones.
+
 ## Pendiente
 
 - Cifras originales de cada mejora (las actuales son provisionales).

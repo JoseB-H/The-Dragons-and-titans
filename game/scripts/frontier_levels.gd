@@ -65,6 +65,7 @@ func _grant(at: Vector3, side: int, value: int) -> void:
 		return
 	nearest.max_health += 5 * gained
 	points[nearest] += gained
+	preload("res://scripts/level_up_fx.gd").celebrate(self, nearest, level_of(nearest))
 	if nearest == player:
 		_refresh_upgrades()
 	else:

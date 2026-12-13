@@ -4,7 +4,7 @@
 
 ## Diciembre 2026 · Fidelidad al original y equipo por defecto (empieza aquí)
 
-**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay ochenta y dos PR abiertos **apilados**, que se fusionan en este orden:
+**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay ochenta y tres PR abiertos **apilados**, que se fusionan en este orden:
 
 | Orden | PR | Rama | Contenido | Nota |
 |---|---|---|---|---|
@@ -90,11 +90,12 @@
 | 80 | #82 | `feat/sonido-rayo-portal` | Sonidos del rayo de las torres y del portal de Recall | [Sonido propio](Sonido%20propio.md) |
 | 81 | #83 | `feat/niveles-nethergate` | Niveles en Nethergate y progresión por bajas compartida | [Niveles y mejoras del MOBA](Niveles%20y%20mejoras%20del%20MOBA.md) |
 | 82 | #84 | `feat/mana-original` | Maná con las proporciones del original (regeneración y aliento) | [Controles y HUD original](Controles%20y%20HUD%20original.md) |
+| 83 | #85 | `feat/subida-nivel` | Efecto, aviso y sonido de subida de nivel | [Niveles y mejoras del MOBA](Niveles%20y%20mejoras%20del%20MOBA.md) |
 
 Al fusionar uno, GitHub cambia la base del siguiente a `main`. El PR #1 (`integracion/v0.2-t02-a-t04`) está obsoleto: se recomienda cerrarlo sin fusionar.
 
 **Para retomar:**
-1. Trabaja sobre `feat/mana-original`, o sobre `main` si ya se fusionó todo.
+1. Trabaja sobre `feat/subida-nivel`, o sobre `main` si ya se fusionó todo.
 2. Rama nueva y descriptiva; sin force push.
 3. Pruebas: `GODOT_BIN=<godot 4.6.3> xvfb-run -a bash tools/run_all_tests.sh` (hoy **32/32**) y `tools/qa/resistencia.gd` en los modos tocados.
 4. Antes de tocar nada, lee [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md) (sección «Lecciones para agentes»).

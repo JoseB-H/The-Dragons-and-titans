@@ -265,6 +265,24 @@ static Buf portal(void) {
     return b;
 }
 
+/* Subida de nivel: arpegio ascendente brillante (do-mi-sol-do) con cola de campana. */
+static Buf nivel(void) {
+    Buf b = buf(0.9f);
+    const float notes[4] = {783.99f, 987.77f, 1174.66f, 1567.98f};
+    for (int i = 0; i < b.n; i++) {
+        float t = (float)i / RATE, v = 0;
+        for (int k = 0; k < 4; k++) {
+            float start = k * 0.07f;
+            if (t >= start) {
+                float u = t - start;
+                v += (sinf(2 * PI * notes[k] * u) + 0.35f * sinf(2 * PI * notes[k] * 3.0f * u)) * env(u, 0.004f, 0.25f);
+            }
+        }
+        b.s[i] = v;
+    }
+    return b;
+}
+
 int main(int argc, char **argv) {
     const char *dir = argc > 1 ? argv[1] : ".";
     save(dir, "disparo.wav", disparo(), 0.7f);
@@ -283,5 +301,6 @@ int main(int argc, char **argv) {
     /* Añadidos al final para no alterar la secuencia de ruido de los anteriores. */
     save(dir, "rayo.wav", rayo(), 0.7f);
     save(dir, "portal.wav", portal(), 0.6f);
+    save(dir, "nivel.wav", nivel(), 0.55f);
     return 0;
 }

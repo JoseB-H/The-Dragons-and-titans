@@ -36,4 +36,9 @@ PR #14 · rama `feat/sonido` · base `feat/santuarios-halvalas` (apilado sobre e
 - Las dos funciones nuevas se añadieron al final de `sintetizar.c`, así que la secuencia de ruido de los efectos anteriores no cambia: sus WAV salen idénticos byte a byte (comprobado con `cmp`).
 - Envolventes revisadas con un script (pico y RMS cada 100 ms), sin escucha.
 
+## Subida de nivel (PR #85)
+
+- **`nivel.wav`** (0,9 s): arpegio ascendente con cola de campana.
+- Se añadió al final de `main()`; los WAV anteriores no cambian.
+
 Related: [Equipo por defecto](Equipo%20por%20defecto.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

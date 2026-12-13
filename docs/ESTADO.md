@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## Subida de nivel · 13 de diciembre de 2026
+
+Rama `feat/subida-nivel`, creada sobre `feat/mana-original` (PR #84).
+
+- **Nuevo:** al subir de nivel aparece un anillo dorado con destellos bajo el dragón.
+- **Jugador:** además, la banda de anuncios dice «¡Has subido a nivel N!» y suena un arpegio propio.
+- **Prueba:** nueva `test_subida_nivel`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 73/73 pasan.
+
 ## Maná con las proporciones del original · 13 de diciembre de 2026
 
 Rama `feat/mana-original`, creada sobre `feat/niveles-nethergate` (PR #83).

@@ -224,6 +224,8 @@ func _physics_process(delta: float) -> void:
 				points[dragon]+=gained
 				team_gold[side]+=earned
 				wallets[dragon]=0
+				if gained > 0:
+					preload("res://scripts/level_up_fx.gd").celebrate(self, dragon, level_of(dragon))
 				if dragon == player:
 					_refresh_upgrades()
 				else:

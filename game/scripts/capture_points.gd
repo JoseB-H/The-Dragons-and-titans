@@ -200,6 +200,7 @@ func _physics_process(delta: float) -> void:
 				dragon.max_health += gained*5
 				level[dragon] = rank
 				points[dragon] += gained
+				preload("res://scripts/level_up_fx.gd").celebrate(self, dragon, rank)
 				if dragon == player:
 					_refresh_upgrades()
 				else:
