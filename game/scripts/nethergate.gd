@@ -1,4 +1,4 @@
-extends "res://scripts/frontier.gd"
+extends "res://scripts/frontier_levels.gd"
 
 const RUNE_POS := [Vector3(-12, 1.5, -15), Vector3(0, 1.5, 0), Vector3(12, 1.5, 15)]
 const RAM := preload("res://scripts/nether_titan.gd")
@@ -12,6 +12,12 @@ var landscape: Node3D
 
 func _ready() -> void:
 	super._ready()
+	# Cámara en perspectiva como el original (ver docs/referencia/REFERENCIA_ORIGINAL.md).
+	player.camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	player.camera.fov = 40.0
+	player.camera.far = 240.0
+	player.camera.position = Vector3(0, 14.5, 9)
+	player.camera.look_at(player.global_position)
 	home_core.shattered.connect(_free_titan.bind(home_core, 2))
 	rival_core.shattered.connect(_free_titan.bind(rival_core, 1))
 
@@ -21,6 +27,7 @@ func _free_titan(gate: Node3D, winner: int) -> void:
 	effigy.name = "LiberatedTitan"
 	add_child(effigy)
 	effigy.sculpt(winner)
+	effigy.play(&"Attack")
 	effigy.rotation.y = PI
 	effigy.position = gate.position + Vector3.DOWN * 2.4
 	effigy.scale = Vector3.ONE * .55
@@ -30,6 +37,10 @@ func _free_titan(gate: Node3D, winner: int) -> void:
 	var arch: Node3D = landscape.lintels[gate.faction - 1]
 	rise.tween_property(arch, "position:y", -2.5, .75)
 	rise.tween_property(arch, "rotation:x", .95, .75)
+
+
+func _tower_skin() -> String:
+	return "crystal"
 
 
 func _make_landscape() -> Node3D:
@@ -53,10 +64,14 @@ func _physics_process(delta: float) -> void:
 				if dragon.can_act() and dragon.position.distance_squared_to(RUNE_POS[i]) < 16:
 					majority += 1 if side == 0 else -1
 		influence[i] = clampf(influence[i] + majority * delta / 3.0, -1, 1)
+		var before: int = owners[i]
 		if absf(influence[i]) >= 1:
 			owners[i] = 1 if influence[i] > 0 else 2
 		elif (owners[i] == 1 and influence[i] <= 0) or (owners[i] == 2 and influence[i] >= 0):
 			owners[i] = 0
+		if owners[i] != before and owners[i] != 0:
+			# Texto aliado verificado en el video B (2:00); el del rival es provisional.
+			_tactical_hud.announce("Hemos tomado un punto de captura" if owners[i] == 1 else "El enemigo ha tomado un punto de captura", owners[i] == 1)
 		landscape.show_rune(i, owners[i], influence[i])
 	for side in 2:
 		if is_instance_valid(titans[side]):
@@ -71,6 +86,8 @@ func _physics_process(delta: float) -> void:
 			titan.position = Vector3(-31 if side == 0 else 31, 1.5, 0)
 			add_child(titan)
 			titans[side] = titan
+			# Aliado verificado en el video B («Summoned a Nether Titan»); rival provisional.
+			_tactical_hud.announce("Hemos invocado un Titán del Nether" if side == 0 else "El enemigo ha invocado un Titán del Nether", side == 0)
 
 
 func _regroup(dragon: Node3D, delta: float) -> bool:
