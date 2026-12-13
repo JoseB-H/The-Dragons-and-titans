@@ -1,0 +1,30 @@
+---
+title: Niveles y mejoras del MOBA
+date: 2026-12-10
+tags: [moba, progresion]
+---
+# Niveles y mejoras del MOBA
+
+PR #18 · rama `feat/mejoras-moba` · base `qa/resistencia` (apilado sobre el #17).
+
+## Regla
+
+Según la guía de runas del original (verificado), cada subida de nivel da 1 punto de mejora y el nivel máximo en partida es 15. Antes, el MOBA contaba la experiencia sin tope y sin puntos.
+
+## Implementación (`game/scripts/classic_moba.gd`)
+
+- `level_of()` usa `XP_PER_LEVEL` = 30 (provisional) y `MAX_LEVEL` = 15.
+- Al depositar en el tesoro, cada nivel ganado suma 1 punto en `points[dragon]`.
+- `spend(dragon, kind)`:
+  - `claws` suma `CLAW_DAMAGE` (4) al daño del disparo;
+  - `scales` suma `SCALE_HEALTH` (20) a la vida máxima.
+  - Los bots gastan solos.
+- `_build_upgrades()` y `_refresh_upgrades()` montan el panel con «Tienes N puntos de mejora» y dos botones.
+- `classic_hud.gd`: nivel con tope y barra de experiencia llena en 15.
+- Prueba `game/tests/test_moba_mejoras.gd`, con 10 comprobaciones.
+
+## Pendiente
+
+- Mejoras por habilidad, como en el original (Q, E y armas). Hacen falta datos verificados.
+
+Related: [Fidelidad MOBA](Fidelidad%20MOBA.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)
