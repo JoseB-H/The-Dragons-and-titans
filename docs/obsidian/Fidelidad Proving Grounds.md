@@ -97,4 +97,16 @@ Los barrotes son pardo rojizos en la jaula aliada y casi negros en la rival. Sig
 
 **Coste:** con llvmpipe, Proving Grounds da 240-269 ms frente a 268-274 ms antes, sin empeorar. **Prueba:** `test_jaula` (12 comprobaciones).
 
+## Peñascos flotantes facetados (PR #60)
+
+En el video A (8:30), los peñascos que flotan entre las nubes son rocas oscuras y angulosas, casi planas arriba y afiladas abajo. Los nuestros eran esferas deformadas de color arena. Ahora `pg_props.floating_rock()` usa tres modelos de `tools/art/build_rocas_flotantes.py`:
+
+- cara superior irregular y algo abombada;
+- cuerpo en anillos que se estrechan hasta una punta descentrada;
+- en dos variantes, una segunda punta más corta.
+
+Usan roca gris oscura sin relieve (`lump` 0), porque las caras son planas y el relieve las separaría. Sirven a Proving Grounds (34), al MOBA (40) y a Capture Points.
+
+**Coste:** con llvmpipe, Proving Grounds da 246 ms (antes 241) y el MOBA, 266 ms (antes 270). **Prueba:** `test_rocas_flotantes` (9 comprobaciones).
+
 Related: [Fidelidad Nethergate](Fidelidad%20Nethergate.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md)

@@ -1,5 +1,18 @@
 # Estado del proyecto
 
+## Peñascos flotantes facetados · 12 de diciembre de 2026
+
+Rama `feat/rocas-flotantes`, creada sobre `feat/cristales-nethergate` (PR #59).
+
+- **Antes:** los peñascos flotantes eran esferas deformadas color arena.
+- **Ahora** son rocas oscuras y angulosas, casi planas arriba y afiladas abajo, como en el video A.
+  - Tres modelos de `tools/art/build_rocas_flotantes.py`.
+  - Están en Proving Grounds, el MOBA y Capture Points.
+- **Prueba:** nueva `test_rocas_flotantes`.
+- **Coste:** sin cambio apreciable.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 56/56 pasan.
+
 ## Campos de cristales de Nethergate · 12 de diciembre de 2026
 
 Rama `feat/cristales-nethergate`, creada sobre `feat/keep-gate-modelada` (PR #58).

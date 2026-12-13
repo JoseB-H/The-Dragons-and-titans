@@ -149,7 +149,8 @@ func _lane_islands() -> void:
 
 
 func _sky_rocks() -> void:
-	var rock := P.rock_material()
+	# Peñascos oscuros y facetados, como en Proving Grounds (video A 8:30).
+	var rock := P.rock_material(Color("121214"), Color("29272a"), Color("4d4846"), 0.0, 0.0)
 	for index in range(40):
 		var x := random.randf_range(-22.0, 22.0)
 		var z := random.randf_range(-30.0, 30.0)
@@ -158,7 +159,7 @@ func _sky_rocks() -> void:
 			near_lane = near_lane or absf(z - lane) < 4.0
 		var y := random.randf_range(-7.0, -3.5) if near_lane else random.randf_range(-5.0, 0.2)
 		var r := random.randf_range(0.8, 2.6)
-		P.boulder(self, Vector3(x, y, z), Vector3(r, r * random.randf_range(0.7, 1.0), r), rock, random.randf() * TAU)
+		P.floating_rock(self, Vector3(x, y, z), Vector3(r, r * random.randf_range(0.7, 1.0), r), rock, random.randf() * TAU, index)
 
 
 func _plane(size: Vector2, at: Vector3, material: Material) -> MeshInstance3D:

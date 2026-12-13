@@ -18,6 +18,11 @@ const KEEP_WALL := preload("res://assets/nethergate/keep_muro.glb")
 const KEEP_DOOR := preload("res://assets/nethergate/keep_puerta.glb")
 const CRYSTAL_FIELD := preload("res://assets/nethergate/campo_cristales.glb")
 const CRYSTAL_SHADER := preload("res://assets/nethergate/cristal.gdshader")
+const FLOATING_ROCKS := [
+	preload("res://assets/pg/modelos/roca_flotante_a.glb"),
+	preload("res://assets/pg/modelos/roca_flotante_b.glb"),
+	preload("res://assets/pg/modelos/roca_flotante_c.glb"),
+]
 const RED_GLOW := Color(1.0, 0.18, 0.08)
 const BLUE_ENERGY := Color(0.37, 0.78, 1.0)
 
@@ -114,6 +119,23 @@ static func boulder(parent: Node3D, at: Vector3, size: Vector3, material: Materi
 		_meshes["boulder"] = sphere
 	var node := mount(parent, _meshes["boulder"], material, at)
 	node.scale = size
+	node.rotation.y = spin
+	return node
+
+
+## Peñasco flotante del video A (8:30): roca angulosa, casi plana arriba y afilada abajo
+## (tools/art/build_rocas_flotantes.py). `at` y `size` como en boulder(): centro y semiejes.
+## El material debe tener `lump` 0: las caras son planas y el relieve las separaría.
+static func floating_rock(parent: Node3D, at: Vector3, size: Vector3, material: Material, spin := 0.0, variant := 0) -> MeshInstance3D:
+	var key := "floating_rock_%d" % (variant % FLOATING_ROCKS.size())
+	if not _meshes.has(key):
+		var holder: Node3D = FLOATING_ROCKS[variant % FLOATING_ROCKS.size()].instantiate()
+		_meshes[key] = (holder.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
+		holder.free()
+	# El modelo mide 1 m de radio y unos 2,4 m de alto: la cara de arriba queda algo por
+	# encima del centro y la punta, por debajo de la esfera que sustituye.
+	var node := mount(parent, _meshes[key], material, at + Vector3.UP * size.y * 0.55)
+	node.scale = Vector3(size.x * 0.8, size.y * 0.8, size.z * 0.8)
 	node.rotation.y = spin
 	return node
 

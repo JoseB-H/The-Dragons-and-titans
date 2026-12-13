@@ -134,7 +134,8 @@ func _base(side: int) -> void:
 
 
 func _sky_rocks() -> void:
-	var rock := P.rock_material()
+	# Peñascos oscuros y facetados, como en Proving Grounds (video A 8:30).
+	var sky_rock := P.rock_material(Color("121214"), Color("29272a"), Color("4d4846"), 0.0, 0.0)
 	for index in range(36):
 		var at := Vector3(random.randf_range(-28.0, 28.0), 0, random.randf_range(-26.0, 26.0))
 		var near := false
@@ -144,7 +145,7 @@ func _sky_rocks() -> void:
 			continue
 		at.y = random.randf_range(-6.0, -1.5)
 		var r := random.randf_range(0.8, 2.4)
-		P.boulder(self, at, Vector3(r, r * 0.8, r), rock, random.randf() * TAU)
+		P.floating_rock(self, at, Vector3(r, r * 0.8, r), sky_rock, random.randf() * TAU, index)
 
 
 func show_rune(index: int, owner_id: int, progress: float) -> void:

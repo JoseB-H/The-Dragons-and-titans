@@ -161,8 +161,10 @@ func _plaza() -> void:
 
 
 func _sky_rocks() -> void:
-	var rock := P.rock_material()
-	var mossy := P.rock_material(Color("2b2a1e"), Color("5f5840"), Color("94886a"), 0.35)
+	# Roca oscura y facetada, como los peñascos del video A (8:30); sin relieve en el
+	# sombreador porque las caras son planas.
+	var rock := P.rock_material(Color("121214"), Color("29272a"), Color("4d4846"), 0.0, 0.0)
+	var mossy := P.rock_material(Color("151512"), Color("2e2c26"), Color("55503f"), 0.25, 0.0)
 	# Peñascos flotantes a distintas alturas; los que quedan bajo la ruta, por debajo del vuelo.
 	for index in range(34):
 		var x := random.randf_range(-23.0, 15.0)
@@ -170,7 +172,7 @@ func _sky_rocks() -> void:
 		var near_route: bool = abs(z) < 9.0
 		var y := random.randf_range(-6.5, -2.2) if near_route else random.randf_range(-4.5, 0.5)
 		var r := random.randf_range(1.0, 3.2)
-		P.boulder(self, Vector3(x, y, z), Vector3(r, r * random.randf_range(0.7, 1.0), r * random.randf_range(0.8, 1.1)), rock if index % 3 else mossy, random.randf() * TAU)
+		P.floating_rock(self, Vector3(x, y, z), Vector3(r, r * random.randf_range(0.7, 1.0), r * random.randf_range(0.8, 1.1)), rock if index % 3 else mossy, random.randf() * TAU, index)
 	P.ground_label(self, "Obelisk", Vector3(-12.0, -0.95, 3.4), 1.0)
 
 
