@@ -1,0 +1,30 @@
+---
+title: Sonido propio
+date: 2026-12-10
+tags: [sonido, audio]
+---
+# Sonido propio
+
+PR #14 · rama `feat/sonido` · base `feat/santuarios-halvalas` (apilado sobre el #13).
+
+## Qué hay
+
+- `tools/audio/sintetizar.c` genera 11 WAV en `game/assets/audio`: disparo, tiro potente, pulso, impacto, derrumbe, aturdido, riff de guitarra, victoria, derrota, viento y clic. Son síntesis propia; la guitarra usa Karplus-Strong.
+- `game/scripts/sfx.gd`: `play_at()` (3D, se libera solo; `follow` para ir pegado), `play_ui()` y `ambience()` (viento en bucle).
+- Puntos de enganche:
+  - `weapon.gd` (propiedad `sound`) y `pulse_ability.gd`: disparo, tiro potente y pulso; torres y súbditos en silencio;
+  - `dragon_presentation.gd`: impactos y el riff del aura;
+  - `guitar_aura.gd`: aturdido;
+  - `siege_core.gd`: derrumbe;
+  - `arena.gd` y `proving_grounds.gd`: fanfarrias;
+  - `pg_props.apply_environment`: viento;
+  - `world_menu.gd`: clics.
+- Prueba `game/tests/test_sfx.gd`, con 15 comprobaciones.
+
+## Notas
+
+- Aquí no se puede escuchar. Se comprobaron las envolventes de volumen y la frecuencia dominante con un script.
+- La primera versión del riff salía plana: la saturación era muy alta y las cuerdas casi no decaían. Ver [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md).
+- **Pendiente:** escuchar en Windows, ajustar volúmenes y poner un control de volumen en el atlas. No hay música.
+
+Related: [Equipo por defecto](Equipo%20por%20defecto.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)
