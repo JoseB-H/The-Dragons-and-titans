@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #63 Río de lava | ver PR #63 | 59/59 | `test_rio_lava` 7/0; `medir_escena` PG 234-237 ms (antes 225-226) | Base enemiga de PG (captura 1280×720) |
 | #62 Obelisco con losas | ver PR #62 | 58/58 | `test_obelisco` 6/0; `medir_escena` PG 237 ms (antes 231), MOBA 278 ms (antes 280) | Obelisco y peñascos cuarteados (captura 1280×720), vista previa en Blender |
 | #61 Gárgolas de la plaza | ver PR #61 | 57/57 | `test_gargolas` 18/0; `medir_escena` PG 224-226 ms (antes 216-222) | Borde de la plaza con gárgola y chorro (capturas 1280×720), vista previa en Blender |
 | #60 Rocas flotantes | ver PR #60 | 56/56 | `test_rocas_flotantes` 9/0; `medir_escena` PG 246 ms (antes 241), MOBA 266 ms (antes 270) | Ruta de PG entre peñascos (captura 1280×720) y estudio |

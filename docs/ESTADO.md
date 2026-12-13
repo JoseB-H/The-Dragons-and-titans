@@ -1,5 +1,19 @@
 # Estado del proyecto
 
+## Río de lava de la base enemiga · 12 de diciembre de 2026
+
+Rama `feat/rio-lava`, creada sobre `feat/obelisco-losas` (PR #62).
+
+- **Antes:** toda la meseta enemiga de Proving Grounds era lava.
+- **Ahora** es como en el video A (10:25):
+  - un río de lava de 18 m con placas de costra;
+  - orillas de basalto;
+  - explanadas de losas oscuras a los lados.
+- **Prueba:** nueva `test_rio_lava`.
+- **Coste:** unos 10 ms más con llvmpipe.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 59/59 pasan.
+
 ## Obelisco con losas y roca cuarteada · 12 de diciembre de 2026
 
 Rama `feat/obelisco-losas`, creada sobre `feat/gargolas-plaza` (PR #61).

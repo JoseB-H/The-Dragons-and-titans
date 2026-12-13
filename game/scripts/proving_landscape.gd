@@ -22,6 +22,8 @@ const CLOUD_Y := -14.0
 ## Gárgolas con cabeza de dragón en el borde de la plaza (video A 6:40), lejos de la ruta.
 const GARGOYLE_SPOTS := [-21.0, -12.5, 12.5, 21.0]
 const GARGOYLE := preload("res://assets/pg/modelos/gargola.glb")
+## Media anchura del río de lava de la base enemiga; el resto es explanada de losas.
+const LAVA_RIVER := 9.0
 const SMOKE_SPOTS := [Vector3(-13.0, CLOUD_Y, 7.0), Vector3(-5.0, CLOUD_Y, -11.0), Vector3(9.0, CLOUD_Y, 13.0)]
 
 var random := RandomNumberGenerator.new()
@@ -245,8 +247,21 @@ func _shrine_isle() -> void:
 func _lava_plateau() -> void:
 	var basalt := P.rock_material(Color("160d0f"), Color("2c1a1d"), Color("3d2b2a"), 0.0, 0.4)
 	P.slab(self, Vector3(41.0, -8.0, 0), Vector3(20, 14.0, 52), P.rock_material(Color("120a0b"), Color("24161a"), Color("38262a"), 0.0, 0.0))
-	var lava := _plane(Vector2(17, 40), Vector3(41.0, -0.95, 0), P.shader(LAVA, {"plates": 1.0, "crust": Color("1f1413"), "scale": 0.7, "glow": 2.2}))
+	# Río de lava con placas de costra por el centro y, a los lados, una explanada de losas
+	# oscuras sueltas, como la base enemiga del video A (10:25).
+	var lava := _plane(Vector2(17, LAVA_RIVER * 2.0), Vector3(41.0, -0.95, 0), P.shader(LAVA, {"plates": 1.0, "crust": Color("1f1413"), "scale": 0.7, "glow": 2.2}))
+	lava.name = "RioLava"
 	lava.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var paving := P.shader(COBBLE, {"setts": 1.0, "gaps": 0.18, "cells_per_meter": 0.75,
+		"stone_a": Color("181212"), "stone_b": Color("2e2220"), "mortar": Color("0d0909")})
+	for side in [-1.0, 1.0]:
+		var width := 20.0 - LAVA_RIVER
+		var flagstones := _plane(Vector2(17, width), Vector3(41.0, -0.93, side * (LAVA_RIVER + width * 0.5)), paving)
+		flagstones.name = "ExplanadaBasalto%d" % (0 if side < 0 else 1)
+		# Orilla de piedras de basalto entre el río y la explanada.
+		for index in range(9):
+			var x := 33.0 + index * 2.0 + random.randf_range(-0.5, 0.5)
+			P.boulder(self, Vector3(x, -0.9, side * (LAVA_RIVER + random.randf_range(-0.2, 0.4))), Vector3(random.randf_range(0.8, 1.3), 0.35, random.randf_range(0.6, 1.0)), basalt, random.randf() * TAU)
 	# Bordes de roca negra alrededor del río de lava y losas sueltas.
 	for index in range(26):
 		var side := -1.0 if index % 2 else 1.0
@@ -254,7 +269,7 @@ func _lava_plateau() -> void:
 		var z: float = side * random.randf_range(19.5, 25.0)
 		P.boulder(self, Vector3(x, -1.0, z), Vector3(random.randf_range(1.6, 3.0), random.randf_range(0.8, 2.4), random.randf_range(1.6, 3.0)), basalt, random.randf() * TAU)
 	for index in range(10):
-		P.boulder(self, Vector3(random.randf_range(32.0, 49.0), -0.95, random.randf_range(-17.0, 17.0)), Vector3(random.randf_range(0.8, 1.6), 0.25, random.randf_range(0.8, 1.6)), basalt, random.randf() * TAU)
+		P.boulder(self, Vector3(random.randf_range(32.0, 49.0), -0.95, random.randf_range(-LAVA_RIVER + 1.0, LAVA_RIVER - 1.0)), Vector3(random.randf_range(0.8, 1.6), 0.25, random.randf_range(0.8, 1.6)), basalt, random.randf() * TAU)
 	for x in [31.0, 50.5]:
 		P.slab(self, Vector3(x, -1.3, 0), Vector3(1.4, 1.2, 44), basalt)
 	var heat := OmniLight3D.new()

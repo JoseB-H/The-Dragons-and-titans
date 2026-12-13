@@ -126,4 +126,17 @@ En el video A (7:25), los cristales amarillos del obelisco están encerrados por
 
 **Coste:** con llvmpipe, Proving Grounds da 237 ms (antes 231) y el MOBA, 278 ms (antes 280). **Prueba:** `test_obelisco` (6 comprobaciones).
 
+## Río de lava y explanadas de basalto (PR #63)
+
+En el video A (10:25), la lava de la base enemiga corre como un río, con placas de costra, entre explanadas de losas oscuras. Antes toda la meseta era lava. Ahora:
+
+- el río (`RioLava`) mide 18 m de ancho (`LAVA_RIVER` = 9) y conserva las placas de costra del PR #44;
+- a cada lado hay una explanada de losas oscuras sueltas (`ExplanadaBasalto0/1`), con el adoquín `setts` + `gaps` del PR #57 en tonos de basalto;
+- piedras de basalto marcan las orillas;
+- las losas sueltas dentro del río quedan en su cauce.
+
+La jaula enemiga sigue sobre el río.
+
+**Coste:** con llvmpipe, Proving Grounds da 234-237 ms frente a 225-226 ms antes. **Prueba:** `test_rio_lava` (7 comprobaciones).
+
 Related: [Fidelidad Nethergate](Fidelidad%20Nethergate.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md)
