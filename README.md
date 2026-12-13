@@ -10,6 +10,17 @@ Abre `game/project.godot` en Godot **4.6.3 estable** (Compatibility) y pulsa **F
 | Mire Bog · Proving Grounds · Práctica de vuelo | Misión de rescate, tutorial de defensa del obelisco y laboratorio de movimiento. |
 | Las Agujas | Duelo LAN 1v1. Crea la sala en un PC y únete desde el otro con la IP del anfitrión (UDP 27940). |
 
+## Novedades de diciembre de 2026 (PR #75 a #88)
+
+- **HUD como el original:** abajo, vida, Q, W, retrato 3D del dragón, E, R, D, F y maná, todo con recarga; encima, el árbol de mejoras con cinco «+» (también con las teclas 1 a 5). A la izquierda, el nivel, la barra de oro con tope y la de experiencia; arriba, el equipo con el retrato, el nivel y el arma de cada dragón. Minimapa abajo a la derecha.
+- **Controles del original por defecto:** Q o clic izquierdo, W, E, R, D y F (ver «Controles»). Recall (F) abre un portal a la base que una herida interrumpe.
+- **Combate:**
+  - Los ataques tienen alcance limitado: 11 m el aliento y 13 m el secundario. Las torres llegan lo mismo o más.
+  - Algunos proyectiles persiguen al objetivo: el aliento de Jade y las torres de fuego.
+  - El aliento tiene el color del dragón y gasta maná, que se regenera; el maná máximo sube con el nivel.
+- **Torres elementales del MOBA:** cañón (recto, más alcance), fuego (buscadora) y rayos (tres objetivos a la vez), cada una con su emblema.
+- **Niveles** en el MOBA, Capture Points, Halvalas y Nethergate, con anillo dorado, aviso y sonido al subir.
+
 ## Windows y pruebas
 
 Extrae el ZIP completo y abre `DragonsAndTitans.exe` junto a `DragonsAndTitans.pck`. La build x86_64 se exportó en Linux. Esta versión carece de audio y queda pendiente probarla en Windows.

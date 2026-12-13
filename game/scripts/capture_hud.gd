@@ -26,6 +26,10 @@ func _player_xp_fraction() -> float:
 		return 1.0
 	return fmod(float(arena.xp.get(arena.player,0)),30.)/30.
 
+func _ally_level(actor: Node3D) -> int:
+	return int(arena.level.get(actor, 1))
+
+
 func _player_gold() -> Vector2i:
 	return Vector2i(int(arena.gold.get(arena.player, 0)), arena.GOLD_CAP)
 

@@ -90,6 +90,9 @@ func run() -> void:
 	for row in hud._allies():
 		complete = complete and hud._dragon_id(row[1]) != &"" and hud._weapon_id(row[1]) != &""
 	expect(complete and hud._allies().size() == 5, "Cada aliado muestra su dragón y su arma")
+	var ally: Node3D = a.teams[0][1]
+	a.experience[ally] = 70
+	expect(hud._ally_level(ally) == 3 and hud._ally_level(ally) == a.level_of(ally), "La lista del equipo muestra el nivel de cada aliado")
 
 	# Esquema WASD: Clic y Q para los ataques; sin hechizos D y F.
 	roster.set_control_scheme(&"mixto")

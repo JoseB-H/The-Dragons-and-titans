@@ -211,6 +211,12 @@ func _draw_top_left(viewport: Vector2) -> void:
 		if not alive:
 			draw_rect(portrait, Color(0, 0, 0, 0.6))
 		KIT.weapon_icon(self, Rect2(portrait.end - Vector2(12, 12), Vector2(15, 15)), _weapon_id(actor))
+		var ally_level := _ally_level(actor)
+		if ally_level > 0:
+			var badge := Rect2(portrait.position - Vector2(3, 3), Vector2(14, 13))
+			draw_rect(badge, Color("#5a1010"))
+			draw_rect(badge, KIT.BRONZE_LIGHT, false, 1.0)
+			KIT.text(self, badge.position + Vector2(0, 11), str(ally_level), 10, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, badge.size.x)
 		KIT.text(self, Vector2(50, y + 14), String(row[0]) if alive else String(row[0]) + " · caído",
 			12, KIT.GOLD_TEXT if row[2] else Color(0.92, 0.92, 0.92))
 		var bar := Rect2(50, y + 19, 88, 5)
@@ -228,6 +234,13 @@ func _dragon_id(actor: Node3D) -> StringName:
 	if id == null or id == &"":
 		id = actor.get("model_id")
 	return id if id != null else &""
+
+
+## Nivel de un aliado para la lista del equipo (0 = el modo no tiene niveles).
+func _ally_level(actor: Node3D) -> int:
+	if arena.has_method("level_of"):
+		return arena.level_of(actor)
+	return 0
 
 
 func _weapon_id(actor: Node3D) -> StringName:

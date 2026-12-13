@@ -124,6 +124,13 @@ Los bots siguen gastando en `claws` y `scales`. En Capture Points, con puntos la
   - El orbe del HUD, las pociones, el tesoro y la reaparición usan el máximo actual en lugar de 100.
   - `test_mana` pasa a 8 comprobaciones.
 
+## Nivel de los aliados (PR #88)
+
+- Cada retrato de la lista del equipo lleva en la esquina una placa roja con el nivel del aliado.
+- `siege_hud._ally_level()` lo toma de `level_of()` del modo; Capture Points lo sobrescribe con su diccionario `level`.
+- **README:** nueva sección «Novedades de diciembre de 2026».
+- **Prueba:** `test_hud_original` pasa a 15 comprobaciones.
+
 ## Retratos con el modelo 3D (PR #78)
 
 - **Antes:** el retrato de la barra y de la lista del equipo era una cabeza vectorial plana.

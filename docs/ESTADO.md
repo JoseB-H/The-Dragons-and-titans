@@ -1,5 +1,14 @@
 # Estado del proyecto
 
+## Nivel de los aliados · 13 de diciembre de 2026
+
+Rama `feat/nivel-aliados`, creada sobre `feat/mana-por-nivel` (PR #87).
+
+- **HUD:** la lista del equipo muestra el nivel de cada aliado sobre su retrato.
+- **README:** resume las novedades de diciembre (PR #75 a #88).
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 74/74 pasan.
+
 ## Maná por nivel · 13 de diciembre de 2026
 
 Rama `feat/mana-por-nivel`, creada sobre `feat/aliento-dragon` (PR #86).
