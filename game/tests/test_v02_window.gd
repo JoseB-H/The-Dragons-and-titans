@@ -24,6 +24,8 @@ var output_dir := "user://v02-validation"
 
 
 func _initialize() -> void:
+	# Estas pruebas usan WASD y Q/E del esquema mixto (el original es el predeterminado).
+	root.get_node("DragonRoster").set_control_scheme(&"mixto")
 	# Kit base: estas comprobaciones validan el pulso de la tecla E (arma Ascua).
 	root.get_node("DragonRoster").selected_weapon_id = &"ascua"
 	create_timer(180.0).timeout.connect(func():

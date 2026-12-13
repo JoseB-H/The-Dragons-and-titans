@@ -11,8 +11,8 @@ PR #5 · rama `feat/controles-hud-original` · commit `629421b` · base `feat/fi
 
 - El vuelo al cursor ya existía: clic derecho o Shift avanza y espacio retrocede (acciones `fly_to_cursor` y `fly_from_cursor`).
 - El botón **Controles** del atlas alterna entre:
-  - **WASD + ratón** (por defecto): WASD mueve y el ratón también.
-  - **Original**: WASD no mueve; solo se vuela con el ratón, Shift y espacio.
+  - **Original** (por defecto desde el PR #75): WASD no mueve; se vuela con el ratón, Shift y espacio; Q o clic izquierdo, W, E, R, D y F son las habilidades.
+  - **WASD + ratón**: WASD mueve; clic dispara, Q tiro potente, E y R el arma.
 - Se guarda en `user://ajustes.cfg` con `DragonRoster.set_control_scheme()` y `uses_original_controls()`. `dragon_controller.gd` lo lee al aparecer (`original_controls`).
 
 ## HUD
@@ -80,5 +80,33 @@ En derrota, la placa es granate y el metal, bronce oscuro. Lo usan Proving Groun
 | Aspecto de la derrota | **Provisional**: no hay derrota en las fuentes |
 
 **Prueba:** `test_emblema` (5 comprobaciones).
+
+## HUD y controles como la captura del original (PR #75)
+
+Rama `feat/controles-hud-v2`, sobre `feat/marcadores-atlas` (PR #74). El usuario pasó dos capturas del HUD original (no se suben: el repo es público) y lo describió.
+
+**Barra inferior** (`siege_hud._draw_action_bar`, `_action_slots`): orbe de vida · **Q** ataque principal · **W** ataque secundario · **retrato del dragón** (sin tecla; recibe la mejora 3) · **E** y **R** habilidades del arma · **D** cura · **F** portal a la base · orbe de maná. Cada casilla muestra su recarga. Un marco de bronce agrupa las casillas, con más separación alrededor del retrato y antes de los hechizos. Bajo cada casilla mejorada se ven gemas con su rango. `slot_rects` guarda lo dibujado.
+
+**Árbol de mejoras** (`upgrade_panel.gd`): un medallón dorado con los puntos disponibles se abre en cinco botones «+» numerados 1 a 5, uno sobre Q, W, retrato, E y R. El HUD los coloca con `place()`. Las teclas 1 a 5 hacen lo mismo. Los efectos están en `ability_upgrades.gd`:
+
+| Tecla | Casilla | Efecto (provisional) |
+|---|---|---|
+| 1 | Q | `claws`: +4 de daño del aliento |
+| 2 | W | `power`: +8 de daño del tiro potente |
+| 3 | Retrato | `scales`: +20 de vida máxima |
+| 4 | E | `weapon_e`: +6 de daño del pulso o +3 de daño por segundo del aura |
+| 5 | R | `weapon_r`: +8 de daño del estallido |
+
+Los bots siguen gastando en `claws` y `scales`. En Capture Points, con puntos las teclas 1 a 5 mejoran; sin puntos siguen llevando a los portales desde la base.
+
+**Bloque izquierdo** (`_draw_player_block`): escudo de nivel y, a su derecha, la **barra de oro con tope** (`_player_gold()`, cifra «actual/tope» y moneda) y debajo la **barra de experiencia**. El maná ya está en el orbe. El tope existe en el original: cada dragón tiene «Gold Capacity» (1000 en el grado 0, hasta 1600 en el 3, según sus páginas de la wiki). Aquí es de 100 en el MOBA y en Capture Points (`GOLD_CAP`), porque la economía del proyecto va a una décima parte, y de 25 en Proving Grounds (`LIMIT`). Cifras provisionales.
+
+**Equipo** (`_draw_top_left`): cada aliado lleva el retrato de su dragón (`KIT.dragon_portrait`, color por dragón) y el icono de su arma (`KIT.weapon_icon`: ascua, martillo o guitarra). Los bots tienen `equipment_id` solo decorativo.
+
+**Controles** (verificados en la wiki «Getting Started»): Q o clic izquierdo, ataque principal; W, secundario; E y R, habilidades del arma; D y F, hechizos; 1 a 5, mejoras. La **R** es una habilidad nueva del arma (`WeaponR`, estallido de 5 m y 35 de daño, 9 s de recarga, 30 de maná; provisional). Al terminar la partida, la R vuelve a reiniciar. En la Arena de vuelo del prototipo (T02 a T05) la R sigue reiniciando en cualquier momento, como pide su especificación (`r_restarts`).
+
+**Hechizos por defecto:** D = Rejuvenate y F = **Recall** (nuevo; ver [Hechizos](Hechizos.md)). Mientras se canaliza, sobre la barra aparece «Portal a la base».
+
+**Pruebas:** nueva `test_hud_original` (14 comprobaciones). Las pruebas que mueven con WASD fijan el esquema mixto al empezar.
 
 Related: [Fidelidad Nethergate](Fidelidad%20Nethergate.md) · [Equipo por defecto](Equipo%20por%20defecto.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

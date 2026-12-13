@@ -12,15 +12,25 @@ func expect(ok: bool, label: String) -> void:
 		failures += 1
 		printerr(label)
 
+func press(code: int, down: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.pressed = down
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+
 func run() -> void:
 	var roster = root.get_node("DragonRoster")
-	expect(roster.get_control_scheme() == &"mixto", "Esquema por defecto WASD + ratón")
+	expect(roster.get_control_scheme() == &"original", "Esquema por defecto: el del original (Q/W/E/R y D/F)")
 	change_scene_to_file("res://scenes/world_menu.tscn")
 	await scene_changed
 	var button: Button = current_scene.find_child("ControlScheme", true, false)
-	expect(button != null and button.text.contains("WASD"), "Botón de controles en el atlas")
+	expect(button != null and button.text.contains("Original"), "Botón de controles en el atlas")
 	button.pressed.emit()
-	expect(roster.uses_original_controls() and button.text.contains("Original"), "El botón activa el esquema original")
+	expect(not roster.uses_original_controls() and button.text.contains("WASD"), "El botón cambia al esquema WASD")
+	button.pressed.emit()
+	expect(roster.uses_original_controls() and button.text.contains("Original"), "El botón vuelve al esquema original")
 	var saved := ConfigFile.new()
 	expect(saved.load(roster.SETTINGS) == OK and saved.get_value("controles", "esquema", "") == "original", "Esquema guardado")
 	expect(not roster.set_control_scheme(&"inventado"), "Rechaza esquemas desconocidos")
@@ -47,6 +57,15 @@ func run() -> void:
 	player._physics_process(0.2)
 	Input.action_release("fly_to_cursor")
 	expect(not player.position.is_equal_approx(start), "Clic derecho o Shift vuela al cursor")
+	# Teclas del original (wiki «Getting Started»): Q principal, W secundario, R arma.
+	player.mana = 100.0
+	for spec in [[KEY_Q, player.weapon, "Q dispara el ataque principal"], [KEY_W, player.power_weapon, "W lanza el ataque secundario"],
+			[KEY_R, player.weapon_r, "R usa la segunda habilidad del arma"]]:
+		spec[1].cooldown_remaining = 0.0
+		press(spec[0], true)
+		player._physics_process(0.016)
+		press(spec[0], false)
+		expect(spec[1].cooldown_remaining > 0.0, spec[2])
 
 	button = null
 	roster.set_control_scheme(&"mixto")

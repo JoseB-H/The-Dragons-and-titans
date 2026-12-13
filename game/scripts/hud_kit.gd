@@ -21,6 +21,9 @@ const SCORE := Color("#3ee0a0")
 const TEAM_BLUE := Color("#2b6fe0")
 const TEAM_RED := Color("#d61f1f")
 const RUNE_GREEN := Color("#5f9c45")
+## Color de cada dragón en su retrato del HUD (cabeza en la barra y lista del equipo).
+const PORTRAIT_COLORS := {&"cobre": Color("#c8742e"), &"jade": Color("#3fae6a"), &"sentinela": Color("#86b9dc")}
+const WEAPON_TINTS := {&"ascua": Color("#ff8a3a"), &"martillo": Color("#c3c9d1"), &"guitarra": Color("#ff73a0")}
 
 
 static func text(ci: CanvasItem, pos: Vector2, value: String, size: int, color: Color,
@@ -249,6 +252,21 @@ static func _glyph(ci: CanvasItem, area: Rect2, glyph: StringName, tint: Color) 
 				star.append(c + Vector2.from_angle(-PI * 0.5 + TAU * k / 10.0) * radius)
 			poly(ci, star, tint.lightened(0.2))
 			ci.draw_arc(c, r * 0.95, 0, TAU, 24, Color(tint, 0.6), 2.0, true)
+		&"burst":
+			# Estallido del arma (R): púas que salen de un núcleo.
+			for k in 8:
+				var dir := Vector2.from_angle(TAU * k / 8.0 + 0.2)
+				poly(ci, PackedVector2Array([c + dir.orthogonal() * r * 0.14, c + dir * r * 0.95, c - dir.orthogonal() * r * 0.14]), tint.lightened(0.15))
+			ci.draw_circle(c, r * 0.32, tint.lightened(0.5))
+			ci.draw_circle(c, r * 0.16, Color.WHITE)
+		&"recall":
+			# Portal de vuelta a la base (F): espiral dentro de un aro.
+			ci.draw_arc(c, r * 0.9, 0, TAU, 32, tint.lightened(0.3), 3.0, true)
+			var swirl := PackedVector2Array()
+			for k in 28:
+				var t := k / 27.0
+				swirl.append(c + Vector2.from_angle(t * TAU * 1.6) * r * 0.75 * (1.0 - t))
+			ci.draw_polyline(swirl, tint.lightened(0.5), 2.5, true)
 		&"spell":
 			ci.draw_rect(area.grow(-1), Color("#b9a27a"))
 			gradient_rect(ci, area.grow(-3), Color("#d5c29a"), Color("#8c7650"))
@@ -461,3 +479,63 @@ static func outcome_emblem(ci: CanvasItem, center: Vector2, scale: float, won: b
 	# Título.
 	var size := int(58.0 * scale)
 	text(ci, at.call(-230, 20), title, size, Color("#ffe58a") if won else Color("#ffb39c"), HORIZONTAL_ALIGNMENT_CENTER, 460.0 * scale)
+
+
+## Retrato del dragón en la barra de habilidades (entre W y E, como en el original): cabeza
+## de perfil con cuernos y ojo, del color del dragón, sobre fondo oscuro. Dibujo propio.
+static func dragon_portrait(ci: CanvasItem, rect: Rect2, color: Color) -> void:
+	gradient_rect(ci, rect, color.darkened(0.45), Color(0.03, 0.03, 0.05))
+	var c := rect.get_center()
+	var s := rect.size.x / 50.0
+	var at := func(x: float, y: float) -> Vector2: return c + Vector2(x, y) * s
+	var head := PackedVector2Array([at.call(-16, 10), at.call(-14, -4), at.call(-6, -11), at.call(6, -10), at.call(15, -4),
+		at.call(21, 0), at.call(19, 4), at.call(8, 5), at.call(2, 10), at.call(-6, 16)])
+	poly(ci, head, color, PackedColorArray([color.darkened(0.3), color, color.lightened(0.25), color.lightened(0.2), color,
+		color.darkened(0.1), color.darkened(0.2), color.darkened(0.3), color.darkened(0.4), color.darkened(0.45)]))
+	for horn in [[at.call(-8, -9), at.call(-20, -20), at.call(-3, -10)], [at.call(-2, -10), at.call(-10, -22), at.call(3, -10)]]:
+		poly(ci, PackedVector2Array(horn), Color("#e9dcc0"))
+	ci.draw_line(at.call(10, 2), at.call(19, 2), Color(0, 0, 0, 0.7), 1.5 * s, true)
+	ci.draw_circle(at.call(2, -4), 2.4 * s, Color("#ffd257"))
+	ci.draw_circle(at.call(2.5, -4), 1.0 * s, Color.BLACK)
+	ci.draw_rect(rect, Color(0.01, 0.01, 0.01), false, 3.0)
+	ci.draw_rect(rect.grow(-1.5), Color(BRONZE_LIGHT, 0.7), false, 1.0)
+
+
+static func portrait_color(id: StringName) -> Color:
+	return PORTRAIT_COLORS.get(id, Color("#9a8f80"))
+
+
+## Icono del arma equipada (lista del equipo). Dibujos propios: ascua, martillo, guitarra.
+static func weapon_icon(ci: CanvasItem, rect: Rect2, id: StringName) -> void:
+	var tint: Color = WEAPON_TINTS.get(id, Color("#b9a27a"))
+	ci.draw_rect(rect, Color(0.04, 0.035, 0.03, 0.95))
+	var c := rect.get_center()
+	var r := rect.size.x * 0.5
+	match id:
+		&"ascua":
+			poly(ci, PackedVector2Array([c + Vector2(0, -r * 0.85), c + Vector2(r * 0.55, r * 0.1), c + Vector2(r * 0.3, r * 0.7),
+				c + Vector2(-r * 0.3, r * 0.7), c + Vector2(-r * 0.55, r * 0.1)]), tint)
+			ci.draw_circle(c + Vector2(0, r * 0.25), r * 0.3, Color("#ffe08a"))
+		&"martillo":
+			ci.draw_line(c + Vector2(-r * 0.6, r * 0.7), c + Vector2(r * 0.25, -r * 0.2), Color("#8a5a2e"), r * 0.28, true)
+			poly(ci, PackedVector2Array([c + Vector2(-r * 0.05, -r * 0.75), c + Vector2(r * 0.75, r * 0.05), c + Vector2(r * 0.45, r * 0.35),
+				c + Vector2(-r * 0.35, -r * 0.45)]), tint)
+		&"guitarra":
+			ci.draw_line(c + Vector2(r * 0.05, -r * 0.05), c + Vector2(r * 0.7, -r * 0.7), Color("#5a3a22"), r * 0.22, true)
+			ci.draw_circle(c + Vector2(-r * 0.25, r * 0.25), r * 0.45, tint)
+			ci.draw_circle(c + Vector2(r * 0.05, -r * 0.05), r * 0.3, tint)
+			ci.draw_circle(c + Vector2(-r * 0.2, r * 0.2), r * 0.13, Color(0.1, 0.05, 0.05))
+		_:
+			ci.draw_circle(c, r * 0.4, tint)
+	ci.draw_rect(rect, BRONZE, false, 1.0)
+
+
+## Barra de oro con moneda y cifra «actual/tope», como la de la izquierda del original.
+static func gold_bar(ci: CanvasItem, rect: Rect2, gold: int, cap: int) -> void:
+	pill_bar(ci, rect, float(gold) / maxf(1.0, cap), XP, false)
+	var coin := rect.position + Vector2(-4, rect.size.y * 0.5)
+	ci.draw_circle(coin, rect.size.y * 0.85, BRONZE_DARK)
+	ci.draw_circle(coin, rect.size.y * 0.68, Color("#f2c94a"))
+	ci.draw_circle(coin, rect.size.y * 0.4, Color("#c99a2a"))
+	text(ci, rect.position + Vector2(10, rect.size.y - 1), "%d/%d" % [gold, cap], 10, Color.WHITE if gold < cap else Color("#ffef9a"),
+		HORIZONTAL_ALIGNMENT_CENTER, rect.size.x - 16)

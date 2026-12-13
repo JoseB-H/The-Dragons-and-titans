@@ -1,5 +1,18 @@
 # Estado del proyecto
 
+## HUD y controles como la captura del original · 13 de diciembre de 2026
+
+Rama `feat/controles-hud-v2`, creada sobre `feat/marcadores-atlas` (PR #74). Pedido del usuario con dos capturas del HUD original.
+
+- **Barra inferior:** orbe de vida, Q (ataque principal), W (secundario), retrato del dragón, E y R (habilidades del arma), D (cura), F (portal a la base) y orbe de maná. Todas con su recarga.
+- **Árbol de mejoras:** medallón con los puntos y cinco «+» numerados sobre Q, W, retrato, E y R; las teclas 1 a 5 también gastan (verificado en la wiki). Cinco tipos de mejora, con cifras provisionales.
+- **Izquierda:** escudo de nivel, barra de oro con tope (en el original, «Gold Capacity» de cada dragón; aquí 100 en el MOBA y Capture Points, a escala de la economía del proyecto) y barra de experiencia; encima, el equipo con el retrato de cada dragón y su arma.
+- **Controles:** el esquema original es el predeterminado: Q o clic izquierdo, W, E, R (habilidad nueva del arma), D y F. Hechizos por defecto: Rejuvenate y **Recall** (nuevo: 2 s de canalización y vuelta a la base).
+- **ZIP v1.8** (`a577967`, PR #3 a #74): entregado y verificado desde una extracción limpia.
+- **Pruebas:** nueva `test_hud_original`; las pruebas de WASD fijan el esquema mixto.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 66/66 pasan.
+
 ## Marcadores del atlas · 13 de diciembre de 2026
 
 Rama `feat/marcadores-atlas`, creada sobre `feat/bastiones-roca` (PR #73).

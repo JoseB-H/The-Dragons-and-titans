@@ -22,6 +22,8 @@ const STONE_SHADER := preload("res://assets/pg/stone.gdshader")
 const MAX_LEVEL := 15
 const CLAW_DAMAGE := 4
 const SCALE_HEALTH := 20
+## Tope de oro que se lleva encima («Gold Capacity» en el original; cifra provisional).
+const GOLD_CAP := 100
 var points := {}
 var upgrades := {}
 var upgrade_panel: Control
@@ -53,7 +55,7 @@ func _ready() -> void:
 			gold[dragon] = 0
 			level[dragon] = 1
 			points[dragon] = 0
-			upgrades[dragon] = {"claws": 0, "scales": 0}
+			upgrades[dragon] = preload("res://scripts/ability_upgrades.gd").empty()
 			dragon.position = base(side) + Vector3(0,0,teams[side].find(dragon)-2)
 			spawns[dragon] = dragon.position
 			dragon.reset_physics_interpolation()
@@ -227,7 +229,7 @@ func _record_defeat(dragon: Node3D) -> void:
 	super._record_defeat(dragon)
 	for ally in teams[2-dragon.faction]:
 		if ally.can_act() and ally.position.distance_to(dragon.position) < 9:
-			gold[ally] += 5
+			gold[ally] = mini(GOLD_CAP, gold[ally] + 5)
 
 
 func _travel(i: int) -> void:
@@ -249,11 +251,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func spend(dragon: Node3D, kind: String) -> bool:
-	if int(points.get(dragon, 0)) <= 0 or not kind in ["claws", "scales"]:
+	const UPGRADES := preload("res://scripts/ability_upgrades.gd")
+	if int(points.get(dragon, 0)) <= 0 or not kind in UPGRADES.KINDS:
 		return false
 	points[dragon] -= 1
 	upgrades[dragon][kind] += 1
-	if kind == "claws":
+	if kind in ["power", "weapon_e", "weapon_r"]:
+		UPGRADES.apply_ability(dragon, kind)
+	elif kind == "claws":
 		dragon.weapon.damage += CLAW_DAMAGE
 	else:
 		dragon.max_health += SCALE_HEALTH
@@ -276,7 +281,7 @@ func _build_upgrades() -> void:
 
 func _refresh_upgrades() -> void:
 	if upgrade_panel != null:
-		upgrade_panel.show_points(points.get(player, 0), state == MatchState.PLAYING)
+		upgrade_panel.show_points(points.get(player, 0), state == MatchState.PLAYING, upgrades.get(player, {}))
 
 
 func _finish_match(result: MatchState) -> void:

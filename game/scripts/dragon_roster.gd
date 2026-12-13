@@ -96,7 +96,9 @@ func buy_training_trail() -> Error:
 ## cursor y espacio para retroceder; WASD queda libre.
 const SETTINGS := "user://ajustes.cfg"
 const CONTROL_SCHEMES: Array[StringName] = [&"mixto", &"original"]
-var control_scheme: StringName = &"mixto"
+## Por defecto, los controles del original (wiki «Getting Started»): Q o clic izquierdo
+## ataque principal, W secundario, E y R habilidades del arma, D y F hechizos.
+var control_scheme: StringName = &"original"
 var _settings_loaded := false
 
 func get_control_scheme() -> StringName:
@@ -104,7 +106,7 @@ func get_control_scheme() -> StringName:
 		_settings_loaded = true
 		var settings := ConfigFile.new()
 		if settings.load(SETTINGS) == OK:
-			var saved := StringName(settings.get_value("controles", "esquema", "mixto"))
+			var saved := StringName(settings.get_value("controles", "esquema", "original"))
 			if saved in CONTROL_SCHEMES:
 				control_scheme = saved
 	return control_scheme
@@ -191,8 +193,9 @@ func apply_volume() -> void:
 
 
 ## Hechizos del jinete en D y F (nombres del Códice; efectos provisionales, ver spell.gd).
-const SPELLS: Array[StringName] = [&"blink", &"rejuvenate", &"iron_hide", &"immunity"]
-var selected_spells: Array[StringName] = [&"blink", &"rejuvenate"]
+const SPELLS: Array[StringName] = [&"blink", &"rejuvenate", &"iron_hide", &"immunity", &"recall"]
+## Como en la captura del usuario: D cura (Rejuvenate) y F abre el portal a la base (Recall).
+var selected_spells: Array[StringName] = [&"rejuvenate", &"recall"]
 
 
 ## Elige el hechizo de una ranura (0 = D, 1 = F). Si ya estaba en la otra, las intercambia.

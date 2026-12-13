@@ -3,6 +3,8 @@ extends SceneTree
 var failures := 0
 
 func _initialize() -> void:
+	# Estas pruebas usan WASD y Q/E del esquema mixto (el original es el predeterminado).
+	root.get_node("DragonRoster").set_control_scheme(&"mixto")
 	run.call_deferred()
 
 func check(condition: bool, reason: String) -> void:

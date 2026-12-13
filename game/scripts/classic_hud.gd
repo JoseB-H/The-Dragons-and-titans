@@ -18,6 +18,14 @@ func _player_xp_fraction() -> float:
 		return 1.0
 	return fmod(float(arena.experience.get(arena.player,0)),float(arena.XP_PER_LEVEL))/float(arena.XP_PER_LEVEL)
 
+func _player_gold() -> Vector2i:
+	return Vector2i(int(arena.wallets.get(arena.player, 0)), arena.GOLD_CAP)
+
+
+func _upgrade_ranks() -> Array:
+	return preload("res://scripts/ability_upgrades.gd").ranks_of(arena.upgrades.get(arena.player, {}))
+
+
 func _player_score() -> int:
 	return int(arena.experience.get(arena.player,0))
 

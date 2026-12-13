@@ -19,6 +19,10 @@ const XP_PER_LEVEL := 30
 const MAX_LEVEL := 15
 const CLAW_DAMAGE := 4
 const SCALE_HEALTH := 20
+## Oro que un dragón puede llevar encima antes de depositarlo en un tesoro. En el original
+## es la «Gold Capacity» de cada dragón (1000 en el grado 0, wiki); aquí, a la escala de la
+## economía del proyecto (una décima parte). Provisional.
+const GOLD_CAP := 100
 var points := {}
 var upgrades := {}
 var upgrade_panel: Control
@@ -82,7 +86,7 @@ func _ready() -> void:
 			wallets[dragon] = 0
 			experience[dragon] = 0
 			points[dragon] = 0
-			upgrades[dragon] = {"claws": 0, "scales": 0}
+			upgrades[dragon] = preload("res://scripts/ability_upgrades.gd").empty()
 			speed[dragon] = dragon.movement_speed
 		for lane in 3:
 			var point := Vector3(sign_x*36,1.5,LANES[lane])
@@ -170,7 +174,7 @@ func _award(at: Vector3, side: int, value: int) -> void:
 		if dragon.can_act() and distance<best:
 			nearest = dragon
 			best = distance
-	if nearest!=null: wallets[nearest] += value
+	if nearest!=null: wallets[nearest] = mini(GOLD_CAP, wallets[nearest] + value)
 
 func _record_defeat(dragon: Node3D) -> void:
 	super._record_defeat(dragon)
@@ -269,11 +273,14 @@ func level_of(dragon: Node3D) -> int:
 
 ## Gasta un punto de mejora: «claws» sube el daño del disparo; «scales», la vida máxima.
 func spend(dragon: Node3D, kind: String) -> bool:
-	if int(points.get(dragon, 0)) <= 0 or not kind in ["claws", "scales"]:
+	const UPGRADES := preload("res://scripts/ability_upgrades.gd")
+	if int(points.get(dragon, 0)) <= 0 or not kind in UPGRADES.KINDS:
 		return false
 	points[dragon] -= 1
 	upgrades[dragon][kind] += 1
-	if kind == "claws":
+	if kind in ["power", "weapon_e", "weapon_r"]:
+		UPGRADES.apply_ability(dragon, kind)
+	elif kind == "claws":
 		dragon.weapon.damage += CLAW_DAMAGE
 	else:
 		dragon.max_health += SCALE_HEALTH
@@ -298,7 +305,7 @@ func _build_upgrades() -> void:
 
 func _refresh_upgrades() -> void:
 	if upgrade_panel != null:
-		upgrade_panel.show_points(points.get(player, 0), state == MatchState.PLAYING)
+		upgrade_panel.show_points(points.get(player, 0), state == MatchState.PLAYING, upgrades.get(player, {}))
 
 
 func _finish_match(result: MatchState) -> void:

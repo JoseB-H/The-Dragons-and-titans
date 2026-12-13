@@ -36,15 +36,37 @@ del repositorio y se citan aquí por minuto de video.
 | --- | --- |
 | Volar hacia el cursor | Mantener clic derecho o Shift |
 | Volar hacia atrás, alejándose del cursor | Barra espaciadora |
-| Aliento (ataque básico) | Clic izquierdo |
+| Aliento (ataque principal) | Mantener clic izquierdo o pulsar Q |
+| Ataque secundario del dragón | W (la wiki muestra Stoneform en [W]) |
+| Habilidades del arma | E y R (la wiki muestra Chronoshift en [E] y Mana Focus en [R]) |
 | Zoom | Rueda del ratón |
 | Hechizos (2 por partida) | D y F |
 | Volver al tesoro («Home») | T, solo en Capture Points y Aventura |
-| Habilidades del dragón | Barra inferior; la wiki muestra Stoneform en [W] |
-| Habilidad del arma | La wiki muestra Chronoshift en [E] |
+| Gastar un punto de mejora | Teclas 1 a 5, una por habilidad |
 
-Provisional: Q y W para el dragón, E (y quizá R) para el arma. Falta una lista
-completa de teclas.
+Verificado (wiki «Getting Started», diciembre de 2026): los puntos de mejora se gastan
+en cualquiera de las cuatro habilidades (Q, W, E y R) o en la mejora del dragón. La
+captura de HUD que pasó el usuario (no se sube al repo) muestra la barra en este orden:
+orbe de vida, Q, W, retrato del dragón, E, R, D, F y orbe de maná, con un medallón de
+puntos que se abre en cinco «+» numerados sobre Q, W, retrato, E y R. A la izquierda,
+escudo de nivel con barra de oro (con tope) y de experiencia, y encima los dragones del
+equipo con su arma. Minimapa abajo a la derecha.
+
+### Torres y alcances (verificado, wiki)
+
+- Hay tres torres elementales: **Cannon**, proyectil de largo alcance en línea recta;
+  **Fireball**, bolas de fuego que persiguen al enemigo (misil buscador); **Lightning**,
+  ataca a varios enemigos a la vez dentro de su alcance («Getting Started»).
+- Algunos ataques de dragón buscan el objetivo pero viven poco: el Fear Swarm [Q] de
+  Nightmare persigue a los enemigos, y si se dispara en dirección contraria puede no
+  alcanzarlos (página «Nightmare»).
+- Los ataques tienen alcance: Quetzalcoatl y Skyburst destacan porque atacan desde
+  más lejos que la mayoría de dragones (sus páginas de la wiki).
+- El usuario confirma que las torres alcanzan lo mismo que un dragón o más.
+- Cada dragón tiene **Gold Capacity**, el oro máximo que lleva encima: 1000, 1200, 1400
+  y 1600 en los grados 0 a 3. La velocidad máxima típica es de 100 unidades/s (94 a 113),
+  y el Fireball [W] de Hellfire vuela a 300 unidades/s (páginas Solreign, Hellfire,
+  Twinscale, Tanglewing de la wiki).
 
 ### Partida MOBA (verificado, wiki)
 

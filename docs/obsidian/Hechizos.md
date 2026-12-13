@@ -32,6 +32,13 @@ Según el Códice del proyecto, sacado de la wiki, hay 13 hechizos (Snare, Minio
 - `combat_actor.gd` gana `damage_taken_multiplier` y `cleanse()`.
 - En «Dragones y equipo», los desplegables D y F van en la fila de las armas y solo se ven con el esquema original. Su lógica está en `DragonRoster.select_spell()` y `selected_spells`.
 
+## Recall y hechizos por defecto (PR #75)
+
+- **Recall** (F por defecto, como en la captura del original): abre un portal y, tras 2 s, devuelve al jinete a su base; 30 s de recarga y 15 de maná. Provisional.
+- La base es el punto de aparición del modo (`spawns`), la jaula aliada de Proving Grounds (`BASE`) o, si no hay ninguno, el lugar donde empezó (`spell.home_of()`).
+- Por defecto: D = Rejuvenate (cura) y F = Recall (portal), en lugar de Blink y Rejuvenate.
+- El esquema de controles original pasa a ser el predeterminado, así que los hechizos se ven desde el principio.
+
 ## Pendiente
 
 - Los otros 9 hechizos, cuando el usuario defina sus efectos.

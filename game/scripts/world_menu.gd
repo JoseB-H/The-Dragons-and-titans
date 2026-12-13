@@ -60,10 +60,9 @@ func _ready() -> void:
 	guide.title = "Guía de modos"
 	var summaries := PackedStringArray([
 		"CÓMO JUGAR\n"
-		+ "Clic izquierdo dispara · Q tiro potente · E pulso, o el aura con la Guitarra (daña y aturde a quien se queda cerca).\n"
-		+ "Controles WASD: WASD mueve; clic derecho o Shift vuela al cursor; Espacio retrocede.\n"
-		+ "Controles Original: solo ratón, Shift y Espacio; D y F lanzan los hechizos elegidos en «Dragones y equipo».\n"
-		+ "MOBA y Capture Points: deposita oro en el tesoro para subir de nivel (máximo 15) y gasta los puntos en Garras o Escamas.\n"
+		+ "Controles Original (predeterminados): Q o clic izquierdo, ataque principal · W, ataque secundario · E y R, habilidades del arma (pulso o aura de la Guitarra, y estallido) · D y F, hechizos (Rejuvenate cura y Recall te lleva a la base) · clic derecho o Shift vuela al cursor; Espacio retrocede.\n"
+		+ "Controles WASD: WASD mueve; clic dispara; Q tiro potente; E y R habilidades del arma.\n"
+		+ "MOBA y Capture Points: deposita oro en el tesoro (llevas un tope) para subir de nivel (máximo 15) y gasta cada punto con los «+» o las teclas 1–5.\n"
 		+ "«Vol.» ajusta el volumen; la elección de dragón, arma y hechizos se recuerda.",
 	])
 	for destination in MODES:

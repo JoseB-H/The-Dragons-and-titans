@@ -24,6 +24,9 @@ func _ready() -> void:
 	enemy.target = player
 	hud.restart_requested.connect(restore_arena)
 	hud.selection_requested.connect(return_to_selection)
+	# Arena de vuelo (prototipo T02–T05): la R reinicia en cualquier momento, como en su
+	# especificación. En los modos que heredan de esta escena, la R es la habilidad del arma.
+	player.r_restarts = get_script().resource_path == "res://scripts/arena.gd"
 	_update_hud()
 
 

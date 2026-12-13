@@ -9,6 +9,10 @@ extends "res://scripts/combat_actor.gd"
 @export_range(0.0, 30.0, 0.1) var attack_range := 7.0
 
 @export var model_id: StringName = &"sentinela"
+## Arma que se ve en la lista del equipo del HUD. Solo decorativa (los bots no cambian de
+## ataque); si queda vacía se elige una por dragón. Provisional del proyecto.
+@export var equipment_id: StringName = &""
+const BOT_WEAPONS := {&"cobre": &"ascua", &"jade": &"martillo", &"sentinela": &"guitarra"}
 
 var target: Node3D
 var rally_position: Variant = null
@@ -19,6 +23,8 @@ var rally_position: Variant = null
 
 func _ready() -> void:
 	super._ready()
+	if equipment_id == &"":
+		equipment_id = BOT_WEAPONS.get(model_id, &"ascua")
 	facing.configure(self, model_id)
 	_constrain_position()
 	reset_physics_interpolation()

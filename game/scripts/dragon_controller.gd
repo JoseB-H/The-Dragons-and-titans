@@ -28,6 +28,15 @@ var mana := 100.0
 
 var _q_held := false
 var _e_held := false
+var _w_held := false
+var _r_held := false
+## Segunda habilidad del arma (tecla R), como en el original (wiki «Getting Started»:
+## E y R son las habilidades del arma). Efecto y cifras propios, provisionales: un
+## estallido de 5 m que hace 35 de daño (recarga 9 s, 30 de maná).
+var weapon_r: Node3D
+const R_MANA := 30.0
+## En la Arena de vuelo del prototipo la R reinicia la arena (la asigna arena.gd).
+var r_restarts := false
 var _held_at_start: Array[StringName] = []
 
 const ENTRY_ACTIONS := [&"move_left", &"move_right", &"move_forward", &"move_back", &"fly_to_cursor", &"fly_from_cursor", &"attack", &"ability_q", &"ability_e", &"restore_arena", &"ui_accept"]
@@ -51,8 +60,16 @@ func _ready() -> void:
 			spell.name = pair[0]
 			spell.setup(pair[1])
 			add_child(spell)
+	weapon_r = preload("res://scripts/pulse_ability.gd").new()
+	weapon_r.name = "WeaponR"
+	weapon_r.damage = 35
+	weapon_r.radius = 5.0
+	weapon_r.cooldown = 9.0
+	weapon_r.effect_duration = 0.6
+	add_child(weapon_r)
 	super._ready()
 	facing.configure(self)
+	_remember_home.call_deferred()
 	for action: StringName in ENTRY_ACTIONS:
 		if Input.is_action_pressed(action):
 			_held_at_start.append(action)
@@ -60,6 +77,12 @@ func _ready() -> void:
 	_e_held = Input.is_action_pressed("ability_e")
 	_constrain_position()
 	reset_physics_interpolation()
+
+
+## Base para el hechizo Recall en modos sin puntos de aparición: donde empezó la partida.
+func _remember_home() -> void:
+	if not has_meta("home"):
+		set_meta("home", position)
 
 
 func _apply_profile(profile: Resource) -> void:
@@ -128,7 +151,8 @@ func _physics_process(delta: float) -> void:
 	_constrain_position()
 	velocity = (position - previous_position) / maxf(delta, 0.0001)
 	_aim_at_cursor(get_viewport().get_mouse_position())
-	if Input.is_action_pressed("attack"):
+	# Ataque principal: clic izquierdo y, con los controles originales, también Q (wiki).
+	if Input.is_action_pressed("attack") or (original_controls and Input.is_physical_key_pressed(KEY_Q)):
 		weapon.try_fire(-facing.global_basis.z)
 
 
@@ -156,7 +180,24 @@ func _unhandled_input(event: InputEvent) -> void:
 			if spell != null:
 				spell.try_cast(_cursor_direction(get_viewport().get_mouse_position()))
 		return
-	if event.is_action("ability_q"):
+	# R: segunda habilidad del arma mientras se juega. Al terminar la partida (no se puede
+	# actuar) la R queda libre para reiniciar la arena.
+	if event.physical_keycode == KEY_R and not r_restarts and (can_act() or not event.pressed):
+		get_viewport().set_input_as_handled()
+		if not event.pressed:
+			_r_held = false
+		elif not event.echo and not _r_held:
+			_r_held = true
+			if can_act() and not waiting_for_release():
+				activate_weapon_r()
+		return
+	# Ataque secundario: W con los controles originales; Q con WASD (la W mueve).
+	var secondary: bool = event.physical_keycode == KEY_W if original_controls else event.is_action("ability_q")
+	if original_controls and event.is_action("ability_q"):
+		# Con los controles originales, la Q es el ataque principal (se lee al volar).
+		get_viewport().set_input_as_handled()
+		return
+	if secondary:
 		# Marcar antes de activar: los callbacks de daño pueden retirar la escena.
 		get_viewport().set_input_as_handled()
 		if not event.pressed:
@@ -181,6 +222,20 @@ func _unhandled_input(event: InputEvent) -> void:
 					mana -= 25
 
 
+## Habilidad R del arma. Usa el mismo contenedor de efectos que el pulso de la E.
+func activate_weapon_r() -> bool:
+	if uses_mana and mana < R_MANA:
+		return false
+	weapon_r.effects_parent = pulse_ability.effects_parent
+	if weapon_r.effects_parent == null:
+		weapon_r.effects_parent = get_parent() as Node3D
+	if weapon_r.try_activate():
+		if uses_mana:
+			mana -= R_MANA
+		return true
+	return false
+
+
 ## Habilidad de la tecla E: el aura si el arma es la guitarra; si no, el pulso.
 func e_ability() -> Node3D:
 	if has_node("GuitarAura"):
@@ -202,6 +257,8 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
 		_q_held = false
 		_e_held = false
+		_w_held = false
+		_r_held = false
 
 
 func _constrain_position() -> void:

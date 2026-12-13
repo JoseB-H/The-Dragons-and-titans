@@ -14,6 +14,8 @@ func expect(ok: bool, label: String) -> void:
 
 func run() -> void:
 	var roster = root.get_node("DragonRoster")
+	expect(roster.uses_original_controls() and roster.selected_spells == [&"rejuvenate", &"recall"], "Por defecto: controles originales, D cura y F portal")
+	roster.set_control_scheme(&"mixto")
 	change_scene_to_file("res://scenes/proving_grounds.tscn")
 	await scene_changed
 	expect(current_scene.player.get_node_or_null("SpellD") == null, "Sin hechizos en el esquema WASD")
@@ -23,9 +25,30 @@ func run() -> void:
 	var game = current_scene
 	var player = game.player
 	game._physics_process(1.7)
+	var cure = player.get_node("SpellD")
+	var recall = player.get_node("SpellF")
+	expect(cure.kind == &"rejuvenate" and recall.kind == &"recall" and recall.display_name() == "Recall", "D es Rejuvenate y F es Recall")
+	# Recall: canaliza 2 s y devuelve al jinete a su base.
+	var home: Vector3 = recall.home_of(player)
+	player.position = home + Vector3(14, 0, 3)
+	expect(recall.try_cast() and recall.is_recalling(), "Recall abre el portal")
+	for i in 10:
+		recall._physics_process(0.1)
+	expect(recall.is_recalling() and player.position.distance_to(home) > 10.0, "A mitad de la canalización aún no viaja")
+	for i in 11:
+		recall._physics_process(0.1)
+	expect(not recall.is_recalling() and player.position.distance_to(home) < 0.1, "Tras 2 s vuelve a la base")
+	expect(is_equal_approx(recall.cooldown_remaining, recall.cooldown - 2.1) or recall.cooldown_remaining > 25.0, "Recall entra en recarga")
+	roster.select_spell(0, &"blink")
+	roster.select_spell(1, &"rejuvenate")
+	change_scene_to_file("res://scenes/proving_grounds.tscn")
+	await scene_changed
+	game = current_scene
+	player = game.player
+	game._physics_process(1.7)
 	var blink = player.get_node("SpellD")
 	var heal = player.get_node("SpellF")
-	expect(blink.kind == &"blink" and heal.kind == &"rejuvenate" and blink.display_name() == "Blink", "D es Blink y F es Rejuvenate")
+	expect(blink.kind == &"blink" and heal.kind == &"rejuvenate" and blink.display_name() == "Blink", "Elegidos: D es Blink y F es Rejuvenate")
 	player.position = game.BASE + Vector3(4, 0, 0)
 	var start: Vector3 = player.position
 	expect(blink.try_cast(Vector3.RIGHT), "Blink se lanza")
@@ -83,8 +106,7 @@ func run() -> void:
 	expect(player.is_stunned() and immunity.try_cast() and not player.is_stunned(), "Immunity se lanza aturdido y quita el aturdimiento")
 	player.stun(1.0)
 	expect(not player.is_stunned(), "Immunity protege de nuevos aturdimientos")
-	roster.select_spell(0, &"blink")
-	roster.select_spell(1, &"rejuvenate")
-	roster.set_control_scheme(&"mixto")
+	roster.select_spell(0, &"rejuvenate")
+	roster.select_spell(1, &"recall")
 	print("Hechizos: %d comprobaciones, %d fallos" % [checks, failures])
 	quit(1 if failures else 0)

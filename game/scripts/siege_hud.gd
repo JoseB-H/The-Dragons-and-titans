@@ -13,8 +13,14 @@ const INK := Color(0.06, 0.07, 0.10, 0.94)
 const EDGE := Color(0.56, 0.43, 0.32)
 const GOLD := Color(0.98, 0.86, 0.68)
 
-const SPELL_GLYPHS := {&"blink": &"blink", &"rejuvenate": &"heal", &"iron_hide": &"hide", &"immunity": &"immune"}
-const SPELL_TINTS := {&"blink": Color("#8fd0ff"), &"heal": Color("#7de08a"), &"hide": Color("#c9b08a"), &"immune": Color("#f2e27a")}
+const SPELL_GLYPHS := {&"blink": &"blink", &"rejuvenate": &"heal", &"iron_hide": &"hide", &"immunity": &"immune", &"recall": &"recall"}
+const SPELL_TINTS := {&"blink": Color("#8fd0ff"), &"heal": Color("#7de08a"), &"hide": Color("#c9b08a"), &"immune": Color("#f2e27a"), &"recall": Color("#b58cff")}
+const SLOT_SIZE := 50.0
+const SLOT_STEP := 56.0
+const GROUP_GAP := 10.0
+## Casillas de la barra tal como se dibujaron el último fotograma: [rect, clave], con clave
+## &"q", &"w", &"portrait", &"e", &"r", &"d" o &"f". Las usan el árbol de mejoras y las pruebas.
+var slot_rects: Array = []
 
 var arena: Node3D
 var _font := KIT.FONT
@@ -121,6 +127,16 @@ func _player_score() -> int:
 	return -1
 
 
+## Oro que lleva encima el jugador y su tope. x < 0: el modo no usa oro.
+func _player_gold() -> Vector2i:
+	return Vector2i(-1, 0)
+
+
+## Rangos de las cinco mejoras (Q, W, dragón, E, R). Vacío: el modo no tiene mejoras.
+func _upgrade_ranks() -> Array:
+	return []
+
+
 # --- Regiones --------------------------------------------------------------------------
 
 func _draw_objective_bar(viewport: Vector2) -> void:
@@ -185,26 +201,41 @@ func _draw_top_left(viewport: Vector2) -> void:
 		KIT.text(self, Vector2(160, y), "Muertes", 12, Color("#d06a5a"))
 		KIT.text(self, Vector2(222, y), "%02d" % counts[1], 13, Color("#ff4a3a"))
 		y += 10.0
+	# Dragones del equipo con su retrato y el arma equipada, como en el original.
 	for row in _allies():
 		var actor: Node3D = row[1]
-		var crest := Rect2(12, y + 4, 26, 26)
-		KIT.gradient_rect(self, crest, KIT.TEAM_BLUE.darkened(0.2), KIT.TEAM_BLUE.darkened(0.75))
-		draw_rect(crest, KIT.BRONZE_DARK, false, 1.5)
-		KIT.text(self, crest.position + Vector2(0, 18), String(row[0]).left(1), 14, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 26)
 		var alive: bool = actor.is_alive()
-		KIT.text(self, Vector2(44, y + 14), String(row[0]) if alive else String(row[0]) + " · caído",
+		var portrait := Rect2(12, y + 4, 30, 30)
+		KIT.dragon_portrait(self, portrait, KIT.portrait_color(_dragon_id(actor)))
+		if not alive:
+			draw_rect(portrait, Color(0, 0, 0, 0.6))
+		KIT.weapon_icon(self, Rect2(portrait.end - Vector2(12, 12), Vector2(15, 15)), _weapon_id(actor))
+		KIT.text(self, Vector2(50, y + 14), String(row[0]) if alive else String(row[0]) + " · caído",
 			12, KIT.GOLD_TEXT if row[2] else Color(0.92, 0.92, 0.92))
-		var bar := Rect2(44, y + 19, 88, 5)
+		var bar := Rect2(50, y + 19, 88, 5)
 		draw_rect(bar.grow(1), Color(0, 0, 0, 0.85))
 		var fill := bar
 		fill.size.x *= float(actor.current_health) / maxf(1.0, actor.max_health)
 		KIT.gradient_rect(self, fill, KIT.LIFE.lightened(0.2), KIT.LIFE.darkened(0.4))
-		draw_rect(Rect2(44, y + 26, 88, 2), KIT.MANA.darkened(0.2))
-		y += 33.0
+		draw_rect(Rect2(50, y + 26, 88, 2), KIT.MANA.darkened(0.2))
+		y += 37.0
+
+
+## Dragón de un actor: el perfil elegido por el jugador o el modelo del bot.
+func _dragon_id(actor: Node3D) -> StringName:
+	var id = actor.get("profile_id")
+	if id == null or id == &"":
+		id = actor.get("model_id")
+	return id if id != null else &""
+
+
+func _weapon_id(actor: Node3D) -> StringName:
+	var id = actor.get("equipment_id")
+	return id if id != null else &""
 
 
 func _draw_player_block(viewport: Vector2) -> void:
-	var base := Vector2(14, viewport.y - 96)
+	var base := Vector2(14, viewport.y - 104)
 	var player: Node3D = arena.player
 	# Icono de conversación verde y nombre, como en el original.
 	draw_circle(base + Vector2(8, -6), 7.5, KIT.LIFE.darkened(0.2))
@@ -214,46 +245,85 @@ func _draw_player_block(viewport: Vector2) -> void:
 	if score >= 0:
 		KIT.text(self, base + Vector2(14, 22), "Puntaje:", 13, KIT.SCORE.darkened(0.15))
 		KIT.text(self, base + Vector2(92, 23), str(score), 19, KIT.SCORE)
-	KIT.level_shield(self, base + Vector2(0, 36), _player_level())
-	KIT.pill_bar(self, Rect2(base + Vector2(52, 44), Vector2(150, 11)), _player_xp_fraction(), KIT.XP)
-	var mana_fraction: float = player.mana / 100.0 if player.uses_mana else 1.0
-	KIT.pill_bar(self, Rect2(base + Vector2(52, 66), Vector2(150, 11)), mana_fraction, KIT.ARCANE)
+	# Escudo de nivel y, a su derecha, la barra de oro (con tope) y debajo la de experiencia.
+	KIT.level_shield(self, base + Vector2(0, 40), _player_level())
+	var gold := _player_gold()
+	if gold.x >= 0:
+		KIT.gold_bar(self, Rect2(base + Vector2(56, 46), Vector2(150, 13)), gold.x, gold.y)
+	KIT.pill_bar(self, Rect2(base + Vector2(52, 70), Vector2(154, 11)), _player_xp_fraction(), KIT.ARCANE)
+	KIT.text(self, base + Vector2(56, 94), "Experiencia", 9, Color("#c9a8ee"))
+
+
+## Casillas de la barra: [nodo, tecla, glifo, color, clave]. El nodo null es el retrato.
+func _action_slots(player: Node3D) -> Array:
+	var original: bool = player.original_controls
+	var aura: bool = player.has_node("GuitarAura")
+	var breath: Color = player.weapon.get("projectile_tint") if player.weapon.get("projectile_tint") != null else Color("#f08a2a")
+	var slots := [[player.weapon, "Q" if original else "Clic", &"breath", breath.lightened(0.1), &"q"],
+		[player.power_weapon, "W" if original else "Q", &"power", Color("#3fe0a8"), &"w"],
+		[null, "", &"portrait", Color.WHITE, &"portrait"],
+		[player.get_node("GuitarAura") if aura else player.pulse_ability, "E", &"aura" if aura else &"pulse",
+			Color("#ff73a0") if aura else Color("#4aa8ff"), &"e"]]
+	if player.get("weapon_r") != null:
+		slots.append([player.weapon_r, "R", &"burst", Color("#ffb347"), &"r"])
+	if original:
+		for name in ["SpellD", "SpellF"]:
+			var spell: Node = player.get_node_or_null(name)
+			var glyph: StringName = SPELL_GLYPHS.get(spell.kind, &"spell") if spell != null else &"spell"
+			slots.append([spell, name.right(1), glyph, SPELL_TINTS.get(glyph, Color("#b9a27a")), StringName(name.right(1).to_lower())])
+	return slots
 
 
 func _draw_action_bar(viewport: Vector2) -> void:
 	var player: Node3D = arena.player
-	var original: bool = player.original_controls
-	var slots := [["Weapon", "Clic", &"breath", Color("#f08a2a")], ["PowerWeapon", "Q", &"power", Color("#3fe0a8")],
-		["PulseAbility", "E", &"pulse", Color("#4aa8ff")]]
-	var count := slots.size() + (2 if original else 0)
-	var size := 50.0
-	var step := 56.0
-	var width := count * step - 6.0
+	var slots := _action_slots(player)
+	# Separación extra alrededor del retrato y antes de los hechizos.
+	var offsets := []
+	var x := 0.0
+	for i in slots.size():
+		var key: StringName = slots[i][4]
+		if key in [&"portrait", &"e", &"d"] and i > 0:
+			x += GROUP_GAP
+		offsets.append(x)
+		x += SLOT_STEP
+	var width := x - (SLOT_STEP - SLOT_SIZE)
 	var left := viewport.x * 0.5 - width * 0.5
 	var y := viewport.y - 62.0
-	KIT.gradient_rect(self, Rect2(left - 50, y - 6, width + 100, size + 12), Color(0.06, 0.05, 0.04, 0.0), Color(0.02, 0.02, 0.02, 0.85))
-	var aura: bool = player.has_node("GuitarAura")
-	if aura:
-		slots[2] = ["GuitarAura", "E", &"aura", Color("#ff73a0")]
+	var frame := Rect2(left - 12, y - 8, width + 24, SLOT_SIZE + 16)
+	KIT.gradient_rect(self, Rect2(left - 70, y - 10, width + 140, SLOT_SIZE + 20), Color(0.06, 0.05, 0.04, 0.0), Color(0.02, 0.02, 0.02, 0.85))
+	KIT.gradient_rect(self, frame, Color(0.13, 0.11, 0.09, 0.92), Color(0.04, 0.035, 0.03, 0.95))
+	draw_rect(frame, KIT.BRONZE_DARK, false, 2.0)
+	draw_rect(frame.grow(-2), Color(KIT.BRONZE, 0.45), false, 1.0)
+	var ranks := _upgrade_ranks()
+	slot_rects.clear()
 	for i in slots.size():
-		var node: Node = player.get_node(slots[i][0])
-		var remaining: float = node.cooldown_remaining
-		var total: float = maxf(0.01, node.cooldown)
-		KIT.slot(self, Rect2(left + step * i, y, size, size), slots[i][1], remaining, remaining / total,
-			slots[i][2], slots[i][3], player.can_act())
-	if original:
-		# Hechizos D y F del jinete (Blink y Rejuvenate, provisionales).
-		for i in 2:
-			var spell: Node = player.get_node_or_null(["SpellD", "SpellF"][i])
-			var remaining: float = spell.cooldown_remaining if spell != null else 0.0
-			var total: float = maxf(0.01, spell.cooldown) if spell != null else 1.0
-			var glyph: StringName = SPELL_GLYPHS.get(spell.kind, &"spell") if spell != null else &"spell"
-			KIT.slot(self, Rect2(left + step * (slots.size() + i), y, size, size), ["D", "F"][i], remaining, remaining / total,
-				glyph, SPELL_TINTS.get(glyph, Color("#b9a27a")), spell != null and player.can_act())
+		var rect := Rect2(left + offsets[i], y, SLOT_SIZE, SLOT_SIZE)
+		var key: StringName = slots[i][4]
+		slot_rects.append([rect, key])
+		if key == &"portrait":
+			KIT.dragon_portrait(self, rect, KIT.portrait_color(player.profile_id))
+		else:
+			var node: Node = slots[i][0]
+			var remaining: float = node.cooldown_remaining if node != null else 0.0
+			var total: float = maxf(0.01, node.cooldown) if node != null else 1.0
+			KIT.slot(self, rect, slots[i][1], remaining, remaining / total, slots[i][2], slots[i][3], node != null and player.can_act())
+		if i < 5 and i < ranks.size():
+			for k in mini(int(ranks[i]), 5):
+				KIT.gem(self, rect.position + Vector2(9 + k * 8, SLOT_SIZE - 5), KIT.XP, 3.0)
+	var recall: Node = player.get_node_or_null("SpellF")
+	if recall != null and recall.has_method("is_recalling") and recall.is_recalling():
+		var channel := Rect2(viewport.x * 0.5 - 90, viewport.y - 210, 180, 10)
+		KIT.pill_bar(self, channel, 1.0 - recall._recall_left / recall.RECALL_TIME, SPELL_TINTS[&"recall"], false)
+		KIT.text(self, channel.position + Vector2(0, -4), "Portal a la base", 12, Color("#e2d2ff"), HORIZONTAL_ALIGNMENT_CENTER, channel.size.x)
+	if "upgrade_panel" in arena and arena.upgrade_panel != null and arena.upgrade_panel.has_method("place"):
+		var rects := []
+		for entry in slot_rects.slice(0, 5):
+			rects.append(entry[0])
+		arena.upgrade_panel.place(rects)
 	var life: float = float(player.current_health) / maxf(1.0, player.max_health)
-	KIT.orb(self, Vector2(left - 46, y + 22), 34, life, KIT.LIFE, str(int(player.current_health)), false)
+	KIT.orb(self, Vector2(left - 50, y + 22), 36, life, KIT.LIFE, str(int(player.current_health)), false)
 	var mana: float = player.mana / 100.0 if player.uses_mana else 1.0
-	KIT.orb(self, Vector2(left + width + 44, y + 22), 32, mana, KIT.MANA if player.uses_mana else KIT.MANA.darkened(0.35),
+	KIT.orb(self, Vector2(left + width + 50, y + 22), 34, mana, KIT.MANA if player.uses_mana else KIT.MANA.darkened(0.35),
 		str(int(player.mana)) if player.uses_mana else "", true)
 
 

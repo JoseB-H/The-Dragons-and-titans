@@ -26,6 +26,7 @@ func _mode_objective() -> String:
 		instruction = instruction.replace("E para el pulso", "E para el aura de la guitarra")
 	if arena.player.original_controls:
 		instruction = instruction.replace("Vuela con WASD", "Vuela con clic derecho o Shift")
+		instruction = instruction.replace("Usa clic para disparar, Q para un tiro potente", "Usa Q o clic para disparar, W para un tiro potente")
 	return instruction
 
 
@@ -53,7 +54,12 @@ func _player_level() -> int:
 	return 1 + arena.points + arena.upgrades
 
 
-## La barra amarilla con moneda muestra la bolsa de oro en el tutorial.
+## Bolsa de oro del tutorial (tope LIMIT).
+func _player_gold() -> Vector2i:
+	return Vector2i(arena.purse, arena.LIMIT)
+
+
+## En el tutorial se sube de nivel al depositar la bolsa llena: la experiencia avanza con ella.
 func _player_xp_fraction() -> float:
 	return float(arena.purse) / arena.LIMIT
 

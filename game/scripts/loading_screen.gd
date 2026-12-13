@@ -10,13 +10,15 @@ const MENU := "res://scenes/world_menu.tscn"
 ## Tiempo mínimo en pantalla: evita un parpadeo cuando la escena ya estaba en caché.
 const MIN_TIME := 0.6
 const TIPS := [
-	"Clic izquierdo dispara; Q lanza el tiro potente y E, el pulso o el aura de la Guitarra.",
-	"Con los controles originales, clic derecho o Shift vuela hacia el cursor.",
+	"Q o clic izquierdo: ataque principal. W: ataque secundario. E y R: las dos habilidades del arma.",
+	"Clic derecho o Shift vuela hacia el cursor; Espacio retrocede.",
+	"D cura (Rejuvenate) y F abre un portal a tu base (Recall). Puedes cambiarlos en «Dragones y equipo».",
+	"Cuando subes de nivel, gasta el punto con los botones + o con las teclas 1 a 5.",
 	"En el MOBA, cada obelisco destruido arranca un trozo del escudo de la jaula rival.",
 	"Deposita el oro en el tesoro: te sube de nivel y acerca al Titán del Caos.",
 	"En Capture Points, cada bastión tuyo enciende un portal en tu base.",
 	"En Halvalas, el tesoro limpia los efectos de control: vuelve a él si te aturden.",
-	"D y F lanzan los hechizos del jinete, si usas los controles originales.",
+	"Llevas un tope de oro encima: deposítalo en el tesoro antes de que se llene la bolsa.",
 ]
 
 static var target := MENU
