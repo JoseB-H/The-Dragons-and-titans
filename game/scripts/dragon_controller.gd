@@ -1,5 +1,6 @@
 extends "res://scripts/combat_actor.gd"
-## Controles provisionales: movimiento relativo a pantalla y apuntado en plano XZ.
+## Controles: WASD relativo a pantalla (esquema mixto) o vuelo al cursor (original);
+## apuntado en plano XZ.
 ## La raíz solo se traslada; Facing gira y Camera hereda únicamente la traslación.
 
 const FLIGHT := preload("res://scripts/flight_geometry.gd")
@@ -20,6 +21,8 @@ var profile_name: String
 var equipment_name: String
 var equipment_id: StringName
 
+## Esquema original: WASD no mueve; se vuela con clic derecho o Shift y espacio.
+var original_controls := false
 var uses_mana := false
 var mana := 100.0
 
@@ -38,6 +41,7 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	_apply_profile(get_node("/root/DragonRoster").selected_profile())
+	original_controls = get_node("/root/DragonRoster").uses_original_controls()
 	super._ready()
 	facing.configure(self)
 	for action: StringName in ENTRY_ACTIONS:
@@ -92,7 +96,9 @@ func _physics_process(delta: float) -> void:
 	velocity = Vector3.ZERO
 	if not can_act() or waiting_for_release():
 		return
-	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var input := Vector2.ZERO
+	if not original_controls:
+		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction := FLIGHT.movement(camera, input)
 	if input.is_zero_approx():
 		var retreat := Input.is_action_pressed("fly_from_cursor")
@@ -119,7 +125,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and can_act() and not waiting_for_release():
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP or event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			var step := -1.5 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.5
-			camera.size = clampf(camera.size + step, 12.0, 27.0)
+			if camera.projection == Camera3D.PROJECTION_PERSPECTIVE:
+				camera.fov = clampf(camera.fov + step * 1.6, 30.0, 56.0)
+			else:
+				camera.size = clampf(camera.size + step, 12.0, 27.0)
 			get_viewport().set_input_as_handled()
 	if not event is InputEventKey:
 		return
