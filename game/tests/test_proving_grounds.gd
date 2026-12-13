@@ -15,9 +15,11 @@ func run() -> void:
 	var atlas = current_scene
 	atlas.select_mode(atlas.MODES.find_custom(func(mode): return mode[3]=="proving_grounds"))
 	atlas.enter.pressed.emit()
-	var setup = atlas.find_children("*","ConfirmationDialog",false,false).back()
-	setup.confirmed.emit()
-	await scene_changed
+	await arrive("prematch.tscn")
+	var setup = current_scene
+	expect(setup.shop != null and setup.shop.text.contains("Estela"), "La previa del tutorial ofrece la estela")
+	setup.play()
+	await arrive("proving_grounds.tscn")
 	var game = current_scene
 	expect(game.phase==game.Phase.FLIGHT,"Inicio PvE")
 	expect(not game.cage.take_damage(500,1) and not game.shrine.take_damage(500,1),"Escudos iniciales")
@@ -58,3 +60,13 @@ func run() -> void:
 	expect(current_scene.phase==current_scene.Phase.LOST,"Derrota")
 	print("Proving Grounds: ", failures," fallos")
 	quit(1 if failures else 0)
+
+
+## Espera a que la escena actual sea `ending` (el atlas pasa por la previa y la carga).
+func arrive(ending: String) -> void:
+	# Plazo en tiempo real: la carga va en otro hilo y no depende de los fotogramas.
+	var deadline := Time.get_ticks_msec() + 60000
+	while Time.get_ticks_msec() < deadline:
+		if current_scene != null and current_scene.scene_file_path.ends_with(ending):
+			return
+		await process_frame
