@@ -1,5 +1,39 @@
 # Estado del proyecto
 
+## Fidelidad visual · Nethergate · 8 de diciembre de 2026
+
+Rama `feat/fidelidad-nethergate`, creada sobre `feat/fidelidad-proving-grounds` (PR #3) porque reutiliza su kit. Sigue la referencia del video B en [docs/referencia/REFERENCIA_ORIGINAL.md](referencia/REFERENCIA_ORIGINAL.md).
+
+- **Cañón** (`scripts/nether_landscape.gd`, reescrito): agua oscura a 24 m de profundidad, bruma baja, paredes de pilares de roca con musgo a ambos lados y pilares sueltos entre los carriles, por debajo del vuelo.
+- **Pedestales de captura** sobre pilares: tambor de piedra con cara de nudos tallados que brillan (`assets/pg/rune_disc.gdshader`), verde en neutral como en el original y azul o rojo al capturarlos.
+- **Mesetas de base** con empedrado de losas oscuras, campos de cristales azules y un portal de fuego dorado (`assets/pg/portal.gdshader`).
+- **Keep Gate** como muro de bloques redondeados con puerta y runa (`skin = "keep_gate"` en `nethergate.tscn`); el dintel se sigue derribando al caer el muro.
+- **Torres de cristal** en los carriles (`skin = "crystal"`, método `_tower_skin()` en `frontier.gd`; Frontera no cambia).
+- **Cámara en perspectiva** en Nethergate, como en Proving Grounds.
+- **Arreglo:** los paisajes reemplazan el `WorldEnvironment` de `arena.tscn` en lugar de añadir otro (Godot ignora el segundo). Proving Grounds ajustó su exposición en consecuencia.
+
+Posiciones de bases, torres, pedestales y titanes sin cambios; la lógica del modo es la misma.
+
+**Siguiente tarea:** controles originales como opción (clic derecho o Shift para volar al cursor, espacio hacia atrás) y HUD con la distribución original.
+
+## Fidelidad visual · Proving Grounds · 8 de diciembre de 2026
+
+Rama `feat/fidelidad-proving-grounds`, creada desde `main` (`cbe893c`). Objetivo: que el juego se parezca al original. La investigación está en [docs/referencia/REFERENCIA_ORIGINAL.md](referencia/REFERENCIA_ORIGINAL.md): reglas verificadas con fuentes, minutos de los videos de referencia y colores medidos. El repositorio es público, así que **no incluye capturas ni recursos del juego original**; todo se recrea con geometría, shaders y tipografía propios o con licencia libre.
+
+Hecho en Proving Grounds, siguiendo el recorrido del video A (4:30–11:10):
+
+- **Escenario por zonas** (`scripts/proving_landscape.gd`): plaza aliada con medallones de adoquín en anillos, pasarelas, canales de agua, fachadas de arenisca y torres con cúpula verde nervada; acantilado hacia un mar de nubes; rocas flotantes; isla de roca oscura del santuario; meseta de basalto con lava roja y costra negra.
+- **Estructuras con forma propia** (`scripts/pg_props.gd` y la propiedad `skin` de `siege_core.gd` y `siege_tower.gd`): tesoro octogonal con estanque de oro y haces cian, torretas con domo de energía, obelisco de cristales dorados sobre pilar de roca, santuario de obsidiana con púas y núcleo rojo, torres elementales enlazadas al santuario con rayos, jaulas con rayos azules y un titán dentro (demonio rojo en la base aliada, serafín alado en la enemiga). Sin `skin`, los demás modos conservan sus modelos.
+- **Kit de shaders** en `assets/pg/`: adoquín, piedra, agua, nubes, roca, lava, cúpula, oro y energía, con ruido propio.
+- **Cámara en perspectiva** en Proving Grounds (40° de campo, unos 58° de inclinación) y zoom con rueda compatible con perspectiva en `dragon_controller.gd`.
+- **Etiquetas en el suelo** con Cinzel (OFL, `assets/fonts/`): «Titan Cage», «Hoard», «Obelisk», «Shrine».
+
+Validación en Linux con Godot 4.6.3 y pantalla X11 virtual: **27 de 27 pruebas pasaron** con `tools/run_all_tests.sh`, y se capturó cada zona para compararla con el original.
+
+Limitaciones: los titanes y estructuras son geometría simple con buena silueta, no modelos esculpidos. La lógica, los textos del HUD y los controles no cambian. Falta probarlo en Windows.
+
+**Siguiente tarea:** llevar el kit a Nethergate (cañón, pilares, pedestales tallados, Keep Gate, empedrado, cristales y portal), luego los controles originales como opción y el HUD con la distribución original.
+
 ## v0.7.1 · Fase 0 · 19 de noviembre de 2026
 
 Base de entrega `release/v0.7.1` en `ff4ec9e`. Rama de mantenimiento `chore/v0.7.1-fase0`. El atlas reúne doce destinos, incluidos Nethergate, Proving Grounds, el laboratorio de vuelo y Las Agujas (1v1 LAN). La tabla del [README](../README.md) describe cada modo.

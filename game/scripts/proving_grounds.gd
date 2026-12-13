@@ -16,6 +16,7 @@ const BASE := Vector3(-40,1.5,0)
 const BANK := Vector3(-34,1.5,0)
 const OBELISK := Vector3(-12,1.5,0)
 const LIMIT := 25
+const CAMERA_FOV := 40.0
 @onready var player = $Dragon
 var phase := Phase.FLIGHT
 var purse := 0
@@ -50,38 +51,36 @@ func _ready() -> void:
 	player.power_weapon.projectile_parent = $Effects
 	player.pulse_ability.effects_parent = $Effects
 	player.died.connect(func(): respawn = 3.0; player.facing.hide())
-	player.camera.position = Vector3(3,23,13)
+	# Cámara en perspectiva como el original: unos 60° de inclinación y 40° de campo.
+	player.camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	player.camera.fov = CAMERA_FOV
+	player.camera.far = 220.0
+	player.camera.position = Vector3(0,14.5,9)
 	player.camera.look_at(player.global_position)
-	player.camera.size = 10
 	player.combat_enabled = false
-	_core(BASE-Vector3.RIGHT*2, "Jaula aliada", 1, 250)
-	obelisk = _core(OBELISK, "Obelisco", 1, 320)
+	_core(BASE-Vector3.RIGHT*2, "Jaula aliada", 1, 250, "cage_demon")
+	obelisk = _core(OBELISK, "Obelisco", 1, 320, "obelisk")
 	obelisk.drop_shield()
 	obelisk.died.connect(_end.bind(false))
-	shrine = _core(Vector3(25,1.5,0), "Santuario", 2, 140)
-	cage = _core(Vector3(39,1.5,0), "Jaula del titán", 2, 230)
+	shrine = _core(Vector3(25,1.5,0), "Santuario", 2, 140, "shrine")
+	cage = _core(Vector3(39,1.5,0), "Jaula del titán", 2, 230, "cage_seraph")
 	shrine.died.connect(func(): phase = Phase.CAGE; cage.drop_shield(); shrine.shatter())
 	cage.died.connect(_end.bind(true))
 	for z in [-4,4]:
 		var tower = preload("res://scenes/siege_tower.tscn").instantiate()
 		tower.position = Vector3(20,1.5,z)
 		tower.faction = 2
-		tower.team_color = Color.CORAL
+		tower.skin = "elemental"
+		tower.team_color = Color(1.0, 0.22, 0.1)
 		tower.max_health = 85
 		add_child(tower)
 		tower.combat_enabled = false
 		tower.weapon.projectile_parent = $Effects
+		var link := preload("res://scripts/pg_props.gd").link_beam(self, tower.position + Vector3.UP * 0.3, Vector3(25, 1.2, 0), Color(1.0, 0.3, 0.12))
+		tower.died.connect(link.hide)
 		tower.died.connect(tower.hide)
 		_watch(tower)
 		towers.append(tower)
-	var ring := MeshInstance3D.new()
-	ring.mesh = TorusMesh.new()
-	ring.scale = Vector3(2,.4,2)
-	ring.position = BANK - Vector3.UP*1.25
-	var gold := StandardMaterial3D.new()
-	gold.albedo_color = Color.GOLD
-	ring.material_override = gold
-	add_child(ring)
 	arrow.text = "➤"
 	arrow.modulate = Color.GREEN_YELLOW
 	arrow.font_size = 96
@@ -90,8 +89,9 @@ func _ready() -> void:
 	add_child(arrow)
 	_build_hud()
 
-func _core(at: Vector3, title: String, side: int, hp: int) -> Node3D:
+func _core(at: Vector3, title: String, side: int, hp: int, form := "") -> Node3D:
 	var actor = preload("res://scripts/siege_core.gd").new()
+	actor.skin = form
 	actor.position = at
 	actor.faction = side
 	actor.max_health = hp
@@ -103,7 +103,9 @@ func _core(at: Vector3, title: String, side: int, hp: int) -> Node3D:
 	add_child(actor)
 	var label := Label3D.new()
 	label.text = title
-	label.position.y = 2
+	label.font = preload("res://assets/fonts/Cinzel.ttf")
+	label.outline_size = 10
+	label.position.y = 3.2 if form != "" else 2.0
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	actor.add_child(label)
 	_watch(actor)
@@ -164,7 +166,7 @@ func _physics_process(delta: float) -> void:
 	if phase >= Phase.WON: return
 	if intro_time > 0:
 		intro_time = maxf(0,intro_time-delta)
-		player.camera.size = lerpf(18,10,smoothstep(0,1.6,intro_time))
+		player.camera.fov = lerpf(CAMERA_FOV,CAMERA_FOV+14.0,smoothstep(0,1.6,intro_time))
 		objective.text = "La jaula aliada · Aquí reaparecerás si caes"
 		if intro_time == 0: player.combat_enabled = true
 		return
