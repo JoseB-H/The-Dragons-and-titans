@@ -65,8 +65,10 @@ ground_shader = ExtResource("6")
 [node name="HomeTower" parent="." index="14" instance=ExtResource("7")]
 position = Vector3(-2.8, 1.5, 5.9)
 team_color = Color(0.3, 0.83, 1, 1)
+skin = "elemental"
 
 [node name="RivalTower" parent="." index="15" instance=ExtResource("7")]
 position = Vector3(2.8, 1.5, -5.9)
 faction = 2
 team_color = Color(1, 0.38, 0.24, 1)
+skin = "elemental"
