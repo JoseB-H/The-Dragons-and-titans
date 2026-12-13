@@ -1,5 +1,6 @@
 extends "res://scripts/combat_actor.gd"
-## Controles provisionales: movimiento relativo a pantalla y apuntado en plano XZ.
+## Controles: WASD relativo a pantalla (esquema mixto) o vuelo al cursor (original);
+## apuntado en plano XZ.
 ## La raíz solo se traslada; Facing gira y Camera hereda únicamente la traslación.
 
 const FLIGHT := preload("res://scripts/flight_geometry.gd")
@@ -20,11 +21,28 @@ var profile_name: String
 var equipment_name: String
 var equipment_id: StringName
 
+## Esquema original: WASD no mueve; se vuela con clic derecho o Shift y espacio.
+var original_controls := false
 var uses_mana := false
 var mana := 100.0
+## Maná del original (páginas de dragones de la wiki, verificado): 1000 de máximo y 20/s de
+## regeneración en el grado 0, y alientos que gastan 2 por tick de 0,1 s (20/s). Aquí el
+## máximo es 100, así que se conserva la proporción: 2/s de regeneración y 2/s de aliento.
+## Disparar sin parar no agota el maná; las demás habilidades sí.
+const MANA_REGEN := 2.0
+const BREATH_MANA_PER_SECOND := 2.0
 
 var _q_held := false
 var _e_held := false
+var _w_held := false
+var _r_held := false
+## Segunda habilidad del arma (tecla R), como en el original (wiki «Getting Started»:
+## E y R son las habilidades del arma). Efecto y cifras propios, provisionales: un
+## estallido de 5 m que hace 35 de daño (recarga 9 s, 30 de maná).
+var weapon_r: Node3D
+const R_MANA := 30.0
+## En la Arena de vuelo del prototipo la R reinicia la arena (la asigna arena.gd).
+var r_restarts := false
 var _held_at_start: Array[StringName] = []
 
 const ENTRY_ACTIONS := [&"move_left", &"move_right", &"move_forward", &"move_back", &"fly_to_cursor", &"fly_from_cursor", &"attack", &"ability_q", &"ability_e", &"restore_arena", &"ui_accept"]
@@ -38,8 +56,26 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	_apply_profile(get_node("/root/DragonRoster").selected_profile())
+	original_controls = get_node("/root/DragonRoster").uses_original_controls()
+	if original_controls:
+		# Hechizos D y F del jinete, como en el original (solo con el esquema original:
+		# en el esquema WASD la D mueve). Se eligen en «Dragones y equipo».
+		var chosen: Array = get_node("/root/DragonRoster").selected_spells
+		for pair in [["SpellD", chosen[0]], ["SpellF", chosen[1]]]:
+			var spell: Node3D = preload("res://scripts/spell.gd").new()
+			spell.name = pair[0]
+			spell.setup(pair[1])
+			add_child(spell)
+	weapon_r = preload("res://scripts/pulse_ability.gd").new()
+	weapon_r.name = "WeaponR"
+	weapon_r.damage = 35
+	weapon_r.radius = 5.0
+	weapon_r.cooldown = 9.0
+	weapon_r.effect_duration = 0.6
+	add_child(weapon_r)
 	super._ready()
 	facing.configure(self)
+	_remember_home.call_deferred()
 	for action: StringName in ENTRY_ACTIONS:
 		if Input.is_action_pressed(action):
 			_held_at_start.append(action)
@@ -47,6 +83,12 @@ func _ready() -> void:
 	_e_held = Input.is_action_pressed("ability_e")
 	_constrain_position()
 	reset_physics_interpolation()
+
+
+## Base para el hechizo Recall en modos sin puntos de aparición: donde empezó la partida.
+func _remember_home() -> void:
+	if not has_meta("home"):
+		set_meta("home", position)
 
 
 func _apply_profile(profile: Resource) -> void:
@@ -64,6 +106,11 @@ func _apply_profile(profile: Resource) -> void:
 	power_weapon.projectile_speed = profile.power_projectile_speed
 	power_weapon.projectile_lifetime = profile.power_projectile_lifetime
 	power_weapon.spawn_distance = profile.power_spawn_distance
+	if profile.basic_range > 0.0:
+		weapon.set_range(profile.basic_range)
+	if profile.power_range > 0.0:
+		power_weapon.set_range(profile.power_range)
+	weapon.homing_turn = profile.basic_homing_turn
 	pulse_ability.damage = profile.pulse_damage
 	pulse_ability.radius = profile.pulse_radius
 	pulse_ability.cooldown = profile.pulse_cooldown
@@ -73,8 +120,9 @@ func _apply_profile(profile: Resource) -> void:
 	equipment_id = equipment.id
 	weapon.damage = equipment.damage_for(profile)
 	weapon.cooldown = equipment.cooldown_for(profile)
-	weapon.projectile_tint = equipment.tint
-	weapon.projectile_scale = equipment.visual_scale
+	weapon.projectile_tint = profile.breath_color if profile.breath_color != Color.WHITE else equipment.tint
+	weapon.luminous_trail = true
+	weapon.projectile_scale = equipment.visual_scale * 1.3
 	var marker := MeshInstance3D.new()
 	var mesh := PrismMesh.new()
 	mesh.size = Vector3(0.18, 0.18, 0.45) * equipment.visual_scale
@@ -83,6 +131,14 @@ func _apply_profile(profile: Resource) -> void:
 	material.albedo_color = equipment.tint
 	marker.material_override = material
 	marker.name = "EquipmentMarker"
+	# La guitarra se ve en la espalda de la jinete, y cualquier arma con modelo cuando hay
+	# jinete; entonces no hace falta el marcador genérico.
+	var slung: bool = facing.get("rider") != null and preload("res://scripts/dragon_presentation.gd").WEAPON_MODELS.has(equipment.id)
+	marker.visible = equipment.ability != &"aura" and not slung
+	if equipment.ability == &"aura" and not has_node("GuitarAura"):
+		var aura: Node3D = preload("res://scripts/guitar_aura.gd").new()
+		aura.name = "GuitarAura"
+		add_child(aura)
 	marker.position = Vector3(0.55, 0.17, 0.35)
 	facing.add_child(marker)
 
@@ -90,9 +146,13 @@ func _apply_profile(profile: Resource) -> void:
 func _physics_process(delta: float) -> void:
 	_refresh_input_release()
 	velocity = Vector3.ZERO
-	if not can_act() or waiting_for_release():
+	if uses_mana and is_alive():
+		mana = minf(100.0, mana + MANA_REGEN * delta)
+	if not can_act() or waiting_for_release() or is_stunned():
 		return
-	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var input := Vector2.ZERO
+	if not original_controls:
+		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction := FLIGHT.movement(camera, input)
 	if input.is_zero_approx():
 		var retreat := Input.is_action_pressed("fly_from_cursor")
@@ -105,8 +165,25 @@ func _physics_process(delta: float) -> void:
 	_constrain_position()
 	velocity = (position - previous_position) / maxf(delta, 0.0001)
 	_aim_at_cursor(get_viewport().get_mouse_position())
-	if Input.is_action_pressed("attack"):
-		weapon.try_fire(-facing.global_basis.z)
+	# Ataque principal: clic izquierdo y, con los controles originales, también Q (wiki).
+	if Input.is_action_pressed("attack") or (original_controls and Input.is_physical_key_pressed(KEY_Q)):
+		fire_breath()
+
+
+## Ataque principal con su coste de maná (solo en los modos que usan maná).
+func fire_breath() -> bool:
+	var cost := breath_cost()
+	if uses_mana and mana < cost:
+		return false
+	if weapon.try_fire(-facing.global_basis.z):
+		if uses_mana:
+			mana -= cost
+		return true
+	return false
+
+
+func breath_cost() -> float:
+	return BREATH_MANA_PER_SECOND * weapon.cooldown
 
 
 func _input(_event: InputEvent) -> void:
@@ -119,11 +196,38 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and can_act() and not waiting_for_release():
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP or event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			var step := -1.5 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.5
-			camera.size = clampf(camera.size + step, 12.0, 27.0)
+			if camera.projection == Camera3D.PROJECTION_PERSPECTIVE:
+				camera.fov = clampf(camera.fov + step * 1.6, 30.0, 56.0)
+			else:
+				camera.size = clampf(camera.size + step, 12.0, 27.0)
 			get_viewport().set_input_as_handled()
 	if not event is InputEventKey:
 		return
-	if event.is_action("ability_q"):
+	if original_controls and event.pressed and not event.echo and event.physical_keycode in [KEY_D, KEY_F]:
+		get_viewport().set_input_as_handled()
+		if can_act() and not waiting_for_release():
+			var spell: Node3D = get_node_or_null("SpellD" if event.physical_keycode == KEY_D else "SpellF")
+			if spell != null:
+				spell.try_cast(_cursor_direction(get_viewport().get_mouse_position()))
+		return
+	# R: segunda habilidad del arma mientras se juega. Al terminar la partida (no se puede
+	# actuar) la R queda libre para reiniciar la arena.
+	if event.physical_keycode == KEY_R and not r_restarts and (can_act() or not event.pressed):
+		get_viewport().set_input_as_handled()
+		if not event.pressed:
+			_r_held = false
+		elif not event.echo and not _r_held:
+			_r_held = true
+			if can_act() and not waiting_for_release():
+				activate_weapon_r()
+		return
+	# Ataque secundario: W con los controles originales; Q con WASD (la W mueve).
+	var secondary: bool = event.physical_keycode == KEY_W if original_controls else event.is_action("ability_q")
+	if original_controls and event.is_action("ability_q"):
+		# Con los controles originales, la Q es el ataque principal (se lee al volar).
+		get_viewport().set_input_as_handled()
+		return
+	if secondary:
 		# Marcar antes de activar: los callbacks de daño pueden retirar la escena.
 		get_viewport().set_input_as_handled()
 		if not event.pressed:
@@ -144,8 +248,29 @@ func _unhandled_input(event: InputEvent) -> void:
 			if can_act() and not waiting_for_release():
 				if uses_mana and mana < 25:
 					return
-				if pulse_ability.try_activate() and uses_mana:
+				if e_ability().try_activate() and uses_mana:
 					mana -= 25
+
+
+## Habilidad R del arma. Usa el mismo contenedor de efectos que el pulso de la E.
+func activate_weapon_r() -> bool:
+	if uses_mana and mana < R_MANA:
+		return false
+	weapon_r.effects_parent = pulse_ability.effects_parent
+	if weapon_r.effects_parent == null:
+		weapon_r.effects_parent = get_parent() as Node3D
+	if weapon_r.try_activate():
+		if uses_mana:
+			mana -= R_MANA
+		return true
+	return false
+
+
+## Habilidad de la tecla E: el aura si el arma es la guitarra; si no, el pulso.
+func e_ability() -> Node3D:
+	if has_node("GuitarAura"):
+		return get_node("GuitarAura")
+	return pulse_ability
 
 
 func waiting_for_release() -> bool:
@@ -162,6 +287,8 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
 		_q_held = false
 		_e_held = false
+		_w_held = false
+		_r_held = false
 
 
 func _constrain_position() -> void:
