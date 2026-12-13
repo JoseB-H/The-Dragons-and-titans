@@ -25,6 +25,11 @@ var panel := VBoxContainer.new()
 
 
 func _ready() -> void:
+	preload("res://scripts/sfx.gd").music(self, &"atlas")
+	# Clic suave en todos los botones del atlas (se conectan al estar listos).
+	ready.connect(func():
+		for button: BaseButton in find_children("*", "BaseButton", true, false):
+			button.pressed.connect(func(): preload("res://scripts/sfx.gd").play_ui(self, &"clic", -10.0)), CONNECT_ONE_SHOT)
 	var background := ColorRect.new()
 	background.color = Color("#10191d")
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -41,7 +46,7 @@ func _ready() -> void:
 	page.add_child(header)
 	var heading := Label.new()
 	heading.text = "Dragons and Titans   /   Atlas de los reinos"
-	heading.add_theme_font_size_override("font_size", 29)
+	heading.add_theme_font_size_override("font_size", 23)
 	heading.size_flags_horizontal = SIZE_EXPAND_FILL
 	header.add_child(heading)
 	var lan := Button.new()
@@ -50,15 +55,58 @@ func _ready() -> void:
 	lan.pressed.connect(func(): select_mode(5))
 	var guide := AcceptDialog.new()
 	guide.title = "Guía de modos"
-	var summaries := PackedStringArray()
+	var summaries := PackedStringArray([
+		"CÓMO JUGAR\n"
+		+ "Clic izquierdo dispara · Q tiro potente · E pulso, o el aura con la Guitarra (daña y aturde a quien se queda cerca).\n"
+		+ "Controles WASD: WASD mueve; clic derecho o Shift vuela al cursor; Espacio retrocede.\n"
+		+ "Controles Original: solo ratón, Shift y Espacio; D y F lanzan los hechizos elegidos en «Dragones y equipo».\n"
+		+ "MOBA y Capture Points: deposita oro en el tesoro para subir de nivel (máximo 15) y gasta los puntos en Garras o Escamas.\n"
+		+ "«Vol.» ajusta el volumen; la elección de dragón, arma y hechizos se recuerda.",
+	])
 	for destination in MODES:
 		summaries.append("%s · %s" % [destination[0], destination[2]])
-	guide.dialog_text = "\n\n".join(summaries)
+	# Texto con desplazamiento: la guía completa no cabe en 720 px de alto.
+	var scroll := ScrollContainer.new()
+	scroll.name = "GuideScroll"
+	scroll.custom_minimum_size = Vector2(900, 520)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var guide_text := Label.new()
+	guide_text.name = "GuideText"
+	guide_text.text = "\n\n".join(summaries)
+	guide_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	guide_text.custom_minimum_size = Vector2(880, 0)
+	scroll.add_child(guide_text)
+	guide.add_child(scroll)
 	add_child(guide)
 	var help := Button.new()
 	help.text = "Guía de modos"
 	header.add_child(help)
 	help.pressed.connect(func(): guide.popup_centered())
+	var controls := Button.new()
+	var roster := get_node("/root/DragonRoster")
+	var label_controls := func():
+		controls.text = "Controles: Original" if roster.uses_original_controls() else "Controles: WASD"
+		controls.tooltip_text = "Original: clic derecho o Shift vuela al cursor, espacio retrocede." if roster.uses_original_controls() else "WASD mueve; clic derecho, Shift y espacio también funcionan."
+	label_controls.call()
+	controls.name = "ControlScheme"
+	header.add_child(controls)
+	controls.pressed.connect(func():
+		roster.set_control_scheme(&"mixto" if roster.uses_original_controls() else &"original")
+		label_controls.call())
+	var volume_label := Label.new()
+	volume_label.text = "Vol."
+	header.add_child(volume_label)
+	var volume := HSlider.new()
+	volume.name = "Volume"
+	volume.min_value = 0.0
+	volume.max_value = 1.0
+	volume.step = 0.05
+	volume.custom_minimum_size = Vector2(80, 0)
+	volume.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	volume.value = roster.get_volume()
+	volume.tooltip_text = "Volumen general de efectos y ambiente"
+	header.add_child(volume)
+	volume.value_changed.connect(func(value: float): roster.set_volume(value))
 	var equipment := Button.new()
 	equipment.text = "Dragones y equipo"
 	header.add_child(equipment)
