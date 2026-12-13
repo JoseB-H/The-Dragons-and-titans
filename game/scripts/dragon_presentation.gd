@@ -5,7 +5,13 @@ const MODELS := {
 	&"jade": preload("res://assets/dragons/jade.glb"),
 	&"sentinela": preload("res://assets/dragons/sentinela.glb"),
 }
+const RIDER := preload("res://assets/riders/jinete.glb")
+const GUITAR := preload("res://assets/weapons/guitarra.glb")
+## Punto de la silla en el espacio del modelo, medido sobre el lomo de cada dragón.
+const SADDLES := {&"cobre": Vector3(0, 0.535, -0.30), &"jade": Vector3(0, 0.66, -0.30)}
 var enabled := false
+var rider: Node3D
+var guitar: Node3D
 var bank_enabled := false
 var actor: Node3D
 var model: Node3D
@@ -39,6 +45,7 @@ func configure(owner_actor: Node3D, model_kind: StringName = &"") -> void:
 		skeleton = node
 	for node in model.find_children("*", "AnimationPlayer", true, false):
 		animation = node
+	_mount_rider()
 	# Los recursos importados se comparten; efectos y edición local nunca los mutan.
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		for index in range(mesh.mesh.get_surface_count()):
@@ -142,3 +149,32 @@ func _setup_breath() -> void:
 	breath.mesh = ember
 	breath.position = Vector3(0, 0.28, -1.78)
 	model.add_child(breath)
+
+
+## La jinete va sujeta al hueso Spine para seguir el aleteo; la guitarra, a su espalda.
+func _mount_rider() -> void:
+	if skeleton == null or not SADDLES.has(kind) or skeleton.find_bone("Spine") < 0:
+		return
+	var skeleton_in_model := Transform3D()
+	var node: Node = skeleton
+	while node != model and node != null:
+		skeleton_in_model = (node as Node3D).transform * skeleton_in_model
+		node = node.get_parent()
+	var saddle: Vector3 = skeleton_in_model.affine_inverse() * SADDLES[kind]
+	var bone := skeleton.find_bone("Spine")
+	var mount := BoneAttachment3D.new()
+	mount.name = "RiderMount"
+	mount.bone_name = "Spine"
+	skeleton.add_child(mount)
+	rider = RIDER.instantiate()
+	rider.name = "Rider"
+	rider.transform = skeleton.get_bone_global_rest(bone).affine_inverse() * Transform3D(Basis(), saddle)
+	mount.add_child(rider)
+	if actor.get("equipment_id") == &"guitarra":
+		guitar = GUITAR.instantiate()
+		guitar.name = "Guitar"
+		# Colgada en diagonal sobre la espalda: cuerpo abajo (+Z del modelo) y mástil
+		# asomando sobre el hombro derecho.
+		var slung := Basis(Vector3.BACK, 0.6) * Basis(Vector3.RIGHT, PI * 0.5)
+		guitar.transform = Transform3D(slung.scaled(Vector3.ONE * 0.8), Vector3(0.02, 0.6, 0.22))
+		rider.add_child(guitar)

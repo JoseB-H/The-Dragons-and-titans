@@ -1,0 +1,62 @@
+---
+title: Registro de fallos y mejoras
+date: 2026-12-09
+tags: [fallos, mejoras, continuidad]
+aliases: [Fallos y mejoras, Registro de errores]
+---
+# Registro de fallos y mejoras
+
+Registro común para todos los agentes (Claude, ChatGPT, Codex u otros). Cada entrega añade sus fallos y sus mejoras **antes** de abrir el PR. Las fechas van en la hora de Bogotá.
+
+Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un fallo enseña algo que otro agente debería saber antes de empezar, va también a [Lecciones para agentes](#lecciones-para-agentes).
+
+## Fallos
+
+| Fecha | Área | Fallo | Causa | Solución | PR |
+|---|---|---|---|---|---|
+| 2026-12-08 | Escenarios | La iluminación nueva de Proving Grounds y Nethergate no se aplicaba | `arena.tscn` ya trae un `WorldEnvironment` y Godot solo usa uno por escena; el segundo se ignoraba sin aviso | `pg_props.apply_environment()` reutiliza el nodo existente; luego se reajustó la exposición de Proving Grounds, que quedó más clara | #4 |
+| 2026-12-08 | Estructuras | Error de tipo al asignar la gema del núcleo | `gem_node` tipado como `MeshInstance3D` y los skins devuelven `Node3D` | Tipo cambiado a `Node3D` en `siege_core.gd` | #3 |
+| 2026-12-08 | GDScript | `Cannot infer the type of fan` | Variable sin tipo leída de un array sin tipo | Tipado explícito: `var fan: float`, `for side: float in [...]` | #3 |
+| 2026-12-08 | Arte | Las esferas de escudo de cristal no se parecían al original | Forma equivocada | Cúpula de energía aditiva en obelisco y santuario; sin cúpula en jaulas y Keep Gate | #3, #4 |
+| 2026-12-08 | Arte | La Keep Gate se veía como una línea fina desde la cámara | Bloques demasiado pequeños | Bloques de 2,3 × 1,2 × 1,4 m, postes y runa | #4 |
+| 2026-12-08 | Investigación | La wiki de Fandom no se puede leer con WebFetch | Bloqueo del sitio | Se usaron guías de Steam y fragmentos de búsqueda; fuentes en `docs/referencia/REFERENCIA_ORIGINAL.md` | #3 |
+| 2026-12-08 | GitHub | `gh pr create` falla | GraphQL bloqueado en este entorno | `gh api repos/JoseB-H/The-Dragons-and-titans/pulls -f ... -F body=@archivo` | todos |
+| 2026-12-08 | GitHub | No se pueden subir etiquetas ni crear releases | Bloqueo del entorno | La etiqueta y el release de v0.7.1 se crean a mano en la web de GitHub | — |
+| 2026-12-08 | HUD | La ayuda de controles del panel de objetivo se superponía | Todas las líneas partidas se dibujaban en la misma altura | Se dibujan de abajo arriba y `panel_height()` las cuenta | #5 |
+| 2026-12-08 | HUD | Errores `Triangulation failed` en la consola | Polígonos degenerados (barras casi vacías, orbe con poco líquido) | `hud_kit.poly()` comprueba `Geometry2D.triangulate_polygon` antes de dibujar; `gradient_rect` ignora tamaños nulos | #5 |
+| 2026-12-08 | Pruebas | La prueba de vuelo al cursor fallaba sin ventana | Sin ventana, el ratón no tiene una posición válida (daba `(0, -280)`) | `test_control_scheme` corre con ventana (lista de `tools/run_all_tests.sh`) y usa `warp_mouse` | #5 |
+| 2026-12-08 | Documentación | La referencia decía que v0.7.1 solo tenía WASD | El vuelo al cursor (clic derecho, Shift y espacio) ya existía y no se comprobó | Corregido en `REFERENCIA_ORIGINAL.md`; el cambio real fue liberar WASD en el esquema original | #5 |
+| 2026-12-09 | Modelos | Cobre v2 no pasaba `test_presentation` | La prueba exige mapas de normales en piel y membrana, y el modelo no los tenía | `build_cobre_v2.py` genera mapas de normales a partir del relieve de las texturas | #6 |
+| 2026-12-09 | Importación | Errores `Unrecognized UID` al reimportar | Quedaron en caché las texturas extraídas del Cobre anterior, ya borradas | Se borraron `cobre_Skin_*.png` y `cobre_Membrane_*.png`; la segunda importación sale limpia | #6 |
+| 2026-12-09 | Modelos | La guitarra colgaba al revés, como un palo sobre la cabeza | Se supuso que el cuerpo estaba en −Z y está en +Z | Se midió el ancho del modelo a lo largo; ahora va con el cuerpo abajo y el mástil sobre el hombro, a escala 0,8 | #6 |
+| 2026-12-09 | Modelos | Un prisma rosa (marcador de arma) aparecía sobre el ala | El marcador genérico se crea con cualquier arma | Oculto cuando el arma tiene el aura, porque ya se ve la guitarra | #6 |
+| 2026-12-09 | Combate | Riesgo de que un aturdido dejara de ser objetivo | Los enemigos solo atacan a quien tiene `can_act()` | El aturdimiento va aparte: `is_stunned()` solo bloquea moverse y disparar | #6 |
+| 2026-12-09 | Pruebas | 8 pruebas fallaron al poner la Guitarra como arma por defecto | Multiplicadores de 0,9 inventados y pruebas antiguas que esperan el pulso en la E | Guitarra a ×1,0 (no se inventan cifras); `test_match_state`, `test_t04`, `test_t04_window` y `test_v02_window` fijan Ascua al empezar | #6 |
+| 2026-12-09 | Pruebas | Fallos falsos de movimiento en `test_v02_window` | Se lanzó a mano sin `--fixed-fps 60` | Usar siempre los argumentos de `tools/run_all_tests.sh` | #6 |
+| 2026-12-09 | Proceso | Los PR #3 a #6 se subieron sin actualizar esta bóveda | Solo se actualizaron `docs/ESTADO.md` y el README | Notas creadas a posteriori; ahora la bóveda forma parte del cierre de cada entrega | #6 |
+
+## Mejoras
+
+| Fecha | Mejora | Nota |
+|---|---|---|
+| 2026-12-08 | Proving Grounds recreado según el original: plaza, nubes, obelisco dorado, santuario de obsidiana, torres elementales con rayos, lava con costra y titanes en jaulas de rayos | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
+| 2026-12-08 | Nethergate recreado: cañón oscuro, pilares con musgo, pedestales con runas de nudos, mesetas de losas, Keep Gate de bloques, cristales y portales | [Fidelidad Nethergate](Fidelidad%20Nethergate.md) |
+| 2026-12-08 | Cámara en perspectiva y fuente Cinzel (OFL) en los mapas recreados | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
+| 2026-12-08 | Esquema de controles «Original» elegible en el atlas | [Controles y HUD original](Controles%20y%20HUD%20original.md) |
+| 2026-12-08 | HUD con la distribución original en todos los modos de asedio y en Proving Grounds | [Controles y HUD original](Controles%20y%20HUD%20original.md) |
+| 2026-12-09 | Cobre v2, jinete y guitarra integrados como equipo por defecto | [Equipo por defecto](Equipo%20por%20defecto.md) |
+| 2026-12-09 | Aura de la guitarra y aturdimiento en el combate | [Equipo por defecto](Equipo%20por%20defecto.md) |
+| 2026-12-09 | Pruebas nuevas: `test_control_scheme` (11) y `test_guitar_aura` (18); la suite pasó de 27 a 29 | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
+
+## Lecciones para agentes
+
+- **Lee antes de afirmar.** Comprueba en el código lo que dice un documento; la referencia afirmaba algo falso sobre los controles.
+- **Un solo `WorldEnvironment`.** Para cambiar la luz de un mapa, modifica el nodo de `arena.tscn` (`pg_props.apply_environment`), no añadas otro.
+- **Lanza las pruebas como el script.** `tools/run_all_tests.sh` usa `--fixed-fps 60`, una carpeta de datos temporal (`XDG_DATA_HOME`) y ventana con xvfb para las pruebas gráficas. Fuera de esas condiciones salen fallos falsos.
+- **No inventes cifras.** Lo que no venga del original ni del usuario se marca como provisional, o se deja neutro (×1,0).
+- **El arma por defecto es la Guitarra.** Una prueba que valide el pulso de la E debe fijar `selected_weapon_id = &"ascua"`.
+- **El repo es público.** Nunca subas capturas, modelos, texturas, logos ni audio del juego original. Las comparaciones visuales se guardan fuera del repo.
+- **PR en GitHub:** usa la API REST; GraphQL, etiquetas y releases están bloqueados aquí.
+- **Cierre de cada entrega:** `docs/ESTADO.md`, esta bóveda ([Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md), [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) y este registro) y, si cambian los controles, el README.
+
+Related: [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md) · [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) · [Mapa de desarrollo](Mapa%20de%20desarrollo.md)
