@@ -214,13 +214,14 @@ func _physics_process(delta: float) -> void:
 			if not safe or not dragon.can_act(): continue
 			if tick:
 				_heal(dragon,10)
-				if dragon==player: player.mana=minf(100,player.mana+10)
+				if dragon==player: player.mana=minf(player.max_mana,player.mana+10)
 			var earned: int = wallets[dragon]
 			if earned>0:
 				var before := level_of(dragon)
 				experience[dragon]+=earned
 				var gained := level_of(dragon)-before
 				dragon.max_health+=5*gained
+				if dragon.has_method("grow_mana"): dragon.grow_mana(gained)
 				points[dragon]+=gained
 				team_gold[side]+=earned
 				wallets[dragon]=0

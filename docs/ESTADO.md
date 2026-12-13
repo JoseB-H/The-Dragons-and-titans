@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## Maná por nivel · 13 de diciembre de 2026
+
+Rama `feat/mana-por-nivel`, creada sobre `feat/aliento-dragon` (PR #86).
+
+- **Nuevo:** el maná máximo sube 5 por nivel (en el original, 50 sobre 1000) y se rellena lo añadido.
+- **Coherencia:** el HUD, las pociones, el tesoro y la reaparición usan ese máximo.
+- **ZIP v2.1** (`0891db3`, PR #3 a #86): entregado y verificado desde una extracción limpia.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 74/74 pasan.
+
 ## Aliento del dragón · 13 de diciembre de 2026
 
 Rama `feat/aliento-dragon`, creada sobre `feat/subida-nivel` (PR #85).

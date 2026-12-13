@@ -178,7 +178,7 @@ func _physics_process(delta: float) -> void:
 			player.reset_physics_interpolation()
 			player.current_health = player.max_health
 			player.health_changed.emit(player.current_health,player.max_health)
-			player.mana = 100
+			player.mana = player.max_mana
 			player.facing.show()
 	# La regeneración de maná (2/s) la aplica el propio dragón (dragon_controller.gd).
 	shake = maxf(0,shake-delta)

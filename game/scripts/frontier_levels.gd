@@ -64,6 +64,8 @@ func _grant(at: Vector3, side: int, value: int) -> void:
 	if gained <= 0:
 		return
 	nearest.max_health += 5 * gained
+	if nearest.has_method("grow_mana"):
+		nearest.grow_mana(gained)
 	points[nearest] += gained
 	preload("res://scripts/level_up_fx.gd").celebrate(self, nearest, level_of(nearest))
 	if nearest == player:

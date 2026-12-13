@@ -323,7 +323,7 @@ func _draw_action_bar(viewport: Vector2) -> void:
 		arena.upgrade_panel.place(rects)
 	var life: float = float(player.current_health) / maxf(1.0, player.max_health)
 	KIT.orb(self, Vector2(left - 50, y + 22), 36, life, KIT.LIFE, str(int(player.current_health)), false)
-	var mana: float = player.mana / 100.0 if player.uses_mana else 1.0
+	var mana: float = player.mana / player.max_mana if player.uses_mana else 1.0
 	KIT.orb(self, Vector2(left + width + 50, y + 22), 34, mana, KIT.MANA if player.uses_mana else KIT.MANA.darkened(0.35),
 		str(int(player.mana)) if player.uses_mana else "", true)
 

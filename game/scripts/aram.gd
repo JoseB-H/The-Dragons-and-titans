@@ -129,7 +129,7 @@ func _record_defeat(dragon: Node3D) -> void:
 
 func _respawn(dragon: Node3D) -> void:
 	super._respawn(dragon)
-	if dragon == player: player.mana = 100
+	if dragon == player: player.mana = player.max_mana
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
@@ -152,8 +152,8 @@ func _physics_process(delta: float) -> void:
 		for dragon in teams[int(potion.get_meta("team"))-1]:
 			if not dragon.can_act() or Vector2(dragon.position.x - potion.position.x, dragon.position.z - potion.position.z).length()>1.8: continue
 			if potion.get_meta("mana"):
-				if dragon != player or player.mana >= 100: continue
-				player.mana = minf(100,player.mana+35)
+				if dragon != player or player.mana >= player.max_mana: continue
+				player.mana = minf(player.max_mana,player.mana+35)
 			else:
 				if dragon.current_health >= dragon.max_health: continue
 				dragon.current_health = mini(dragon.max_health,dragon.current_health+30)

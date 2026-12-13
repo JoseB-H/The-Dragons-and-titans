@@ -198,6 +198,8 @@ func _physics_process(delta: float) -> void:
 			if rank > level[dragon]:
 				var gained: int = rank-int(level[dragon])
 				dragon.max_health += gained*5
+				if dragon.has_method("grow_mana"):
+					dragon.grow_mana(gained)
 				level[dragon] = rank
 				points[dragon] += gained
 				preload("res://scripts/level_up_fx.gd").celebrate(self, dragon, rank)

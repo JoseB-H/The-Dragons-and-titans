@@ -10,7 +10,7 @@ func _player_gold() -> Vector2i:
 
 
 func _mode_objective() -> String:
-	return "Balista %d/75 · Maná %d/100" % [arena.bank[0],int(arena.player.mana)]
+	return "Balista %d/75 · Maná %d/%d" % [arena.bank[0],int(arena.player.mana),int(arena.player.max_mana)]
 
 func _map_field(field: Rect2,factor: float) -> void:
 	draw_rect(field,INK)

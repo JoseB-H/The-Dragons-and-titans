@@ -48,5 +48,15 @@ func run() -> void:
 		if p.fire_breath():
 			shots += 1
 	expect(shots > 20 and absf(p.mana - 60.0) < 3.0, "Disparar sin parar no agota el maná (%d disparos, %.1f de maná)" % [shots, p.mana])
+	# Maná máximo por nivel: +5 (en el original, +50 sobre 1000).
+	a.set_physics_process(true)
+	p.mana = 40.0
+	a.wallets[p] = 65
+	p.position = a.hoards[0][1]
+	a._physics_process(0.016)
+	expect(a.level_of(p) == 3 and is_equal_approx(p.max_mana, 110.0) and p.mana >= 50.0, "Dos niveles suben el maná máximo a 110 y rellenan lo añadido")
+	p.mana = 109.0
+	p._physics_process(1.0)
+	expect(is_equal_approx(p.mana, 110.0), "La regeneración llega al nuevo máximo")
 	print("Maná: %d comprobaciones, %d fallos" % [checks, failures])
 	quit(1 if failures else 0)

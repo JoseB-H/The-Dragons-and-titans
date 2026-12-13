@@ -25,6 +25,10 @@ var equipment_id: StringName
 var original_controls := false
 var uses_mana := false
 var mana := 100.0
+## Maná máximo. En el original sube 50 por nivel sobre 1000 (wiki, verificado): aquí, 5
+## por nivel sobre 100 (`grow_mana`).
+var max_mana := 100.0
+const MANA_PER_LEVEL := 5.0
 ## Maná del original (páginas de dragones de la wiki, verificado): 1000 de máximo y 20/s de
 ## regeneración en el grado 0, y alientos que gastan 2 por tick de 0,1 s (20/s). Aquí el
 ## máximo es 100, así que se conserva la proporción: 2/s de regeneración y 2/s de aliento.
@@ -147,7 +151,7 @@ func _physics_process(delta: float) -> void:
 	_refresh_input_release()
 	velocity = Vector3.ZERO
 	if uses_mana and is_alive():
-		mana = minf(100.0, mana + MANA_REGEN * delta)
+		mana = minf(max_mana, mana + MANA_REGEN * delta)
 	if not can_act() or waiting_for_release() or is_stunned():
 		return
 	var input := Vector2.ZERO
@@ -180,6 +184,12 @@ func fire_breath() -> bool:
 			mana -= cost
 		return true
 	return false
+
+
+## Sube el maná máximo por niveles ganados y rellena lo añadido.
+func grow_mana(levels: int) -> void:
+	max_mana += MANA_PER_LEVEL * levels
+	mana = minf(max_mana, mana + MANA_PER_LEVEL * levels)
 
 
 func breath_cost() -> float:

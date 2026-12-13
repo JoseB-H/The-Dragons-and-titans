@@ -118,6 +118,11 @@ Los bots siguen gastando en `claws` y `scales`. En Capture Points, con puntos la
 - **Efecto:** disparar sin parar no agota el maná, pero W (20), E (25) y R (30) sí lo gastan.
 - Solo en los modos con maná: Proving Grounds, MOBA y Halvalas. La regeneración propia de Proving Grounds (3/s) se sustituye por la del dragón.
 - **Prueba:** `test_mana`, con 6 comprobaciones.
+- **Maná por nivel (PR #87):**
+  - En el original, el maná máximo sube 50 por nivel sobre 1000 (wiki). Aquí sube 5 por nivel sobre 100 (`max_mana`, `grow_mana()`), y se rellena lo añadido.
+  - Pasa en los cuatro modos con niveles.
+  - El orbe del HUD, las pociones, el tesoro y la reaparición usan el máximo actual en lugar de 100.
+  - `test_mana` pasa a 8 comprobaciones.
 
 ## Retratos con el modelo 3D (PR #78)
 
