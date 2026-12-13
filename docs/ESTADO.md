@@ -1,5 +1,14 @@
 # Estado del proyecto
 
+## Bruma de la vitrina · 12 de diciembre de 2026
+
+Rama `feat/bruma-vitrina`, creada sobre `feat/emblema-victoria` (PR #69).
+
+- **Nuevo:** en la vitrina de la vista previa, una bruma morada sale del pie de cada menhir y una luz morada tiñe la piedra, como en el video A (2:00).
+- **Prueba:** `test_vitrina` comprueba también la bruma.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 63/63 pasan.
+
 ## Emblema de victoria y derrota · 12 de diciembre de 2026
 
 Rama `feat/emblema-victoria`, creada sobre `feat/vitrina-estrado` (PR #68).

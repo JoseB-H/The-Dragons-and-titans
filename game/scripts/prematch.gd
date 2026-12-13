@@ -121,6 +121,14 @@ func _build_showcase(stage: Node3D) -> void:
 		menhir.scale = Vector3.ONE * 1.1
 		stage.add_child(menhir)
 		P.override_materials(menhir, {"Roca": stone})
+		# Bruma morada que sale de la base del menhir y luz del mismo color (video A 2:00).
+		stage.add_child(_menhir_mist(menhir.position + Vector3.UP * 0.25, index))
+		var light := OmniLight3D.new()
+		light.light_color = RING_COLOR
+		light.light_energy = 0.9
+		light.omni_range = 3.2
+		light.position = menhir.position + Vector3.UP * 1.4
+		stage.add_child(light)
 		for level in 2:
 			var ring := TorusMesh.new()
 			ring.inner_radius = 0.82
@@ -151,6 +159,52 @@ func _build_showcase(stage: Node3D) -> void:
 		pine.scale = Vector3.ONE * random.randf_range(1.3, 2.0)
 		stage.add_child(pine)
 		P.override_materials(pine, {"Copa": leaves, "Tronco": bark})
+
+
+func _menhir_mist(at: Vector3, index: int) -> CPUParticles3D:
+	var puff := GradientTexture2D.new()
+	puff.fill = GradientTexture2D.FILL_RADIAL
+	puff.fill_from = Vector2(0.5, 0.5)
+	puff.fill_to = Vector2(1.0, 0.5)
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1, 1, 1, 0.5))
+	fade.set_color(1, Color(1, 1, 1, 0.0))
+	puff.gradient = fade
+	var material := StandardMaterial3D.new()
+	material.albedo_texture = puff
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	material.vertex_color_use_as_albedo = true
+	var quad := QuadMesh.new()
+	quad.size = Vector2(1.4, 1.4)
+	quad.material = material
+	var mist := CPUParticles3D.new()
+	mist.name = "BrumaMenhir%d" % index
+	mist.mesh = quad
+	mist.amount = 14
+	mist.lifetime = 3.5
+	mist.preprocess = 3.5
+	mist.position = at
+	mist.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	mist.emission_sphere_radius = 0.6
+	mist.direction = Vector3(0, 0.3, 1)
+	mist.spread = 70.0
+	mist.gravity = Vector3.ZERO
+	mist.initial_velocity_min = 0.25
+	mist.initial_velocity_max = 0.6
+	var grow := Curve.new()
+	grow.add_point(Vector2(0, 0.6))
+	grow.add_point(Vector2(1, 1.8))
+	mist.scale_amount_curve = grow
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(RING_COLOR, 0.0))
+	ramp.add_point(0.3, Color(RING_COLOR, 0.45))
+	ramp.set_color(ramp.get_point_count() - 1, Color(RING_COLOR, 0.0))
+	mist.color_ramp = ramp
+	mist.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mist
 
 
 func _section(parent: Control, text: String) -> void:

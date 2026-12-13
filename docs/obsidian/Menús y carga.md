@@ -54,4 +54,8 @@ Sustituye al tambor gris con disco de runas.
 
 **Prueba:** `test_vitrina` (5 comprobaciones).
 
+### Bruma de los menhires (PR #70)
+
+En el video A (2:00), una bruma morada sale de la base de los menhires y tiñe la piedra. Cada menhir lleva ahora 14 bocanadas aditivas moradas que se abren y se desvanecen (`BrumaMenhir0..2`) y una luz morada suave. **Prueba:** `test_vitrina` comprueba también la bruma (6 comprobaciones).
+
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md), [Equipo por defecto](Equipo%20por%20defecto.md), [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

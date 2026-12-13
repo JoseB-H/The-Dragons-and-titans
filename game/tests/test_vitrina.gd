@@ -38,5 +38,7 @@ func run() -> void:
 		if mesh_node.mesh is CylinderMesh and is_equal_approx((mesh_node.mesh as CylinderMesh).top_radius, 2.0):
 			lit = false
 	expect(lit, "Sin el disco de runas anterior")
+	var mists := stage.find_children("BrumaMenhir*", "CPUParticles3D", false, false)
+	expect(mists.size() == 3 and mists.all(func(m): return m.emitting), "Bruma morada al pie de cada menhir (%d)" % mists.size())
 	print("Vitrina: %d comprobaciones, %d fallos" % [checks, failures])
 	quit(1 if failures else 0)
