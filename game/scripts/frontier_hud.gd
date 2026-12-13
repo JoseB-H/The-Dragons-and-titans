@@ -12,44 +12,40 @@ func _mode_objective() -> String:
 	return "Destruye el núcleo ígneo"
 
 
-func _draw() -> void:
-	super._draw()
-	if not is_instance_valid(arena) or arena.state != 0:
-		return
-	var viewport := get_viewport_rect().size
-	_caption(Vector2(20, 80), "Bajas %d — %d · Oleada %d" % [arena.scores[0], arena.scores[1], arena.wave_number], GOLD, 16)
-	_caption(Vector2(20, 105), "M · Vista táctica", Color.WHITE, 15)
-	var row_y := 126.0
+func _team_counts() -> Array:
+	return [arena.scores[0], arena.scores[1]]
+
+
+func _extra_lines() -> Array:
+	return ["Oleada %d · M vista táctica" % arena.wave_number]
+
+
+func _allies() -> Array:
+	var rows := []
 	for ally in arena.teams[0]:
 		var is_player: bool = ally == arena.player
-		var ally_name: String = arena.player.profile_name if is_player else "Ala %d" % arena.teams[0].find(ally)
-		var row := Rect2(15, row_y, 117, 23)
-		_panel(row)
-		_caption(row.position + Vector2(5, 14), ally_name if ally.is_alive() else ally_name + " · caído", GOLD if is_player else Color.WHITE, 13)
-		_bar(Rect2(row.position + Vector2(5, 17), Vector2(106, 3)), ally, BLUE)
-		row_y += 25
-	if not arena.player.is_alive():
-		var status := Rect2(viewport * 0.5 - Vector2(125, 34), Vector2(250, 68))
-		_panel(status)
-		_caption(status.position + Vector2(19, 42), "Reaparición en %d s" % arena.seconds_to_respawn(), GOLD, 22)
-	if arena.tactical_open:
-		var size := Vector2(minf(viewport.x - 100.0, 910.0), minf(viewport.y - 155.0, 500.0))
-		var frame := Rect2((viewport - size) / 2, size)
-		_panel(frame)
-		_caption(frame.position + Vector2(24, 34), _mode_title() + "  /  VISTA TÁCTICA", GOLD, 22)
-		_caption(Vector2(frame.position.x + 24, frame.end.y - 18), "M · Cerrar  |  Círculos: dragones  ·  Cuadrados: torres  ·  Rombos: núcleos", Color.WHITE, 16)
-		_map_field(Rect2(frame.position + Vector2(22, 56), frame.size - Vector2(44, 106)), 1.8)
+		rows.append([arena.player.profile_name if is_player else "Ala %d" % arena.teams[0].find(ally), ally, is_player])
+	return rows
 
 
-func _draw_map(rect: Rect2) -> void:
-	var map := Rect2(rect.end - Vector2(206, 132), Vector2(206, 132))
-	_panel(map)
-	_map_field(map.grow(-8.0), 1.0)
+func _draw() -> void:
+	super._draw()
+	if not is_instance_valid(arena) or arena.state != 0 or not arena.tactical_open:
+		return
+	var viewport := get_viewport_rect().size
+	var size := Vector2(minf(viewport.x - 100.0, 910.0), minf(viewport.y - 155.0, 500.0))
+	var frame := Rect2((viewport - size) / 2, size)
+	_panel(frame)
+	_caption(frame.position + Vector2(24, 34), _mode_title() + "  /  VISTA TÁCTICA", GOLD, 22)
+	_caption(Vector2(frame.position.x + 24, frame.end.y - 18), "M · Cerrar  |  Círculos: dragones  ·  Cuadrados: torres  ·  Rombos: núcleos", Color.WHITE, 15)
+	var field := Rect2(frame.position + Vector2(22, 56), frame.size - Vector2(44, 106))
+	KIT.carved_frame(self, field)
+	_map_field(field, 1.8)
 
 
 func _map_field(field: Rect2, scale_factor: float) -> void:
-	draw_rect(field, Color(0.15, 0.23, 0.34))
-	draw_rect(Rect2(field.position + Vector2(field.size.x / 2, 0), Vector2(field.size.x / 2, field.size.y)), Color(0.28, 0.13, 0.13))
+	draw_rect(field, Color(0.1, 0.14, 0.15))
+	draw_rect(Rect2(field.position + Vector2(field.size.x / 2, 0), Vector2(field.size.x / 2, field.size.y)), Color(0.2, 0.11, 0.09))
 	for z in [-15.0, 0.0, 15.0]:
 		var start := _map_position(field, Vector3(-35, 0, z))
 		var end := _map_position(field, Vector3(35, 0, z))
