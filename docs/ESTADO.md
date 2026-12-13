@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## Marcadores del atlas · 13 de diciembre de 2026
+
+Rama `feat/marcadores-atlas`, creada sobre `feat/bastiones-roca` (PR #73).
+
+- **Antes:** los destinos del atlas eran botones grises.
+- **Ahora** son cintas con el nombre en las letras del juego y un alfiler con una gema que señala el lugar, como en el mapa del video A (0:30). La gema del destino elegido brilla.
+- **Prueba:** nueva `test_marcadores_atlas`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 65/65 pasan.
+
 ## Bastiones de Capture Points sobre peñascos · 13 de diciembre de 2026
 
 Rama `feat/bastiones-roca`, creada sobre `feat/islas-carril` (PR #72).

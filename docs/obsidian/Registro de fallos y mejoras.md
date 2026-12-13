@@ -177,6 +177,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Martillo astral y Ascua con modelo propio, a la espalda de la jinete como la guitarra | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-10 | Arena de vuelo y Santuario sobre una isla de adoquín del kit; balizas con runa y haz; panel de estado con la paleta del HUD | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 2026-12-10 | Mire Bog como pantano: claro de barro, charcas, juncos, árboles retorcidos con raíces y musgo, choza de la aldea y anciano con modelo propio | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
+| 2026-12-13 | Marcadores del atlas como en el mapa del original: cinta con letras del juego y alfiler con gema que señala el lugar | [Menús y carga](Men%C3%BAs%20y%20carga.md) |
 | 2026-12-13 | Bastiones de Capture Points sobre peñascos oscuros, facetados y cuarteados | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
 | 2026-12-12 | Islas de los carriles del MOBA con los peñascos oscuros, facetados y cuarteados del resto del cielo | [Fidelidad MOBA](Fidelidad%20MOBA.md) |
 | 2026-12-12 | Acabado de las escamas: contorno iluminado en piel y membrana, escamas más lustrosas, cuernos pulidos y ojos que brillan, en partida y en los menús | [Equipo por defecto](Equipo%20por%20defecto.md) |

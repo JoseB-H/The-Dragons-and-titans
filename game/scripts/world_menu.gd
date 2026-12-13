@@ -14,6 +14,9 @@ const MODES := [
 	["Proving Grounds","Tutorial PvE · Un jugador","Elige tu equipo, defiende el obelisco y rompe el escudo de la jaula enemiga.","proving_grounds",Vector2(.54,.94)],
 	["Práctica de vuelo","Laboratorio · Movimiento","Vuela entre las balizas y apunta mientras te alejas. F12 guarda una captura.","levels/flight_lab",Vector2(.37,.66)]
 ]
+const KIT := preload("res://scripts/hud_kit.gd")
+## Largo del alfiler que une la cinta de cada marcador con su lugar en el mapa.
+const PIN_LENGTH := 16.0
 var index := 0
 var map_area := TextureRect.new()
 var markers: Array[Button] = []
@@ -125,6 +128,7 @@ func _ready() -> void:
 		var pin := Button.new()
 		pin.text = MODES[i][0]
 		pin.toggle_mode = true
+		_style_marker(pin)
 		map_area.add_child(pin)
 		pin.pressed.connect(select_mode.bind(i))
 		markers.append(pin)
@@ -156,13 +160,62 @@ func _place_markers() -> void:
 	for i in markers.size():
 		var pin := markers[i]
 		pin.size = pin.get_combined_minimum_size() + Vector2(16,8)
-		pin.position = (map_area.size * Vector2(MODES[i][4]) - pin.size / 2).clamp(Vector2.ZERO, (map_area.size-pin.size).max(Vector2.ZERO))
+		# La gema del alfiler marca el lugar; la cinta queda encima.
+		var anchor: Vector2 = map_area.size * Vector2(MODES[i][4]) - Vector2(pin.size.x / 2, pin.size.y + PIN_LENGTH)
+		pin.position = anchor.clamp(Vector2.ZERO, (map_area.size - pin.size - Vector2(0, PIN_LENGTH)).max(Vector2.ZERO))
+
+
+## Marcadores como en el mapa del original (video A 0:30): cinta con el nombre en letras con
+## borde y, debajo, un alfiler con una gema que señala el lugar y brilla al elegirlo.
+func _style_marker(pin: Button) -> void:
+	pin.add_theme_font_override("font", KIT.FONT)
+	pin.add_theme_font_size_override("font_size", 15)
+	pin.add_theme_color_override("font_color", Color("#f3ead2"))
+	pin.add_theme_color_override("font_hover_color", Color.WHITE)
+	pin.add_theme_color_override("font_pressed_color", Color("#ffe28a"))
+	pin.add_theme_color_override("font_hover_pressed_color", Color("#ffe28a"))
+	pin.add_theme_color_override("font_focus_color", Color("#ffe28a"))
+	pin.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	pin.add_theme_constant_override("outline_size", 6)
+	for state in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
+		var box := StyleBoxFlat.new()
+		var chosen: bool = state in ["pressed", "hover_pressed"]
+		box.bg_color = Color(0.36, 0.22, 0.08, 0.88) if chosen else Color(0.07, 0.05, 0.04, 0.62 if state != "hover" else 0.8)
+		box.border_color = KIT.BRONZE_LIGHT if chosen else KIT.BRONZE
+		box.set_border_width_all(1)
+		box.border_width_bottom = 2
+		box.set_corner_radius_all(3)
+		box.content_margin_left = 10
+		box.content_margin_right = 10
+		box.content_margin_top = 3
+		box.content_margin_bottom = 4
+		if state == "focus":
+			box.draw_center = false
+			box.border_color = Color("#ffe28a")
+		pin.add_theme_stylebox_override(state, box)
+	var needle := Control.new()
+	needle.name = "Alfiler"
+	needle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pin.add_child(needle)
+	needle.draw.connect(func():
+		var top := Vector2(pin.size.x / 2, pin.size.y)
+		var tip := top + Vector2(0, PIN_LENGTH)
+		var lit := pin.button_pressed
+		needle.draw_line(top, tip, KIT.BRONZE_LIGHT if lit else KIT.BRONZE, 2.0)
+		if lit:
+			needle.draw_circle(tip, 9.0, Color(1.0, 0.85, 0.4, 0.25))
+		KIT.gem(needle, tip, Color("#ffd257") if lit else Color("#c9a46a"), 4.0))
+	pin.toggled.connect(func(_on): needle.queue_redraw())
+	pin.resized.connect(needle.queue_redraw)
 
 
 func select_mode(i: int) -> void:
 	index = i
 	for j in markers.size():
 		markers[j].set_pressed_no_signal(i == j)
+		var needle := markers[j].get_node_or_null("Alfiler") as Control
+		if needle != null:
+			needle.queue_redraw()
 	title.text = MODES[i][0]
 	format_label.text = MODES[i][1]
 	description.text = MODES[i][2]

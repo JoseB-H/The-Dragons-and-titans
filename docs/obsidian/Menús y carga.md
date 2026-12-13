@@ -58,4 +58,13 @@ Sustituye al tambor gris con disco de runas.
 
 En el video A (2:00), una bruma morada sale de la base de los menhires y tiñe la piedra. Cada menhir lleva ahora 14 bocanadas aditivas moradas que se abren y se desvanecen (`BrumaMenhir0..2`) y una luz morada suave. **Prueba:** `test_vitrina` comprueba también la bruma (6 comprobaciones).
 
+## Marcadores del atlas (PR #74)
+
+En el mapa del mundo del video A (0:30), cada destino tiene un rótulo con su nombre y un alfiler luminoso que marca el lugar. Antes, los marcadores del atlas eran botones grises centrados en el punto. Ahora (`world_menu._style_marker()`):
+
+- cinta oscura con borde de bronce y el nombre en Cinzel con contorno; el destino elegido se rellena de oro viejo;
+- debajo, un alfiler (`Alfiler`) de 16 px con una gema que cae justo en el punto del mapa y brilla al elegirlo.
+
+El estilo es propio: no se copian el pergamino ni los rótulos del original. **Prueba:** `test_marcadores_atlas` (5 comprobaciones).
+
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md), [Equipo por defecto](Equipo%20por%20defecto.md), [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)
