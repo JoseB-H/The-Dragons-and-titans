@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0bxib6mpxfd3"
-path="res://.godot/imported/cobre_Membrane_Pigment.png-0a26b41fc4933193aec6af21e1d15022.ctex"
+uid="uid://od2lwqf3m5gn"
+path="res://.godot/imported/jinete_boots.png-73f75d09968aaf079d0749ce8bca33e9.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "dc5a87fc826567b7caf01120ce28133d"
+"md5": "b60ce6f50f005b33820a888ca0571bd9"
 }
 
 [deps]
 
-source_file="res://assets/dragons/cobre_Membrane_Pigment.png"
-dest_files=["res://.godot/imported/cobre_Membrane_Pigment.png-0a26b41fc4933193aec6af21e1d15022.ctex"]
+source_file="res://assets/riders/jinete_boots.png"
+dest_files=["res://.godot/imported/jinete_boots.png-73f75d09968aaf079d0749ce8bca33e9.ctex"]
 
 [params]
 
