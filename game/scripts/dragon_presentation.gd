@@ -5,7 +5,34 @@ const MODELS := {
 	&"jade": preload("res://assets/dragons/jade.glb"),
 	&"sentinela": preload("res://assets/dragons/sentinela.glb"),
 }
+const SFX := preload("res://scripts/sfx.gd")
+const RIDER := preload("res://assets/riders/jinete.glb")
+const GUITAR := preload("res://assets/weapons/guitarra.glb")
+## Armas con modelo propio que la jinete lleva a la espalda (origen = empuñadura).
+const WEAPON_MODELS := {
+	&"guitarra": GUITAR,
+	&"martillo": preload("res://assets/weapons/martillo.glb"),
+	&"ascua": preload("res://assets/weapons/ascua.glb"),
+}
+## Punto de la silla en el espacio del modelo, medido sobre el lomo de cada dragón.
+## Dragones v3: Cobre y Jade comparten cuerpo, así que la silla está en el mismo sitio.
+const SADDLES := {&"cobre": Vector3(0, 0.535, -0.30), &"jade": Vector3(0, 0.535, -0.30)}
 var enabled := false
+var rider: Node3D
+var guitar: Node3D
+var playing_guitar := false
+var _guitar_tween: Tween
+var _beat := 0.0
+var _rider_rest := Vector3.ZERO
+## Colgada en diagonal a la espalda: cuerpo abajo (+Z del modelo) y mástil sobre el hombro.
+const GUITAR_SLUNG := Transform3D(Basis(Vector3(0.660268, 0.451714, 0.0), Vector3(0.0, 0.0, 0.8), Vector3(0.451714, -0.660268, 0.0)), Vector3(0.02, 0.6, 0.22))
+var guitar_slung := Transform3D(
+	(Basis(Vector3.BACK, 0.6) * Basis(Vector3.RIGHT, PI * 0.5)).scaled(Vector3.ONE * 0.8), Vector3(0.02, 0.6, 0.22))
+## Al frente, cruzada sobre el regazo: cuerpo a la derecha, mástil a la izquierda
+## inclinado hacia arriba y cuerdas hacia delante.
+var guitar_playing := Transform3D(
+	(Basis(Vector3.BACK, -0.45) * Basis(Vector3(0, -1, 0), Vector3(0, 0, -1), Vector3(1, 0, 0))).scaled(Vector3.ONE * 0.8),
+	Vector3(0.08, 0.42, -0.24))
 var bank_enabled := false
 var actor: Node3D
 var model: Node3D
@@ -39,6 +66,7 @@ func configure(owner_actor: Node3D, model_kind: StringName = &"") -> void:
 		skeleton = node
 	for node in model.find_children("*", "AnimationPlayer", true, false):
 		animation = node
+	_mount_rider()
 	# Los recursos importados se comparten; efectos y edición local nunca los mutan.
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		for index in range(mesh.mesh.get_surface_count()):
@@ -76,6 +104,7 @@ func _on_attack() -> void:
 
 func _on_health_changed(current: int, _maximum: int) -> void:
 	if current < last_health:
+		SFX.play_at(actor, &"impacto", -8.0)
 		hit_time = animation.get_animation(&"Hit").length
 		if current > 0:
 			_play(&"Hit", true)
@@ -91,6 +120,8 @@ func _play(clip: StringName, restart := false) -> void:
 func _process(delta: float) -> void:
 	if not enabled or not is_instance_valid(actor):
 		return
+	if playing_guitar:
+		_animate_guitar(delta)
 	attack_time = maxf(0, attack_time - delta)
 	hit_time = maxf(0, hit_time - delta)
 	if not actor.is_alive():
@@ -142,3 +173,95 @@ func _setup_breath() -> void:
 	breath.mesh = ember
 	breath.position = Vector3(0, 0.28, -1.78)
 	model.add_child(breath)
+
+
+## La jinete va sujeta al hueso Spine para seguir el aleteo; la guitarra, a su espalda.
+## Monta a la jinete (y, si se pide, la guitarra colgada) sobre el hueso Spine de un
+## modelo de dragón. La usan la partida y la galería. Devuelve {rider, guitar} o {}.
+## Sienta a la jinete en Cobre o Jade y le cuelga el arma `weapon_id` si tiene modelo.
+## Devuelve {rider, weapon, guitar}; guitar solo con la Guitarra (la toca en el aura).
+static func mount_rider_on(dragon_model: Node3D, dragon_kind: StringName, weapon_id: StringName = &"") -> Dictionary:
+	if not SADDLES.has(dragon_kind):
+		return {}
+	var skeletons := dragon_model.find_children("*", "Skeleton3D", true, false)
+	if skeletons.is_empty():
+		return {}
+	var skel: Skeleton3D = skeletons[0]
+	var bone := skel.find_bone("Spine")
+	if bone < 0:
+		return {}
+	var skeleton_in_model := Transform3D()
+	var node: Node = skel
+	while node != dragon_model and node != null:
+		skeleton_in_model = (node as Node3D).transform * skeleton_in_model
+		node = node.get_parent()
+	var saddle: Vector3 = skeleton_in_model.affine_inverse() * SADDLES[dragon_kind]
+	var mount := BoneAttachment3D.new()
+	mount.name = "RiderMount"
+	mount.bone_name = "Spine"
+	skel.add_child(mount)
+	var seated: Node3D = RIDER.instantiate()
+	seated.name = "Rider"
+	seated.transform = skel.get_bone_global_rest(bone).affine_inverse() * Transform3D(Basis(), saddle)
+	mount.add_child(seated)
+	var strung: Node3D = null
+	if WEAPON_MODELS.has(weapon_id):
+		strung = WEAPON_MODELS[weapon_id].instantiate()
+		strung.name = "Guitar" if weapon_id == &"guitarra" else "Weapon"
+		strung.transform = GUITAR_SLUNG
+		seated.add_child(strung)
+	return {"rider": seated, "weapon": strung, "guitar": strung if weapon_id == &"guitarra" else null}
+
+
+func _mount_rider() -> void:
+	var weapon_id: Variant = actor.get("equipment_id")
+	var mounted := mount_rider_on(model, kind, weapon_id if weapon_id is StringName else &"")
+	if mounted.is_empty():
+		return
+	# Con el arma a la espalda de la jinete sobra el marcador genérico del arma.
+	var marker := get_node_or_null("EquipmentMarker") as Node3D
+	if marker != null and mounted.weapon != null:
+		marker.visible = false
+	rider = mounted.rider
+	_rider_rest = rider.position
+	if mounted.guitar != null:
+		guitar = mounted.guitar
+		var aura: Node = actor.get_node_or_null("GuitarAura")
+		if aura != null:
+			aura.activated.connect(_play_guitar)
+			aura.activated.connect(func(): SFX.play_at(actor, &"aura_guitarra", -2.0, true))
+
+
+## Al activar el aura, la jinete pasa la guitarra al frente y toca al compás;
+## al terminar, la cuelga de nuevo. Animación procedimental: el modelo no tiene huesos.
+func _play_guitar() -> void:
+	if guitar == null or not is_instance_valid(guitar):
+		return
+	if _guitar_tween != null and _guitar_tween.is_valid():
+		_guitar_tween.kill()
+	_guitar_tween = create_tween()
+	_guitar_tween.tween_property(guitar, "transform", guitar_playing, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	playing_guitar = true
+	_beat = 0.0
+
+
+func _stow_guitar() -> void:
+	playing_guitar = false
+	rider.position = _rider_rest
+	if _guitar_tween != null and _guitar_tween.is_valid():
+		_guitar_tween.kill()
+	_guitar_tween = create_tween()
+	_guitar_tween.tween_property(guitar, "transform", guitar_slung, 0.35).set_trans(Tween.TRANS_SINE)
+
+
+func _animate_guitar(delta: float) -> void:
+	var aura: Node = actor.get_node_or_null("GuitarAura")
+	if aura == null or not aura.is_active() or not actor.is_alive():
+		_stow_guitar()
+		return
+	_beat += delta
+	# Dos golpes por segundo: la jinete marca el ritmo y la guitarra vibra al rasguear.
+	var strum := sin(_beat * TAU * 2.0)
+	rider.position = _rider_rest + Vector3.UP * 0.025 * absf(strum)
+	if _guitar_tween == null or not _guitar_tween.is_running():
+		guitar.transform = guitar_playing.rotated_local(Vector3.FORWARD, 0.06 * strum)
