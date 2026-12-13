@@ -133,18 +133,23 @@ func _base(side: int) -> void:
 
 ## Islas flotantes bajo cada carril, por debajo de la altura de vuelo.
 func _lane_islands() -> void:
-	var rock := P.rock_material()
-	var mossy := P.rock_material(Color("2b2a1e"), Color("5f5840"), Color("94886a"), 0.35)
+	# Peñascos oscuros, facetados y cuarteados, como los del resto del cielo (PR #60 y #62).
+	var rock := P.rock_material(Color("121214"), Color("29272a"), Color("4d4846"), 0.0, 0.0, 1.0)
+	var mossy := P.rock_material(Color("151512"), Color("2e2c26"), Color("55503f"), 0.25, 0.0, 1.0)
+	var variant := 0
 	for z in lanes:
 		var x := -BASE_FRONT + 2.5
 		while x < BASE_FRONT - 2.0:
 			var r := random.randf_range(2.2, 3.4)
-			P.boulder(self, Vector3(x, random.randf_range(-3.2, -2.2), z + random.randf_range(-1.2, 1.2)),
-				Vector3(r, r * 0.6, r * random.randf_range(0.8, 1.1)), mossy if random.randf() < 0.4 else rock, random.randf() * TAU)
+			P.floating_rock(self, Vector3(x, random.randf_range(-3.2, -2.2), z + random.randf_range(-1.2, 1.2)),
+				Vector3(r, r * 0.6, r * random.randf_range(0.8, 1.1)), mossy if random.randf() < 0.4 else rock, random.randf() * TAU, variant)
+			variant += 1
 			x += random.randf_range(4.0, 6.0)
 	# Isla central más grande en el cruce de cada carril.
 	for z in lanes:
-		P.boulder(self, Vector3(0, -3.6, z), Vector3(6.5, 2.2, 5.5), mossy)
+		# Más baja que la esfera anterior: la cara de arriba, algo abombada, queda bajo el medallón.
+		P.floating_rock(self, Vector3(0, -3.9, z), Vector3(6.5, 2.2, 5.5), mossy, 0.0, variant)
+		variant += 1
 		P.medallion(self, Vector3(0, 0, z), 2.0, -2.4, 0.8)
 
 

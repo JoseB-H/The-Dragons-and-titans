@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## Islas de los carriles del MOBA · 12 de diciembre de 2026
+
+Rama `feat/islas-carril`, creada sobre `feat/acabado-escamas` (PR #71).
+
+- **Antes:** bajo los carriles del MOBA seguían las esferas color arena.
+- **Ahora** usan los peñascos oscuros, facetados y cuarteados del resto del cielo, así que el mapa es coherente.
+- **Prueba:** `test_rocas_flotantes` exige más peñascos en el MOBA.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 64/64 pasan.
+
 ## Acabado de las escamas · 12 de diciembre de 2026
 
 Rama `feat/acabado-escamas`, creada sobre `feat/bruma-vitrina` (PR #70).

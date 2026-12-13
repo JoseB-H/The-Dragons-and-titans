@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #72 Islas de los carriles | ver PR #72 | 64/64 | `test_rocas_flotantes` 9/0; `medir_escena` MOBA 266-269 ms (antes 262-269) | Vista general y centro del carril (capturas 1280×720) |
 | #71 Acabado de las escamas | ver PR #71 | 64/64 | `test_acabado_dragones` 10/0 | Vista previa y carril del MOBA (capturas 1280×720) |
 | #70 Bruma de la vitrina | ver PR #70 | 63/63 | `test_vitrina` 6/0 | Vista previa del MOBA (captura 1280×720) |
 | #69 Emblema de victoria | ver PR #69 | 63/63 | `test_emblema` 5/0; `test_frontier` 35/0; `test_nethergate` 13/0 | Victoria y derrota dibujadas (captura 1280×720) |

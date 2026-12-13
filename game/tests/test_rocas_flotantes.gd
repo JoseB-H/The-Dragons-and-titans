@@ -29,7 +29,7 @@ func run() -> void:
 			variants[node.mesh.resource_name] = true
 			var material := node.material_override as ShaderMaterial
 			flat = flat and material != null and is_zero_approx(float(material.get_shader_parameter("lump")))
-		expect(rocks >= 20, "%s: peñascos facetados (%d)" % [scene, rocks])
+		expect(rocks >= (60 if scene == "classic_moba" else 20), "%s: peñascos facetados (%d)" % [scene, rocks])
 		expect(variants.size() == 3, "%s: las tres variantes" % scene)
 		expect(flat, "%s: sin relieve en el sombreador (caras planas)" % scene)
 	print("Rocas flotantes: %d comprobaciones, %d fallos" % [checks, failures])

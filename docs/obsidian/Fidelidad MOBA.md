@@ -48,4 +48,10 @@ Las bases del MOBA y de Capture Points usan los modelos de `tools/art/build_base
 - Material de referencia de una partida MOBA real para afinar colores y escenografía.
 - Titán del Caos con modelo propio.
 
+## Islas de los carriles (PR #72)
+
+Bajo cada carril, las islas usaban todavía esferas color arena, distintas de los peñascos oscuros y facetados del cielo (PR #60 y #62). Ahora las islas y las tres islas centrales usan `floating_rock()` con roca oscura cuarteada, y el 40 % lleva algo de musgo. La isla central baja de −3,6 a −3,9 m para que su cara abombada quede bajo el medallón (cara de arriba en −2,48; medallón en −2,35).
+
+**Coste:** con llvmpipe, el MOBA da 266-269 ms frente a 262-269 ms antes. **Prueba:** `test_rocas_flotantes` exige al menos 60 peñascos en el MOBA.
+
 Related: [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)
