@@ -1,0 +1,23 @@
+---
+title: Índice de la bóveda
+date: 2026-12-09
+tags: [indice]
+---
+# Bóveda de continuidad · Dragons and Titans
+
+Ábrela en Obsidian («Open folder as vault») o léela aquí en GitHub. La entrada para personas es [Inicio](Inicio.md); un agente que retoma el trabajo empieza por [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md).
+
+- [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md): estado actual, orden de los PR apilados y siguiente trabajo. Léelo primero.
+- [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md): cada fallo con su causa y solución, las mejoras y las lecciones para agentes. Léelo antes de programar.
+- [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md): pruebas y resultados de cada entrega, con su commit.
+- [Mapa de desarrollo](Mapa%20de%20desarrollo.md): sistemas, estado y alcance pendiente.
+- [Equipo por defecto](Equipo%20por%20defecto.md): Cobre v2, jinete, guitarra, aura y aturdimiento (PR #6).
+- [Controles y HUD original](Controles%20y%20HUD%20original.md): esquema de controles y métodos del HUD por modo (PR #5).
+- [Fidelidad Nethergate](Fidelidad%20Nethergate.md): cañón, pedestales y Keep Gate (PR #4).
+- [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md): escenario, estructuras y cámara del tutorial (PR #3).
+- [Práctica de vuelo](Pr%C3%A1ctica%20de%20vuelo.md): escena aislada de movimiento y cámara (v0.7.1).
+- [Wiki y cobertura jugable](Wiki%20y%20cobertura%20jugable.md): fuentes de la wiki y alcance por modo (v0.6).
+- [Catálogo de referencia](Cat%C3%A1logo%20de%20referencia.md): los 40 nombres de referencia.
+- [Inicio](Inicio.md): portada de la bóveda en Obsidian.
+
+Convención: enlaces de markdown relativos (`[Nota](Nota.md)`), que funcionan en Obsidian, GitHub y VS Code. Cada nota termina con una línea `Related:`.
