@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #79 Niveles en Halvalas | ver PR #79 | 70/70 | `test_aram_niveles` 8/0 | HUD de Halvalas con nivel 2, banco 50/75 y árbol de mejoras (captura 1280×720) |
 | #78 Retratos 3D | ver PR #78 | 69/69 | `test_retratos_window` 8/0 | Lista del equipo y barra del MOBA; retrato en escena vacía y en partida (capturas) |
 | #77 Torres elementales | ver PR #77 | 68/68 | `test_torres_elementales` 11/0 | Rayos de la torre del carril inferior sobre tres dragones (captura 1280×720) |
 | ZIP v1.9 | `24d1d5a` | `unzip -t` sin errores; importación limpia desde la extracción (0 errores); `test_hud_original` 14/0, `test_alcances` 12/0, `test_hechizos` 28/0 y `test_moba_mejoras` 10/0 pasan | — | — |

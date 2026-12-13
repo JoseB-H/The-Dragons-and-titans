@@ -31,8 +31,18 @@ En el PR #19 (`feat/mejoras-capture`), la misma regla se aplica en Capture Point
 
 Verificado en la wiki: los puntos se gastan en cualquiera de las cuatro habilidades o en la mejora del dragón, con las teclas 1 a 5. `spend()` acepta ahora `claws`, `power`, `scales`, `weapon_e` y `weapon_r` (`game/scripts/ability_upgrades.gd`). El panel es un árbol de cinco «+» sobre la barra. Detalle en [Controles y HUD original](Controles%20y%20HUD%20original.md).
 
+## Halvalas (ARAM) (PR #79)
+
+- **Antes:** Halvalas no tenía niveles.
+- **Ahora** sigue la misma regla verificada: 1 punto por nivel y nivel máximo 15.
+- Como en ARAM el oro se deposita solo (wiki), no hay depósito en el tesoro. Cada esbirro abatido (10) o dragón abatido (25) da esa experiencia al aliado más cercano, a menos de 14 m (`aram._grant`, provisional).
+- El jugador gasta con el árbol de cinco «+» o con las teclas 1 a 5; los bots gastan solos.
+- En el HUD, la barra de oro muestra el banco del equipo hacia la balista (x/75).
+- **Prueba:** `test_aram_niveles`, con 8 comprobaciones.
+
 ## Pendiente
 
 - Cifras originales de cada mejora (las actuales son provisionales).
+- Niveles en Nethergate.
 
 Related: [Fidelidad MOBA](Fidelidad%20MOBA.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

@@ -1,5 +1,18 @@
 # Estado del proyecto
 
+## Niveles en Halvalas (ARAM) · 13 de diciembre de 2026
+
+Rama `feat/niveles-aram`, creada sobre `feat/retratos-3d` (PR #78).
+
+- **Antes:** en Halvalas el nivel siempre era 1.
+- **Ahora** cada esbirro o dragón abatido da experiencia al aliado más cercano, porque en ARAM el oro se deposita solo (wiki).
+  - Se aplica la regla del MOBA: 1 punto por nivel y nivel máximo 15.
+  - El jugador gasta los puntos con el árbol de «+» o con las teclas 1 a 5.
+  - La barra de oro muestra el banco de la balista.
+- **Prueba:** nueva `test_aram_niveles`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 70/70 pasan.
+
 ## Retratos 3D del HUD · 13 de diciembre de 2026
 
 Rama `feat/retratos-3d`, creada sobre `feat/torres-elementales` (PR #77).
