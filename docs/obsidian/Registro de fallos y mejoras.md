@@ -175,6 +175,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Martillo astral y Ascua con modelo propio, a la espalda de la jinete como la guitarra | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-10 | Arena de vuelo y Santuario sobre una isla de adoquín del kit; balizas con runa y haz; panel de estado con la paleta del HUD | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 2026-12-10 | Mire Bog como pantano: claro de barro, charcas, juncos, árboles retorcidos con raíces y musgo, choza de la aldea y anciano con modelo propio | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
+| 2026-12-12 | Acabado de las escamas: contorno iluminado en piel y membrana, escamas más lustrosas, cuernos pulidos y ojos que brillan, en partida y en los menús | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-12 | Vitrina: bruma morada al pie de cada menhir y luz morada sobre la piedra | [Menús y carga](Men%C3%BAs%20y%20carga.md) |
 | 2026-12-12 | Emblema de victoria y derrota: placa con borde dorado, cresta con gema y abanicos de cuchillas, en Proving Grounds, Frontera y Nethergate | [Controles y HUD original](Controles%20y%20HUD%20original.md) |
 | 2026-12-12 | Vitrina de la vista previa: estrado de losas entre tres menhires con anillos morados que giran, en un bosque oscuro con niebla | [Menús y carga](Men%C3%BAs%20y%20carga.md) |

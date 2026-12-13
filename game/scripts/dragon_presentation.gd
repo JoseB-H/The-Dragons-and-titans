@@ -47,6 +47,7 @@ var last_health := 0
 var previous_position := Vector3.ZERO
 var active_clip: StringName
 var materials: Array[StandardMaterial3D] = []
+static var _polished := {}
 
 func configure(owner_actor: Node3D, model_kind: StringName = &"") -> void:
 	if enabled:
@@ -57,6 +58,7 @@ func configure(owner_actor: Node3D, model_kind: StringName = &"") -> void:
 		push_error("Modelo de dragón desconocido: " + str(kind))
 		return
 	enabled = true
+	polish(kind)
 	last_health = actor.current_health
 	previous_position = actor.position
 	model = MODELS[kind].instantiate()
@@ -96,6 +98,43 @@ func configure(owner_actor: Node3D, model_kind: StringName = &"") -> void:
 		actor.get_node("PowerWeapon").fired.connect(_on_attack)
 	if actor.has_node("PulseAbility"):
 		actor.get_node("PulseAbility").activated.connect(_on_attack)
+
+## Acabado propio de las escamas, como el brillo de los dragones del video B (4:30): contorno
+## iluminado en la piel y en la membrana, escamas algo más lustrosas, cuernos y garras
+## pulidos y ojos que brillan. Se aplica una sola vez a los materiales importados de cada
+## modelo (los comparten todas sus copias).
+static func polish(model_kind: StringName) -> void:
+	if _polished.has(model_kind) or not MODELS.has(model_kind):
+		return
+	_polished[model_kind] = true
+	var probe: Node3D = MODELS[model_kind].instantiate()
+	for found in probe.find_children("*", "MeshInstance3D", true, false):
+		var mesh_node := found as MeshInstance3D
+		for index in mesh_node.mesh.get_surface_count():
+			var material := mesh_node.mesh.surface_get_material(index) as StandardMaterial3D
+			if material != null:
+				_finish(material)
+	probe.free()
+
+
+static func _finish(material: StandardMaterial3D) -> void:
+	match material.resource_name:
+		"Skin", "Ventral":
+			material.rim_enabled = true
+			material.rim = 0.5
+			material.rim_tint = 0.4
+			material.roughness = 0.42
+		"Membrane":
+			material.rim_enabled = true
+			material.rim = 0.7
+			material.rim_tint = 0.85
+		"Horn", "Claw", "Tooth":
+			material.roughness = minf(material.roughness, 0.28)
+		"Eye":
+			material.emission_enabled = true
+			material.emission = material.albedo_color
+			material.emission_energy_multiplier = 1.6
+
 
 func _on_attack() -> void:
 	attack_time = animation.get_animation(&"Attack").length

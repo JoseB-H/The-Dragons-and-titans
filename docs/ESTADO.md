@@ -1,5 +1,19 @@
 # Estado del proyecto
 
+## Acabado de las escamas · 12 de diciembre de 2026
+
+Rama `feat/acabado-escamas`, creada sobre `feat/bruma-vitrina` (PR #70).
+
+- **Nuevo:** como en el video B (4:30), los tres dragones tienen:
+  - escamas más lustrosas;
+  - contorno iluminado en la piel y la membrana;
+  - cuernos y garras pulidos;
+  - ojos que brillan.
+  Lo hace `dragon_presentation.polish()`, una vez por modelo, tanto en partida como en los menús.
+- **Prueba:** nueva `test_acabado_dragones`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 64/64 pasan.
+
 ## Bruma de la vitrina · 12 de diciembre de 2026
 
 Rama `feat/bruma-vitrina`, creada sobre `feat/emblema-victoria` (PR #69).

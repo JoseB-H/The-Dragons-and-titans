@@ -9,6 +9,7 @@ const PRESENTATION := preload("res://scripts/dragon_presentation.gd")
 static func flying(kind: StringName, weapon_id: StringName = &"", clip: StringName = &"Flight") -> Node3D:
 	if not PRESENTATION.MODELS.has(kind):
 		return null
+	PRESENTATION.polish(kind)
 	var model: Node3D = PRESENTATION.MODELS[kind].instantiate()
 	PRESENTATION.mount_rider_on(model, kind, weapon_id)
 	var players := model.find_children("*", "AnimationPlayer", true, false)

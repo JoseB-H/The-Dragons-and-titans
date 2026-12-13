@@ -85,4 +85,17 @@ La jinete no tiene huesos, así que `dragon_presentation._animate_rider()` la mu
 
 Mientras toca la guitarra manda la animación del rasgueo. Prueba `test_jinete_vivo`.
 
+## Acabado de las escamas (PR #71)
+
+En el video B (4:30), los dragones tienen brillo de contorno y escamas lustrosas. `dragon_presentation.polish()` ajusta una sola vez los materiales importados de cada modelo (los comparten la partida, la vista previa, el atlas y la carga):
+
+| Material | Ajuste |
+|---|---|
+| Piel y vientre | contorno 0,5 (tinte 0,4), rugosidad 0,42 |
+| Membrana | contorno 0,7 (tinte 0,85): se ilumina a contraluz |
+| Cuernos, garras y dientes | rugosidad ≤ 0,28 |
+| Ojos | emisión de su color ×1,6 |
+
+**Prueba:** `test_acabado_dragones` (10 comprobaciones).
+
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md)
