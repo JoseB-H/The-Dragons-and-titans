@@ -13,6 +13,21 @@ func _mode_objective() -> String:
 	return "Captura runas · Titán %d%%" % mini(100, int(arena.charge[0] * 100 / arena.CHARGE_TIME))
 
 
+func _banner_title(_side: int) -> String:
+	return "Keep Gate"
+
+
+func _center_gems() -> Array:
+	var gems := []
+	for owner in arena.owners:
+		gems.append([KIT.RUNE_GREEN, KIT.TEAM_BLUE, KIT.TEAM_RED][owner])
+	return gems
+
+
+func _titan_bars() -> Array:
+	return [minf(1.0, arena.charge[0] / arena.CHARGE_TIME), minf(1.0, arena.charge[1] / arena.CHARGE_TIME)]
+
+
 func _map_field(field: Rect2, factor: float) -> void:
 	super._map_field(field, factor)
 	for i in arena.RUNE_POS.size():
