@@ -124,7 +124,7 @@ func _strike(opponents: Array[Node3D]) -> void:
 		_bolt(global_position + Vector3.UP * 1.4, victim.global_position)
 		victim.take_damage(weapon.damage, faction)
 	weapon.cooldown_remaining = weapon.cooldown
-	preload("res://scripts/sfx.gd").play_at(self, &"aturdido", -10.0)
+	preload("res://scripts/sfx.gd").play_at(self, &"rayo", -6.0)
 
 
 func _bolt(from: Vector3, to: Vector3) -> void:

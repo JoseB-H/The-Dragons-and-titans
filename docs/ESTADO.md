@@ -1,5 +1,16 @@
 # Estado del proyecto
 
+## Sonidos del rayo y del portal · 13 de diciembre de 2026
+
+Rama `feat/sonido-rayo-portal`, creada sobre `feat/emblemas-torres` (PR #81).
+
+- **Rayo:** la torre de rayos suena con un chasquido eléctrico propio.
+- **Portal:** Recall suena con un zumbido creciente que sigue al dragón y se corta si lo hieren.
+- Generados con `tools/audio/sintetizar.c`; los WAV anteriores no cambian.
+- **Pruebas:** `test_hechizos` y `test_torres_elementales` comprueban los sonidos.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 70/70 pasan.
+
 ## Emblemas de las torres elementales · 13 de diciembre de 2026
 
 Rama `feat/emblemas-torres`, creada sobre `feat/portal-recall` (PR #80).

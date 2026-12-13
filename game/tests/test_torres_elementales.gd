@@ -73,7 +73,10 @@ func run() -> void:
 		target.current_health = target.max_health
 		before.append(target.current_health)
 	await physics_frame
+	var sounds_before := a.find_children("*", "AudioStreamPlayer3D", false, false).filter(func(s): return s.stream == preload("res://scripts/sfx.gd").STREAMS[&"rayo"]).size()
 	lightning.defend(dummies.slice(0, 4))
+	var crackles := a.find_children("*", "AudioStreamPlayer3D", false, false).filter(func(s): return s.stream == preload("res://scripts/sfx.gd").STREAMS[&"rayo"]).size()
+	expect(crackles == sounds_before + 1, "El rayo suena con su chasquido eléctrico")
 	var hit := 0
 	for i in 4:
 		if dummies[i].current_health < before[i]:

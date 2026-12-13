@@ -234,6 +234,37 @@ static Buf clic(void) {
     return b;
 }
 
+/* Rayo de la torre: chasquido eléctrico (ráfagas de ruido brillante) sobre un golpe grave. */
+static Buf rayo(void) {
+    Buf b = buf(0.55f); LP f = {0}, g = {0}; float phase = 0;
+    for (int i = 0; i < b.n; i++) {
+        float t = (float)i / RATE;
+        float n = noise();
+        float bright = n - lp(&f, n, 1800.0f);
+        float gate = (sinf(2 * PI * 37.0f * t + 3.0f * sinf(2 * PI * 9.0f * t)) > 0.2f) ? 1.0f : 0.25f;
+        phase += 2.0f * PI * (90.0f * expf(-t * 12.0f) + 40.0f) / RATE;
+        b.s[i] = bright * gate * env(t, 0.001f, 0.16f) * 1.4f + sinf(phase) * env(t, 0.002f, 0.09f) * 0.8f
+            + lp(&g, n, 600.0f) * env(t, 0.0f, 0.3f) * 0.6f;
+    }
+    return b;
+}
+
+/* Portal de Recall: zumbido que sube con brillo de campanillas durante 2 s. */
+static Buf portal(void) {
+    Buf b = buf(2.1f); float phase = 0, shimmer = 0; LP f = {0};
+    for (int i = 0; i < b.n; i++) {
+        float t = (float)i / RATE;
+        float rise = t / 2.1f;
+        phase += 2.0f * PI * (110.0f + 220.0f * rise * rise) / RATE;
+        shimmer += 2.0f * PI * (1200.0f + 900.0f * rise + 60.0f * sinf(t * 23.0f)) / RATE;
+        float swell = fminf(1.0f, t / 0.25f) * (t > 1.95f ? expf(-(t - 1.95f) / 0.05f) : 1.0f);
+        b.s[i] = (sinf(phase) * 0.7f + sinf(phase * 1.5f) * 0.3f) * swell
+            + sinf(shimmer) * 0.18f * swell * (0.5f + 0.5f * sinf(t * 31.0f))
+            + lp(&f, noise(), 900.0f + 2500.0f * rise) * 0.5f * swell;
+    }
+    return b;
+}
+
 int main(int argc, char **argv) {
     const char *dir = argc > 1 ? argv[1] : ".";
     save(dir, "disparo.wav", disparo(), 0.7f);
@@ -249,5 +280,8 @@ int main(int argc, char **argv) {
     save(dir, "derrota.wav", fanfarria(lose, 4, 0.32f, 1.2f), 0.6f);
     save(dir, "viento.wav", viento(), 0.35f);
     save(dir, "clic.wav", clic(), 0.4f);
+    /* Añadidos al final para no alterar la secuencia de ruido de los anteriores. */
+    save(dir, "rayo.wav", rayo(), 0.7f);
+    save(dir, "portal.wav", portal(), 0.6f);
     return 0;
 }

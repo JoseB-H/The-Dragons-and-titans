@@ -18,6 +18,8 @@ Todos los efectos son originales del proyecto y se generan con código. No usan 
 | `victoria.wav`, `derrota.wav` | Fin de la partida |
 | `viento.wav` | Ambiente en bucle de los escenarios recreados |
 | `clic.wav` | Botones del atlas |
+| `rayo.wav` | Chasquido eléctrico de la torre de rayos del MOBA |
+| `portal.wav` | Zumbido creciente del portal de Recall (2 s) |
 | `musica_atlas.ogg` | Tema del atlas: re menor, 80 ppm, 48 s en bucle (pad, arpa y melodía) |
 | `musica_batalla.ogg` | Tema de batalla: re menor, 126 ppm, 30,5 s en bucle (ostinato, metales, tambores y melodía) |
 

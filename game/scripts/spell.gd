@@ -24,6 +24,7 @@ const PORTAL_COLOR := Color(0.62, 0.4, 1.0)
 var _recall_left := 0.0
 var _recall_health := 0
 var _portal: Node3D
+var _hum: AudioStreamPlayer3D
 const HIDE_MULTIPLIER := 0.6
 const HIDE_TIME := 4.0
 const IMMUNITY_TIME := 2.5
@@ -83,7 +84,11 @@ func try_cast(direction := Vector3.ZERO) -> bool:
 		actor.mana -= mana_cost
 	cooldown_remaining = cooldown
 	cast.emit()
-	preload("res://scripts/sfx.gd").play_at(actor, &"pulso" if kind == &"blink" else &"aturdido", -8.0)
+	if kind == &"recall":
+		# Zumbido del portal: sigue al dragón y se corta si se interrumpe.
+		_hum = preload("res://scripts/sfx.gd").play_at(actor, &"portal", -8.0, true)
+	else:
+		preload("res://scripts/sfx.gd").play_at(actor, &"pulso" if kind == &"blink" else &"aturdido", -8.0)
 	return true
 
 
@@ -150,6 +155,9 @@ static func home_of(actor: Node3D) -> Vector3:
 func cancel_recall() -> void:
 	_recall_left = 0.0
 	_close_portal()
+	if _hum != null and is_instance_valid(_hum):
+		_hum.queue_free()
+	_hum = null
 
 
 ## Portal morado bajo el dragón mientras se canaliza Recall: aro que se abre, disco que gira

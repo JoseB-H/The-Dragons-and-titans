@@ -196,6 +196,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Martillo astral y Ascua con modelo propio, a la espalda de la jinete como la guitarra | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-10 | Arena de vuelo y Santuario sobre una isla de adoquín del kit; balizas con runa y haz; panel de estado con la paleta del HUD | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 2026-12-10 | Mire Bog como pantano: claro de barro, charcas, juncos, árboles retorcidos con raíces y musgo, choza de la aldea y anciano con modelo propio | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
+| 2026-12-13 | Sonidos propios para la torre de rayos (chasquido eléctrico) y para el portal de Recall (zumbido que se corta al interrumpirse) | [Sonido propio](Sonido%20propio.md) |
 | 2026-12-13 | Emblema elemental sobre cada torre del MOBA (cañón, fuego y rayos) y punto de su color en el minimapa | [Fidelidad MOBA](Fidelidad%20MOBA.md) |
 | 2026-12-13 | Portal morado de Recall bajo el dragón (aro, remolino, chispas y columna de luz); una herida interrumpe el regreso | [Hechizos](Hechizos.md) |
 | 2026-12-13 | Niveles, puntos y árbol de mejoras en Halvalas (ARAM): la experiencia llega sola con cada baja cercana, porque allí el oro se deposita solo | [Niveles y mejoras del MOBA](Niveles%20y%20mejoras%20del%20MOBA.md) |
@@ -271,6 +272,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 - **PR en GitHub:** usa la API REST; GraphQL, etiquetas y releases están bloqueados aquí.
 - **Cierre de cada entrega:** `docs/ESTADO.md`, esta bóveda ([Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md), [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) y este registro) y, si cambian los controles, el README.
 - Antes de vestir una escena que usan las pruebas de ventana (`arena.tscn` y derivadas), mide su coste con `tools/perf/medir_escena.gd`: con renderizado por software, el resplandor y los shaders procedurales a pantalla completa multiplican el tiempo de esas pruebas.
+- **Al añadir sonidos a `tools/audio/sintetizar.c`**, ponlos al final de `main()`: todos comparten la misma secuencia de ruido y, si no, cambian los WAV ya publicados. Comprueba con `cmp` que los anteriores salen idénticos.
 - **Un `SubViewport` con un modelo con esqueleto** no debe dibujarse en el mismo fotograma en que se crea (y menos si se crea desde `_draw()`): espera un par de `process_frame` antes de `UPDATE_ONCE`.
 - **Un error de script en la corrutina de una prueba la cuelga** hasta el límite del ejecutor, sin `quit()`. Pasa arrays con tipo a funciones que esperan `Array[Node3D]` (`slice()` de un array con tipo conserva el tipo) y, para depurar, usa `printerr`: `print` se queda en el búfer si la salida va a una tubería.
 - Al entrar en una modalidad desde el atlas, no esperes un solo `scene_changed`: el flujo es atlas → previa → carga → modalidad. Espera por ruta de escena con plazo en milisegundos, no en fotogramas.

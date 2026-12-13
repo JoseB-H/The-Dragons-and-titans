@@ -15,6 +15,8 @@ const STREAMS := {
 	&"victoria": preload("res://assets/audio/victoria.wav"),
 	&"derrota": preload("res://assets/audio/derrota.wav"),
 	&"clic": preload("res://assets/audio/clic.wav"),
+	&"rayo": preload("res://assets/audio/rayo.wav"),
+	&"portal": preload("res://assets/audio/portal.wav"),
 }
 const WIND := preload("res://assets/audio/viento.wav")
 ## Música propia en bucle (tools/audio/musica.c): tema del atlas y tema de batalla.

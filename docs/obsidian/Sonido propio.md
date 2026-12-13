@@ -29,4 +29,11 @@ PR #14 · rama `feat/sonido` · base `feat/santuarios-halvalas` (apilado sobre e
 - Música: hecha en el PR #16 (`feat/musica`). `tools/audio/musica.c` compone y sintetiza el tema del atlas (80 ppm) y el de batalla (126 ppm), en OGG y en bucle. `sfx.music()` y `sfx.fade_music()` la gestionan.
 - **Pendiente:** escuchar en Windows y ajustar los volúmenes de cada efecto y de la música.
 
+## Rayo y portal (PR #82)
+
+- **`rayo.wav`** (0,55 s): chasquido eléctrico de la torre de rayos. Mezcla ráfagas de ruido brillante con un golpe grave. Sustituye a las campanillas de aturdimiento.
+- **`portal.wav`** (2,1 s): zumbido creciente con campanillas para Recall. Sigue al dragón y se corta si una herida interrumpe el portal.
+- Las dos funciones nuevas se añadieron al final de `sintetizar.c`, así que la secuencia de ruido de los efectos anteriores no cambia: sus WAV salen idénticos byte a byte (comprobado con `cmp`).
+- Envolventes revisadas con un script (pico y RMS cada 100 ms), sin escucha.
+
 Related: [Equipo por defecto](Equipo%20por%20defecto.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

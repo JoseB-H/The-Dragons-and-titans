@@ -46,6 +46,8 @@ func run() -> void:
 	var away: Vector3 = player.position
 	player.faction = 1
 	expect(recall.try_cast(), "Recall se vuelve a lanzar")
+	var hum: Node = recall._hum
+	expect(hum != null and hum.get_parent() == player and hum.stream == preload("res://scripts/sfx.gd").STREAMS[&"portal"], "El zumbido del portal sigue al dragón")
 	for i in 5:
 		recall._physics_process(0.1)
 	player.take_damage(5, 2)
@@ -53,6 +55,7 @@ func run() -> void:
 		recall._physics_process(0.1)
 	await process_frame
 	expect(not recall.is_recalling() and player.position.is_equal_approx(away) and player.get_node_or_null("PortalRecall") == null, "Una herida interrumpe el portal")
+	expect(not is_instance_valid(hum), "Al interrumpirse, el zumbido se corta")
 	expect(is_equal_approx(recall.cooldown_remaining, recall.cooldown - 2.1) or recall.cooldown_remaining > 25.0, "Recall entra en recarga")
 	roster.select_spell(0, &"blink")
 	roster.select_spell(1, &"rejuvenate")
