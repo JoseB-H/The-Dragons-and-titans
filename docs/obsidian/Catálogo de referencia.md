@@ -1,6 +1,6 @@
 # Catálogo de referencia
 
-[[Inicio]] · [[Mapa de desarrollo]]
+[Inicio](Inicio.md) · [Mapa de desarrollo](Mapa%20de%20desarrollo.md)
 
 Los siguientes 40 nombres identifican el catálogo de referencia de la wiki
 y las capturas aportadas por el usuario:
