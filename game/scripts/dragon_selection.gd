@@ -16,7 +16,16 @@ var _navigating := false
 var weapon_buttons: Array[Button] = []
 
 
+var spell_pickers: Array[OptionButton] = []
+
+
+func _sync_spell_pickers() -> void:
+	for slot in spell_pickers.size():
+		spell_pickers[slot].select(_roster.SPELLS.find(_roster.selected_spells[slot]))
+
+
 func _ready() -> void:
+	preload("res://scripts/sfx.gd").music(self, &"atlas")
 	copper_button.pressed.connect(func(): select_profile(&"cobre"))
 	jade_button.pressed.connect(func(): select_profile(&"jade"))
 	play_button.pressed.connect(start_match)
@@ -35,6 +44,31 @@ func _ready() -> void:
 		button.pressed.connect(func(): select_weapon(item.id))
 		row.add_child(button)
 		weapon_buttons.append(button)
+	# Hechizos del jinete en D y F (se usan con el esquema de controles original).
+	# Van en la fila de las armas para no añadir altura a la pantalla.
+	var spells_row := HBoxContainer.new()
+	spells_row.name = "SpellRow"
+	row.add_child(spells_row)
+	var spell_script := preload("res://scripts/spell.gd")
+	for slot in 2:
+		var label := Label.new()
+		label.text = ["D", "F"][slot]
+		spells_row.add_child(label)
+		var picker := OptionButton.new()
+		picker.name = "Spell%s" % ["D", "F"][slot]
+		picker.focus_mode = Control.FOCUS_NONE
+		picker.custom_minimum_size = Vector2(120, 0)
+		for kind in _roster.SPELLS:
+			picker.add_item(spell_script.SPECS[kind].name)
+			picker.set_item_metadata(picker.item_count - 1, kind)
+		spells_row.add_child(picker)
+		spell_pickers.append(picker)
+		picker.item_selected.connect(func(index: int):
+			_roster.select_spell(slot, picker.get_item_metadata(index))
+			_sync_spell_pickers())
+	_sync_spell_pickers()
+	# Solo con el esquema original, que es el que usa D y F; así no ocupa sitio en WASD.
+	spells_row.visible = _roster.uses_original_controls()
 	var atlas := Button.new()
 	atlas.text = "Volver al atlas"
 	row.add_child(atlas)
@@ -79,6 +113,14 @@ func _ready() -> void:
 	$Margin/Content.move_child(nether, $Margin/Content/Footer.get_index())
 	$Margin/Content.add_theme_constant_override("separation", 6)
 	chain.append(nether)
+	# Paleta del HUD (tinta y bronce) para los botones secundarios. Se duplica la caja del
+	# tema por defecto para conservar sus márgenes: la disposición no cambia ni un píxel.
+	for button: Button in [atlas, gallery, beacon_button, siege_button, frontier_button, nether] + weapon_buttons:
+		_skin(button)
+	$Background.color = Color("#0d1418")
+	$TopAccent.color = preload("res://scripts/hud_kit.gd").BRONZE
+	$Margin/Content/Title.add_theme_color_override("font_color", preload("res://scripts/hud_kit.gd").GOLD_TEXT)
+	$Margin/Content/Eyebrow.add_theme_color_override("font_color", preload("res://scripts/hud_kit.gd").BRONZE_LIGHT)
 	for i in range(chain.size()):
 		chain[i].focus_next = chain[i].get_path_to(chain[(i + 1) % chain.size()])
 		chain[i].focus_previous = chain[i].get_path_to(chain[(i - 1 + chain.size()) % chain.size()])
@@ -174,3 +216,23 @@ func open_gallery() -> Error:
 	if error != OK:
 		_navigating = false
 	return error
+
+
+func _skin(button: Button) -> void:
+	const KIT := preload("res://scripts/hud_kit.gd")
+	var looks := {
+		"normal": [Color(0.09, 0.08, 0.07), KIT.BRONZE_DARK],
+		"hover": [Color(0.16, 0.12, 0.09), KIT.BRONZE_LIGHT],
+		"pressed": [KIT.BRONZE_DARK, KIT.BRONZE_LIGHT],
+		"hover_pressed": [KIT.BRONZE_DARK, KIT.GOLD_TEXT],
+	}
+	for state: String in looks:
+		var base := button.get_theme_stylebox(state, "Button")
+		if not base is StyleBoxFlat:
+			continue
+		var box := base.duplicate() as StyleBoxFlat
+		box.bg_color = looks[state][0]
+		box.border_color = looks[state][1]
+		button.add_theme_stylebox_override(state, box)
+	button.add_theme_color_override("font_pressed_color", KIT.GOLD_TEXT)
+	button.add_theme_color_override("font_hover_color", KIT.GOLD_TEXT)
