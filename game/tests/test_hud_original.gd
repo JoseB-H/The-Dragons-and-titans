@@ -72,6 +72,7 @@ func run() -> void:
 	var burst: int = p.weapon_r.damage
 	press(KEY_5)
 	expect(a.points[p] == 1 and p.weapon_r.damage > burst, "La tecla 5 mejora la habilidad R del arma")
+	expect(p.weapon_r.tint != Color.WHITE, "El estallido de la R tiene su propio color")
 	var health: int = p.max_health
 	press(KEY_3)
 	expect(a.points[p] == 0 and p.max_health == health + a.SCALE_HEALTH and not panel.visible, "La tecla 3 mejora al dragón y se oculta el árbol")

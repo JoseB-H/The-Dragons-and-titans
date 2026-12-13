@@ -1,5 +1,13 @@
 # Estado del proyecto
 
+## Estallido de la R · 13 de diciembre de 2026
+
+Rama `feat/estallido-r`, creada sobre `feat/efectos-hechizos` (PR #89).
+
+- **Nuevo:** el estallido de la R tiene anillo dorado y púas de luz. Antes era igual que el pulso cian de la E.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 74/74 pasan.
+
 ## Efectos de los hechizos · 13 de diciembre de 2026
 
 Rama `feat/efectos-hechizos`, creada sobre `feat/nivel-aliados` (PR #88).

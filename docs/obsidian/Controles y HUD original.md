@@ -124,6 +124,12 @@ Los bots siguen gastando en `claws` y `scales`. En Capture Points, con puntos la
   - El orbe del HUD, las pociones, el tesoro y la reaparición usan el máximo actual en lugar de 100.
   - `test_mana` pasa a 8 comprobaciones.
 
+## Estallido de la R (PR #90)
+
+- El estallido de la R ya no es igual que el pulso cian de la E: su anillo es dorado y emisivo, con doce púas de luz.
+- `pulse_ability.tint` y `pulse_effect._add_spikes()`. El pulso de la E no cambia.
+- **Prueba:** `test_hud_original` pasa a 16 comprobaciones.
+
 ## Nivel de los aliados (PR #88)
 
 - Cada retrato de la lista del equipo lleva en la esquina una placa roja con el nivel del aliado.

@@ -76,6 +76,7 @@ func _ready() -> void:
 	weapon_r.radius = 5.0
 	weapon_r.cooldown = 9.0
 	weapon_r.effect_duration = 0.6
+	weapon_r.tint = Color(1.0, 0.68, 0.22)
 	add_child(weapon_r)
 	super._ready()
 	facing.configure(self)

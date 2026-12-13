@@ -15,6 +15,8 @@ const EFFECT_SCENE := preload("res://scenes/pulse_effect.tscn")
 
 var cooldown_remaining: float = 0.0
 var effects_parent: Node3D
+## Color del anillo (blanco = el cian del pulso de la E). La R del arma usa oro.
+var tint := Color.WHITE
 var _activating := false
 
 
@@ -40,6 +42,7 @@ func try_activate() -> bool:
 	var effect := EFFECT_SCENE.instantiate() as Node3D
 	effect.radius = radius
 	effect.lifetime = effect_duration
+	effect.tint = tint
 	# El contenedor administra la vida del VFX; su escala no cambia el alcance.
 	effect.top_level = true
 	effect.position = origin
