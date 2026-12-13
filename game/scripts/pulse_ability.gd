@@ -26,7 +26,7 @@ func try_activate() -> bool:
 	if not is_inside_tree() or is_queued_for_deletion() or _activating or cooldown_remaining > 0.0:
 		return false
 	var actor := get_parent() as COMBAT_ACTOR
-	if actor == null or not actor.can_act():
+	if actor == null or not actor.can_act() or actor.is_stunned():
 		return false
 	if not is_instance_valid(effects_parent) or not effects_parent.is_inside_tree() or effects_parent.is_queued_for_deletion():
 		return false
@@ -64,4 +64,5 @@ func try_activate() -> bool:
 	if is_instance_valid(self):
 		_activating = false
 		activated.emit()
+		preload("res://scripts/sfx.gd").play_at(actor, &"pulso", -3.0)
 	return true
