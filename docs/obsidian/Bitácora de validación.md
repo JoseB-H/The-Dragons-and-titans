@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| ZIP v2.2 | `1d12f72` | `unzip -t` sin errores; importación limpia desde la extracción (0 errores); `test_hechizos` 36/0, `test_hud_original` 16/0 y `test_mana` 8/0 pasan | — | — |
 | #90 Estallido de la R | ver PR #90 | 74/74 | `test_hud_original` 16/0; `test_pulse` 78/0 | Estallido alrededor de Cobre (captura 1280×720) |
 | #89 Efectos de los hechizos | ver PR #89 | 74/74 | `test_hechizos` 36/0 | Rejuvenate sobre Cobre en el MOBA (captura 1280×720) |
 | #88 Nivel de los aliados | ver PR #88 | 74/74 | `test_hud_original` 15/0 | Lista del equipo con niveles 1, 3 y 5 (captura 1280×720) |

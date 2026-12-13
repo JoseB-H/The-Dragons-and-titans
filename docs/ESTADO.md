@@ -1,5 +1,14 @@
 # Estado del proyecto
 
+## ZIP v2.2 · 13 de diciembre de 2026
+
+Rama `docs/zip-v2.2`, creada sobre `feat/estallido-r` (PR #90). Solo documentación.
+
+- **ZIP v2.2** (`1d12f72`, PR #3 a #90): entregado. `unzip -t` sin errores e importación limpia desde la extracción; `test_hechizos`, `test_hud_original` y `test_mana` pasan.
+- **Siguiente trabajo posible:** regeneración de vida con la proporción de la wiki (24/s sobre unos 1400), torres Lightning y Fireball en otros modos, y cifras originales de las mejoras cuando haya datos.
+
+**Validación:** sin cambios de código; la suite del PR #90 (74/74) sigue siendo la referencia.
+
 ## Estallido de la R · 13 de diciembre de 2026
 
 Rama `feat/estallido-r`, creada sobre `feat/efectos-hechizos` (PR #89).

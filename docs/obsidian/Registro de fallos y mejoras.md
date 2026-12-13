@@ -204,6 +204,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Martillo astral y Ascua con modelo propio, a la espalda de la jinete como la guitarra | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-10 | Arena de vuelo y Santuario sobre una isla de adoquín del kit; balizas con runa y haz; panel de estado con la paleta del HUD | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 2026-12-10 | Mire Bog como pantano: claro de barro, charcas, juncos, árboles retorcidos con raíces y musgo, choza de la aldea y anciano con modelo propio | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
+| 2026-12-13 | ZIP v2.2 (`1d12f72`, PR #3 a #90) verificado desde una extracción limpia | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |
 | 2026-12-13 | Estallido de la R con anillo dorado y púas de luz, distinto del pulso de la E | [Controles y HUD original](Controles%20y%20HUD%20original.md) |
 | 2026-12-13 | Efectos visibles de los hechizos: chispas verdes de Rejuvenate, brillo de acero de Iron Hide, oro de Immunity y nubes de Blink | [Hechizos](Hechizos.md) |
 | 2026-12-13 | Nivel de cada aliado en la lista del equipo; README con las novedades de diciembre | [Controles y HUD original](Controles%20y%20HUD%20original.md) |
