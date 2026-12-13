@@ -20,6 +20,26 @@ func _extra_lines() -> Array:
 	return ["Oleada %d · M vista táctica" % arena.wave_number]
 
 
+## Niveles de los modos con progresión por bajas (frontier_levels.gd); el MOBA y Capture
+## Points sobrescriben estos métodos con la suya.
+func _player_level() -> int:
+	return arena.level_of(arena.player) if arena.has_method("level_of") else 1
+
+
+func _player_xp_fraction() -> float:
+	if not "experience" in arena:
+		return 0.0
+	if arena.level_of(arena.player) >= arena.MAX_LEVEL:
+		return 1.0
+	return fmod(float(arena.experience.get(arena.player, 0)), float(arena.XP_PER_LEVEL)) / float(arena.XP_PER_LEVEL)
+
+
+func _upgrade_ranks() -> Array:
+	if not "upgrades" in arena:
+		return []
+	return preload("res://scripts/ability_upgrades.gd").ranks_of(arena.upgrades.get(arena.player, {}))
+
+
 func _allies() -> Array:
 	var rows := []
 	for ally in arena.teams[0]:

@@ -40,9 +40,17 @@ Verificado en la wiki: los puntos se gastan en cualquiera de las cuatro habilida
 - En el HUD, la barra de oro muestra el banco del equipo hacia la balista (x/75).
 - **Prueba:** `test_aram_niveles`, con 8 comprobaciones.
 
+## Nethergate y código común (PR #83)
+
+- La progresión por bajas cercanas pasa de `aram.gd` a `game/scripts/frontier_levels.gd`, que extiende `frontier.gd`. Ahora la usan Halvalas y Nethergate:
+  - experiencia por esbirro (10) o dragón (25) abatido cerca;
+  - puntos, `spend()`, árbol de mejoras y bots que gastan solos.
+- El MOBA y Capture Points siguen con su progresión por depósito de oro.
+- `frontier_hud.gd` muestra nivel, experiencia y rangos cuando el modo tiene `level_of()`. Halvalas solo añade la barra de la balista.
+- **Prueba:** `test_nethergate_niveles`, con 6 comprobaciones.
+
 ## Pendiente
 
 - Cifras originales de cada mejora (las actuales son provisionales).
-- Niveles en Nethergate.
 
 Related: [Fidelidad MOBA](Fidelidad%20MOBA.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

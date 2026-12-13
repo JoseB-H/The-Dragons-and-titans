@@ -1,4 +1,4 @@
-extends "res://scripts/frontier.gd"
+extends "res://scripts/frontier_levels.gd"
 
 var bank := [0,0]
 var bolts: Array[Dictionary] = []
@@ -14,19 +14,7 @@ const HOARD_X := 35.0
 const HOARD_RADIUS := 2.4
 var hoards: Array[Vector3] = []
 var landscape: Node3D
-## Niveles y mejoras en Halvalas, como en el MOBA: 1 punto por nivel y nivel máximo 15
-## (guía de runas, verificado). En ARAM el oro se deposita solo (wiki), así que cada esbirro
-## o dragón abatido da experiencia al aliado más cercano al momento. Cifras provisionales.
-const UPGRADES := preload("res://scripts/ability_upgrades.gd")
-const XP_PER_LEVEL := 30
-const MAX_LEVEL := 15
-const CLAW_DAMAGE := 4
-const SCALE_HEALTH := 20
-const AWARD_RADIUS := 14.0
-var experience := {}
-var points := {}
-var upgrades := {}
-var upgrade_panel: Control
+
 
 func _enter_tree() -> void:
 	for bot_name in ["Ally","Enemy","Raider"]:
@@ -50,12 +38,6 @@ func _make_landscape() -> Node3D:
 
 func _ready() -> void:
 	super._ready()
-	for side in 2:
-		for dragon in teams[side]:
-			experience[dragon] = 0
-			points[dragon] = 0
-			upgrades[dragon] = UPGRADES.empty()
-	_build_upgrades()
 	player.uses_mana = true
 	player.camera.projection = Camera3D.PROJECTION_PERSPECTIVE
 	player.camera.fov = 40.0
@@ -131,7 +113,6 @@ func _spawn_wave() -> void:
 
 func _on_minion(unit: Node3D) -> void:
 	bank[2-unit.faction] += 10
-	_grant(unit.position, 2-unit.faction, 10)
 	var mana_drop := randf() < .5
 	var potion := preload("res://scripts/pg_props.gd").potion_flask(Color("#40a8ff") if mana_drop else Color("#65e17b"))
 	potion.set_meta("mana",mana_drop)
@@ -145,7 +126,6 @@ func _on_minion(unit: Node3D) -> void:
 func _record_defeat(dragon: Node3D) -> void:
 	super._record_defeat(dragon)
 	bank[2-dragon.faction] += 25
-	_grant(dragon.position, 2-dragon.faction, 25)
 
 func _respawn(dragon: Node3D) -> void:
 	super._respawn(dragon)
@@ -207,69 +187,3 @@ func _physics_process(delta: float) -> void:
 			shot.queue_free()
 			bolts.erase(bolt)
 
-
-func level_of(dragon: Node3D) -> int:
-	return mini(MAX_LEVEL, 1 + floori(experience.get(dragon, 0) / float(XP_PER_LEVEL)))
-
-
-## Experiencia para el dragón del bando más cercano a la baja (el oro se deposita solo).
-func _grant(at: Vector3, side: int, value: int) -> void:
-	var nearest: Node3D
-	var best := AWARD_RADIUS
-	for dragon in teams[side]:
-		var distance: float = dragon.position.distance_to(at)
-		if dragon.can_act() and distance < best:
-			nearest = dragon
-			best = distance
-	if nearest == null or not experience.has(nearest):
-		return
-	var before := level_of(nearest)
-	experience[nearest] += value
-	var gained := level_of(nearest) - before
-	if gained <= 0:
-		return
-	nearest.max_health += 5 * gained
-	points[nearest] += gained
-	if nearest == player:
-		_refresh_upgrades()
-	else:
-		while points[nearest] > 0:
-			spend(nearest, "claws" if upgrades[nearest].claws <= upgrades[nearest].scales else "scales")
-
-
-func spend(dragon: Node3D, kind: String) -> bool:
-	if int(points.get(dragon, 0)) <= 0 or not kind in UPGRADES.KINDS:
-		return false
-	points[dragon] -= 1
-	upgrades[dragon][kind] += 1
-	if kind in ["power", "weapon_e", "weapon_r"]:
-		UPGRADES.apply_ability(dragon, kind)
-	elif kind == "claws":
-		dragon.weapon.damage += CLAW_DAMAGE
-	else:
-		dragon.max_health += SCALE_HEALTH
-		dragon.current_health = mini(dragon.max_health, dragon.current_health + SCALE_HEALTH)
-		dragon.health_changed.emit(dragon.current_health, dragon.max_health)
-	if dragon == player:
-		_refresh_upgrades()
-	return true
-
-
-func _build_upgrades() -> void:
-	var layer := CanvasLayer.new()
-	layer.layer = 5
-	add_child(layer)
-	upgrade_panel = preload("res://scripts/upgrade_panel.gd").new()
-	layer.add_child(upgrade_panel)
-	upgrade_panel.chosen.connect(func(kind: String): spend(player, kind))
-	_refresh_upgrades()
-
-
-func _refresh_upgrades() -> void:
-	if upgrade_panel != null:
-		upgrade_panel.show_points(points.get(player, 0), state == MatchState.PLAYING, upgrades.get(player, {}))
-
-
-func _finish_match(result: MatchState) -> void:
-	super._finish_match(result)
-	_refresh_upgrades()

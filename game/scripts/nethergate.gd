@@ -1,4 +1,4 @@
-extends "res://scripts/frontier.gd"
+extends "res://scripts/frontier_levels.gd"
 
 const RUNE_POS := [Vector3(-12, 1.5, -15), Vector3(0, 1.5, 0), Vector3(12, 1.5, 15)]
 const RAM := preload("res://scripts/nether_titan.gd")

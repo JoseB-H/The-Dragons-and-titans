@@ -1,5 +1,16 @@
 # Estado del proyecto
 
+## Niveles en Nethergate · 13 de diciembre de 2026
+
+Rama `feat/niveles-nethergate`, creada sobre `feat/sonido-rayo-portal` (PR #82).
+
+- **Nethergate** sube de nivel como Halvalas: con cada esbirro o dragón abatido cerca, árbol de mejoras y teclas 1 a 5.
+- **Código común:** la progresión vive ahora en `frontier_levels.gd`, de la que heredan los dos modos.
+- **ZIP v2.0** (`a7601f8`, PR #3 a #82): entregado y verificado desde una extracción limpia.
+- **Prueba:** nueva `test_nethergate_niveles`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 71/71 pasan.
+
 ## Sonidos del rayo y del portal · 13 de diciembre de 2026
 
 Rama `feat/sonido-rayo-portal`, creada sobre `feat/emblemas-torres` (PR #81).
