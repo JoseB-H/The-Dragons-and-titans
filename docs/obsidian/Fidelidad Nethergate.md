@@ -1,0 +1,64 @@
+---
+title: Fidelidad Nethergate
+date: 2026-12-08
+tags: [fidelidad, nethergate, arte]
+---
+# Fidelidad Nethergate
+
+PR #4 · rama `feat/fidelidad-nethergate` · commit `d2f5db5` · base `feat/fidelidad-proving-grounds` (apilado sobre el #3).
+
+## Qué cambió
+
+- **Cañón** (`game/scripts/nether_landscape.gd`, reescrito con la misma interfaz: `points`, `lintels`, `show_rune`, `signs`): agua oscura a −24 m, bruma, paredes de 32 pilares con musgo y pilares sueltos lejos de las runas.
+- **Pedestales:** pilar, tambor de piedra y disco de nudos tallados (`game/assets/pg/rune_disc.gdshader`). Brilla en verde en neutral (`#5f9c45`), y en azul o rojo al capturarse.
+- **Mesetas de base** en x = ±41: losas, anillo de rocas, cristales azules, portal dorado (`portal.gdshader`), brasero y el dintel que cae al romperse la puerta.
+- **Keep Gate:** muro de bloques redondeados con puerta, postes y runa (`skin = "keep_gate"` en `nethergate.tscn`).
+- **Torres de cristal** en los carriles: `skin = "crystal"` mediante el método `_tower_skin()` de `frontier.gd`, que Nethergate sobrescribe. Frontera no cambia.
+- **Cámara en perspectiva** (FOV 40).
+- **Arreglo compartido:** `pg_props.apply_environment()` reutiliza el `WorldEnvironment` de `arena.tscn`. Ver [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md).
+
+## Pendiente
+
+- Agua con reflejos.
+- Titán del Nether con modelo propio.
+
+## Pilares de roca modelados (PR #39)
+
+Las paredes del cañón, los pilares sueltos, la meseta y los pilares de los pedestales usan tres modelos de Blender (`tools/art/build_pilares.py`, `pg_props.rock_pillar()`). Tienen contorno irregular, cornisas horizontales y ensanche hacia el fondo. El sombreado de roca del kit pone el musgo en las cornisas, como las paredes con musgo del video B. Bajo la meseta y los pedestales va una roca casi sin relieve, para que no asome por el empedrado.
+
+## Muros con runas (PR #45)
+
+En el arco trasero de cada meseta (lejos de la boca hacia el centro) hay 7 tramos de muro de sillares oscuros, de 1,4 m de alto, con un glifo del color del equipo en la cara interior: un hexágono con una barra vertical. Así se recrean los «muros con runas» del interior de la base del video B. Quedan por debajo del plano de vuelo.
+
+## Follaje (PR #51)
+
+En el video B, una mata de hojas cubre un costado de cada pedestal y cae por la cara del pilar, y hay copas de árbol de un verde lima sobre las paredes del cañón. Ahora:
+
+- **Modelos** (`tools/art/build_follaje.py`):
+  - `mata_colgante`: tapiz sobre el borde que cae 3 m por la cara;
+  - `copa_arbol`: copa de unos 5 m con tronco y cuatro ramas;
+  - `mata_redonda`: mata baja.
+  Son racimos de bolas de hojas con relieve, con tarjetas de hojas que rompen el contorno.
+- **Sombreado** (`follaje.gdshader`, `follaje_hojas.gdshader`, `scripts/foliage.gd`):
+  - hojas en proyección triplanar, sin costuras;
+  - el color de vértice oscurece los huecos y las caras de abajo;
+  - las puntas se mecen con el viento.
+- **Colocación:**
+  - dos matas colgantes y una redonda por pedestal, del lado de la cámara;
+  - una copa en una de cada tres columnas de las paredes del cañón;
+  - matas en la mitad de los pilares sueltos.
+  Dentro del mapa nada pasa de 1,3 m, por debajo del vuelo.
+
+**Coste:** con llvmpipe, `medir_escena` da 291-298 ms frente a 286-294 ms sin follaje. **Prueba:** `test_follaje` (5 comprobaciones).
+
+## Agua y bruma (PR #52)
+
+En el video B (0:35, 1:10), el agua del fondo es gris azulada, con muchos destellos pequeños, y la bruma aclara la profundidad del cañón.
+
+- **Agua:** `water.gdshader` gana el parámetro `glints`. Pone dos capas de celdas; en la mitad se enciende un destello alargado que late y brilla más sobre las crestas. Sale como emisión, así que el resplandor lo hace brillar. En Nethergate vale 2,2 y en los demás mapas sigue apagado (0).
+- **Colores del agua:** de `#161b1e`/`#2c353a` a `#1f272a`/`#3b474b`.
+- **Bruma:** de altura, gris azulada (0,15-0,19), desde −7 m.
+
+**Coste:** con llvmpipe, `medir_escena` da 290-332 ms (mediana 302), frente a 291-298 ms antes. **Prueba:** `test_agua_nethergate` (5 comprobaciones).
+
+Related: [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md)

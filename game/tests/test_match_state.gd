@@ -9,6 +9,8 @@ const ACTIONS := ["move_left", "move_right", "move_forward", "move_back", "attac
 
 
 func _initialize() -> void:
+	# Kit base: estas comprobaciones validan el pulso de la tecla E (arma Ascua).
+	root.get_node("DragonRoster").selected_weapon_id = &"ascua"
 	_run.call_deferred()
 
 
