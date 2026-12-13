@@ -14,6 +14,7 @@ const FONT := preload("res://assets/fonts/Cinzel.ttf")
 const GOLD_CRYSTAL := Color("e9d54a")
 const HOARD_MODEL := preload("res://assets/pg/modelos/tesoro.glb")
 const CAGE_MODEL := preload("res://assets/pg/modelos/jaula.glb")
+const OBELISK_SLABS := preload("res://assets/pg/modelos/obelisco_losas.glb")
 const KEEP_WALL := preload("res://assets/nethergate/keep_muro.glb")
 const KEEP_DOOR := preload("res://assets/nethergate/keep_puerta.glb")
 const CRYSTAL_FIELD := preload("res://assets/nethergate/campo_cristales.glb")
@@ -106,8 +107,11 @@ static func cylinder(top: float, bottom: float, height: float, sides := 24) -> C
 	return mesh
 
 
-static func rock_material(dark := Color("302b21"), mid := Color("6e5f42"), light := Color("a39474"), moss := 0.0, lump := 0.22) -> ShaderMaterial:
-	return shader(ROCK, {"dark": dark, "mid": mid, "light": light, "moss_amount": moss, "lump": lump})
+static func rock_material(dark := Color("302b21"), mid := Color("6e5f42"), light := Color("a39474"), moss := 0.0, lump := 0.22, cracks := 0.0) -> ShaderMaterial:
+	var params := {"dark": dark, "mid": mid, "light": light, "moss_amount": moss, "lump": lump}
+	if cracks > 0.0:
+		params["cracks"] = cracks
+	return shader(ROCK, params)
 
 
 ## Peñasco orgánico: esfera deformada por el shader de roca.
@@ -317,10 +321,10 @@ static func skin(core: Node3D, kind: String, team_color: Color) -> Dictionary:
 	var main: Node3D
 	match kind:
 		"obelisk":
-			var rock := rock_material(Color("302b21"), Color("6e5f42"), Color("a39474"), 0.0, 0.3)
+			var rock := rock_material(Color("302b21"), Color("6e5f42"), Color("a39474"), 0.0, 0.3, 1.0)
 			# Roca alta modelada (casi sin relieve: el pilar se escala ×2 en altura) con una
 			# espiral de piedra que la rodea, como en el video A (7:25).
-			var column := rock_material(Color("302b21"), Color("6e5f42"), Color("a39474"), 0.0, 0.06)
+			var column := rock_material(Color("302b21"), Color("6e5f42"), Color("a39474"), 0.0, 0.06, 0.8)
 			rock_pillar(core, Vector3.ZERO, floor_y + 0.9, 12.0, 1.7, column, 1)
 			var step_stone := rock_material(Color("3b3427"), Color("80704f"), Color("b3a582"), 0.0, 0.04)
 			var step := BoxMesh.new()
@@ -346,12 +350,13 @@ static func skin(core: Node3D, kind: String, team_color: Color) -> Dictionary:
 				var lean := Basis(Vector3.UP, t.y) * Basis(Vector3.RIGHT, t.x)
 				shard.basis = lean
 				shard.position = Vector3(0, floor_y + 1.1, 0) + lean * Vector3.UP * tall * 0.5
-			var ring := TorusMesh.new()
-			ring.inner_radius = 1.25
-			ring.outer_radius = 1.55
-			ring.rings = 32
-			var band := mount(core, ring, rock_material(Color("2a251c"), Color("5d5038"), Color("8f8264"), 0.0, 0.08), Vector3(0, floor_y + 1.9, 0))
-			band.rotation = Vector3(0.35, 0, 0.2)
+			# Corona de losas oscuras que se abren como pétalos alrededor de los cristales
+			# (video A 7:25). Modelo de tools/art/build_obelisco.py.
+			var slabs: Node3D = OBELISK_SLABS.instantiate()
+			slabs.name = "ObeliscoLosas"
+			slabs.position = Vector3(0, floor_y + 0.95, 0)
+			core.add_child(slabs)
+			override_materials(slabs, {"Losa": rock_material(Color("1a1816"), Color("35312d"), Color("615a52"), 0.0, 0.0, 0.6)})
 			var light := OmniLight3D.new()
 			light.light_color = GOLD_CRYSTAL
 			light.light_energy = 2.0

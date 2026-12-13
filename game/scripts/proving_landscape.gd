@@ -220,8 +220,8 @@ func _plaza() -> void:
 func _sky_rocks() -> void:
 	# Roca oscura y facetada, como los peñascos del video A (8:30); sin relieve en el
 	# sombreador porque las caras son planas.
-	var rock := P.rock_material(Color("121214"), Color("29272a"), Color("4d4846"), 0.0, 0.0)
-	var mossy := P.rock_material(Color("151512"), Color("2e2c26"), Color("55503f"), 0.25, 0.0)
+	var rock := P.rock_material(Color("121214"), Color("29272a"), Color("4d4846"), 0.0, 0.0, 1.0)
+	var mossy := P.rock_material(Color("151512"), Color("2e2c26"), Color("55503f"), 0.25, 0.0, 1.0)
 	# Peñascos flotantes a distintas alturas; los que quedan bajo la ruta, por debajo del vuelo.
 	for index in range(34):
 		var x := random.randf_range(-23.0, 15.0)

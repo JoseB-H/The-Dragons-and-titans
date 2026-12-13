@@ -135,7 +135,7 @@ func _base(side: int) -> void:
 
 func _sky_rocks() -> void:
 	# Peñascos oscuros y facetados, como en Proving Grounds (video A 8:30).
-	var sky_rock := P.rock_material(Color("121214"), Color("29272a"), Color("4d4846"), 0.0, 0.0)
+	var sky_rock := P.rock_material(Color("121214"), Color("29272a"), Color("4d4846"), 0.0, 0.0, 1.0)
 	for index in range(36):
 		var at := Vector3(random.randf_range(-28.0, 28.0), 0, random.randf_range(-26.0, 26.0))
 		var near := false

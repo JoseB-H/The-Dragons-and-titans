@@ -1,5 +1,16 @@
 # Estado del proyecto
 
+## Obelisco con losas y roca cuarteada · 12 de diciembre de 2026
+
+Rama `feat/obelisco-losas`, creada sobre `feat/gargolas-plaza` (PR #61).
+
+- **Obelisco:** una corona de seis losas oscuras se abre alrededor de los cristales amarillos, como en el video A (7:25). Modelo de `tools/art/build_obelisco.py`.
+- **Roca cuarteada:** `rock.gdshader` gana `cracks`. La usan los peñascos flotantes de PG, el MOBA y Capture Points, y la roca del obelisco.
+- **Prueba:** nueva `test_obelisco`.
+- **Coste:** sin cambio apreciable.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 58/58 pasan.
+
 ## Gárgolas del borde de la plaza · 12 de diciembre de 2026
 
 Rama `feat/gargolas-plaza`, creada sobre `feat/rocas-flotantes` (PR #60).

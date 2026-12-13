@@ -150,7 +150,7 @@ func _lane_islands() -> void:
 
 func _sky_rocks() -> void:
 	# Peñascos oscuros y facetados, como en Proving Grounds (video A 8:30).
-	var rock := P.rock_material(Color("121214"), Color("29272a"), Color("4d4846"), 0.0, 0.0)
+	var rock := P.rock_material(Color("121214"), Color("29272a"), Color("4d4846"), 0.0, 0.0, 1.0)
 	for index in range(40):
 		var x := random.randf_range(-22.0, 22.0)
 		var z := random.randf_range(-30.0, 30.0)

@@ -15,3 +15,5 @@ Los shaders `.gdshader` de esta carpeta son código propio del proyecto.
 `modelos/roca_flotante_a.glb`, `_b.glb` y `_c.glb`: peñascos facetados, casi planos arriba y afilados abajo (dos con una segunda punta), generados con código por `tools/art/build_rocas_flotantes.py` (Blender 5.3, `bpy`), sin materiales. Recrean los peñascos del video A (8:30).
 
 `modelos/gargola.glb`: gárgola con cabeza de dragón (ménsula, cuello, cráneo con cejas, cuernos, dientes y mandíbula abierta), facetada, generada con código por `tools/art/build_gargola.py` (Blender 5.3, `bpy`). Recrea las cabezas de piedra del borde de la plaza del video A (6:40).
+
+`modelos/obelisco_losas.glb`: corona de seis losas facetadas con el canto mellado, abiertas como pétalos sobre un anillo, generada con código por `tools/art/build_obelisco.py` (Blender 5.3, `bpy`). Recrea las losas oscuras del obelisco del video A (7:25).

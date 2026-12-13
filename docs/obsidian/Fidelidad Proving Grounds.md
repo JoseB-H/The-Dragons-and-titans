@@ -117,4 +117,13 @@ Cada gárgola echa un chorro de 70 partículas que sale de la boca y cae con gra
 
 **Coste:** con llvmpipe, Proving Grounds da 224-226 ms frente a 216-222 ms antes. **Prueba:** `test_gargolas` (18 comprobaciones).
 
+## Obelisco con losas y roca cuarteada (PR #62)
+
+En el video A (7:25), los cristales amarillos del obelisco están encerrados por grandes losas de piedra oscura que se abren como pétalos. La roca de los peñascos está cuarteada en polígonos.
+
+- **Losas:** `obelisco_losas.glb` (`tools/art/build_obelisco.py`), seis losas facetadas de canto mellado sobre un anillo. Sustituyen al aro de roca inclinado.
+- **Grietas:** `rock.gdshader` gana `cracks`, con líneas oscuras de Voronoi más marcadas en las caras de arriba y algo de variación por celda. `rock_material()` lo acepta como sexto argumento (0 por defecto, sin cambiar las demás rocas). Lo usan los peñascos de Proving Grounds, el MOBA y Capture Points, la base y la columna del obelisco y, más suave, sus losas.
+
+**Coste:** con llvmpipe, Proving Grounds da 237 ms (antes 231) y el MOBA, 278 ms (antes 280). **Prueba:** `test_obelisco` (6 comprobaciones).
+
 Related: [Fidelidad Nethergate](Fidelidad%20Nethergate.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md)
