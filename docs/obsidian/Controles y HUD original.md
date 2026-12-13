@@ -109,6 +109,16 @@ Los bots siguen gastando en `claws` y `scales`. En Capture Points, con puntos la
 
 **Pruebas:** nueva `test_hud_original` (14 comprobaciones). Las pruebas que mueven con WASD fijan el esquema mixto al empezar.
 
+## Maná con las proporciones del original (PR #84)
+
+- **Datos verificados en la wiki:** 1000 de maná máximo y 20/s de regeneración. Los alientos gastan unos 2 por tick de 0,1 s, es decir, unos 20/s.
+- **Aquí el máximo es 100**, así que se conservan las proporciones (`dragon_controller.gd`):
+  - `MANA_REGEN` = 2/s;
+  - `BREATH_MANA_PER_SECOND` = 2/s: cada disparo del aliento cuesta 2 × su recarga.
+- **Efecto:** disparar sin parar no agota el maná, pero W (20), E (25) y R (30) sí lo gastan.
+- Solo en los modos con maná: Proving Grounds, MOBA y Halvalas. La regeneración propia de Proving Grounds (3/s) se sustituye por la del dragón.
+- **Prueba:** `test_mana`, con 6 comprobaciones.
+
 ## Retratos con el modelo 3D (PR #78)
 
 - **Antes:** el retrato de la barra y de la lista del equipo era una cabeza vectorial plana.

@@ -1,5 +1,16 @@
 # Estado del proyecto
 
+## Maná con las proporciones del original · 13 de diciembre de 2026
+
+Rama `feat/mana-original`, creada sobre `feat/niveles-nethergate` (PR #83).
+
+- **Regeneración:** el maná se recupera a 2/s.
+- **Aliento:** gasta 2/s mientras se dispara. Es la proporción de la wiki: 20/s sobre 1000.
+- Disparar sin parar no agota el maná; W, E y R sí lo gastan.
+- **Prueba:** nueva `test_mana`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 72/72 pasan.
+
 ## Niveles en Nethergate · 13 de diciembre de 2026
 
 Rama `feat/niveles-nethergate`, creada sobre `feat/sonido-rayo-portal` (PR #82).

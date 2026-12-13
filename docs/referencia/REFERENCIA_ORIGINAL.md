@@ -63,6 +63,7 @@ equipo con su arma. Minimapa abajo a la derecha.
 - Los ataques tienen alcance: Quetzalcoatl y Skyburst destacan porque atacan desde
   más lejos que la mayoría de dragones (sus páginas de la wiki).
 - El usuario confirma que las torres alcanzan lo mismo que un dragón o más.
+- **Maná:** 1000 de máximo y 20/s de regeneración en el grado 0 (+50 de máximo por nivel). Los alientos [Q] gastan maná por tick de 0,1 s: 2 el Flame Breath de Hellfire y el Rot Breath de Gravelurker, 1 o 2 los rayos de Lunaveil y Solreign. Es decir, unos 20/s, lo mismo que la regeneración (páginas de la wiki).
 - Cada dragón tiene **Gold Capacity**, el oro máximo que lleva encima: 1000, 1200, 1400
   y 1600 en los grados 0 a 3. La velocidad máxima típica es de 100 unidades/s (94 a 113),
   y el Fireball [W] de Hellfire vuela a 300 unidades/s (páginas Solreign, Hellfire,

@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #84 Maná del original | ver PR #84 | 72/72 | `test_mana` 6/0 | — |
 | #83 Niveles en Nethergate | ver PR #83 | 71/71 | `test_nethergate_niveles` 6/0; `test_aram_niveles` 8/0; `test_halvalas` 14/0; `test_nethergate` 13/0 | — |
 | ZIP v2.0 | `a7601f8` | `unzip -t` sin errores; importación limpia desde la extracción (0 errores); `test_torres_elementales` 13/0, `test_aram_niveles` 8/0, `test_hechizos` 33/0, `test_sfx` 26/0 y `test_retratos_window` 8/0 pasan | — | — |
 | #82 Sonidos de rayo y portal | ver PR #82 | 70/70 | `test_sfx` 26/0; `test_hechizos` 33/0; `test_torres_elementales` 13/0 | Envolventes revisadas con script; WAV anteriores idénticos (`cmp`) |

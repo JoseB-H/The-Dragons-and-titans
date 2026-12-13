@@ -180,7 +180,7 @@ func _physics_process(delta: float) -> void:
 			player.health_changed.emit(player.current_health,player.max_health)
 			player.mana = 100
 			player.facing.show()
-	player.mana = minf(100,player.mana+delta*3)
+	# La regeneración de maná (2/s) la aplica el propio dragón (dragon_controller.gd).
 	shake = maxf(0,shake-delta)
 	player.camera.h_offset = sin(shake*115)*shake
 	match phase:

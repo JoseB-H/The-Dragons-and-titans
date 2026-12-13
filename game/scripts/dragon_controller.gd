@@ -25,6 +25,12 @@ var equipment_id: StringName
 var original_controls := false
 var uses_mana := false
 var mana := 100.0
+## Maná del original (páginas de dragones de la wiki, verificado): 1000 de máximo y 20/s de
+## regeneración en el grado 0, y alientos que gastan 2 por tick de 0,1 s (20/s). Aquí el
+## máximo es 100, así que se conserva la proporción: 2/s de regeneración y 2/s de aliento.
+## Disparar sin parar no agota el maná; las demás habilidades sí.
+const MANA_REGEN := 2.0
+const BREATH_MANA_PER_SECOND := 2.0
 
 var _q_held := false
 var _e_held := false
@@ -139,6 +145,8 @@ func _apply_profile(profile: Resource) -> void:
 func _physics_process(delta: float) -> void:
 	_refresh_input_release()
 	velocity = Vector3.ZERO
+	if uses_mana and is_alive():
+		mana = minf(100.0, mana + MANA_REGEN * delta)
 	if not can_act() or waiting_for_release() or is_stunned():
 		return
 	var input := Vector2.ZERO
@@ -158,7 +166,23 @@ func _physics_process(delta: float) -> void:
 	_aim_at_cursor(get_viewport().get_mouse_position())
 	# Ataque principal: clic izquierdo y, con los controles originales, también Q (wiki).
 	if Input.is_action_pressed("attack") or (original_controls and Input.is_physical_key_pressed(KEY_Q)):
-		weapon.try_fire(-facing.global_basis.z)
+		fire_breath()
+
+
+## Ataque principal con su coste de maná (solo en los modos que usan maná).
+func fire_breath() -> bool:
+	var cost := breath_cost()
+	if uses_mana and mana < cost:
+		return false
+	if weapon.try_fire(-facing.global_basis.z):
+		if uses_mana:
+			mana -= cost
+		return true
+	return false
+
+
+func breath_cost() -> float:
+	return BREATH_MANA_PER_SECOND * weapon.cooldown
 
 
 func _input(_event: InputEvent) -> void:
