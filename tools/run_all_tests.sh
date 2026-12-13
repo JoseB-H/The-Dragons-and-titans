@@ -29,9 +29,12 @@ failed=0
 for script in "$project"/tests/test_*.gd; do
     name=$(basename "$script" .gd)
     rc=0
+    # Datos de usuario propios por prueba: lo que guarda una (ajustes, elección) no afecta a otra.
+    export XDG_DATA_HOME="$logs/data/$name"
+    mkdir -p "$XDG_DATA_HOME"
     case "$name" in
         test_lan_duel) lan >"$logs/$name.log" 2>&1 || rc=$? ;;
-        *_window|test_gallery|test_presentation|test_frontier|test_siege_arena) run --fixed-fps 60 --rendering-driver opengl3 >"$logs/$name.log" 2>&1 || rc=$? ;;
+        *_window|test_gallery|test_presentation|test_frontier|test_siege_arena|test_control_scheme) run --fixed-fps 60 --rendering-driver opengl3 >"$logs/$name.log" 2>&1 || rc=$? ;;
         *) run --fixed-fps 60 --headless >"$logs/$name.log" 2>&1 || rc=$? ;;
     esac
     if ((rc == 0)) && ! grep -q 'SCRIPT ERROR:' "$logs/$name.log"; then
