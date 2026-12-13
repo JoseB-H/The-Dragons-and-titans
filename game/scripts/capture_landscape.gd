@@ -67,9 +67,10 @@ func _clouds() -> void:
 func _bastion(index: int) -> void:
 	var center: Vector3 = points[index]
 	center.y = 0
-	var rock := P.rock_material(Color("2b2a1e"), Color("5f5840"), Color("94886a"), 0.25)
-	P.boulder(self, center + Vector3.UP * (TOP - 2.6), Vector3(12.0, 4.2, 12.0), rock, index * 1.3)
-	P.boulder(self, center + Vector3.UP * (TOP - 6.0), Vector3(6.5, 5.0, 6.5), rock, index * 0.7)
+	# Peñasco oscuro, facetado y cuarteado, como los del resto del cielo (PR #60 y #62); su
+	# punta cuelga bajo la isla. Bajo lo bastante para que la cara abombada no tape la plaza.
+	var rock := P.rock_material(Color("151512"), Color("2e2c26"), Color("55503f"), 0.25, 0.0, 1.0)
+	P.floating_rock(self, center + Vector3.UP * (TOP - 3.0), Vector3(12.0, 4.2, 12.0), rock, index * 1.3, index)
 	P.medallion(self, center, 5.4, TOP, 1.4)
 	# Muralla baja con almenas, abierta en cuatro accesos.
 	var wall := P.shader(STONE, {"blocks": 1.0, "block_size": 0.5, "base": Color("a89c7d")})

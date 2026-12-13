@@ -1,5 +1,14 @@
 # Estado del proyecto
 
+## Bastiones de Capture Points sobre peñascos · 13 de diciembre de 2026
+
+Rama `feat/bastiones-roca`, creada sobre `feat/islas-carril` (PR #72).
+
+- **Antes:** cada bastión de Capture Points flotaba sobre dos esferas color arena.
+- **Ahora** se apoya en un peñasco grande, oscuro, facetado y cuarteado, como el resto del cielo.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 64/64 pasan.
+
 ## Islas de los carriles del MOBA · 12 de diciembre de 2026
 
 Rama `feat/islas-carril`, creada sobre `feat/acabado-escamas` (PR #71).

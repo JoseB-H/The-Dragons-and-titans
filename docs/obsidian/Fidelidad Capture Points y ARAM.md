@@ -25,6 +25,10 @@ Toda la escenografía es **provisional** y reutiliza el kit de [Fidelidad Provin
   - cámara en perspectiva.
 - `game/scripts/siege_tower.gd`: nuevo aspecto `turret` (`pg_props.turret_drum`).
 
+## Bastiones sobre peñascos (PR #73)
+
+Cada bastión flotaba sobre dos esferas color arena. Ahora se apoya en un solo peñasco grande, oscuro, facetado y cuarteado (`floating_rock()`, como los del PR #60), cuya punta cuelga bajo la isla. Está en `TOP − 3,0` para que la cara abombada quede bajo la plaza de adoquín. Así los cinco puntos tienen el aspecto de los pedestales sobre roca del video B, sin copiar su forma.
+
 ## Halvalas (ARAM)
 
 - `game/scripts/halvalas_landscape.gd`, reescrito:
