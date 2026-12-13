@@ -98,4 +98,11 @@ En el video B (4:30), los dragones tienen brillo de contorno y escamas lustrosas
 
 **Prueba:** `test_acabado_dragones` (10 comprobaciones).
 
+## Aliento del dragón (PR #86)
+
+- En el original, el ataque principal [Q] es del dragón, y E y R son del arma (wiki «Getting Started»). Por eso el color del aliento sale ahora del perfil (`breath_color`): fuego naranja en Cobre, verde en Jade. Antes salía del arma.
+- El daño y la recarga siguen combinando dragón y arma, como antes.
+- **Aspecto:** los proyectiles con color propio son ahora emisivos, así que brillan como el proyectil por defecto en lugar de verse mates. El aliento del jugador deja estela, es 1,3 veces más grande y estalla con chispas al impactar.
+- **Prueba:** `test_aliento_dragon`, con 9 comprobaciones.
+
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md)

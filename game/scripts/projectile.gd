@@ -32,8 +32,12 @@ func _ready() -> void:
 		if child is MeshInstance3D:
 			child.scale *= visual_scale
 			if visual_tint != Color.WHITE:
+				# Energía del color del ataque: brilla como el proyectil por defecto.
 				var material := StandardMaterial3D.new()
-				material.albedo_color = visual_tint
+				material.albedo_color = visual_tint.lightened(0.35)
+				material.emission_enabled = true
+				material.emission = visual_tint
+				material.emission_energy_multiplier = 1.8
 				child.material_override = material
 	direction = Vector3(direction.x, 0.0, direction.z).normalized()
 	_remaining_lifetime = maxf(lifetime, 0.0)

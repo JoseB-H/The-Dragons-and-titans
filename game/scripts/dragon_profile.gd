@@ -31,3 +31,7 @@ extends Resource
 @export var power_range := 0.0
 ## Aliento buscador: grados por segundo que gira hacia el objetivo (0 = recto).
 @export var basic_homing_turn := 0.0
+## Color del aliento (ataque principal). En el original el ataque principal es del dragón
+## y las habilidades E y R son del arma (wiki «Getting Started»); por eso el color del
+## proyectil sale del dragón y no del arma. Blanco = usar el color del arma.
+@export var breath_color := Color.WHITE

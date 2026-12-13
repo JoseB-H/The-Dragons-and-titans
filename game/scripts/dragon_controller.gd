@@ -120,8 +120,9 @@ func _apply_profile(profile: Resource) -> void:
 	equipment_id = equipment.id
 	weapon.damage = equipment.damage_for(profile)
 	weapon.cooldown = equipment.cooldown_for(profile)
-	weapon.projectile_tint = equipment.tint
-	weapon.projectile_scale = equipment.visual_scale
+	weapon.projectile_tint = profile.breath_color if profile.breath_color != Color.WHITE else equipment.tint
+	weapon.luminous_trail = true
+	weapon.projectile_scale = equipment.visual_scale * 1.3
 	var marker := MeshInstance3D.new()
 	var mesh := PrismMesh.new()
 	mesh.size = Vector3(0.18, 0.18, 0.45) * equipment.visual_scale

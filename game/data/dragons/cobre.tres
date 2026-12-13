@@ -29,3 +29,4 @@ wing_color = Color(0.29, 0.085, 0.055, 1)
 basic_range = 11.0
 power_range = 13.0
 basic_homing_turn = 0.0
+breath_color = Color(1, 0.48, 0.12, 1)

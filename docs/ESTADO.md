@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## Aliento del dragón · 13 de diciembre de 2026
+
+Rama `feat/aliento-dragon`, creada sobre `feat/subida-nivel` (PR #85).
+
+- **Color:** el ataque principal tiene el color del dragón (fuego en Cobre, verde en Jade), porque en el original el Q es del dragón y E y R son del arma.
+- **Aspecto:** los proyectiles con color brillan y el aliento del jugador deja estela.
+- **Prueba:** nueva `test_aliento_dragon`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 74/74 pasan.
+
 ## Subida de nivel · 13 de diciembre de 2026
 
 Rama `feat/subida-nivel`, creada sobre `feat/mana-original` (PR #84).
