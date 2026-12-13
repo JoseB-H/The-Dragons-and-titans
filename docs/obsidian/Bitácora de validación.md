@@ -3,7 +3,7 @@ tags: [validacion, godot]
 ---
 # Bitácora de validación
 
-[[Inicio]] · [[Punto de reanudación]]
+[Inicio](Inicio.md) · [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md)
 
 ## V0.3 T03 · Torres y vuelo
 
@@ -98,3 +98,50 @@ Extrae el ZIP, importa `game/project.godot` en Godot 4.6.3 y pulsa F5. El Códic
 Consulta `docs/obsidian/Wiki y cobertura jugable.md` para ver las fuentes, las diferencias y el alcance por modo.
 
 Código local probado `edb41fe` en `feat/wiki-capture`. Godot 4.6.3 en Linux sin ventana. 23 comprobaciones del códice y los modos, 35 de Frontera, 13 de Nethergate, 51 del núcleo y 225 de equipamiento. En la simulación sin intervención, Captura y ARAM llegaron a derrota. El Pacto seguía en combate tras 179 segundos. Pendiente verificación gráfica y balance con jugadores en Windows.
+
+## V0.8 · Fidelidad al original y equipo por defecto (PR #3 a #6)
+
+Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh` completo y carpeta de datos temporal.
+
+| PR | Commit | Suite | Pruebas nuevas | Evidencia visual |
+|---|---|---|---|---|
+| #3 Proving Grounds | `942876c` | 27/27 | — | Comparación con el original por zonas (privada) |
+| #4 Nethergate | `d2f5db5` | 27/27 | — | Comparación con el original (privada) |
+| #5 Controles y HUD | `629421b` | 28/28 | `test_control_scheme` 11/0 | HUD en PG, Nethergate, Capture Points y MOBA |
+| #6 Equipo por defecto | `a5184de` | 29/29 | `test_guitar_aura` 18/0 | Jinete montada, guitarra y aura con aturdidos |
+| #7 La jinete toca | ver PR #7 | 29/29 | `test_guitar_aura` 22/0 | Jinete con la guitarra al frente durante el aura |
+| #8 MOBA | ver PR #8 | 29/29 | — (`test_codex_modes` cubre el MOBA) | Vista general, ambas bases y un carril |
+| ZIP v0.8 | `ece740f` | `unzip -t` sin errores; importación limpia desde la extracción; `test_guitar_aura` 22/0, `test_codex_modes` y `test_proving_grounds` sin errores | — | — |
+| #9 Capture Points y ARAM | ver PR #9 | 29/29 | — | Vista general, bases y carril de ambos mapas |
+| #10 Titán | ver PR #10 | 30/30 | `test_titan` 11/0 | Titán aliado y rival de frente, en reposo y golpeando |
+| #11 Titanes de las jaulas | ver PR #11 | 30/30 | `test_titan` 15/0 | Jaulas de demonio y serafín de perfil |
+| #12 Rendimiento | ver PR #12 | 30/30 | — (`tools/perf/medir_escena.gd`) | Proving Grounds y Nethergate antes y después, iguales |
+| ZIP v0.9 | `f67afe0` | `unzip -t` sin errores; importación limpia desde la extracción; `test_titan` 15/0, `test_guitar_aura` 22/0, `test_codex_modes` 23/0 y `test_nethergate` 13/0 | — | — |
+| #13 Santuarios de Halvalas | ver PR #13 | 31/31 | `test_halvalas` 10/0 | Santuarios de obsidiana a ambos lados de la calle |
+| #14 Sonido | ver PR #14 | 32/32 | `test_sfx` 15/0 | Envolventes de los WAV revisadas con script (sin escucha) |
+| #15 Volumen | ver PR #15 | 32/32 | `test_sfx` 21/0 | Cabecera del atlas a 1280×720, sin desbordes |
+| #16 Música | ver PR #16 | 32/32 | `test_sfx` 24/0 | Duración, volumen medio y empalme del bucle revisados con script |
+| #17 Resistencia | ver PR #17 | — | `tools/qa/resistencia.gd` | 7 modos, 2 min solos y 6 min de MOBA: 0 errores de script; tabla en `docs/ESTADO.md` |
+| #18 Mejoras del MOBA | ver PR #18 | 33/33 | `test_moba_mejoras` 10/0 | Panel de mejora sobre la barra |
+| #19 Mejoras de Capture Points | ver PR #19 | 34/34 | `test_capture_mejoras` 6/0 | — |
+| #20 Hechizos | ver PR #20 | 35/35 | `test_hechizos` 10/0 | Barra con D (Blink) y F (Rejuvenate) |
+| #21 Selector de hechizos | ver PR #21 | 35/35 | `test_hechizos` 22/0 | Selector a 1280×720 y 960×540 dentro de la ventana |
+| ZIP v1.0 | `bd79d27` | `unzip -t` sin errores; importación limpia desde la extracción; `test_hechizos` 22/0, `test_sfx` 24/0, `test_moba_mejoras` 10/0, `test_halvalas` 10/0 y `test_titan` 15/0 | — | — |
+| #22 Guardar elección | ver PR #22 | 36/36 | `test_guardar_eleccion` 6/0 | — |
+| #23 Guía del juego | ver PR #23 | 36/36 | — | Guía abierta a 1280×720: diálogo de 577 px, dentro de la ventana |
+| #24 Titanes en la galería | ver PR #24 | 36/36 | `test_gallery` 84/0 | Serafín en la galería, encuadrado completo |
+| #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
+| #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
+| #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #33 Arena isla | ver PR #33 | 42/42 | `test_arena_isla` 10/0; `test_equipment_window` 1971/0 en 377 s; `medir_escena` arena: 67 ms (antes 48) | Arena de vuelo y Santuario (capturas 1280×720) |
+| #32 Armas de la jinete | ver PR #32 | 41/41 | `test_armas_jinete` 13/0; `test_guitar_aura` 22/0; `test_gallery` 84/0; `test_presentation` 49/0 | Jinete con martillo y con ascua (capturas 1280×720) |
+| ZIP v1.1 | `8b1d7a4` | `unzip -t` sin errores; importación limpia desde la extracción (0 errores); `test_moba_escudo` 10/0, `test_balista` 8/0, `test_pociones` 8/0 y `test_portales` 8/0 | — | — |
+| #31 Portales de Capture Points | ver PR #31 | 40/40 | `test_portales` 8/0; `test_codex_modes` 23/0; `test_capture_mejoras` 6/0 | Base aliada y portales de lado (capturas 1280×720) |
+| #30 Pociones de ARAM | ver PR #30 | 39/39 | `test_pociones` 8/0; `test_codex_modes` 23/0 | Matraces verdes y azules (captura 1280×720) |
+| #29 Saeta de la balista | ver PR #29 | 38/38 | `test_balista` 8/0; `test_halvalas` 14/0 | Saeta en vuelo con estela (captura 1280×720) |
+| #28 Escudo de la jaula | ver PR #28 | 37/37 | `test_moba_escudo` 10/0; resistencia de 6 min sin errores | — |
+
+- En el #6, la primera ejecución dio 21/29 por el cambio de arma por defecto, y la segunda 28/29 por `test_v02_window`. Las causas y soluciones están en [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md).
+- `test_presentation` 49/0 con Cobre v2; `test_equipment` 225/0; `test_pulse` 78/0.
+- Pendiente: Windows nativo, rendimiento en GPU de laptop y balance del aura con jugadores.
+
