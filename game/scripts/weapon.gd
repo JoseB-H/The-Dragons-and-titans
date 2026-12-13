@@ -13,6 +13,8 @@ const PROJECTILE_SCRIPT := preload("res://scripts/projectile.gd")
 @export_range(0.0, 30.0, 0.01, "or_greater") var projectile_lifetime: float = 2.0
 @export_range(0.0, 30.0, 0.01, "or_greater") var cooldown: float = 0.4
 @export_range(0.0, 10.0, 0.1, "or_greater") var spawn_distance: float = 1.9
+## Efecto de sonido al disparar (assets/audio); vacío = silencio (torres).
+@export var sound: StringName = &"disparo"
 
 var luminous_trail := false
 var projectile_tint: Color = Color.WHITE
@@ -30,7 +32,7 @@ func try_fire(direction: Vector3) -> bool:
 	if not is_inside_tree() or is_queued_for_deletion():
 		return false
 	var actor := get_parent() as CharacterBody3D
-	if actor == null or not actor.has_method("can_act") or not actor.can_act():
+	if actor == null or not actor.has_method("can_act") or not actor.can_act() or (actor.has_method("is_stunned") and actor.is_stunned()):
 		return false
 	if not is_instance_valid(projectile_parent) or not projectile_parent.is_inside_tree() or projectile_parent.is_queued_for_deletion():
 		return false
@@ -59,4 +61,6 @@ func try_fire(direction: Vector3) -> bool:
 	projectile.reset_physics_interpolation()
 	cooldown_remaining = maxf(cooldown, 0.0)
 	fired.emit()
+	if sound != &"":
+		preload("res://scripts/sfx.gd").play_at(actor, sound, -6.0 if sound == &"disparo" else -3.0)
 	return true
