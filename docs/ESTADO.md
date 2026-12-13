@@ -1,5 +1,17 @@
 # Estado del proyecto
 
+## Emblemas de las torres elementales · 13 de diciembre de 2026
+
+Rama `feat/emblemas-torres`, creada sobre `feat/portal-recall` (PR #80).
+
+- **Nuevo:** sobre cada torre del MOBA gira un emblema de su elemento:
+  - cañón, de acero;
+  - fuego, naranja con brasas;
+  - rayos, diamante azul con chispas.
+- **Minimapa:** cada torre lleva un punto de ese color.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 70/70 pasan.
+
 ## Portal de Recall · 13 de diciembre de 2026
 
 Rama `feat/portal-recall`, creada sobre `feat/niveles-aram` (PR #79).

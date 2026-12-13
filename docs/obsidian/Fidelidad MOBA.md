@@ -72,5 +72,13 @@ Cada bando del MOBA tiene ahora una de cada tipo (`classic_moba._tower_element`)
 
 - **Código:** `siege_tower.gd` (`element`, `set_element()`, `reach()`, `_strike()` y `_bolt()`) y `frontier._tower_element()`. Frontera y Halvalas siguen con torres básicas.
 - **Prueba:** `test_torres_elementales`, con 11 comprobaciones.
+- **Emblemas (PR #81):**
+  - Sobre cada torre gira un emblema con un núcleo luminoso del color de su elemento:
+    - acero con aro y núcleo del equipo para el cañón;
+    - naranja con brasas para el fuego;
+    - diamante azul pálido con chispas para los rayos.
+  - En el minimapa, cada torre lleva un punto de ese color con borde oscuro.
+  - Dibujo propio.
+  - La prueba comprueba los emblemas (12 comprobaciones).
 
 Related: [Alcances y proyectiles](Alcances%20y%20proyectiles.md) · [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

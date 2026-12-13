@@ -35,6 +35,11 @@ func run() -> void:
 	var lightning: Node3D = rival.filter(func(t): return t.element == "lightning")[0]
 	expect(cannon.reach() > power and fireball.reach() + 0.01 >= power and lightning.reach() + 0.01 >= power, "Todas alcanzan al menos lo que el dragón; el cañón, más")
 	expect(fireball.seeking and not cannon.seeking and not lightning.seeking, "Solo la torre de fuego persigue")
+	var emblems := true
+	for tower in a.defenses[0] + a.defenses[1]:
+		var emblem: Node3D = tower.get_node_or_null("Emblema")
+		emblems = emblems and emblem != null and emblem.get_meta("element") == tower.element
+	expect(emblems, "Cada torre lleva el emblema de su elemento")
 
 	# Disparo del cañón: recto y con el alcance de la torre.
 	var dummies: Array[Node3D] = []

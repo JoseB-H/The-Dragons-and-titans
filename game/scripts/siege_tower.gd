@@ -16,6 +16,9 @@ const LIGHTNING_TARGETS := 3
 const FIREBALL_TINT := Color(1.0, 0.45, 0.12)
 const LIGHTNING_TINT := Color(0.75, 0.9, 1.0)
 const BOLT_SEGMENTS := 6
+const ELEMENT_COLORS := {"cannon": Color(0.72, 0.76, 0.82), "fireball": Color(1.0, 0.5, 0.12), "lightning": Color(0.7, 0.88, 1.0)}
+## Altura del emblema elemental: sobre la punta del cristal de la torre "elemental".
+const EMBLEM_HEIGHT := 2.95
 ## Forma propia opcional: "elemental" (pilón de obsidiana), "crystal" (tambor con cristal)
 ## o "turret" (tambor con domo de energía del tutorial). Vacío = torre genérica.
 @export var skin := ""
@@ -68,6 +71,8 @@ func reach() -> float:
 func set_element(kind: String) -> void:
 	element = kind
 	seeking = kind == "fireball"
+	if ELEMENT_COLORS.has(kind):
+		_add_emblem(kind)
 	if kind == "fireball":
 		weapon.projectile_tint = team_color.lerp(FIREBALL_TINT, 0.7)
 	elif kind == "cannon":
@@ -171,6 +176,68 @@ func _bolt(from: Vector3, to: Vector3) -> void:
 	tween.tween_property(core, "albedo_color:a", 0.0, 0.22)
 	tween.tween_property(glow, "albedo_color:a", 0.0, 0.22)
 	tween.chain().tween_callback(bolt.queue_free)
+
+
+## Emblema flotante sobre la torre que distingue su elemento: núcleo luminoso del color del
+## elemento, que gira, con brasas (fuego), chispas (rayos) o un aro de acero (cañón).
+func _add_emblem(kind: String) -> void:
+	var old := get_node_or_null("Emblema")
+	if old != null:
+		old.free()
+	var emblem := Node3D.new()
+	emblem.name = "Emblema"
+	emblem.set_meta("element", kind)
+	emblem.position = Vector3.UP * EMBLEM_HEIGHT
+	add_child(emblem)
+	var color: Color = ELEMENT_COLORS[kind]
+	var light := StandardMaterial3D.new()
+	light.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	light.albedo_color = color
+	var core := MeshInstance3D.new()
+	var gem := SphereMesh.new()
+	gem.radius = 0.28
+	gem.height = 0.56 if kind != "lightning" else 0.85
+	gem.radial_segments = 8 if kind != "lightning" else 4
+	gem.rings = 4 if kind != "lightning" else 2
+	core.mesh = gem
+	core.material_override = light
+	core.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	emblem.add_child(core)
+	match kind:
+		"cannon":
+			var ring := MeshInstance3D.new()
+			var torus := TorusMesh.new()
+			torus.inner_radius = 0.38
+			torus.outer_radius = 0.52
+			ring.mesh = torus
+			ring.material_override = preload("res://scripts/pg_props.gd").solid(Color(0.32, 0.34, 0.38), 0.7, 0.35)
+			ring.rotation.x = PI * 0.5
+			emblem.add_child(ring)
+			light.albedo_color = team_color.lerp(color, 0.4)
+		"fireball", "lightning":
+			var sparks := CPUParticles3D.new()
+			sparks.amount = 22 if kind == "fireball" else 14
+			sparks.lifetime = 0.8 if kind == "fireball" else 0.28
+			sparks.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+			sparks.emission_sphere_radius = 0.18
+			sparks.direction = Vector3.UP
+			sparks.spread = 25.0 if kind == "fireball" else 180.0
+			sparks.gravity = Vector3.ZERO
+			sparks.initial_velocity_min = 0.6 if kind == "fireball" else 1.4
+			sparks.initial_velocity_max = 1.1 if kind == "fireball" else 2.4
+			sparks.scale_amount_min = 0.04
+			sparks.scale_amount_max = 0.09
+			var dot := SphereMesh.new()
+			dot.radius = 1.0
+			dot.height = 2.0
+			dot.radial_segments = 4
+			dot.rings = 2
+			dot.material = light
+			sparks.mesh = dot
+			emblem.add_child(sparks)
+	var spin := emblem.create_tween().set_loops()
+	spin.tween_property(emblem, "rotation:y", TAU, 3.0).from(0.0)
+	died.connect(emblem.hide)
 
 
 func _bolt_piece(length: float, radius: float) -> CylinderMesh:

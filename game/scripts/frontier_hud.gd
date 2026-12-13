@@ -70,6 +70,11 @@ func _map_field(field: Rect2, scale_factor: float) -> void:
 		else:
 			var size := Vector2.ONE * 7.0 * scale_factor
 			draw_rect(Rect2(point - size / 2, size), color)
+			# Torre elemental: punto del color de su elemento en el centro.
+			var kind = unit.get("element")
+			if kind != null and unit.ELEMENT_COLORS.has(kind):
+				draw_circle(point, 2.9 * scale_factor, Color(0.05, 0.05, 0.06))
+				draw_circle(point, 2.1 * scale_factor, unit.ELEMENT_COLORS[kind])
 
 
 func _map_position(field: Rect2, point: Vector3) -> Vector2:
