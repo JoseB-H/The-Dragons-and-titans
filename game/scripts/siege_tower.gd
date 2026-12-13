@@ -1,7 +1,12 @@
 extends "res://scripts/combat_actor.gd"
 
 @export var team_color := Color.WHITE
-@export var attack_range := 4.8
+## Alcance de la torre. El usuario confirma que en el original las torres alcanzan lo mismo
+## que un dragón o más: 13 m, igual que el ataque secundario de los dragones (provisional).
+@export var attack_range := 13.0
+## Torre de fuego: sus bolas persiguen al objetivo (torres Fireball de la wiki, verificado).
+@export var seeking := false
+const SEEK_TURN := 150.0
 ## Forma propia opcional: "elemental" (pilón de obsidiana), "crystal" (tambor con cristal)
 ## o "turret" (tambor con domo de energía del tutorial). Vacío = torre genérica.
 @export var skin := ""
@@ -60,6 +65,9 @@ func defend(opponents: Array[Node3D]) -> void:
 			nearest = offset
 			limit = distance
 	if not nearest.is_zero_approx():
+		# El proyectil vive lo justo para cubrir el alcance (y un poco más si persigue).
+		weapon.set_range(attack_range + (3.0 if seeking else 1.0))
+		weapon.homing_turn = SEEK_TURN if seeking else 0.0
 		weapon.try_fire(nearest)
 
 

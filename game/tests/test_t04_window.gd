@@ -116,7 +116,7 @@ func _run() -> void:
 	await ticks(3)
 	for binding in [["ability_q", KEY_Q], ["ability_e", KEY_E]]:
 		expect(InputMap.action_get_events(binding[0]).any(func(event): return event is InputEventKey and event.physical_keycode == binding[1]), "Input Map físico: " + binding[0])
-	expect(q.damage == 45 and q.projectile_speed == 36.0 and q.projectile_lifetime == 2.0 and q.cooldown == 2.5, "Datos Q provisionales 45/36/2/2.5")
+	expect(q.damage == 45 and q.projectile_speed == 36.0 and absf(q.max_range() - 13.0) < 0.01 and q.cooldown == 2.5, "Datos Q provisionales 45/36/13 m/2.5")
 	expect(e.damage == 30 and e.radius == 4.0 and e.cooldown == 4.0 and e.effect_duration == 0.5, "Datos E provisionales 30/4/4/0.5")
 	expect(label.is_visible_in_tree() and label.text.contains("Q: LISTA") and label.text.contains("E: LISTA"), "HUD muestra ambas habilidades listas")
 	key(KEY_Q, true, true)

@@ -19,6 +19,10 @@ const PROJECTILE_SCRIPT := preload("res://scripts/projectile.gd")
 var luminous_trail := false
 var projectile_tint: Color = Color.WHITE
 var projectile_scale: float = 1.0
+## Giro máximo del proyectil buscador en grados por segundo; 0 = vuela recto.
+var homing_turn := 0.0
+## Cono de búsqueda (grados a cada lado del disparo) para elegir objetivo al disparar.
+var homing_cone := 70.0
 
 var cooldown_remaining: float = 0.0
 var projectile_parent: Node3D
@@ -53,6 +57,9 @@ func try_fire(direction: Vector3) -> bool:
 	projectile.damage = damage
 	projectile.speed = projectile_speed
 	projectile.lifetime = projectile_lifetime
+	if homing_turn > 0.0:
+		projectile.homing_turn = homing_turn
+		projectile.homing_target = _seek(actor, flat_direction)
 	projectile.source_faction = actor.faction
 	projectile.source_rid = actor.get_rid()
 	projectile.launch_origin = actor.global_position
@@ -64,3 +71,34 @@ func try_fire(direction: Vector3) -> bool:
 	if sound != &"":
 		preload("res://scripts/sfx.gd").play_at(actor, sound, -6.0 if sound == &"disparo" else -3.0)
 	return true
+
+
+## Alcance del disparo: hasta donde llega el proyectil antes de desaparecer (m).
+func max_range() -> float:
+	return spawn_distance + projectile_speed * projectile_lifetime
+
+
+## Ajusta la vida del proyectil para que alcance `meters` desde el actor.
+func set_range(meters: float) -> void:
+	projectile_lifetime = maxf(meters - spawn_distance, 0.1) / maxf(projectile_speed, 0.01)
+
+
+## Hostil más cercano dentro del alcance y del cono del disparo (para proyectiles buscadores).
+func _seek(actor: Node3D, aim: Vector3) -> Node3D:
+	var best: Node3D
+	var best_distance := max_range() * 1.15
+	var cone := cos(deg_to_rad(homing_cone))
+	for node in get_tree().get_nodes_in_group("combat_actors"):
+		var other := node as Node3D
+		if other == null or other == actor or not other.is_inside_tree() or not other.is_alive() or other.faction == actor.faction:
+			continue
+		if not other.visible:
+			continue
+		var offset := other.global_position - actor.global_position
+		offset.y = 0.0
+		var distance := offset.length()
+		if distance < 0.01 or distance > best_distance or offset.normalized().dot(aim) < cone:
+			continue
+		best = other
+		best_distance = distance
+	return best

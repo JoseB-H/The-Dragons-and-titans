@@ -100,6 +100,11 @@ func _apply_profile(profile: Resource) -> void:
 	power_weapon.projectile_speed = profile.power_projectile_speed
 	power_weapon.projectile_lifetime = profile.power_projectile_lifetime
 	power_weapon.spawn_distance = profile.power_spawn_distance
+	if profile.basic_range > 0.0:
+		weapon.set_range(profile.basic_range)
+	if profile.power_range > 0.0:
+		power_weapon.set_range(profile.power_range)
+	weapon.homing_turn = profile.basic_homing_turn
 	pulse_ability.damage = profile.pulse_damage
 	pulse_ability.radius = profile.pulse_radius
 	pulse_ability.cooldown = profile.pulse_cooldown

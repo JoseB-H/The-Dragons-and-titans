@@ -12,6 +12,7 @@ extends "res://scripts/combat_actor.gd"
 ## Arma que se ve en la lista del equipo del HUD. Solo decorativa (los bots no cambian de
 ## ataque); si queda vacía se elige una por dragón. Provisional del proyecto.
 @export var equipment_id: StringName = &""
+const BOT_RANGE := 11.0
 const BOT_WEAPONS := {&"cobre": &"ascua", &"jade": &"martillo", &"sentinela": &"guitarra"}
 
 var target: Node3D
@@ -25,6 +26,11 @@ func _ready() -> void:
 	super._ready()
 	if equipment_id == &"":
 		equipment_id = BOT_WEAPONS.get(model_id, &"ascua")
+	# Los bots también tienen alcance limitado; Jade (como el jugador) lanza un aliento buscador.
+	weapon.set_range(BOT_RANGE)
+	for profile: Resource in get_node("/root/DragonRoster").get_profiles():
+		if profile.id == model_id:
+			weapon.homing_turn = profile.basic_homing_turn
 	facing.configure(self, model_id)
 	_constrain_position()
 	reset_physics_interpolation()

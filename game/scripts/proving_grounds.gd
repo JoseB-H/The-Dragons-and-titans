@@ -71,6 +71,7 @@ func _ready() -> void:
 		tower.position = Vector3(20,1.5,z)
 		tower.faction = 2
 		tower.skin = "elemental"
+		tower.seeking = true
 		tower.team_color = Color(1.0, 0.22, 0.1)
 		tower.max_health = 85
 		add_child(tower)

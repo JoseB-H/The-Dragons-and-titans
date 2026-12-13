@@ -1,5 +1,20 @@
 # Estado del proyecto
 
+## Alcances y proyectiles buscadores · 13 de diciembre de 2026
+
+Rama `feat/alcances`, creada sobre `feat/controles-hud-v2` (PR #75). Pedido del usuario.
+
+- **Antes:** el ataque principal llegaba a 58 m y el secundario a 74 m, casi de punta a punta del mapa. Las torres solo disparaban a 4,8 o 7,5 m.
+- **Ahora:**
+  - El principal llega a 11 m y el secundario a 13 m; los bots, a 11 m.
+  - Las torres alcanzan 13 m: lo mismo que el dragón o más, como confirma el usuario.
+- **Buscadores**, como las torres Fireball y el Fear Swarm de la wiki:
+  - el aliento de Jade y las torres de fuego de Proving Grounds siguen al objetivo;
+  - si el objetivo huye fuera de su alcance, desaparecen sin alcanzarlo.
+- **Prueba:** nueva `test_alcances`. Cifras provisionales; detalle en [Alcances y proyectiles](obsidian/Alcances%20y%20proyectiles.md).
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 64/67 en la pasada completa. Las 3 que fallaron esperaban la vida de proyectil de 2 s o una torre sin alcance; se corrigieron y pasan solas (`test_dragon_profiles` 62/0, `test_siege_arena` 32/0, `test_t04_window` 49/0). El código del juego no cambió entre la pasada y las correcciones.
+
 ## HUD y controles como la captura del original · 13 de diciembre de 2026
 
 Rama `feat/controles-hud-v2`, creada sobre `feat/marcadores-atlas` (PR #74). Pedido del usuario con dos capturas del HUD original.

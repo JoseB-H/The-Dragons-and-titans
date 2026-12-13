@@ -105,13 +105,15 @@ func test_profile_combat(roster: Node, spec: Dictionary) -> void:
 	# Los colliders están sincronizados antes de ejercitar el barrido real.
 	await physics_frame
 	await process_frame
-	for attack in [[basic, spec.basic_damage, spec.basic_cd, 28.0], [power, spec.power_damage, spec.power_cd, 36.0]]:
+	# Alcance limitado (PR #76): 11 m el principal y 13 m el secundario; la vida del
+	# proyectil se deriva de ese alcance.
+	for attack in [[basic, spec.basic_damage, spec.basic_cd, 28.0, 11.0], [power, spec.power_damage, spec.power_cd, 36.0, 13.0]]:
 		var weapon: Node = attack[0]
 		target.current_health = 80
 		expect(weapon.try_fire(Vector3.FORWARD), "%s dispara el ataque configurado" % spec.name)
 		var projectile: Node3D = shots.get_child(0)
 		projectile.set_physics_process(false)
-		expect(projectile.damage == attack[1] and is_equal_approx(projectile.speed, attack[3]) and is_equal_approx(projectile.lifetime, 2.0), "%s transmite daño, velocidad y vida del proyectil desde su perfil" % spec.name)
+		expect(projectile.damage == attack[1] and is_equal_approx(projectile.speed, attack[3]) and is_equal_approx(projectile.lifetime, weapon.projectile_lifetime) and absf(weapon.max_range() - attack[4]) < 0.01, "%s transmite daño, velocidad y alcance del proyectil desde su perfil" % spec.name)
 		expect(projectile.global_position.is_equal_approx(Vector3(0, 1.5, -1.9)), "%s conserva el origen de disparo de su recurso" % spec.name)
 		expect(is_equal_approx(weapon.cooldown_remaining, attack[2]) and not weapon.try_fire(Vector3.FORWARD), "%s consume y bloquea su recarga al disparar" % spec.name)
 		await physics_frame

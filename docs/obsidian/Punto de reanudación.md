@@ -4,7 +4,7 @@
 
 ## Diciembre 2026 · Fidelidad al original y equipo por defecto (empieza aquí)
 
-**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay setenta y tres PR abiertos **apilados**, que se fusionan en este orden:
+**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay setenta y cuatro PR abiertos **apilados**, que se fusionan en este orden:
 
 | Orden | PR | Rama | Contenido | Nota |
 |---|---|---|---|---|
@@ -81,11 +81,12 @@
 | 71 | #73 | `feat/bastiones-roca` | Bastiones de Capture Points sobre peñascos cuarteados | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
 | 72 | #74 | `feat/marcadores-atlas` | Marcadores del atlas con cinta y alfiler | [Menús y carga](Men%C3%BAs%20y%20carga.md) |
 | 73 | #75 | `feat/controles-hud-v2` | HUD y controles como la captura del original: barra Q/W/retrato/E/R/D/F, árbol de mejoras 1–5, oro con tope, equipo con armas, Recall | [Controles y HUD original](Controles%20y%20HUD%20original.md) |
+| 74 | #76 | `feat/alcances` | Alcance limitado de los ataques, torres con alcance de dragón y proyectiles buscadores | [Alcances y proyectiles](Alcances%20y%20proyectiles.md) |
 
 Al fusionar uno, GitHub cambia la base del siguiente a `main`. El PR #1 (`integracion/v0.2-t02-a-t04`) está obsoleto: se recomienda cerrarlo sin fusionar.
 
 **Para retomar:**
-1. Trabaja sobre `feat/controles-hud-v2`, o sobre `main` si ya se fusionó todo.
+1. Trabaja sobre `feat/alcances`, o sobre `main` si ya se fusionó todo.
 2. Rama nueva y descriptiva; sin force push.
 3. Pruebas: `GODOT_BIN=<godot 4.6.3> xvfb-run -a bash tools/run_all_tests.sh` (hoy **32/32**) y `tools/qa/resistencia.gd` en los modos tocados.
 4. Antes de tocar nada, lee [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md) (sección «Lecciones para agentes»).

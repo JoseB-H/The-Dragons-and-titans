@@ -1,6 +1,8 @@
 extends "res://scripts/siege_arena.gd"
 
 const BOT_SCENE := preload("res://scenes/enemy.tscn")
+## Las torres alcanzan al menos lo mismo que el dragón (ver siege_tower.gd).
+const TOWER_RANGE := 13.0
 const TOWER_SCENE := preload("res://scenes/siege_tower.tscn")
 const FRONTIER_HUD := preload("res://scripts/frontier_hud.gd")
 const LANDSCAPE := preload("res://scripts/frontier_landscape.gd")
@@ -67,7 +69,7 @@ func _ready() -> void:
 		for tower in defenses[side]:
 			tower.max_health = 185
 			tower.current_health = 185
-			tower.attack_range = 7.5
+			tower.attack_range = TOWER_RANGE
 			tower.weapon.projectile_parent = $Projectiles
 			tower.weapon.luminous_trail = true
 			tower.weapon.projectile_tint = tower.team_color
