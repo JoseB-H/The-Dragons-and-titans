@@ -23,21 +23,24 @@ func select_dragon(id: StringName) -> bool:
 	for profile: Resource in get_profiles():
 		if profile.id == id:
 			selected_id = id
+			_save_choices()
 			return true
 	return false
 
 const EMBER := preload("res://data/weapons/ascua.tres")
 const HAMMER := preload("res://data/weapons/martillo.tres")
-var selected_weapon_id: StringName = &"ascua"
+const GUITAR := preload("res://data/weapons/guitarra.tres")
+## La guitarra de la jinete es el arma por defecto del proyecto.
+var selected_weapon_id: StringName = &"guitarra"
 
 func get_weapons() -> Array[Resource]:
-	return [EMBER, HAMMER]
+	return [EMBER, HAMMER, GUITAR]
 
 func selected_weapon() -> Resource:
 	for item: Resource in get_weapons():
 		if item.id == selected_weapon_id:
 			return item
-	return EMBER
+	return GUITAR
 
 func select_weapon(id: StringName) -> bool:
 	# Solo el selector permite equipar. El combate utiliza una instantánea.
@@ -46,6 +49,7 @@ func select_weapon(id: StringName) -> bool:
 	for item: Resource in get_weapons():
 		if item.id == id:
 			selected_weapon_id = id
+			_save_choices()
 			return true
 	return false
 
@@ -85,3 +89,119 @@ func buy_training_trail() -> Error:
 	record.set_value("mission","crystals",balance-50)
 	record.set_value("mission","trail",true)
 	return record.save(TRAINING_RECORD)
+
+
+## Esquema de controles. "mixto" (por defecto): WASD y además vuelo al cursor.
+## "original": como Dragons and Titans, solo clic derecho o Shift para volar al
+## cursor y espacio para retroceder; WASD queda libre.
+const SETTINGS := "user://ajustes.cfg"
+const CONTROL_SCHEMES: Array[StringName] = [&"mixto", &"original"]
+var control_scheme: StringName = &"mixto"
+var _settings_loaded := false
+
+func get_control_scheme() -> StringName:
+	if not _settings_loaded:
+		_settings_loaded = true
+		var settings := ConfigFile.new()
+		if settings.load(SETTINGS) == OK:
+			var saved := StringName(settings.get_value("controles", "esquema", "mixto"))
+			if saved in CONTROL_SCHEMES:
+				control_scheme = saved
+	return control_scheme
+
+func set_control_scheme(scheme: StringName) -> bool:
+	if not scheme in CONTROL_SCHEMES:
+		return false
+	_settings_loaded = true
+	control_scheme = scheme
+	var settings := ConfigFile.new()
+	settings.load(SETTINGS)
+	settings.set_value("controles", "esquema", String(scheme))
+	if settings.save(SETTINGS) != OK:
+		push_warning("No se pudo guardar el esquema de controles.")
+	return true
+
+func uses_original_controls() -> bool:
+	return get_control_scheme() == &"original"
+
+
+## Volumen general (0 a 1), guardado con los ajustes y aplicado al bus Master.
+const DEFAULT_VOLUME := 0.8
+var volume := DEFAULT_VOLUME
+var _volume_loaded := false
+
+
+func _ready() -> void:
+	apply_volume()
+	_load_choices()
+
+
+## La elección de dragón, arma y hechizos se recuerda entre sesiones (user://ajustes.cfg).
+func _load_choices() -> void:
+	var settings := ConfigFile.new()
+	if settings.load(SETTINGS) != OK:
+		return
+	var dragon := StringName(settings.get_value("eleccion", "dragon", String(selected_id)))
+	for profile: Resource in get_profiles():
+		if profile.id == dragon:
+			selected_id = dragon
+	var weapon := StringName(settings.get_value("eleccion", "arma", String(selected_weapon_id)))
+	for item: Resource in get_weapons():
+		if item.id == weapon:
+			selected_weapon_id = weapon
+	var spells: Array = settings.get_value("eleccion", "hechizos", [])
+	if spells.size() == 2 and StringName(spells[0]) in SPELLS and StringName(spells[1]) in SPELLS and spells[0] != spells[1]:
+		selected_spells.assign([StringName(spells[0]), StringName(spells[1])])
+
+
+func _save_choices() -> void:
+	var settings := ConfigFile.new()
+	settings.load(SETTINGS)
+	settings.set_value("eleccion", "dragon", String(selected_id))
+	settings.set_value("eleccion", "arma", String(selected_weapon_id))
+	settings.set_value("eleccion", "hechizos", [String(selected_spells[0]), String(selected_spells[1])])
+	if settings.save(SETTINGS) != OK:
+		push_warning("No se pudo guardar la elección.")
+
+
+func get_volume() -> float:
+	if not _volume_loaded:
+		_volume_loaded = true
+		var settings := ConfigFile.new()
+		if settings.load(SETTINGS) == OK:
+			volume = clampf(float(settings.get_value("audio", "volumen", DEFAULT_VOLUME)), 0.0, 1.0)
+	return volume
+
+
+func set_volume(value: float) -> void:
+	_volume_loaded = true
+	volume = clampf(value, 0.0, 1.0)
+	var settings := ConfigFile.new()
+	settings.load(SETTINGS)
+	settings.set_value("audio", "volumen", volume)
+	if settings.save(SETTINGS) != OK:
+		push_warning("No se pudo guardar el volumen.")
+	apply_volume()
+
+
+func apply_volume() -> void:
+	var level := get_volume()
+	AudioServer.set_bus_mute(0, level <= 0.001)
+	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(level, 0.001)))
+
+
+## Hechizos del jinete en D y F (nombres del Códice; efectos provisionales, ver spell.gd).
+const SPELLS: Array[StringName] = [&"blink", &"rejuvenate", &"iron_hide", &"immunity"]
+var selected_spells: Array[StringName] = [&"blink", &"rejuvenate"]
+
+
+## Elige el hechizo de una ranura (0 = D, 1 = F). Si ya estaba en la otra, las intercambia.
+func select_spell(slot: int, kind: StringName) -> bool:
+	if slot < 0 or slot > 1 or not kind in SPELLS:
+		return false
+	var other := 1 - slot
+	if selected_spells[other] == kind:
+		selected_spells[other] = selected_spells[slot]
+	selected_spells[slot] = kind
+	_save_choices()
+	return true
