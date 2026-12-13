@@ -34,6 +34,7 @@ func _ready() -> void:
 		defenses[side][0].position = Vector3(sign_x * 23, 1.5, 0)
 		for lane in [0, 2]:
 			var tower := TOWER_SCENE.instantiate()
+			tower.skin = _tower_skin()
 			tower.faction = side + 1
 			tower.team_color = core.team_color
 			tower.position = Vector3(sign_x * 23, 1.5, LANES[lane])
@@ -82,6 +83,12 @@ func _ready() -> void:
 	player.camera.position = Vector3(8, 22, 12)
 	player.camera.look_at(player.global_position)
 	player.camera.size = 17.2
+
+
+## Forma de las torres de carril: obsidiana con cristal del color del equipo (la misma
+## que el MOBA); Nethergate usa torres de cristal.
+func _tower_skin() -> String:
+	return "elemental"
 
 
 func _bot_model(index: int,side: int) -> StringName:
