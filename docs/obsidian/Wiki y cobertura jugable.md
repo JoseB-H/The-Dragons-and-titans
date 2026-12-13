@@ -1,6 +1,6 @@
 # Wiki y cobertura jugable
 
-[[Punto de reanudación]] · [[Catálogo de referencia]]
+[Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md) · [Catálogo de referencia](Cat%C3%A1logo%20de%20referencia.md)
 
 ## Comparación con el juego
 
