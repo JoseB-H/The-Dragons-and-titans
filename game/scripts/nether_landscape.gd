@@ -97,6 +97,13 @@ func _canyon() -> void:
 			# Copas de árbol sobre la pared, como en el video B (una de cada tres).
 			if index % 3 == 1:
 				FOLIAGE.place(self, &"copa", Vector3(x, top + 0.3, z - edge * 0.8), random.randf() * TAU, random.randf_range(0.85, 1.25), CROWN_TINT)
+			elif index % 3 == 2:
+				# Manto de matas sobre la pared y una que cae hacia el cañón (video B 4:30).
+				for k in range(3):
+					var spot := Vector3(x + random.randf_range(-2.2, 2.2), top + 0.15, z + random.randf_range(-2.0, 2.0))
+					FOLIAGE.place(self, &"redonda", spot, random.randf() * TAU, random.randf_range(1.6, 2.3), CROWN_TINT)
+				var facing := 0.0 if edge < 0 else PI
+				FOLIAGE.place(self, &"colgante", Vector3(x, top + 0.1, z - edge * 3.6), facing, random.randf_range(1.3, 1.7), CROWN_TINT)
 	# Pilares sueltos que suben del cañón entre los carriles, por debajo del vuelo.
 	for index in range(18):
 		var spot := Vector3(random.randf_range(-28.0, 28.0), 0, random.randf_range(-25.0, 25.0))

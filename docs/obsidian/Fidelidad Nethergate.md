@@ -127,4 +127,15 @@ El cristal (`CristalTorre`) es la pieza que se oculta al caer la torre. La roca 
 
 **Prueba:** `test_torre_nether` (5 comprobaciones).
 
+## Mantos de follaje en las paredes (PR #66)
+
+En el video B (4:30), la parte de arriba de las paredes del cañón está cubierta por grandes masas de hojas verde lima, no solo por copas sueltas. Ahora, en una de cada tres columnas de las paredes (las que no llevan copa) hay:
+
+- un manto de tres matas redondas grandes (×1,6-2,3);
+- una mata colgante (×1,3-1,7) que cae hacia el cañón.
+
+Todo va con el tinte lima de las copas. Quedan fuera del área de juego (\|z\| ≥ 26), así que no tapan el vuelo.
+
+**Coste:** con llvmpipe, `medir_escena` da 306-320 ms frente a 294-323 ms antes; unas 32.000 primitivas más. **Prueba:** `test_follaje` cuenta también los mantos (6 comprobaciones).
+
 Related: [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md)

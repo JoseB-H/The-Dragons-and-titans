@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## Mantos de follaje en Nethergate · 12 de diciembre de 2026
+
+Rama `feat/mantos-follaje`, creada sobre `feat/torre-nethergate` (PR #65).
+
+- **Nuevo:** las paredes del cañón tienen, además de las copas, mantos de matas grandes y matas que cuelgan hacia el cañón, como las masas de hojas del video B (4:30).
+- **Prueba:** `test_follaje` cuenta los mantos.
+- **Coste:** sin cambio apreciable.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 60/60 pasan.
+
 ## Torres de Nethergate · 12 de diciembre de 2026
 
 Rama `feat/torre-nethergate`, creada sobre `feat/base-nethergate-tesoro` (PR #64).

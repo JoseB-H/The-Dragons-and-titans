@@ -37,9 +37,10 @@ func run() -> void:
 			if absf(mesh_node.global_position.z) < 26.0 and absf(mesh_node.global_position.x) < 47.0:
 				highest = maxf(highest, box.end.y)
 	var pedestals: int = landscape.points.size()
-	expect(counts.get("colgante", 0) == pedestals * 2, "Dos matas colgantes por pedestal (%s)" % counts)
+	expect(counts.get("colgante", 0) >= pedestals * 2 + 8, "Dos matas colgantes por pedestal y una por manto de pared (%s)" % counts)
 	expect(counts.get("copa", 0) >= 8, "Copas de árbol sobre las paredes del cañón (%s)" % counts)
-	expect(counts.get("redonda", 0) >= pedestals, "Matas redondas en pedestales y pilares sueltos (%s)" % counts)
+	expect(counts.get("redonda", 0) >= pedestals + 15, "Matas redondas en pedestales, pilares sueltos y mantos de las paredes (%s)" % counts)
+	expect(counts.get("colgante", 0) >= pedestals * 2, "Matas colgantes en pedestales y paredes (%s)" % counts)
 	expect(shaded, "Todas las superficies llevan el sombreador de hojas o de corteza")
 	expect(highest < 1.3, "Dentro del mapa el follaje queda por debajo del vuelo (máximo %.2f m)" % highest)
 	print("Follaje: %d comprobaciones, %d fallos" % [checks, failures])
