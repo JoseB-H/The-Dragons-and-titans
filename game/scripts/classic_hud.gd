@@ -6,9 +6,32 @@ func _mode_title() -> String:
 func _mode_objective() -> String:
 	return "Destruye las defensas de la jaula" if arena.rival_core.shielded else "¡Jaula rival vulnerable!"
 
-func _draw() -> void:
-	super._draw()
-	if not is_instance_valid(arena) or arena.state!=0 or arena.tactical_open: return
-	var y:=get_viewport_rect().size.y-111
-	_caption(Vector2(18,y),"Oro %d · Tesoro %d/60" % [arena.wallets.get(arena.player,0),arena.team_gold[0]],GOLD,16)
-	_caption(Vector2(18,y+22),"XP %d · Maná %d" % [arena.experience.get(arena.player,0),int(arena.player.mana)],BLUE,16)
+func _banner_title(side: int) -> String:
+	var core: Node3D = _banner_actor(side)
+	return "Escudo del titán" if core.shielded else "Jaula del titán"
+
+func _player_level() -> int:
+	return arena.level_of(arena.player)
+
+func _player_xp_fraction() -> float:
+	if arena.level_of(arena.player) >= arena.MAX_LEVEL:
+		return 1.0
+	return fmod(float(arena.experience.get(arena.player,0)),float(arena.XP_PER_LEVEL))/float(arena.XP_PER_LEVEL)
+
+func _player_score() -> int:
+	return int(arena.experience.get(arena.player,0))
+
+func _extra_lines() -> Array:
+	return ["Oro %d · Tesoro %d/60" % [arena.wallets.get(arena.player,0),arena.team_gold[0]], "Oleada %d · M vista táctica" % arena.wave_number]
+
+
+## Mientras la jaula tiene escudo, el estandarte muestra el escudo (como «Titan Shield» del original).
+func _banner_value(side: int) -> String:
+	if _banner_actor(side).shielded:
+		return str(ceili(arena.cage_shield[side]))
+	return super._banner_value(side)
+
+func _banner_fraction(side: int) -> float:
+	if _banner_actor(side).shielded:
+		return arena.cage_shield[side] / arena.CAGE_SHIELD
+	return super._banner_fraction(side)
