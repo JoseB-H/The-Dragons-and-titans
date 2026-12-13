@@ -1,5 +1,16 @@
 # Estado del proyecto
 
+## Vitrina de la vista previa · 12 de diciembre de 2026
+
+Rama `feat/vitrina-estrado`, creada sobre `feat/anuncios-partida` (PR #67).
+
+- **Antes:** el dragón giraba sobre un tambor gris con un disco de runas.
+- **Ahora** está sobre un estrado de losas entre tres menhires con anillos morados que giran, en un bosque oscuro con niebla, como la vitrina del video A (2:00).
+  - Modelos: `tools/art/build_vitrina.py`.
+- **Prueba:** nueva `test_vitrina`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 62/62 pasan.
+
 ## Anuncios de partida · 12 de diciembre de 2026
 
 Rama `feat/anuncios-partida`, creada sobre `feat/mantos-follaje` (PR #66).

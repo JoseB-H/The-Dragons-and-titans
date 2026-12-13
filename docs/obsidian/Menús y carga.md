@@ -42,4 +42,16 @@ La pantalla del prototipo pasa a la paleta del HUD: fondo de tinta, filete y tí
 
 - Procedencia de `assets/menu/atlas.jpg`: llegó con la v0.7.1 sin documentar.
 
+## Vitrina de la vista previa (PR #68)
+
+En el video A (2:00), el dragón elegido se muestra sobre un estrado de losas de piedra rodeado de menhires con anillos de luz morada, en un bosque oscuro. Ahora la vista previa de `prematch.gd` (y el lobby de ARAM, que la hereda) monta esa escena con modelos de `tools/art/build_vitrina.py`:
+
+- `estrado.glb`: losas biseladas en anillos sobre un zócalo, con cascotes;
+- tres `menhir.glb` detrás del dragón, en roca gris morada, cada uno con dos anillos morados que giran;
+- dieciocho `pino.glb` como siluetas sin sombreado, que la niebla del entorno funde con el fondo.
+
+Sustituye al tambor gris con disco de runas.
+
+**Prueba:** `test_vitrina` (5 comprobaciones).
+
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md), [Equipo por defecto](Equipo%20por%20defecto.md), [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

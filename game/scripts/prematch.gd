@@ -6,6 +6,13 @@ extends Control
 
 const KIT := preload("res://scripts/hud_kit.gd")
 const SHOWCASE := preload("res://scripts/dragon_showcase.gd")
+## Vitrina del video A (2:00): estrado de losas entre menhires con anillos morados, en un
+## bosque oscuro. Modelos de tools/art/build_vitrina.py.
+const DAIS := preload("res://assets/menu/vitrina/estrado.glb")
+const MENHIR := preload("res://assets/menu/vitrina/menhir.glb")
+const PINE := preload("res://assets/menu/vitrina/pino.glb")
+const RING_COLOR := Color(0.62, 0.36, 1.0)
+var rings: Array[Node3D] = []
 const LOADING := preload("res://scripts/loading_screen.gd")
 const SPELL := preload("res://scripts/spell.gd")
 
@@ -61,7 +68,10 @@ func _build_stage() -> Control:
 	port.add_child(stage)
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color("#141c22")
+	env.background_color = Color("#0b0f12")
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.07, 0.09, 0.11)
+	env.fog_density = 0.045
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.62, 0.66, 0.74)
 	env.ambient_light_energy = 0.55
@@ -79,16 +89,68 @@ func _build_stage() -> Control:
 	rim.light_color = Color("#9fc6ff")
 	rim.light_energy = 0.7
 	stage.add_child(rim)
-	# Pedestal de piedra con runa, del kit de Proving Grounds.
-	var P := preload("res://scripts/pg_props.gd")
-	P.mount(stage, P.cylinder(2.3, 2.6, 0.5, 40), P.solid(Color("4a443b"), 0.0, 0.9), Vector3.DOWN * 0.25)
-	P.mount(stage, P.cylinder(2.0, 2.0, 0.04, 48), P.shader(preload("res://assets/pg/rune_disc.gdshader"), {"radius": 2.0, "rune_color": KIT.BRONZE, "lit": 0.3}, true), Vector3.UP * 0.02)
+	_build_showcase(stage)
 	var camera := Camera3D.new()
 	camera.fov = 38
 	# looking_at sobre la transformación: la vista aún no está en el árbol (look_at fallaría).
 	camera.transform = Transform3D(Basis(), Vector3(0, 3.6, 9.0)).looking_at(Vector3(0, 1.0, 0))
 	stage.add_child(camera)
 	return view
+
+
+## Estrado de losas, tres menhires detrás con dos anillos morados cada uno y un anillo de
+## pinos oscuros que la niebla funde con el fondo.
+func _build_showcase(stage: Node3D) -> void:
+	var P := preload("res://scripts/pg_props.gd")
+	var dais: Node3D = DAIS.instantiate()
+	dais.name = "Estrado"
+	dais.position = Vector3.DOWN * 0.27
+	stage.add_child(dais)
+	P.override_materials(dais, {
+		"Losa": P.rock_material(Color("2b2925"), Color("504b43"), Color("7b7368"), 0.0, 0.0),
+		"Roca": P.rock_material(Color("1c1a18"), Color("383430"), Color("5c554d"), 0.0, 0.0),
+	})
+	var stone := P.rock_material(Color("2a2530"), Color("554b5e"), Color("877b92"), 0.0, 0.0)
+	var glow := P.shader(P.ENERGY, {"color": RING_COLOR, "mode": 0, "intensity": 1.4})
+	for index in 3:
+		var angle := deg_to_rad(-150.0 + index * 60.0)
+		var menhir: Node3D = MENHIR.instantiate()
+		menhir.name = "Menhir%d" % index
+		menhir.position = Vector3(cos(angle), 0, sin(angle)) * 3.9 + Vector3.DOWN * 0.3
+		menhir.rotation.y = -angle
+		menhir.scale = Vector3.ONE * 1.1
+		stage.add_child(menhir)
+		P.override_materials(menhir, {"Roca": stone})
+		for level in 2:
+			var ring := TorusMesh.new()
+			ring.inner_radius = 0.82
+			ring.outer_radius = 0.9
+			ring.rings = 40
+			var holder := Node3D.new()
+			holder.position = menhir.position + Vector3.UP * (1.0 + level * 0.95)
+			holder.rotation = Vector3(0.18 - level * 0.3, 0, 0.12)
+			stage.add_child(holder)
+			var band := MeshInstance3D.new()
+			band.mesh = ring
+			band.material_override = glow
+			band.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			holder.add_child(band)
+			rings.append(holder)
+	# Siluetas: sin luz, para que la luz principal no aclare las copas; la niebla las funde.
+	var leaves := StandardMaterial3D.new()
+	leaves.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	leaves.albedo_color = Color("0a130f")
+	var bark := leaves
+	var random := RandomNumberGenerator.new()
+	random.seed = 2000
+	for index in 18:
+		var angle := deg_to_rad(-180.0 + index * 10.0 + random.randf_range(-3.0, 3.0))
+		var reach := random.randf_range(11.0, 17.0)
+		var pine: Node3D = PINE.instantiate()
+		pine.position = Vector3(cos(angle) * reach, -0.4, sin(angle) * reach)
+		pine.scale = Vector3.ONE * random.randf_range(1.3, 2.0)
+		stage.add_child(pine)
+		P.override_materials(pine, {"Copa": leaves, "Tronco": bark})
 
 
 func _section(parent: Control, text: String) -> void:
@@ -278,6 +340,8 @@ func _show_model(kind: StringName, weapon_id: StringName) -> void:
 
 func _process(delta: float) -> void:
 	spin += delta * 0.45
+	for ring in rings:
+		ring.rotate_object_local(Vector3.UP, delta * 0.9)
 	if is_instance_valid(model):
 		model.rotation.y = spin
 		model.position.y = 0.9 + sin(spin * 2.6) * 0.08
