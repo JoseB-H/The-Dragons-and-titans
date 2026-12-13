@@ -1,0 +1,41 @@
+---
+title: Fidelidad Capture Points y ARAM
+date: 2026-12-09
+tags: [fidelidad, capture-points, aram, arte]
+aliases: [Cinco bastiones, Halvalas]
+---
+# Fidelidad Capture Points y ARAM
+
+PR #9 · rama `feat/fidelidad-capture-aram` · base `feat/fidelidad-moba` (apilado sobre el #8).
+
+## Fuente
+
+No hay imágenes del original de estos mapas, solo reglas verificadas en la wiki:
+- **Capture Points:** 5 puntos neutrales, 4 torretas por punto capturado y 5 teletransportadores por base.
+- **ARAM:** un solo carril por las calles de Halvalas, con ballestas.
+
+Toda la escenografía es **provisional** y reutiliza el kit de [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md).
+
+## Capture Points
+
+- `game/scripts/capture_landscape.gd`: islas-bastión con muralla almenada y runa de captura; bases con canal, jaula y teletransportadores. Mantiene la interfaz del paisaje de Nethergate (`points`, `signs`, `show_rune`).
+- `game/scripts/capture_points.gd`:
+  - las torretas de punto usan `skin = "turret"`;
+  - los teletransportadores llevan tambor de piedra y brillan cuando el punto es aliado;
+  - cámara en perspectiva.
+- `game/scripts/siege_tower.gd`: nuevo aspecto `turret` (`pg_props.turret_drum`).
+
+## Halvalas (ARAM)
+
+- `game/scripts/halvalas_landscape.gd`, reescrito:
+  - calle empedrada con faroles y plazoletas;
+  - fachadas altas del lado lejano y construcciones bajas del lado de la cámara;
+  - puertas con arco y ballestas en el eje del disparo (x = ±45).
+- `game/scripts/aram.gd` y `aram.tscn`: torres `elemental`, jaulas y cámara en perspectiva.
+
+## Pendiente
+
+- Material de referencia real para ambos mapas.
+- Santuarios de Halvalas: según la wiki, alimentan la jaula, pero aún no están en el juego.
+
+Related: [Fidelidad MOBA](Fidelidad%20MOBA.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)
