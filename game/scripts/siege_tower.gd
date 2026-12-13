@@ -2,12 +2,28 @@ extends "res://scripts/combat_actor.gd"
 
 @export var team_color := Color.WHITE
 @export var attack_range := 4.8
+## Forma propia opcional: "elemental" (pilón de obsidiana), "crystal" (tambor con cristal)
+## o "turret" (tambor con domo de energía del tutorial). Vacío = torre genérica.
+@export var skin := ""
 
 @onready var weapon: Node3D = $Weapon
 
 
 func _ready() -> void:
 	super._ready()
+	if skin != "":
+		var props := preload("res://scripts/pg_props.gd")
+		var beacon_node: Node3D
+		match skin:
+			"crystal":
+				beacon_node = props.crystal_tower(self, team_color)
+			"turret":
+				# El suelo de las plazas queda 2,5 m por debajo del plano de vuelo.
+				beacon_node = props.turret_drum(self, Vector3.ZERO, -2.5, team_color)
+			_:
+				beacon_node = props.tower_skin(self, team_color)
+		died.connect(beacon_node.hide)
+		return
 	var tower := CylinderMesh.new()
 	tower.top_radius = 0.62
 	tower.bottom_radius = 1.05
@@ -29,7 +45,7 @@ func _ready() -> void:
 
 
 func defend(opponents: Array[Node3D]) -> void:
-	if not can_act():
+	if not can_act() or is_stunned():
 		return
 	var nearest := Vector3.ZERO
 	var limit := attack_range * attack_range
