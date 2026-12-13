@@ -1,5 +1,18 @@
 # Estado del proyecto
 
+## Tesoro y copas doradas en Nethergate · 12 de diciembre de 2026
+
+Rama `feat/base-nethergate-tesoro`, creada sobre `feat/rio-lava` (PR #63).
+
+- **Nuevo:** cada base de Nethergate tiene ahora, como en el video B (0:05):
+  - un tesoro, solo como decorado;
+  - copas doradas de otoño alrededor.
+- **Pruebas:**
+  - `test_meseta_nethergate` comprueba los tesoros;
+  - `test_follaje` mira el área de juego real.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 59/59 pasan.
+
 ## Río de lava de la base enemiga · 12 de diciembre de 2026
 
 Rama `feat/rio-lava`, creada sobre `feat/obelisco-losas` (PR #62).

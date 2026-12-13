@@ -33,7 +33,8 @@ func run() -> void:
 				if material == null:
 					shaded = false
 			var box: AABB = mesh_node.global_transform * mesh_node.mesh.get_aabb()
-			if absf(mesh_node.global_position.z) < 26.0:
+			# Área de juego de Nethergate: |x| ≤ 47 y |z| ≤ 27 (frontier.gd).
+			if absf(mesh_node.global_position.z) < 26.0 and absf(mesh_node.global_position.x) < 47.0:
 				highest = maxf(highest, box.end.y)
 	var pedestals: int = landscape.points.size()
 	expect(counts.get("colgante", 0) == pedestals * 2, "Dos matas colgantes por pedestal (%s)" % counts)

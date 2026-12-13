@@ -105,4 +105,13 @@ En el video B (2:50), junto a cada base hay un macizo de cientos de púas de cri
 
 **Coste:** con llvmpipe, `medir_escena` da 278-279 ms frente a 275-278 ms antes, con 43 llamadas de dibujo menos. **Prueba:** `test_cristales` (4 comprobaciones).
 
+## Tesoro y copas doradas en las bases (PR #64)
+
+En el video B (0:05), la base del jugador tiene un tesoro (estanque de oro con colmillos y haces) y árboles de copa dorada alrededor. Ahora cada meseta lleva:
+
+- el tesoro del PR #54, al 70 %, delante de la Keep Gate en (±34,5; ∓6). Es solo decorado: no tiene efecto de juego, porque las fuentes no dicen que lo tenga;
+- tres copas doradas (`GOLDEN_TINT`) por fuera del arco trasero, colgando sobre el cañón, fuera del área de juego.
+
+`test_follaje` ahora mira el área de juego real (\|x\| < 47, \|z\| < 26). **Prueba:** `test_meseta_nethergate` comprueba también los dos tesoros (5 comprobaciones).
+
 Related: [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md)

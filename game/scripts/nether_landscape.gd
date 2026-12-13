@@ -15,6 +15,8 @@ const STUDDED_RIM := preload("res://assets/nethergate/aro_pedestal.glb")
 const FOLIAGE := preload("res://scripts/foliage.gd")
 ## Copas del original (video B): verde hoja con luces lima, algo más amarillas en lo alto.
 const CROWN_TINT := Color(1.12, 1.08, 0.72)
+## Copas doradas de otoño que rodean las bases (video B 0:05).
+const GOLDEN_TINT := Color(1.45, 1.15, 0.4)
 ## Lado de cada pedestal por el que cae la mata (ángulo desde +Z, hacia la cámara).
 const HANGING_SIDES := [0.55, -0.35, 0.85]
 
@@ -151,6 +153,14 @@ func _plateau(edge: float) -> void:
 	P.portal(self, Vector3(edge * 49.0, PLATEAU_TOP, 0), -PI / 2.0 * edge, 5.2, true)
 	for z in [-8.0, 8.0]:
 		P.crystal_field(self, Vector3(edge * 45.0, PLATEAU_TOP, z), z * 0.3 + edge, 0.85)
+	# Tesoro de la base, como en el video B (0:05): solo decorado, sin efecto de juego.
+	var hoard := P.hoard(self, Vector3(edge * 34.5, 0, -edge * 6.0), PLATEAU_TOP)
+	hoard.name = "TesoroBase%d" % (0 if edge < 0 else 1)
+	hoard.scale = Vector3.ONE * 0.7
+	# Copas doradas por fuera del arco trasero, colgando sobre el cañón.
+	for index in range(3):
+		var angle := (-0.6 + index * 0.6) + (0.0 if edge > 0 else PI)
+		FOLIAGE.place(self, &"copa", Vector3(center_x + cos(angle) * 13.4, PLATEAU_TOP - 0.4, sin(angle) * 13.4), random.randf() * TAU, 0.95, GOLDEN_TINT)
 	# Dintel de la Keep Gate: nethergate.gd lo derriba cuando cae el muro.
 	# Misma roca gris que los bloques del muro (keep_muro.glb).
 	var lintel := P.slab(self, Vector3(edge * 40.0, 3.0, 0), Vector3(1.5, 0.8, 4.6),

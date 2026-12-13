@@ -29,6 +29,8 @@ func run() -> void:
 	expect(flames.size() == 2, "Los dos portales tienen llamas (%d)" % flames.size())
 	if flames.size() > 0:
 		expect((flames[0] as CPUParticles3D).emitting, "Las llamas arden")
+	var hoards := landscape.find_children("TesoroBase*", "Node3D", false, false)
+	expect(hoards.size() == 2, "Cada base tiene su tesoro, como en el video B 0:05 (%d)" % hoards.size())
 	var holder := Node3D.new()
 	root.add_child(holder)
 	var plain := P.portal(holder, Vector3.ZERO, 0.0)
