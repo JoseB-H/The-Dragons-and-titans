@@ -109,4 +109,15 @@ Los bots siguen gastando en `claws` y `scales`. En Capture Points, con puntos la
 
 **Pruebas:** nueva `test_hud_original` (14 comprobaciones). Las pruebas que mueven con WASD fijan el esquema mixto al empezar.
 
+## Retratos con el modelo 3D (PR #78)
+
+- **Antes:** el retrato de la barra y de la lista del equipo era una cabeza vectorial plana.
+- **Ahora** es la cabeza real de cada dragón (Cobre, Jade y Sentinela), vista de tres cuartos sobre el fondo del color del dragón, como el pequeño logotipo de la captura del original.
+- `game/scripts/dragon_portraits.gd`:
+  - renderiza cada cabeza una vez en un `SubViewport` propio (128 px, fondo transparente, mundo propio, dos luces);
+  - la copia a una `ImageTexture` y libera el viewport;
+  - sin GPU (pruebas sin ventana) devuelve null y el HUD vuelve al dibujo vectorial.
+- `KIT.dragon_portrait()` acepta la textura.
+- **Prueba:** `test_retratos_window`, con 8 comprobaciones.
+
 Related: [Fidelidad Nethergate](Fidelidad%20Nethergate.md) · [Equipo por defecto](Equipo%20por%20defecto.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

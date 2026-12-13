@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## Retratos 3D del HUD · 13 de diciembre de 2026
+
+Rama `feat/retratos-3d`, creada sobre `feat/torres-elementales` (PR #77).
+
+- **Antes:** los retratos de la barra y de la lista del equipo eran un dibujo vectorial.
+- **Ahora** muestran la cabeza del modelo 3D de cada dragón, renderizada una sola vez, como el pequeño logotipo de la captura del original. Sin GPU vuelven al dibujo vectorial.
+- **Prueba:** nueva `test_retratos_window`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 69/69 pasan.
+
 ## Torres elementales del MOBA · 13 de diciembre de 2026
 
 Rama `feat/torres-elementales`, creada sobre `feat/alcances` (PR #76).

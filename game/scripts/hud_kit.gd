@@ -481,10 +481,16 @@ static func outcome_emblem(ci: CanvasItem, center: Vector2, scale: float, won: b
 	text(ci, at.call(-230, 20), title, size, Color("#ffe58a") if won else Color("#ffb39c"), HORIZONTAL_ALIGNMENT_CENTER, 460.0 * scale)
 
 
-## Retrato del dragón en la barra de habilidades (entre W y E, como en el original): cabeza
-## de perfil con cuernos y ojo, del color del dragón, sobre fondo oscuro. Dibujo propio.
-static func dragon_portrait(ci: CanvasItem, rect: Rect2, color: Color) -> void:
+## Retrato del dragón en la barra de habilidades (entre W y E, como en el original). Con
+## `picture` (cabeza renderizada del modelo 3D, ver dragon_portraits.gd) se dibuja esa
+## imagen; sin ella, una cabeza vectorial de perfil del color del dragón.
+static func dragon_portrait(ci: CanvasItem, rect: Rect2, color: Color, picture: Texture2D = null) -> void:
 	gradient_rect(ci, rect, color.darkened(0.45), Color(0.03, 0.03, 0.05))
+	if picture != null:
+		ci.draw_texture_rect(picture, rect.grow(-1.5), false)
+		ci.draw_rect(rect, Color(0.01, 0.01, 0.01), false, 3.0)
+		ci.draw_rect(rect.grow(-1.5), Color(BRONZE_LIGHT, 0.7), false, 1.0)
+		return
 	var c := rect.get_center()
 	var s := rect.size.x / 50.0
 	var at := func(x: float, y: float) -> Vector2: return c + Vector2(x, y) * s

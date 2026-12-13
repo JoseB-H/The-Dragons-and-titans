@@ -7,6 +7,7 @@ extends Control
 ## `_banner_*`, `_center_gems`, `_titan_bars`, `_allies`, `_team_counts` y `_extra_lines`.
 
 const KIT := preload("res://scripts/hud_kit.gd")
+const PORTRAITS := preload("res://scripts/dragon_portraits.gd")
 const BLUE := Color(0.4, 0.85, 1.0)
 const RED := Color(1.0, 0.49, 0.3)
 const INK := Color(0.06, 0.07, 0.10, 0.94)
@@ -206,7 +207,7 @@ func _draw_top_left(viewport: Vector2) -> void:
 		var actor: Node3D = row[1]
 		var alive: bool = actor.is_alive()
 		var portrait := Rect2(12, y + 4, 30, 30)
-		KIT.dragon_portrait(self, portrait, KIT.portrait_color(_dragon_id(actor)))
+		KIT.dragon_portrait(self, portrait, KIT.portrait_color(_dragon_id(actor)), PORTRAITS.texture(_dragon_id(actor), self))
 		if not alive:
 			draw_rect(portrait, Color(0, 0, 0, 0.6))
 		KIT.weapon_icon(self, Rect2(portrait.end - Vector2(12, 12), Vector2(15, 15)), _weapon_id(actor))
@@ -301,7 +302,7 @@ func _draw_action_bar(viewport: Vector2) -> void:
 		var key: StringName = slots[i][4]
 		slot_rects.append([rect, key])
 		if key == &"portrait":
-			KIT.dragon_portrait(self, rect, KIT.portrait_color(player.profile_id))
+			KIT.dragon_portrait(self, rect, KIT.portrait_color(player.profile_id), PORTRAITS.texture(player.profile_id, self))
 		else:
 			var node: Node = slots[i][0]
 			var remaining: float = node.cooldown_remaining if node != null else 0.0
