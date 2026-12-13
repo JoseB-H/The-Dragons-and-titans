@@ -3,6 +3,8 @@ extends SceneTree
 var failures := 0
 
 func _initialize() -> void:
+	# Estas pruebas usan WASD y Q/E del esquema mixto (el original es el predeterminado).
+	root.get_node("DragonRoster").set_control_scheme(&"mixto")
 	run.call_deferred()
 
 func check(condition: bool, reason: String) -> void:
@@ -16,7 +18,7 @@ func run() -> void:
 	var atlas = current_scene
 	atlas.select_mode(atlas.MODES.find_custom(func(mode): return mode[3]=="levels/flight_lab"))
 	atlas.enter.pressed.emit()
-	await scene_changed
+	await arrive("flight_lab.tscn")
 	await physics_frame
 	await process_frame
 	var pilot = current_scene.get_node("FlightPilot")
@@ -45,3 +47,13 @@ func run() -> void:
 	check(current_scene.scene_file_path.ends_with("world_menu.tscn"),"Vuelta al atlas")
 	print("Práctica de vuelo: 7 comprobaciones, %d fallos" % failures)
 	quit(1 if failures else 0)
+
+
+## Espera a que la escena actual sea `ending` (el atlas pasa por la previa y la carga).
+func arrive(ending: String) -> void:
+	# Plazo en tiempo real: la carga va en otro hilo y no depende de los fotogramas.
+	var deadline := Time.get_ticks_msec() + 60000
+	while Time.get_ticks_msec() < deadline:
+		if current_scene != null and current_scene.scene_file_path.ends_with(ending):
+			return
+		await process_frame

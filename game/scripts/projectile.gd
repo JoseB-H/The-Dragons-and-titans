@@ -16,6 +16,12 @@ var launch_origin: Variant = null
 var luminous_trail := false
 var visual_tint: Color = Color.WHITE
 var visual_scale: float = 1.0
+## Proyectil buscador: gira hacia `homing_target` hasta `homing_turn` grados por segundo.
+## Si el objetivo se aleja, lo sigue; si la vida del proyectil se acaba antes, desaparece
+## (como las torres Fireball y el Fear Swarm de Nightmare en la wiki).
+var homing_target: Node3D
+var homing_turn := 0.0
+var _streak: MeshInstance3D
 
 var _remaining_lifetime: float = 0.0
 var _spent := false
@@ -26,8 +32,12 @@ func _ready() -> void:
 		if child is MeshInstance3D:
 			child.scale *= visual_scale
 			if visual_tint != Color.WHITE:
+				# Energía del color del ataque: brilla como el proyectil por defecto.
 				var material := StandardMaterial3D.new()
-				material.albedo_color = visual_tint
+				material.albedo_color = visual_tint.lightened(0.35)
+				material.emission_enabled = true
+				material.emission = visual_tint
+				material.emission_energy_multiplier = 1.8
 				child.material_override = material
 	direction = Vector3(direction.x, 0.0, direction.z).normalized()
 	_remaining_lifetime = maxf(lifetime, 0.0)
@@ -41,6 +51,7 @@ func _physics_process(delta: float) -> void:
 	if _remaining_lifetime <= 0.0:
 		_retire()
 		return
+	_steer(delta)
 	var travel_time := minf(delta, _remaining_lifetime)
 	var sweep_origin := global_position
 	if launch_origin is Vector3:
@@ -74,6 +85,24 @@ func _physics_process(delta: float) -> void:
 	_remaining_lifetime = maxf(_remaining_lifetime - delta, 0.0)
 	if _remaining_lifetime <= 0.0:
 		_retire()
+
+
+func _steer(delta: float) -> void:
+	if homing_turn <= 0.0 or not is_instance_valid(homing_target) or not homing_target.is_inside_tree():
+		return
+	if homing_target.has_method("is_alive") and not homing_target.is_alive():
+		homing_target = null
+		return
+	var wanted := homing_target.global_position - global_position
+	wanted.y = 0.0
+	if wanted.length_squared() < 0.0001:
+		return
+	var angle := direction.signed_angle_to(wanted.normalized(), Vector3.UP)
+	var step := clampf(angle, -deg_to_rad(homing_turn) * delta, deg_to_rad(homing_turn) * delta)
+	direction = direction.rotated(Vector3.UP, step).normalized()
+	if _streak != null:
+		_streak.position = -direction * (_streak.mesh.height * 0.5)
+		_streak.quaternion = Quaternion(Vector3.UP, direction)
 
 
 func _retire() -> void:
@@ -123,3 +152,4 @@ func _add_trail() -> void:
 	streak.position = -direction * (plume.height * 0.5)
 	streak.quaternion = Quaternion(Vector3.UP, direction)
 	add_child(streak)
+	_streak = streak
