@@ -392,3 +392,72 @@ static func nameplate(ci: CanvasItem, center: Vector2, fraction: float, color: C
 		text(ci, badge + Vector2(-7, 4), str(level), 10, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 14)
 	if title != "":
 		text(ci, center + Vector2(-60, -9), title, 12, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 120)
+
+
+## Emblema de fin de partida, como el «Victory!» del video A (11:10): placa azul con borde
+## dorado, cresta con gema, dos abanicos de cuchillas doradas y cuernos curvos. En derrota,
+## la placa es granate y el metal, bronce oscuro. Dibujo vectorial propio.
+static func outcome_emblem(ci: CanvasItem, center: Vector2, scale: float, won: bool, title: String) -> void:
+	var metal_hi := Color("#f6dc7c") if won else Color("#b48a5a")
+	var metal_lo := Color("#9a6a1c") if won else Color("#4e3420")
+	var plate_hi := Color("#3f86e8") if won else Color("#a33228")
+	var plate_lo := Color("#0d2357") if won else Color("#3a0d0b")
+	var gem_color := Color("#7ff0ff") if won else Color("#ff6a4a")
+	var at := func(x: float, y: float) -> Vector2: return center + Vector2(x, y) * scale
+	# Halo oscuro detrás para que el emblema destaque sobre el escenario.
+	for ring in 6:
+		ci.draw_circle(center, (330.0 - ring * 40.0) * scale, Color(0, 0, 0, 0.07))
+	# Abanicos de cuchillas a cada lado (cuatro por lado, las de arriba más largas).
+	for side in [-1.0, 1.0]:
+		for k in 4:
+			var root_y := -34.0 + k * 22.0
+			var tip: Vector2 = Vector2(side * (470.0 - k * 38.0), -150.0 + k * 52.0)
+			var base := Vector2(side * 205.0, root_y)
+			var bend := Vector2(side * (330.0 - k * 20.0), root_y - 70.0 + k * 10.0)
+			var upper := PackedVector2Array()
+			var lower := PackedVector2Array()
+			for i in 9:
+				var t := i / 8.0
+				var p := base.lerp(bend, t).lerp(bend.lerp(tip, t), t)
+				var width := (13.0 - k * 1.5) * (1.0 - t) + 1.0
+				upper.append(at.call(p.x, p.y - width))
+				lower.append(at.call(p.x, p.y + width))
+			lower.reverse()
+			var blade := upper + lower
+			var colors := PackedColorArray()
+			for i in blade.size():
+				colors.append(metal_hi if i < 9 else metal_lo)
+			poly(ci, blade, metal_hi, colors)
+			ci.draw_polyline(upper, metal_hi.lightened(0.35), 1.5 * scale)
+	# Cuernos curvos sobre las esquinas de la placa.
+	for side in [-1.0, 1.0]:
+		var horn := PackedVector2Array()
+		for i in 12:
+			var a := lerpf(PI * 0.95, PI * 0.15, i / 11.0)
+			horn.append(at.call(side * (150.0 + cos(a) * 46.0 * side), -52.0 - sin(a) * 52.0))
+		ci.draw_polyline(horn, Color("#5b4a66") if won else Color("#3d2b2b"), 13.0 * scale)
+		ci.draw_polyline(horn, Color("#9d8bb0") if won else Color("#6e5252"), 4.0 * scale)
+	# Placa central.
+	var outline := [Vector2(-200, -48), Vector2(-60, -48), Vector2(0, -64), Vector2(60, -48), Vector2(200, -48),
+		Vector2(234, -8), Vector2(200, 40), Vector2(42, 48), Vector2(0, 82), Vector2(-42, 48), Vector2(-200, 40), Vector2(-234, -8)]
+	var plate := PackedVector2Array()
+	var shades := PackedColorArray()
+	for point: Vector2 in outline:
+		plate.append(at.call(point.x, point.y))
+		shades.append(plate_hi.lerp(plate_lo, clampf((point.y + 64.0) / 146.0, 0.0, 1.0)))
+	poly(ci, plate, plate_hi, shades)
+	var rim := plate.duplicate()
+	rim.append(plate[0])
+	ci.draw_polyline(rim, metal_lo, 9.0 * scale)
+	ci.draw_polyline(rim, metal_hi, 4.0 * scale)
+	# Cresta dorada con gema y gema inferior.
+	var crest := PackedVector2Array([at.call(0, -128), at.call(40, -60), at.call(0, -76), at.call(-40, -60)])
+	poly(ci, crest, metal_hi, PackedColorArray([metal_hi.lightened(0.3), metal_lo, metal_hi, metal_lo]))
+	for point in [Vector2(0, -78), Vector2(0, 58)]:
+		var c: Vector2 = at.call(point.x, point.y)
+		var r := 13.0 * scale
+		poly(ci, PackedVector2Array([c + Vector2(0, -r * 1.4), c + Vector2(r, 0), c + Vector2(0, r * 1.4), c + Vector2(-r, 0)]),
+			gem_color, PackedColorArray([gem_color.lightened(0.6), gem_color, gem_color.darkened(0.5), gem_color]))
+	# Título.
+	var size := int(58.0 * scale)
+	text(ci, at.call(-230, 20), title, size, Color("#ffe58a") if won else Color("#ffb39c"), HORIZONTAL_ALIGNMENT_CENTER, 460.0 * scale)

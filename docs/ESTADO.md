@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## Emblema de victoria y derrota · 12 de diciembre de 2026
+
+Rama `feat/emblema-victoria`, creada sobre `feat/vitrina-estrado` (PR #68).
+
+- **Nuevo:** al terminar la partida sale un emblema como el del video A (11:10): placa azul con borde dorado, cresta con gema y abanicos de cuchillas doradas. En derrota la placa es granate.
+  - Función: `hud_kit.outcome_emblem()`; en Frontera y Nethergate, mediante `outcome_emblem.gd`.
+- **Prueba:** nueva `test_emblema`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 63/63 pasan.
+
 ## Vitrina de la vista previa · 12 de diciembre de 2026
 
 Rama `feat/vitrina-estrado`, creada sobre `feat/anuncios-partida` (PR #67).

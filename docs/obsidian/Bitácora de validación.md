@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #69 Emblema de victoria | ver PR #69 | 63/63 | `test_emblema` 5/0; `test_frontier` 35/0; `test_nethergate` 13/0 | Victoria y derrota dibujadas (captura 1280×720) |
 | #68 Vitrina con estrado | ver PR #68 | 62/62 | `test_vitrina` 5/0 | Vista previa del MOBA (capturas 1280×720), vista previa en Blender |
 | #67 Anuncios de partida | ver PR #67 | 61/61 | `test_anuncios` 5/0 | Banda verde y roja en Nethergate (capturas 1280×720) |
 | #66 Mantos de follaje | ver PR #66 | 60/60 | `test_follaje` 6/0; `medir_escena` Nethergate 306-320 ms (antes 294-323) | Cuatro vistas del cañón (capturas 1280×720) |

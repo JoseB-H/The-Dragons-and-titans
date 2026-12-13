@@ -61,4 +61,24 @@ Nethergate la usa al tomar un punto («Hemos tomado un punto de captura») y al 
 
 **Prueba:** `test_anuncios` (5 comprobaciones).
 
+## Emblema de fin de partida (PR #69)
+
+En el video A (11:10), al ganar aparece un gran emblema: placa azul con borde dorado y «Victory!», cresta con una gema, cuernos curvos y dos abanicos de cuchillas doradas. Ahora `hud_kit.outcome_emblem()` lo dibuja en vectores:
+
+- placa de doce lados con degradado;
+- borde dorado doble;
+- cresta y gemas en rombo;
+- cuatro cuchillas curvas por lado;
+- cuernos;
+- halo oscuro detrás.
+
+En derrota, la placa es granate y el metal, bronce oscuro. Lo usan Proving Grounds (en su HUD) y Frontera y Nethergate (`outcome_emblem.gd`, un Label que conserva «VICTORIA»/«DERROTA» para la lógica y las pruebas).
+
+| Dato | Estado |
+|---|---|
+| Forma y colores de la victoria | **Verificado** a ojo (video A) |
+| Aspecto de la derrota | **Provisional**: no hay derrota en las fuentes |
+
+**Prueba:** `test_emblema` (5 comprobaciones).
+
 Related: [Fidelidad Nethergate](Fidelidad%20Nethergate.md) · [Equipo por defecto](Equipo%20por%20defecto.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

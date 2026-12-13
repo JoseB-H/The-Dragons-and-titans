@@ -75,8 +75,7 @@ func _draw() -> void:
 			HORIZONTAL_ALIGNMENT_CENTER, 300)
 	if not _playing():
 		var won: bool = arena.phase == arena.Phase.WON
-		KIT.text(self, Vector2(0, viewport.y * 0.36), "VICTORIA" if won else "DERROTA", 54,
-			KIT.GOLD_TEXT if won else Color("#e05a4a"), HORIZONTAL_ALIGNMENT_CENTER, viewport.x)
+		KIT.outcome_emblem(self, Vector2(center, viewport.y * 0.3), 0.82, won, "¡VICTORIA!" if won else "DERROTA")
 
 
 func _draw_world_bars() -> void:
