@@ -34,6 +34,7 @@ func _ready() -> void:
 		defenses[side][0].position = Vector3(sign_x * 23, 1.5, 0)
 		for lane in [0, 2]:
 			var tower := TOWER_SCENE.instantiate()
+			tower.skin = _tower_skin()
 			tower.faction = side + 1
 			tower.team_color = core.team_color
 			tower.position = Vector3(sign_x * 23, 1.5, LANES[lane])
@@ -82,6 +83,12 @@ func _ready() -> void:
 	player.camera.position = Vector3(8, 22, 12)
 	player.camera.look_at(player.global_position)
 	player.camera.size = 17.2
+
+
+## Forma de las torres de carril: obsidiana con cristal del color del equipo (la misma
+## que el MOBA); Nethergate usa torres de cristal.
+func _tower_skin() -> String:
+	return "elemental"
 
 
 func _bot_model(index: int,side: int) -> StringName:
@@ -231,17 +238,13 @@ func _finish_match(result: MatchState) -> void:
 		core.shatter()
 		var overlay := CanvasLayer.new()
 		add_child(overlay)
-		outcome_banner = Label.new()
+		outcome_banner = preload("res://scripts/outcome_emblem.gd").new()
 		overlay.add_child(outcome_banner)
 		outcome_banner.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 		outcome_banner.offset_top = get_viewport().get_visible_rect().size.y * 0.13
 		outcome_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		outcome_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		outcome_banner.text = "VICTORIA" if result == MatchState.VICTORY else "DERROTA"
-		outcome_banner.add_theme_font_size_override("font_size", 54)
-		outcome_banner.add_theme_constant_override("outline_size", 8)
-		outcome_banner.add_theme_color_override("font_outline_color", Color("#34221e"))
-		outcome_banner.modulate = Color("#ffe3a0") if result == MatchState.VICTORY else Color("#ff9c83")
 	)
 	flight.tween_interval(1.45)
 	flight.tween_callback(func():
