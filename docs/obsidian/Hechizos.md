@@ -46,6 +46,14 @@ Según el Códice del proyecto, sacado de la wiki, hay 13 hechizos (Snare, Minio
 - `spell.cancel_recall()`, `_open_portal()`, `_animate_portal()` y `_close_portal()`.
 - `test_hechizos`: 31 comprobaciones.
 
+## Efectos de los hechizos (PR #89)
+
+- **Rejuvenate:** chispas verdes que suben alrededor del dragón durante los 4 s de cura.
+- **Iron Hide** (acero) e **Immunity** (oro): chispas que giran pegadas al cuerpo mientras dura el efecto.
+- **Blink:** una nube morada al salir y otra al llegar.
+- Partículas aditivas propias (`spell._aura()`, `_puff()`), en el grupo `spell_fx`.
+- `test_hechizos`: 36 comprobaciones.
+
 ## Pendiente
 
 - Los otros 9 hechizos, cuando el usuario defina sus efectos.

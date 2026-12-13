@@ -1,5 +1,16 @@
 # Estado del proyecto
 
+## Efectos de los hechizos · 13 de diciembre de 2026
+
+Rama `feat/efectos-hechizos`, creada sobre `feat/nivel-aliados` (PR #88).
+
+- **Rejuvenate:** chispas verdes que suben mientras cura.
+- **Iron Hide** (acero) e **Immunity** (oro): brillo alrededor del dragón mientras dura el efecto.
+- **Blink:** una nube morada al salir y otra al llegar.
+- **Prueba:** `test_hechizos` comprueba los efectos.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 74/74 pasan.
+
 ## Nivel de los aliados · 13 de diciembre de 2026
 
 Rama `feat/nivel-aliados`, creada sobre `feat/mana-por-nivel` (PR #87).

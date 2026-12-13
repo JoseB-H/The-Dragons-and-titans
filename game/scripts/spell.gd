@@ -20,6 +20,9 @@ const SPECS := {
 	&"recall": {"name": "Recall", "cooldown": 30.0, "mana": 15.0},
 }
 const RECALL_TIME := 2.0
+## Colores de los efectos de cada hechizo (dibujo propio).
+const FX_COLORS := {&"blink": Color(0.7, 0.45, 1.0), &"rejuvenate": Color(0.45, 1.0, 0.5),
+	&"iron_hide": Color(0.78, 0.82, 0.9), &"immunity": Color(1.0, 0.86, 0.35)}
 const PORTAL_COLOR := Color(0.62, 0.4, 1.0)
 var _recall_left := 0.0
 var _recall_health := 0
@@ -65,17 +68,23 @@ func try_cast(direction := Vector3.ZERO) -> bool:
 			if direction.length_squared() < 0.0001:
 				direction = -actor.facing.global_basis.z
 				direction.y = 0.0
+			# Nube morada donde estaba y donde aparece.
+			_puff(actor, actor.global_position)
 			actor.position += direction.normalized() * BLINK_DISTANCE
 			actor._constrain_position()
 			actor.reset_physics_interpolation()
+			_puff(actor, actor.global_position)
 		&"rejuvenate":
 			_healing = HEAL_TIME
 			_heal_owed = 0.0
+			_aura(actor, FX_COLORS[kind], HEAL_TIME, true)
 		&"iron_hide":
 			_hide_left = HIDE_TIME
 			actor.damage_taken_multiplier = HIDE_MULTIPLIER
+			_aura(actor, FX_COLORS[kind], HIDE_TIME, false)
 		&"immunity":
 			actor.cleanse(IMMUNITY_TIME)
+			_aura(actor, FX_COLORS[kind], IMMUNITY_TIME, false)
 		&"recall":
 			_recall_left = RECALL_TIME
 			_recall_health = actor.current_health
@@ -298,3 +307,73 @@ static func _column_texture() -> Texture2D:
 			image.set_pixel(x, y, Color(1, 1, 1, t * t))
 	_column = ImageTexture.create_from_image(image)
 	return _column
+
+
+## Chispas alrededor del dragón mientras dura el hechizo: suben si `rising` (cura) o giran
+## pegadas al cuerpo (escudo de hierro, inmunidad).
+func _aura(actor: Node3D, color: Color, time: float, rising: bool) -> void:
+	var fx := CPUParticles3D.new()
+	fx.name = "Efecto_%s" % kind
+	fx.add_to_group("spell_fx")
+	fx.amount = 60
+	fx.lifetime = 0.9 if rising else 0.6
+	fx.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE_SURFACE
+	fx.emission_sphere_radius = 1.6
+	fx.direction = Vector3.UP
+	fx.spread = 15.0 if rising else 180.0
+	fx.gravity = Vector3.ZERO
+	fx.initial_velocity_min = 0.8 if rising else 0.2
+	fx.initial_velocity_max = 1.6 if rising else 0.5
+	fx.orbit_velocity_min = 0.0 if rising else 0.6
+	fx.orbit_velocity_max = 0.0 if rising else 0.9
+	fx.scale_amount_min = 0.09
+	fx.scale_amount_max = 0.18
+	fx.mesh = _spark_mesh(color)
+	actor.add_child(fx)
+	var timer := fx.get_tree().create_timer(time)
+	timer.timeout.connect(func():
+		if is_instance_valid(fx):
+			fx.emitting = false
+			fx.get_tree().create_timer(fx.lifetime).timeout.connect(fx.queue_free))
+
+
+## Nube breve en un punto (Blink): estalla una vez y se libera.
+func _puff(actor: Node3D, at: Vector3) -> void:
+	var scene := actor.get_tree().current_scene
+	if scene == null:
+		return
+	var fx := CPUParticles3D.new()
+	fx.name = "NubeBlink"
+	fx.set_meta("blink_puff", true)
+	fx.add_to_group("spell_fx")
+	fx.amount = 30
+	fx.lifetime = 0.45
+	fx.one_shot = true
+	fx.explosiveness = 0.9
+	fx.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	fx.emission_sphere_radius = 0.6
+	fx.spread = 180.0
+	fx.gravity = Vector3.ZERO
+	fx.initial_velocity_min = 2.0
+	fx.initial_velocity_max = 3.5
+	fx.scale_amount_min = 0.08
+	fx.scale_amount_max = 0.16
+	fx.mesh = _spark_mesh(FX_COLORS[&"blink"])
+	scene.add_child(fx)
+	fx.global_position = at
+	fx.emitting = true
+	fx.get_tree().create_timer(0.9).timeout.connect(fx.queue_free)
+
+
+static func _spark_mesh(color: Color) -> Mesh:
+	var glow := StandardMaterial3D.new()
+	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	glow.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	glow.albedo_color = color
+	var dot := SphereMesh.new()
+	dot.radius = 1.0
+	dot.height = 2.0
+	dot.radial_segments = 6
+	dot.rings = 3
+	dot.material = glow
+	return dot

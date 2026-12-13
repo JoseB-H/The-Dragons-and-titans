@@ -70,11 +70,13 @@ func run() -> void:
 	player.position = game.BASE + Vector3(4, 0, 0)
 	var start: Vector3 = player.position
 	expect(blink.try_cast(Vector3.RIGHT), "Blink se lanza")
+	expect(get_nodes_in_group("spell_fx").filter(func(n): return n.has_meta("blink_puff")).size() == 2, "Blink deja una nube al salir y otra al llegar")
 	expect(is_equal_approx(player.position.distance_to(start), blink.BLINK_DISTANCE), "Blink desplaza 8 m")
 	expect(not blink.try_cast(Vector3.RIGHT) and is_equal_approx(blink.cooldown_remaining, 12.0), "Recarga de 12 s")
 	var mana_before: float = player.mana
 	player.current_health = player.max_health - 60
 	expect(heal.try_cast(), "Rejuvenate se lanza")
+	expect(player.get_node_or_null("Efecto_rejuvenate") != null, "Rejuvenate envuelve al dragón en chispas verdes")
 	expect(not player.uses_mana or is_equal_approx(player.mana, mana_before - 25.0), "Cobra maná si el modo lo usa")
 	var hp: int = player.current_health
 	for i in 40:
@@ -114,6 +116,7 @@ func run() -> void:
 	player.take_damage(50, 2)
 	var normal_loss: int = full - player.current_health
 	expect(hide.try_cast(), "Iron Hide se lanza")
+	expect(player.get_node_or_null("Efecto_iron_hide") != null, "Iron Hide muestra su brillo de acero")
 	var before_hit: int = player.current_health
 	player.take_damage(50, 2)
 	expect(before_hit - player.current_health == 30 and normal_loss == 50, "Iron Hide reduce el daño un 40 %")
