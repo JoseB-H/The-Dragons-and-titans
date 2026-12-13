@@ -23,6 +23,18 @@ Validación de Fase 0 en Linux con Godot 4.6.3 y pantalla X11 virtual: **27 de 2
 <details>
 <summary>Historial de versiones anteriores</summary>
 
+## V0.9 — Fidelidad al original, equipo por defecto y sonido
+
+Extrae el ZIP, importa `game/project.godot` en Godot 4.6.3 y pulsa F5.
+
+- **Escenarios:** Proving Grounds, Nethergate, El Pacto (MOBA), Capture Points y Halvalas (ARAM) se recrearon con el estilo del original. El tutorial y Nethergate se basaron en videos de referencia; los otros tres, en las reglas de la wiki.
+- **HUD y controles:** el HUD tiene la distribución del original. El botón **Controles** del atlas activa el esquema original (clic derecho o Shift para volar, espacio para retroceder).
+- **Equipo por defecto:** Cobre v2 con la jinete y su guitarra. La **E** lanza el aura: daña y aturde a quien se queda cerca, mientras la jinete toca.
+- **Titanes:** el gólem de piedra y los titanes de las jaulas (demonio y serafín) tienen modelo propio.
+- **Sonido:** efectos propios generados con código, más viento ambiente. Para regenerarlos: `gcc -O2 -o /tmp/sintetizar tools/audio/sintetizar.c -lm && /tmp/sintetizar game/assets/audio`.
+
+El historial de entregas, los fallos encontrados y sus soluciones están en la bóveda `docs/obsidian`. Empieza por `Punto de reanudación.md`.
+
 ## V0.6 — Códice y modos del atlas
 
 Extrae el ZIP, importa `game/project.godot` en Godot 4.6.3 y pulsa F5. El Códice de los jinetes ofrece búsqueda por sección. El Pacto, Cinco bastiones, Halvalas y Mire Bog se seleccionan directamente en el mapa. Las cantidades de oro, tiempos y balance son provisionales.
@@ -292,14 +304,20 @@ han ejecutado en ese sistema; el candidato descargable se exportó desde Linux.
 | --- | --- |
 | W / S | Mover hacia arriba / abajo en pantalla |
 | A / D | Mover hacia izquierda / derecha en pantalla |
+| Clic derecho o Shift mantenido | Volar hacia el cursor (como el original) |
+| Espacio mantenido | Volar alejándose del cursor (como el original) |
 | Ratón | Orientar el hocico hacia el cursor sobre el plano de vuelo |
 | Clic izquierdo mantenido | Disparar un proyectil por intervalo de recarga |
 | Q (pulsar y soltar) | Proyectil potente hacia el hocico, con recarga propia |
-| E (pulsar y soltar) | Pulso instantáneo centrado en el jugador |
+| E (pulsar y soltar) | Pulso instantáneo centrado en el jugador; con la Guitarra (arma por defecto), aura de 4 s que daña y aturde a quien se queda cerca |
 | R | Reiniciar durante el juego o después del final |
 | Botón Reiniciar | Clic, Enter o Espacio con el foco del panel final |
 | Selector: clic / Tab / flechas / Enter / Espacio | Elegir tarjeta y activar Jugar |
 | Botón Elegir dragón | Volver al selector después de terminar |
+
+El botón **Controles** del atlas alterna entre «WASD + ratón» (por defecto) y
+«Original». En el esquema original WASD no mueve: se vuela solo con clic derecho o
+Shift y espacio, y la barra muestra las ranuras D y F de hechizos, aún vacías.
 
 WASD usa teclas físicas mediante `move_forward`, `move_back`, `move_left` y
 `move_right` en Input Map. El movimiento usa los ejes horizontales de la cámara,

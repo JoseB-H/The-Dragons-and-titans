@@ -25,6 +25,10 @@ var panel := VBoxContainer.new()
 
 
 func _ready() -> void:
+	# Clic suave en todos los botones del atlas (se conectan al estar listos).
+	ready.connect(func():
+		for button: BaseButton in find_children("*", "BaseButton", true, false):
+			button.pressed.connect(func(): preload("res://scripts/sfx.gd").play_ui(self, &"clic", -10.0)), CONNECT_ONE_SHOT)
 	var background := ColorRect.new()
 	background.color = Color("#10191d")
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -41,7 +45,7 @@ func _ready() -> void:
 	page.add_child(header)
 	var heading := Label.new()
 	heading.text = "Dragons and Titans   /   Atlas de los reinos"
-	heading.add_theme_font_size_override("font_size", 29)
+	heading.add_theme_font_size_override("font_size", 23)
 	heading.size_flags_horizontal = SIZE_EXPAND_FILL
 	header.add_child(heading)
 	var lan := Button.new()
@@ -59,6 +63,31 @@ func _ready() -> void:
 	help.text = "Guía de modos"
 	header.add_child(help)
 	help.pressed.connect(func(): guide.popup_centered())
+	var controls := Button.new()
+	var roster := get_node("/root/DragonRoster")
+	var label_controls := func():
+		controls.text = "Controles: Original" if roster.uses_original_controls() else "Controles: WASD"
+		controls.tooltip_text = "Original: clic derecho o Shift vuela al cursor, espacio retrocede." if roster.uses_original_controls() else "WASD mueve; clic derecho, Shift y espacio también funcionan."
+	label_controls.call()
+	controls.name = "ControlScheme"
+	header.add_child(controls)
+	controls.pressed.connect(func():
+		roster.set_control_scheme(&"mixto" if roster.uses_original_controls() else &"original")
+		label_controls.call())
+	var volume_label := Label.new()
+	volume_label.text = "Vol."
+	header.add_child(volume_label)
+	var volume := HSlider.new()
+	volume.name = "Volume"
+	volume.min_value = 0.0
+	volume.max_value = 1.0
+	volume.step = 0.05
+	volume.custom_minimum_size = Vector2(80, 0)
+	volume.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	volume.value = roster.get_volume()
+	volume.tooltip_text = "Volumen general de efectos y ambiente"
+	header.add_child(volume)
+	volume.value_changed.connect(func(value: float): roster.set_volume(value))
 	var equipment := Button.new()
 	equipment.text = "Dragones y equipo"
 	header.add_child(equipment)
