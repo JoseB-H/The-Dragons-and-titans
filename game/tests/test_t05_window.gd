@@ -14,6 +14,8 @@ var output_dir := "user://t05-validation"
 
 
 func _initialize() -> void:
+	# Estas pruebas usan WASD y Q/E del esquema mixto (el original es el predeterminado).
+	root.get_node("DragonRoster").set_control_scheme(&"mixto")
 	create_timer(120.0).timeout.connect(func():
 		printerr("FAIL: T05 ventana excedió el tiempo máximo de 120 s")
 		quit(1)
