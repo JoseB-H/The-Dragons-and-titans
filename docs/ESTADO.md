@@ -1,5 +1,415 @@
 # Estado del proyecto
 
+## Recordar la elección entre sesiones · 10 de diciembre de 2026
+
+Rama `feat/guardar-eleccion`, creada sobre `feat/selector-hechizos` (PR #21).
+
+- **Ahora se recuerdan entre sesiones** el dragón, el arma y los dos hechizos, en `user://ajustes.cfg` (sección `eleccion`), junto a los controles y el volumen.
+  - `DragonRoster` guarda al elegir (`select_dragon`, `select_weapon`, `select_spell`) y carga al iniciar (`_load_choices`).
+  - Ignora los valores no válidos, como un dragón inexistente o dos hechizos iguales.
+- **`tools/run_all_tests.sh`:** cada prueba usa su propia carpeta de datos (`$logs/data/<prueba>`). Así lo que guarda una (por ejemplo, Jade y Martillo en `test_gallery`) no cambia los valores por defecto que espera otra.
+- **Prueba nueva** `test_guardar_eleccion` (6 comprobaciones).
+- **Arreglo durante el desarrollo:** se asignaba un literal sin tipo a `selected_spells` (`Array[StringName]`). Ahora se usa `assign()`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **36/36 pasan**, cada prueba con su propia carpeta de datos.
+
+**Siguiente tarea:** escuchar el sonido y medir FPS en Windows. Los otros 9 hechizos cuando el usuario defina sus efectos.
+
+## Selector de hechizos, Iron Hide e Immunity · 10 de diciembre de 2026
+
+Rama `feat/selector-hechizos`, creada sobre `feat/hechizos` (PR #20).
+
+- **Dos hechizos más del Códice**, con efecto deducido del nombre y cifras **provisionales**:
+  - **Iron Hide:** recibe un 40 % menos de daño durante 4 s; recarga 18 s, 20 de maná.
+  - **Immunity:** quita el aturdimiento y protege de él 2,5 s; se puede lanzar aturdido. Recarga 24 s, 25 de maná.
+- **`combat_actor.gd`:** `damage_taken_multiplier` (1 por defecto, así que el daño no cambia en ningún otro caso) y `cleanse(seconds)` con inmunidad temporal al aturdimiento.
+- **Selector en «Dragones y equipo»:** «D» y «F» con desplegables en la fila de las armas. Solo se ven con el esquema original. `DragonRoster.select_spell()` intercambia si eliges el hechizo de la otra ranura. El dragón usa los elegidos.
+- **HUD:** iconos de escudo (Iron Hide) y estrella (Immunity).
+- **Arreglo durante el desarrollo:** una fila aparte para el selector sacaba el contenido de la ventana a 960×540 (`test_equipment_window`, 16 fallos). Ahora los desplegables van en la fila de las armas y solo con el esquema original.
+- `test_hechizos` sube a 22 comprobaciones.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **35/35 pasan**. Capturas del selector a 1280×720 y 960×540 (privadas).
+
+**Siguiente tarea:** escuchar el sonido y medir FPS en Windows; los otros 9 hechizos cuando el usuario defina sus efectos.
+
+## Hechizos D y F · 10 de diciembre de 2026
+
+Rama `feat/hechizos`, creada sobre `feat/mejoras-capture` (PR #19).
+
+- **Verificado (Códice, a partir de la wiki):** existen 13 hechizos (Snare, Minion Hunter, Recall, Elemental, Totem, Reveal, Rejuvenate, Iron Hide, Dragon Roar, Mana Strike, Immunity, Immobilize, Blink). Cada uno tiene coste de maná y recarga propios, y en la sala se eligen dos.
+- **Implementado** (`scripts/spell.gd`) con dos cuyo efecto se deduce del nombre; efectos y cifras son **provisionales**:
+  - **D · Blink:** salto instantáneo de 8 m hacia el cursor. Recarga 12 s, 20 de maná.
+  - **F · Rejuvenate:** cura 40 de vida en 4 s. Recarga 20 s, 25 de maná.
+- **Solo con el esquema de controles original:** en el esquema WASD, la D mueve. `dragon_controller.gd` crea `SpellD` y `SpellF` y escucha D y F. El maná solo se cobra en los modos que lo usan. Aturdido no se puede lanzar.
+- **HUD:** las ranuras D y F muestran el icono (flecha con estela o cruz) y la recarga.
+- **Arreglo:** Rejuvenate curaba 39 en vez de 40 por el error de redondeo al sumar fracciones. Ahora tolera un margen de 0,0001.
+- **Prueba nueva** `test_hechizos` (10 comprobaciones).
+- **Pendiente:** elegir los dos hechizos en «Dragones y equipo» e implementar los otros 11, cuando el usuario defina sus efectos.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **35/35 pasan**. Captura de la barra con D y F (privada).
+
+**Siguiente tarea:** selector de hechizos en «Dragones y equipo»; escuchar el sonido y medir FPS en Windows.
+
+## Niveles y mejoras en Capture Points · 10 de diciembre de 2026
+
+Rama `feat/mejoras-capture`, creada sobre `feat/mejoras-moba` (PR #18).
+
+- La regla del PR #18 (nivel máximo 15 y 1 punto de mejora por nivel, verificada en la guía de runas) se aplica también en Capture Points (`scripts/capture_points.gd`):
+  - el nivel por experiencia pasiva y por depósitos tiene tope en 15;
+  - cada nivel da 1 punto, que se gasta en Garras (+4 de daño) o Escamas (+20 de vida); los bots gastan solos;
+  - el HUD muestra la barra de experiencia llena en 15.
+- **Componente nuevo** `scripts/upgrade_panel.gd`: el panel «Tienes N puntos de mejora» con sus dos botones, compartido por el MOBA y Capture Points. El MOBA conserva los nombres `upgrade_panel`, `upgrade_claws`, `upgrade_scales` y `points_label`.
+- **Prueba nueva** `test_capture_mejoras` (6 comprobaciones). `test_moba_mejoras` sigue pasando con el componente.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **34/34 pasan**.
+
+**Siguiente tarea:** escuchar el sonido y la música, y medir FPS en Windows. Hechizos D/F pendientes hasta que el usuario los defina.
+
+## Niveles y mejoras en el MOBA · 10 de diciembre de 2026
+
+Rama `feat/mejoras-moba`, creada sobre `qa/resistencia` (PR #17).
+
+- **Regla verificada** (guía de runas): al subir de nivel se gana 1 punto de mejora, y el nivel máximo en partida es 15. Ya está en `scripts/classic_moba.gd`:
+  - `level_of(dragon)` = 1 + experiencia / 30, con tope en 15 (`MAX_LEVEL`). Por encima de 15 no hay más puntos ni vida extra.
+  - Cada nivel ganado al depositar en el tesoro da 1 punto (`points`).
+  - `spend(dragon, "claws" | "scales")`: «Garras» suma 4 al daño del disparo; «Escamas» suma 20 de vida máxima y cura 20.
+  - Los bots gastan sus puntos solos, alternando entre las dos mejoras.
+- **Interfaz:** el panel «Tienes N puntos de mejora», con los botones «+ Garras (daño)» y «+ Escamas (vida)», aparece sobre la barra de habilidades cuando hay puntos y se oculta al gastarlos o al terminar la partida. El HUD muestra el nivel con tope y la barra llena en 15.
+- **Provisional:** 30 de experiencia por nivel y el valor de cada mejora.
+- **Prueba nueva** `test_moba_mejoras` (10 comprobaciones).
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **33/33 pasan**. Captura del panel de mejora (privada).
+
+**Siguiente tarea:** escuchar el sonido y la música, y medir FPS en Windows. Hechizos D/F pendientes hasta que el usuario los defina.
+
+## Prueba de resistencia de los modos · 10 de diciembre de 2026
+
+Rama `qa/resistencia`, creada sobre `feat/musica` (PR #16).
+
+- **`tools/qa/resistencia.gd`** carga un modo y lo deja jugar solo (bots, oleadas, titanes) durante N fotogramas de física. Al final imprime el estado de la partida y el número de nodos.
+- **Resultados** (Godot 4.6.3 sin ventana, 60 fotogramas por segundo, sin jugador humano):
+
+  | Modo | Tiempo simulado | Errores de script | Estado final | Nodos |
+  |---|---|---|---|---|
+  | MOBA | 2 min / 6 min | 0 / 0 | en juego / victoria | 97 / 62 |
+  | Nethergate | 2 min | 0 | derrota | 34 |
+  | Capture Points | 2 min | 0 | derrota | 56 |
+  | ARAM | 2 min | 0 | en juego | 47 |
+  | Frontera | 2 min | 0 | en juego | 76 |
+  | Asedio | 2 min | 0 | derrota | 17 |
+  | Proving Grounds | 2 min | 0 | primera fase (espera al jugador) | 15 |
+
+- El único aviso del motor es «resources still in use at exit»: sale al cerrar con la escena viva y no afecta al juego.
+- El número de nodos se mantiene estable, sin crecer sin control.
+- Los 6 minutos de MOBA se simulan en unos 23 s.
+
+**Siguiente tarea:** escuchar el sonido y la música, y medir FPS en Windows. Hechizos D/F pendientes hasta que el usuario los defina.
+
+## Música propia · 10 de diciembre de 2026
+
+Rama `feat/musica`, creada sobre `feat/volumen` (PR #15).
+
+- **Dos temas originales**, compuestos y sintetizados por `tools/audio/musica.c` y codificados a OGG (426 KB y 289 KB):
+  - **Tema del atlas:** re menor, 80 ppm, 48 s, con pad de cuerdas, arpa en arpegio (Karplus-Strong) y melodía en la segunda mitad.
+  - **Tema de batalla:** re menor, 126 ppm, 30,5 s, con ostinato de cuerdas graves, golpes de metales, bombo, caja, redoble de toms y melodía heroica.
+- **Bucles sin cortes:** la cola de la reverberación se suma al principio, con fundidos de 8 ms en los bordes; el empalme mide 0.
+- **`sfx.gd`:** `music(parent, track)` crea un único nodo «Musica» por escena, en bucle; `fade_music()` lo desvanece.
+- **Dónde suena:** el tema del atlas en el atlas y el selector de dragones; el de batalla en todas las partidas (`arena.gd`) y en Proving Grounds. Al terminar la partida, la música se desvanece y suena la fanfarria.
+- El volumen general del atlas también controla la música.
+- `test_sfx` sube a 24 comprobaciones.
+- **Verificación sin oído:** se revisaron la duración, el volumen medio y el empalme del bucle. **Pendiente:** escucharla en Windows.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **32/32 pasan**.
+
+**Siguiente tarea:** escuchar la música y el sonido, y medir FPS en Windows. Hechizos D/F pendientes hasta que el usuario los defina.
+
+## Control de volumen · 10 de diciembre de 2026
+
+Rama `feat/volumen`, creada sobre `feat/sonido` (PR #14).
+
+- **Deslizador «Vol.»** en la cabecera del atlas (nodo `Volume`). Controla el volumen general (bus Master) de 0 a 1; por defecto 0,8, y con 0 se silencia.
+- Se guarda en `user://ajustes.cfg` (sección `audio`) con `DragonRoster.set_volume()` y se aplica al iniciar (`DragonRoster._ready()`).
+- **Arreglo:** la cabecera del atlas se salía de la pantalla a 1280 px desde el PR #5, y «Dragones y equipo» quedaba cortado. Se redujo el título de 29 a 23 px y se acortaron las etiquetas: «Controles: WASD» u «Original», y «Vol.».
+- `test_sfx` sube a 21 comprobaciones: deslizador, bus, guardado, silencio y vuelta a subir.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **32/32 pasan**. Captura de la cabecera del atlas a 1280×720 (privada).
+
+**Siguiente tarea:** escuchar el sonido y medir FPS en Windows; música propia. Hechizos D/F pendientes hasta que el usuario los defina.
+
+## Sonido propio · 10 de diciembre de 2026
+
+Rama `feat/sonido`, creada sobre `feat/santuarios-halvalas` (PR #13).
+
+Hasta ahora el juego no tenía ningún sonido. Ahora tiene 11 efectos propios, generados con código por `tools/audio/sintetizar.c` (procedencia en `assets/audio/PROCEDENCIA.md`).
+
+- **`scripts/sfx.gd`:**
+  - `play_at()` reproduce un sonido 3D en la posición del emisor y libera el reproductor al terminar; con `follow` va pegado al emisor.
+  - `play_ui()` reproduce sonidos de interfaz.
+  - `ambience()` pone el viento en bucle.
+- **Dónde suena:**
+  - Disparo y tiro potente desde `weapon.gd` (propiedad `sound`; las torres y los súbditos no suenan, para no saturar), pulso desde `pulse_ability.gd` e impactos desde `dragon_presentation.gd`.
+  - Riff de guitarra durante el aura, siguiendo al dragón; es un power chord a 2 golpes por segundo, el mismo compás de la animación de la jinete.
+  - Campanillas al aturdir (`guitar_aura.gd`).
+  - Derrumbe al caer una estructura (`siege_core.gd`).
+  - Fanfarria de victoria o derrota (`arena.gd` y `proving_grounds.gd`).
+  - Viento ambiente en los escenarios del kit (`pg_props.apply_environment`).
+  - Clic en los botones del atlas.
+- **Verificación sin oído:** en este entorno no se puede escuchar. Se revisaron las envolventes y frecuencias de los WAV; la guitarra marca un golpe cada 0,5 s con la corchea apagada en medio. **Pendiente:** escucharlo en Windows y ajustar volúmenes.
+- **Prueba nueva** `test_sfx` (15 comprobaciones).
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **32/32 pasan**.
+
+**Siguiente tarea:** volumen de efectos y música en un ajuste del atlas; escuchar y ajustar en Windows. Hechizos D/F pendientes hasta que el usuario los defina.
+
+## Santuarios de Halvalas · 10 de diciembre de 2026
+
+Rama `feat/santuarios-halvalas`, creada sobre `perf/optimizar-escenarios` (PR #12).
+
+- **Regla verificada en la wiki:** en ARAM, 2 santuarios por equipo alimentan la jaula. Ya está en el juego (`scripts/aram.gd`):
+  - dos santuarios (`siege_core` con aspecto `shrine`, 170 de vida) a los lados de la calle, en x = ±31 y z = ±3,6;
+  - tienen escudo mientras viva alguna torre de su equipo, y la torre más cercana a la base los enlaza con un rayo;
+  - la jaula solo pierde el escudo cuando han caído las torres y los dos santuarios;
+  - los bots atacan los santuarios expuestos antes que la jaula, y los santuarios cuentan en `_match_actors()` (barras y minimapa).
+- **Provisional:** posición, vida y protección por torres son decisiones del proyecto.
+- Etiqueta «Shrines» en el suelo de Halvalas.
+- **Prueba nueva** `test_halvalas` (10 comprobaciones): torres → santuarios → jaula, sin afectar al otro equipo.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **31/31 pasan**.
+
+**Siguiente tarea:** Halvalas no tiene tesoro ni Titán del Caos; revisar en la wiki qué más falta de ARAM. Hechizos D/F pendientes hasta que el usuario los defina.
+
+## Rendimiento de los escenarios · 9 de diciembre de 2026
+
+Rama `perf/optimizar-escenarios`, creada sobre `feat/titanes-jaula` (PR #11).
+
+Con los mapas recreados, el MOBA llegaba a 1 563 llamadas de dibujo y 640 000 primitivas por fotograma, demasiado para una GPU de laptop. Hay tres causas:
+1. Cada pieza de decoración creaba su propia malla y su propio material.
+2. La decoración muy por debajo del plano de vuelo proyectaba sombras que no se ven.
+3. La sombra del sol tenía 4 divisiones, así que cada objeto con sombra se dibujaba 4 veces más.
+
+**Cambios en `scripts/pg_props.gd`:**
+- `shader()` y `solid()` comparten el material cuando los parámetros coinciden. `shader(..., unique = true)` crea uno propio para lo que cambia por pieza: las runas de Nethergate y Capture Points. `glow()` sigue siendo único, porque las luces de cada estructura se apagan por separado.
+- `cylinder()`, `boulder()` y `pillar()` comparten malla.
+- `mount()` desactiva la sombra de lo que queda por debajo de y = −2,5 (`SHADOW_FLOOR`).
+- `apply_environment()` limita la sombra del sol a 60 m con 2 divisiones.
+
+**Medición** (`tools/perf/medir_escena.gd`, 1280×720, promedio de 120 fotogramas):
+
+| Modo | Llamadas de dibujo antes → después | Primitivas antes → después |
+|---|---|---|
+| Proving Grounds | 756 → 456 | 258 801 → 104 309 |
+| Nethergate | 1 230 → 786 | 469 385 → 241 502 |
+| MOBA | 1 563 → 945 | 639 915 → 303 353 |
+| Capture Points | 900 → 631 | 387 850 → 190 928 |
+| ARAM | 1 055 → 719 | 388 941 → 219 955 |
+| Asedio | 1 042 → 1 042 | 127 831 → 127 853 |
+| Frontera | 517 → 517 | 67 029 → 67 029 |
+
+Asedio y Frontera no usan el kit y no cambian. Las capturas antes y después se ven iguales.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **30/30 pasan**.
+
+**Pendiente:** medir FPS reales en Windows con GPU; aquí el render es por software (llvmpipe).
+
+**Siguiente tarea:** ZIP v0.9 verificado con todo lo anterior. Hechizos D/F pendientes hasta que el usuario los defina.
+
+## Titanes de las jaulas con modelo propio · 9 de diciembre de 2026
+
+Rama `feat/titanes-jaula`, creada sobre `feat/titan-modelo` (PR #10).
+
+- `tools/art/build_titan.py` genera tres variantes a partir del mismo cuerpo, con los mismos 11 huesos y clips:
+  - `stone`: el gólem de piedra (`titan.glb`);
+  - `demon`: piel rojiza, cuernos grandes y alas de murciélago (`titan_demon.glb`);
+  - `seraph`: mármol pálido con oro, alas de plumas, yelmo y halo (`titan_seraph.glb`).
+- `pg_props.titan()` instancia el demonio o el serafín en lugar de la figura de cápsulas:
+  - tiñe las runas (naranja o azul claro) y reproduce Idle en bucle;
+  - cada titán mira hacia el campo rival, así que la cámara los ve de perfil con las alas.
+  - Lo usan las jaulas de Proving Grounds y del MOBA (`cage_demon` y `cage_seraph`).
+- `test_titan` sube a 15 comprobaciones: modelo, reposo y orientación de los titanes de las jaulas.
+- **Provisional:** no hay referencia del aspecto de los titanes del original.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **30/30 pasan**. Capturas de ambas jaulas (privadas).
+
+**Siguiente tarea:** revisar el rendimiento con todos los modelos nuevos y preparar un ZIP v0.9. Hechizos D/F pendientes hasta que el usuario los defina.
+
+## Titán con modelo propio · 9 de diciembre de 2026
+
+Rama `feat/titan-modelo`, creada sobre `feat/fidelidad-capture-aram` (PR #9).
+
+- **Modelo** `assets/titans/titan.glb`, generado por `tools/art/build_titan.py`: gólem de piedra violácea con joroba de púas, cabeza con cuernos y brazos que casi tocan el suelo.
+  - Tiene grietas de runa en pecho, vientre, hombros, puños y ojos.
+  - 5 620 triángulos, 11 huesos con piezas rígidas y los clips Idle, Walk y Attack.
+  - Procedencia en `assets/titans/PROCEDENCIA.md`.
+- **`scripts/nether_effigy.gd` reescrito:** carga el modelo, tiñe las runas (cian aliado `#45edec`, rojo rival `#ff6748`) y ofrece `play(clip)`. Se sustituye la figura de esferas.
+- **Usos:**
+  - El Titán del Nether camina hacia la puerta (Walk) y golpea (Attack) en cada impacto.
+  - El Titán del Caos del MOBA camina.
+  - El titán liberado en Nethergate golpea al emerger.
+- **Prueba nueva** `test_titan` (11 comprobaciones): modelo, esqueleto, clips, tinte de runas por equipo y materiales aislados.
+- **Provisional:** el aspecto del titán es del proyecto; no hay referencia del Titán del Nether ni del Caos del original. Los titanes de las jaulas de Proving Grounds (demonio y serafín) siguen siendo primitivas.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **30/30 pasan** (con `test_titan`). Capturas de frente del titán aliado y del rival (privadas).
+
+**Siguiente tarea:** titanes de las jaulas (demonio y serafín) con modelo propio. Hechizos D/F pendientes hasta que el usuario los defina.
+
+## Fidelidad visual · Capture Points y Halvalas (ARAM) · 9 de diciembre de 2026
+
+Rama `feat/fidelidad-capture-aram`, creada sobre `feat/fidelidad-moba` (PR #8).
+
+No hay imágenes de estos mapas del original. Las reglas sí están verificadas en la wiki:
+- **Capture Points:** 5 puntos neutrales, 4 torretas por punto capturado y 5 teletransportadores por base.
+- **ARAM:** un solo carril por las calles de Halvalas, con ballestas gigantes.
+
+La escenografía es del proyecto (**provisional**) y reutiliza el kit del tutorial.
+
+- **Capture Points** (`scripts/capture_landscape.gd`, nuevo; sustituye al cañón de Nethergate):
+  - Cinco islas-bastión flotantes sobre nubes, con plaza de adoquín, muralla almenada con cuatro accesos y runa de captura (verde neutral, azul o roja).
+  - Mantiene la interfaz `points`, `signs` y `show_rune()`.
+  - Bases con plaza y canal de agua, jaulas `cage_demon` y `cage_seraph`, y cinco teletransportadores: anillo de energía sobre tambor de piedra, con número en Cinzel.
+  - Torretas de punto con el nuevo aspecto `turret` de `siege_tower.gd`: el tambor con domo de energía del tutorial.
+- **Halvalas** (`scripts/halvalas_landscape.gd`, reescrito):
+  - Calle empedrada con bordillos, faroles y plazoletas.
+  - Lado lejano: fachadas de arenisca con ventanas, cúpulas y estandartes del color de cada equipo.
+  - Lado cercano: construcciones bajas con tejas, para no tapar la calle desde la cámara.
+  - Puertas con arco en los extremos y una ballesta gigante en cada base, en el eje del disparo.
+  - Jaulas y torres `elemental` (`aram.tscn` y `_tower_skin()`).
+- **Cámara en perspectiva** en ambos modos.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **29/29 pasan**. Capturas de la vista general, bases y carril de ambos mapas (privadas).
+
+**Siguiente tarea:** titanes con modelo propio (Titán del Caos, Titán del Nether y los de las jaulas), que hoy son primitivas. Hechizos D/F pendientes hasta que el usuario los defina.
+
+## Fidelidad visual · MOBA (El Pacto) · 9 de diciembre de 2026
+
+Rama `feat/fidelidad-moba`, creada sobre `feat/jinete-toca-guitarra` (PR #7).
+
+No hay fotogramas de una partida MOBA del original. Proving Grounds es el tutorial del MOBA y usa las mismas piezas, así que el MOBA se viste con el kit ya recreado y sigue la distribución que da la wiki (verificada): por equipo, 2 santuarios en el carril central, 4 obeliscos en los laterales, torres elementales que los protegen y la jaula del titán.
+
+- **Escenario** (`scripts/moba_landscape.gd`, nuevo):
+  - Mar de nubes y dos plazas de base con acantilado.
+  - Pasarelas por carril, medallones bajo cada estructura, tesoros, fachadas y etiquetas en el suelo (Hoard, Titan Cage, Shrine, Obelisk).
+  - Base aliada de arenisca con agua y torres de cúpula.
+  - Base rival de basalto con agua oscura, una franja de lava y agujas rojas.
+  - Islas flotantes bajo los tres carriles y rocas entre ellos.
+- **Estructuras:**
+  - Santuarios con aspecto `shrine` y obeliscos con `obelisk`.
+  - Jaulas `cage_demon` (aliada) y `cage_seraph` (rival), en `classic_moba.tscn`.
+  - Torres `elemental` con un rayo hacia cada estructura que protegen; el rayo se apaga al caer la torre.
+  - Se quitaron los rótulos flotantes y la escala deformada de los obeliscos.
+- **Velos de Disrupción:** cortina de energía del color del equipo entre dos postes, en lugar de la caja translúcida. Misma lógica de ralentización.
+- **Cámara en perspectiva** (FOV 40), como en Proving Grounds y Nethergate.
+- **Cambio provisional de distribución:** las jaulas pasan de x = ±40 a x = ±45, para no encimarse con el tesoro del carril central (x = ±36).
+- **Arreglo:** el HUD ya no dibuja placas de vida de unidades fuera de pantalla. Con la cámara en perspectiva daban coordenadas enormes y errores de triangulación.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **29/29 pasan** (incluida `test_codex_modes`, que cubre estructuras, tesoros y escudos del MOBA). Capturas de la vista general, ambas bases y un carril (privadas).
+
+**Siguiente tarea:** fidelidad visual de Capture Points y ARAM (Halvalas); buscar antes material de referencia. Hechizos D/F pendientes hasta que el usuario los defina.
+
+## La jinete toca la guitarra · 9 de diciembre de 2026
+
+Rama `feat/jinete-toca-guitarra`, creada sobre `feat/equipo-cobre-jinete` (PR #6).
+
+- Al activar el aura, `dragon_presentation.gd` pasa la guitarra de la espalda al frente en 0,25 s (`guitar_playing`): queda cruzada sobre el pecho, con el cuerpo a la derecha y el mástil hacia arriba a la izquierda.
+- Mientras dura el aura, la jinete marca el ritmo a 2 golpes por segundo (sube y baja 2,5 cm) y la guitarra vibra al rasguear.
+- Al terminar el aura, o si cae el dragón, la guitarra vuelve a la espalda en 0,35 s (`guitar_slung`).
+- La animación es procedimental, porque el modelo de la jinete no tiene huesos.
+- `test_guitar_aura` sube a 22 comprobaciones: toca al activar, marca el ritmo y la guarda al terminar.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **29/29 pasan**. Captura revisada de la jinete tocando (privada).
+
+**Siguiente tarea:** fidelidad visual de Capture Points, ARAM y MOBA. Hechizos D/F pendientes hasta que el usuario los defina.
+
+## Equipo por defecto: Cobre v2, jinete y guitarra · 9 de diciembre de 2026
+
+Rama `feat/equipo-cobre-jinete`, creada sobre `feat/controles-hud-original` (PR #5).
+
+- **Cobre v2** sustituye a `assets/dragons/cobre.glb`: cuello más corto, cola normal sin maza, 16 huesos y los mismos clips (Flight, Attack, Hit, Death). Lo genera `tools/art/build_cobre_v2.py`, que ahora también produce mapas de normales para la piel y la membrana.
+- **Jinete** (`assets/riders/jinete.glb`): sentada en la silla de Cobre y de Jade, sujeta con `BoneAttachment3D` al hueso Spine, así que sigue el aleteo. La silla se midió sobre el lomo de cada modelo (`SADDLES` en `dragon_presentation.gd`). Sentinela no la lleva.
+- **Guitarra** (`data/weapons/guitarra.tres`, `assets/weapons/guitarra.glb`): nueva arma **por defecto**, colgada a la espalda de la jinete. Con ella, la tecla E lanza el **aura** (`scripts/guitar_aura.gd`) en lugar del pulso:
+  - dura 4 s y cubre un radio de 3,5 m;
+  - hace 12 de daño por segundo a cada hostil dentro;
+  - quien sigue dentro 1,5 s queda aturdido 1,2 s (halo amarillo) y su cuenta vuelve a cero; salir del aura también la reinicia;
+  - recarga de 14 s y 25 de maná en los modos con maná.
+
+  El HUD muestra la ranura E con el icono del aura y su recarga.
+- **Aturdimiento** (`combat_actor.gd`: `stun()`, `is_stunned()`): impide moverse y disparar a dragones, súbditos y torres, pero el aturdido sigue siendo un objetivo válido.
+- Ascua y Martillo siguen disponibles, en el mismo orden.
+
+**Datos provisionales:** las cifras del aura son diseño propio del usuario, no del juego original. La guitarra usa daño y recarga ×1,0 sobre el perfil del dragón.
+
+**Pruebas:** como la guitarra es ahora el arma por defecto, `test_match_state`, `test_t04`, `test_t04_window` y `test_v02_window` fijan Ascua al empezar, porque validan el pulso de la tecla E.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **29/29 pasan**, con la prueba nueva `test_guitar_aura` (18 comprobaciones). Capturas revisadas de la jinete montada, la guitarra y el aura con súbditos aturdidos (privadas).
+
+**Bóveda:** las entregas #3 a #6 quedan documentadas en `docs/obsidian` (notas por entrega, bitácora y [Registro de fallos y mejoras](obsidian/Registro%20de%20fallos%20y%20mejoras.md)). Los wikilinks pasaron a enlaces de markdown para que se vean en GitHub.
+
+**Siguiente tarea:** animación de la jinete tocando la guitarra al activar el aura; después, la fidelidad visual de Capture Points, ARAM y MOBA. Hechizos D/F pendientes hasta que el usuario los defina.
+
+## Controles y HUD del original · 8 de diciembre de 2026
+
+Rama `feat/controles-hud-original`, creada sobre `feat/fidelidad-nethergate` (PR #4).
+
+**Controles**
+- El vuelo hacia el cursor ya existía: clic derecho o Shift para avanzar y espacio para retroceder. Se añade el ajuste **Controles** en el atlas, que alterna entre:
+  - **WASD + ratón** (por defecto): WASD mueve, y el vuelo al cursor también funciona.
+  - **Original**: WASD no mueve, como en el juego de referencia.
+- El ajuste se guarda en `user://ajustes.cfg` (`DragonRoster.set_control_scheme`) y lo lee `dragon_controller.gd` al aparecer el dragón.
+- Las pruebas usan una carpeta de datos temporal, así que siempre corren con el esquema por defecto.
+
+**HUD** (`scripts/hud_kit.gd`, `scripts/siege_hud.gd`, `scripts/pg_hud.gd`): distribución verificada en ambos videos, dibujada con código y la fuente Cinzel (OFL), sin imágenes del original.
+- **Arriba al centro:** estandartes de objetivo azul y rojo con blasón y valor, y reloj. Entre ellos van las gemas de estado: 3 runas en Nethergate y 5 puntos en Capture Points. Debajo, la carga del titán en Nethergate.
+- **Arriba a la izquierda:** cinta metálica con el modo, bajas y muertes del equipo, y lista de aliados con barras.
+- **Abajo a la izquierda:** nombre, puntaje, escudo de nivel y dos barras con punta, amarilla y morada.
+- **Abajo al centro:** orbe de vida con garra de bronce, ranuras con chapa de tecla roja y barrido de enfriamiento, y orbe de maná con red.
+- **Abajo a la derecha:** minimapa con marco tallado.
+- **A la derecha:** panel de objetivo con la ayuda de controles.
+- **Sobre las unidades:** placas con remates metálicos.
+- **Proving Grounds:** aviso dorado de bolsa llena, aviso de punto de mejora y botón de mejora encima de la barra, como el árbol de habilidades del original.
+- Un solo HUD base sirve a Asedio, Frontera, Nethergate, MOBA, Capture Points y ARAM; cada modo aporta sus datos por métodos (`_banner_title`, `_center_gems`, `_titan_bars`, `_allies`, `_team_counts`, `_player_level`, etc.).
+
+**Decisiones provisionales**
+- La cinta muestra el título del modo en lugar de los menús «Help? / Options / Score», que no existen en el proyecto.
+- En Proving Grounds la barra amarilla muestra la bolsa de oro; en los demás modos, la experiencia.
+- Las ranuras D y F de hechizos solo aparecen con el esquema original y están vacías: los hechizos están **pendientes**.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: **28/28 pasan**, con la prueba nueva `test_control_scheme` (11 comprobaciones: botón del atlas, guardado, WASD libre en original, vuelo al cursor, vuelta al esquema mixto). Capturas revisadas en Proving Grounds, Nethergate, Capture Points y MOBA (privadas, no se suben).
+
+**Siguiente tarea:** integrar el dragón Cobre v2, la jinete y la guitarra como equipo por defecto, o hechizos D/F (pendiente: definirlos).
+
+## Fidelidad visual · Nethergate · 8 de diciembre de 2026
+
+Rama `feat/fidelidad-nethergate`, creada sobre `feat/fidelidad-proving-grounds` (PR #3) porque reutiliza su kit. Sigue la referencia del video B en [docs/referencia/REFERENCIA_ORIGINAL.md](referencia/REFERENCIA_ORIGINAL.md).
+
+- **Cañón** (`scripts/nether_landscape.gd`, reescrito): agua oscura a 24 m de profundidad, bruma baja, paredes de pilares de roca con musgo a ambos lados y pilares sueltos entre los carriles, por debajo del vuelo.
+- **Pedestales de captura** sobre pilares: tambor de piedra con cara de nudos tallados que brillan (`assets/pg/rune_disc.gdshader`), verde en neutral como en el original y azul o rojo al capturarlos.
+- **Mesetas de base** con empedrado de losas oscuras, campos de cristales azules y un portal de fuego dorado (`assets/pg/portal.gdshader`).
+- **Keep Gate** como muro de bloques redondeados con puerta y runa (`skin = "keep_gate"` en `nethergate.tscn`); el dintel se sigue derribando al caer el muro.
+- **Torres de cristal** en los carriles (`skin = "crystal"`, método `_tower_skin()` en `frontier.gd`; Frontera no cambia).
+- **Cámara en perspectiva** en Nethergate, como en Proving Grounds.
+- **Arreglo:** los paisajes reemplazan el `WorldEnvironment` de `arena.tscn` en lugar de añadir otro (Godot ignora el segundo). Proving Grounds ajustó su exposición en consecuencia.
+
+Posiciones de bases, torres, pedestales y titanes sin cambios; la lógica del modo es la misma.
+
+**Siguiente tarea:** controles originales como opción (clic derecho o Shift para volar al cursor, espacio hacia atrás) y HUD con la distribución original.
+
+## Fidelidad visual · Proving Grounds · 8 de diciembre de 2026
+
+Rama `feat/fidelidad-proving-grounds`, creada desde `main` (`cbe893c`). Objetivo: que el juego se parezca al original. La investigación está en [docs/referencia/REFERENCIA_ORIGINAL.md](referencia/REFERENCIA_ORIGINAL.md): reglas verificadas con fuentes, minutos de los videos de referencia y colores medidos. El repositorio es público, así que **no incluye capturas ni recursos del juego original**; todo se recrea con geometría, shaders y tipografía propios o con licencia libre.
+
+Hecho en Proving Grounds, siguiendo el recorrido del video A (4:30–11:10):
+
+- **Escenario por zonas** (`scripts/proving_landscape.gd`): plaza aliada con medallones de adoquín en anillos, pasarelas, canales de agua, fachadas de arenisca y torres con cúpula verde nervada; acantilado hacia un mar de nubes; rocas flotantes; isla de roca oscura del santuario; meseta de basalto con lava roja y costra negra.
+- **Estructuras con forma propia** (`scripts/pg_props.gd` y la propiedad `skin` de `siege_core.gd` y `siege_tower.gd`): tesoro octogonal con estanque de oro y haces cian, torretas con domo de energía, obelisco de cristales dorados sobre pilar de roca, santuario de obsidiana con púas y núcleo rojo, torres elementales enlazadas al santuario con rayos, jaulas con rayos azules y un titán dentro (demonio rojo en la base aliada, serafín alado en la enemiga). Sin `skin`, los demás modos conservan sus modelos.
+- **Kit de shaders** en `assets/pg/`: adoquín, piedra, agua, nubes, roca, lava, cúpula, oro y energía, con ruido propio.
+- **Cámara en perspectiva** en Proving Grounds (40° de campo, unos 58° de inclinación) y zoom con rueda compatible con perspectiva en `dragon_controller.gd`.
+- **Etiquetas en el suelo** con Cinzel (OFL, `assets/fonts/`): «Titan Cage», «Hoard», «Obelisk», «Shrine».
+
+Validación en Linux con Godot 4.6.3 y pantalla X11 virtual: **27 de 27 pruebas pasaron** con `tools/run_all_tests.sh`, y se capturó cada zona para compararla con el original.
+
+Limitaciones: los titanes y estructuras son geometría simple con buena silueta, no modelos esculpidos. La lógica, los textos del HUD y los controles no cambian. Falta probarlo en Windows.
+
+**Siguiente tarea:** llevar el kit a Nethergate (cañón, pilares, pedestales tallados, Keep Gate, empedrado, cristales y portal), luego los controles originales como opción y el HUD con la distribución original.
+
 ## v0.7.1 · Fase 0 · 19 de noviembre de 2026
 
 Base de entrega `release/v0.7.1` en `ff4ec9e`. Rama de mantenimiento `chore/v0.7.1-fase0`. El atlas reúne doce destinos, incluidos Nethergate, Proving Grounds, el laboratorio de vuelo y Las Agujas (1v1 LAN). La tabla del [README](../README.md) describe cada modo.
