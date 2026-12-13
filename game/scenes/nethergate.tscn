@@ -5,3 +5,15 @@
 
 [node name="Nethergate" instance=ExtResource("1")]
 script = ExtResource("2")
+
+[node name="HomeCore" parent="." index="11"]
+skin = "keep_gate"
+
+[node name="RivalCore" parent="." index="12"]
+skin = "keep_gate"
+
+[node name="HomeTower" parent="." index="14"]
+skin = "crystal"
+
+[node name="RivalTower" parent="." index="15"]
+skin = "crystal"
