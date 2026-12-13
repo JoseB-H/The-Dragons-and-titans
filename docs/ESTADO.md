@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## Portal de Recall · 13 de diciembre de 2026
+
+Rama `feat/portal-recall`, creada sobre `feat/niveles-aram` (PR #79).
+
+- **Nuevo:** al pulsar F (Recall) se abre bajo el dragón un portal morado, con aro, remolino, chispas y columna de luz, que crece durante los 2 s de canalización.
+- **Interrupción:** una herida corta el regreso, como la vuelta con T de Capture Points.
+- **Prueba:** `test_hechizos` gana 3 comprobaciones.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 70/70 pasan.
+
 ## Niveles en Halvalas (ARAM) · 13 de diciembre de 2026
 
 Rama `feat/niveles-aram`, creada sobre `feat/retratos-3d` (PR #78).

@@ -31,13 +31,28 @@ func run() -> void:
 	# Recall: canaliza 2 s y devuelve al jinete a su base.
 	var home: Vector3 = recall.home_of(player)
 	player.position = home + Vector3(14, 0, 3)
-	expect(recall.try_cast() and recall.is_recalling(), "Recall abre el portal")
+	expect(recall.try_cast() and recall.is_recalling() and player.get_node_or_null("PortalRecall") != null, "Recall abre el portal bajo el dragón")
 	for i in 10:
 		recall._physics_process(0.1)
 	expect(recall.is_recalling() and player.position.distance_to(home) > 10.0, "A mitad de la canalización aún no viaja")
 	for i in 11:
 		recall._physics_process(0.1)
 	expect(not recall.is_recalling() and player.position.distance_to(home) < 0.1, "Tras 2 s vuelve a la base")
+	await process_frame
+	expect(player.get_node_or_null("PortalRecall") == null, "El portal se cierra al llegar")
+	# Una herida interrumpe el portal.
+	recall.cooldown_remaining = 0.0
+	player.position = home + Vector3(14, 0, 3)
+	var away: Vector3 = player.position
+	player.faction = 1
+	expect(recall.try_cast(), "Recall se vuelve a lanzar")
+	for i in 5:
+		recall._physics_process(0.1)
+	player.take_damage(5, 2)
+	for i in 20:
+		recall._physics_process(0.1)
+	await process_frame
+	expect(not recall.is_recalling() and player.position.is_equal_approx(away) and player.get_node_or_null("PortalRecall") == null, "Una herida interrumpe el portal")
 	expect(is_equal_approx(recall.cooldown_remaining, recall.cooldown - 2.1) or recall.cooldown_remaining > 25.0, "Recall entra en recarga")
 	roster.select_spell(0, &"blink")
 	roster.select_spell(1, &"rejuvenate")

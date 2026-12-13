@@ -39,6 +39,13 @@ Según el Códice del proyecto, sacado de la wiki, hay 13 hechizos (Snare, Minio
 - Por defecto: D = Rejuvenate (cura) y F = Recall (portal), en lugar de Blink y Rejuvenate.
 - El esquema de controles original pasa a ser el predeterminado, así que los hechizos se ven desde el principio.
 
+## Portal de Recall (PR #80)
+
+- Mientras se canaliza, bajo el dragón se abre un portal morado: aro aditivo de 4,6 m, remolino de cuatro brazos que gira, chispas que suben y una columna de luz que se desvanece hacia arriba. Texturas generadas por código.
+- **Una herida interrumpe el portal**, como ya pasa con la vuelta con T de Capture Points. Las curas no lo interrumpen. La recarga se gasta igualmente. Provisional.
+- `spell.cancel_recall()`, `_open_portal()`, `_animate_portal()` y `_close_portal()`.
+- `test_hechizos`: 31 comprobaciones.
+
 ## Pendiente
 
 - Los otros 9 hechizos, cuando el usuario defina sus efectos.

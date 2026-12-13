@@ -4,7 +4,7 @@
 
 ## Diciembre 2026 · Fidelidad al original y equipo por defecto (empieza aquí)
 
-**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay setenta y siete PR abiertos **apilados**, que se fusionan en este orden:
+**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay setenta y ocho PR abiertos **apilados**, que se fusionan en este orden:
 
 | Orden | PR | Rama | Contenido | Nota |
 |---|---|---|---|---|
@@ -85,11 +85,12 @@
 | 75 | #77 | `feat/torres-elementales` | Torres elementales del MOBA: cañón, fuego buscador y rayos a tres objetivos | [Fidelidad MOBA](Fidelidad%20MOBA.md) |
 | 76 | #78 | `feat/retratos-3d` | Retratos del HUD con la cabeza 3D de cada dragón | [Controles y HUD original](Controles%20y%20HUD%20original.md) |
 | 77 | #79 | `feat/niveles-aram` | Niveles y árbol de mejoras en Halvalas (ARAM) | [Niveles y mejoras del MOBA](Niveles%20y%20mejoras%20del%20MOBA.md) |
+| 78 | #80 | `feat/portal-recall` | Portal morado de Recall; una herida lo interrumpe | [Hechizos](Hechizos.md) |
 
 Al fusionar uno, GitHub cambia la base del siguiente a `main`. El PR #1 (`integracion/v0.2-t02-a-t04`) está obsoleto: se recomienda cerrarlo sin fusionar.
 
 **Para retomar:**
-1. Trabaja sobre `feat/niveles-aram`, o sobre `main` si ya se fusionó todo.
+1. Trabaja sobre `feat/portal-recall`, o sobre `main` si ya se fusionó todo.
 2. Rama nueva y descriptiva; sin force push.
 3. Pruebas: `GODOT_BIN=<godot 4.6.3> xvfb-run -a bash tools/run_all_tests.sh` (hoy **32/32**) y `tools/qa/resistencia.gd` en los modos tocados.
 4. Antes de tocar nada, lee [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md) (sección «Lecciones para agentes»).

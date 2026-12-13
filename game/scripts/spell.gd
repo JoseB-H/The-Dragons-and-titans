@@ -20,7 +20,10 @@ const SPECS := {
 	&"recall": {"name": "Recall", "cooldown": 30.0, "mana": 15.0},
 }
 const RECALL_TIME := 2.0
+const PORTAL_COLOR := Color(0.62, 0.4, 1.0)
 var _recall_left := 0.0
+var _recall_health := 0
+var _portal: Node3D
 const HIDE_MULTIPLIER := 0.6
 const HIDE_TIME := 4.0
 const IMMUNITY_TIME := 2.5
@@ -74,6 +77,8 @@ func try_cast(direction := Vector3.ZERO) -> bool:
 			actor.cleanse(IMMUNITY_TIME)
 		&"recall":
 			_recall_left = RECALL_TIME
+			_recall_health = actor.current_health
+			_open_portal(actor)
 	if actor.uses_mana:
 		actor.mana -= mana_cost
 	cooldown_remaining = cooldown
@@ -87,12 +92,17 @@ func _physics_process(delta: float) -> void:
 	if _recall_left > 0.0:
 		_recall_left -= delta
 		var traveller := get_parent()
-		if traveller == null or not traveller.is_alive():
-			_recall_left = 0.0
+		# Una herida interrumpe el portal, como la vuelta con T de Capture Points.
+		if traveller == null or not traveller.is_alive() or traveller.current_health < _recall_health:
+			cancel_recall()
 		elif _recall_left <= 0.0:
 			traveller.position = home_of(traveller)
 			traveller.reset_physics_interpolation()
+			_close_portal()
 			preload("res://scripts/sfx.gd").play_at(traveller, &"pulso", -6.0)
+		else:
+			_recall_health = maxi(_recall_health, traveller.current_health)
+			_animate_portal(1.0 - _recall_left / RECALL_TIME)
 	if _hide_left > 0.0:
 		_hide_left = maxf(_hide_left - delta, 0.0)
 		if _hide_left == 0.0 and is_instance_valid(get_parent()):
@@ -135,3 +145,148 @@ static func home_of(actor: Node3D) -> Vector3:
 	if actor.has_meta("home"):
 		return actor.get_meta("home")
 	return actor.position
+
+
+func cancel_recall() -> void:
+	_recall_left = 0.0
+	_close_portal()
+
+
+## Portal morado bajo el dragón mientras se canaliza Recall: aro que se abre, disco que gira
+## y chispas que suben. Dibujo propio.
+func _open_portal(actor: Node3D) -> void:
+	_close_portal()
+	_portal = Node3D.new()
+	_portal.name = "PortalRecall"
+	actor.add_child(_portal)
+	_portal.position = Vector3(0, -1.1, 0)
+	var glow := StandardMaterial3D.new()
+	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	glow.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	glow.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glow.albedo_color = Color(PORTAL_COLOR, 0.9)
+	var ring := MeshInstance3D.new()
+	ring.name = "Aro"
+	var torus := TorusMesh.new()
+	torus.inner_radius = 2.0
+	torus.outer_radius = 2.3
+	torus.rings = 40
+	ring.mesh = torus
+	ring.material_override = glow
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_portal.add_child(ring)
+	var swirl := MeshInstance3D.new()
+	swirl.name = "Remolino"
+	var disc := QuadMesh.new()
+	disc.size = Vector2(4.2, 4.2)
+	disc.orientation = PlaneMesh.FACE_Y
+	swirl.mesh = disc
+	var swirl_material := StandardMaterial3D.new()
+	swirl_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	swirl_material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	swirl_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	swirl_material.albedo_texture = _swirl_texture()
+	swirl_material.albedo_color = Color(PORTAL_COLOR, 0.8)
+	swirl.material_override = swirl_material
+	swirl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_portal.add_child(swirl)
+	var sparks := CPUParticles3D.new()
+	sparks.name = "Chispas"
+	sparks.amount = 60
+	sparks.lifetime = 0.9
+	sparks.emission_shape = CPUParticles3D.EMISSION_SHAPE_RING
+	sparks.emission_ring_axis = Vector3.UP
+	sparks.emission_ring_radius = 2.1
+	sparks.emission_ring_inner_radius = 1.6
+	sparks.emission_ring_height = 0.05
+	sparks.direction = Vector3.UP
+	sparks.spread = 8.0
+	sparks.gravity = Vector3.ZERO
+	sparks.initial_velocity_min = 1.6
+	sparks.initial_velocity_max = 2.6
+	sparks.scale_amount_min = 0.06
+	sparks.scale_amount_max = 0.12
+	var dot := SphereMesh.new()
+	dot.radius = 1.0
+	dot.height = 2.0
+	dot.radial_segments = 6
+	dot.rings = 3
+	dot.material = glow
+	sparks.mesh = dot
+	_portal.add_child(sparks)
+	# Columna de luz que sube desde el aro.
+	var column := MeshInstance3D.new()
+	column.name = "Columna"
+	var tube := CylinderMesh.new()
+	tube.top_radius = 1.7
+	tube.bottom_radius = 2.1
+	tube.height = 3.6
+	tube.cap_top = false
+	tube.cap_bottom = false
+	tube.radial_segments = 24
+	column.mesh = tube
+	var haze := StandardMaterial3D.new()
+	haze.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	haze.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	haze.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	haze.cull_mode = BaseMaterial3D.CULL_DISABLED
+	haze.albedo_texture = _column_texture()
+	haze.albedo_color = Color(PORTAL_COLOR, 0.45)
+	column.material_override = haze
+	column.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	column.position = Vector3.UP * 1.8
+	_portal.add_child(column)
+	_animate_portal(0.0)
+
+
+func _animate_portal(progress: float) -> void:
+	if _portal == null:
+		return
+	var opening := clampf(progress * 3.0, 0.25, 1.0)
+	_portal.scale = Vector3.ONE * opening
+	var swirl := _portal.get_node_or_null("Remolino") as Node3D
+	if swirl != null:
+		swirl.rotation.y = progress * TAU * 3.0
+
+
+func _close_portal() -> void:
+	if _portal != null and is_instance_valid(_portal):
+		_portal.queue_free()
+	_portal = null
+
+
+static var _swirl: Texture2D
+
+
+## Espiral de cuatro brazos que se desvanece hacia el borde (textura propia, 64 px).
+static func _swirl_texture() -> Texture2D:
+	if _swirl != null:
+		return _swirl
+	var size := 64
+	var image := Image.create(size, size, false, Image.FORMAT_RGBA8)
+	for y in size:
+		for x in size:
+			var p := Vector2(x + 0.5, y + 0.5) / size * 2.0 - Vector2.ONE
+			var r := p.length()
+			var arms := 0.5 + 0.5 * cos(4.0 * (p.angle() + r * 5.0))
+			var fade := clampf(1.0 - r, 0.0, 1.0)
+			var value := clampf(arms * fade * 1.6 + fade * 0.25, 0.0, 1.0)
+			image.set_pixel(x, y, Color(1, 1, 1, value))
+	_swirl = ImageTexture.create_from_image(image)
+	return _swirl
+
+
+static var _column: Texture2D
+
+
+## Degradado vertical para la columna del portal: brillante abajo, transparente arriba.
+static func _column_texture() -> Texture2D:
+	if _column != null:
+		return _column
+	var image := Image.create(4, 64, false, Image.FORMAT_RGBA8)
+	for y in 64:
+		var t := y / 63.0
+		for x in 4:
+			image.set_pixel(x, y, Color(1, 1, 1, t * t))
+	_column = ImageTexture.create_from_image(image)
+	return _column
