@@ -133,6 +133,8 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #77 Torres elementales | ver PR #77 | 68/68 | `test_torres_elementales` 11/0 | Rayos de la torre del carril inferior sobre tres dragones (captura 1280×720) |
+| ZIP v1.9 | `24d1d5a` | `unzip -t` sin errores; importación limpia desde la extracción (0 errores); `test_hud_original` 14/0, `test_alcances` 12/0, `test_hechizos` 28/0 y `test_moba_mejoras` 10/0 pasan | — | — |
 | #76 Alcances y proyectiles buscadores | ver PR #76 | 64/67 en la pasada completa; las 3 que fallaron (expectativas de prueba) se corrigieron y pasan solas: `test_dragon_profiles` 62/0, `test_siege_arena` 32/0, `test_t04_window` 49/0 | `test_alcances` 12/0 | — |
 | #75 HUD y controles del original | ver PR #75 | 66/66 | `test_hud_original` 14/0; `test_hechizos` 28/0; `test_control_scheme` 15/0; `test_match_state` 51/0; `test_moba_mejoras` 10/0; `test_capture_mejoras` 6/0 | Barra, árbol de mejoras, oro y equipo en el MOBA y Proving Grounds (capturas 1280×720) |
 | ZIP v1.8 | `a577967` | `unzip -t` sin errores; importación limpia desde la extracción (0 errores); `test_torre_nether`, `test_anuncios`, `test_vitrina`, `test_emblema`, `test_acabado_dragones` y `test_marcadores_atlas` pasan | — | — |

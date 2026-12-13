@@ -98,6 +98,12 @@ func _ready() -> void:
 func _tower_skin() -> String:
 	return "elemental"
 
+
+## Las tres torres elementales del original (Cannon, Fireball y Lightning), una por carril:
+## centro fuego, carril superior cañón e inferior rayos. Reparto provisional.
+func _tower_element(index: int) -> String:
+	return ["fireball", "cannon", "lightning"][index] if index >= 0 and index < 3 else ""
+
 func _make_landscape() -> Node3D:
 	var scenery := preload("res://scripts/moba_landscape.gd").new()
 	scenery.lanes = LANES

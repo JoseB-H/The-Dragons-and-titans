@@ -54,4 +54,23 @@ Bajo cada carril, las islas usaban todavía esferas color arena, distintas de lo
 
 **Coste:** con llvmpipe, el MOBA da 266-269 ms frente a 262-269 ms antes. **Prueba:** `test_rocas_flotantes` exige al menos 60 peñascos en el MOBA.
 
-Related: [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)
+## Torres elementales (PR #77)
+
+Según la wiki («Getting Started», verificado), hay tres torres elementales:
+
+- **Cannon:** proyectil recto de largo alcance.
+- **Fireball:** bolas de fuego que persiguen.
+- **Lightning:** ataca a varios enemigos a la vez dentro de su alcance.
+
+Cada bando del MOBA tiene ahora una de cada tipo (`classic_moba._tower_element`):
+
+| Carril | Tipo | Cómo ataca (cifras provisionales) |
+|---|---|---|
+| Centro | Fireball | Bola buscadora de 150 °/s, del color del equipo mezclado con fuego |
+| Superior | Cannon | Proyectil recto 1,35 veces más grande; alcance 15 m, 2 m más que las otras |
+| Inferior | Lightning | Rayos quebrados (núcleo blanco y halo aditivo) a los tres enemigos más cercanos dentro de 13 m, con el daño y la recarga del arma de la torre |
+
+- **Código:** `siege_tower.gd` (`element`, `set_element()`, `reach()`, `_strike()` y `_bolt()`) y `frontier._tower_element()`. Frontera y Halvalas siguen con torres básicas.
+- **Prueba:** `test_torres_elementales`, con 11 comprobaciones.
+
+Related: [Alcances y proyectiles](Alcances%20y%20proyectiles.md) · [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

@@ -1,5 +1,19 @@
 # Estado del proyecto
 
+## Torres elementales del MOBA · 13 de diciembre de 2026
+
+Rama `feat/torres-elementales`, creada sobre `feat/alcances` (PR #76).
+
+- **Antes:** las tres torres de cada bando del MOBA eran iguales.
+- **Ahora** hay una de cada tipo de la wiki:
+  - **cañón**: dispara recto y llega 2 m más lejos;
+  - **fuego**: sus bolas persiguen;
+  - **rayos**: alcanzan a la vez a los tres enemigos más cercanos, con rayos quebrados blancos.
+- **ZIP v1.9** (`24d1d5a`, PR #3 a #76): entregado y verificado desde una extracción limpia.
+- **Prueba:** nueva `test_torres_elementales`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 68/68 pasan.
+
 ## Alcances y proyectiles buscadores · 13 de diciembre de 2026
 
 Rama `feat/alcances`, creada sobre `feat/controles-hud-v2` (PR #75). Pedido del usuario.

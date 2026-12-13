@@ -68,7 +68,7 @@ Nueva `test_alcances`, con 12 comprobaciones:
 
 ## Pendiente
 
-- Torres Lightning de varios objetivos y tipos de torre por carril en el MOBA.
+- Hecho en el PR #77: torres Lightning de varios objetivos y un tipo de torre por carril en el MOBA (ver [Fidelidad MOBA](Fidelidad%20MOBA.md)).
 - Alcances originales: la wiki da velocidades (100 unidades/s de vuelo, 300 del Fireball de Hellfire) pero no el alcance de cada aliento.
 
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) · [Fidelidad MOBA](Fidelidad%20MOBA.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

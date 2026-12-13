@@ -73,6 +73,7 @@ func _ready() -> void:
 			tower.weapon.projectile_parent = $Projectiles
 			tower.weapon.luminous_trail = true
 			tower.weapon.projectile_tint = tower.team_color
+			tower.set_element(_tower_element(defenses[side].find(tower)))
 			tower.died.connect(_check_shields)
 		for bot in teams[side]:
 			bot.get_node("Facing").bank_enabled = true
@@ -89,6 +90,12 @@ func _ready() -> void:
 
 ## Forma de las torres de carril: obsidiana con cristal del color del equipo (la misma
 ## que el MOBA); Nethergate usa torres de cristal.
+## Tipo elemental de cada torre según su índice en `defenses` (0 centro, 1 y 2 carriles).
+## Frontera y Halvalas usan torres básicas; el MOBA las sobrescribe.
+func _tower_element(_index: int) -> String:
+	return ""
+
+
 func _tower_skin() -> String:
 	return "elemental"
 
