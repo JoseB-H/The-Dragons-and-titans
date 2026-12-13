@@ -25,3 +25,9 @@ extends Resource
 @export var body_color: Color
 @export var accent_color: Color
 @export var wing_color: Color
+## Alcance de los ataques en metros (0 = usar la vida del proyectil tal cual). El usuario
+## confirma que en el original cada ataque tiene alcance limitado; cifras provisionales.
+@export var basic_range := 0.0
+@export var power_range := 0.0
+## Aliento buscador: grados por segundo que gira hacia el objetivo (0 = recto).
+@export var basic_homing_turn := 0.0

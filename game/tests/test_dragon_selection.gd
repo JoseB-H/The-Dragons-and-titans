@@ -8,6 +8,8 @@ var roster: Node
 
 
 func _initialize() -> void:
+	# Estas pruebas usan WASD y Q/E del esquema mixto (el original es el predeterminado).
+	root.get_node("DragonRoster").set_control_scheme(&"mixto")
 	create_timer(30.0).timeout.connect(func():
 		printerr("FAIL: selector excedió 30 s")
 		quit(1)

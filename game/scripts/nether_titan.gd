@@ -24,10 +24,8 @@ func _physics_process(delta: float) -> void:
 	if not can_act() or not gate.can_act():
 		return
 	step += delta * 4
-	body.position.y = absf(sin(step)) * .11
-	body.arms[0].rotation.x = sin(step) * .31
-	body.arms[1].rotation.x = -body.arms[0].rotation.x
 	if position.distance_to(gate.position) > 2.5:
+		body.play(&"Walk")
 		position = position.move_toward(gate.position, delta * 3.6)
 		return
 	cooldown -= delta
@@ -35,4 +33,5 @@ func _physics_process(delta: float) -> void:
 		if gate.shielded:
 			gate.drop_shield()
 		gate.take_damage(120, faction)
+		body.play(&"Attack")
 		cooldown = 2.2
