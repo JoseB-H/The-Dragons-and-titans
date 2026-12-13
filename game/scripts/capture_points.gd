@@ -1,4 +1,8 @@
 extends "res://scripts/frontier.gd"
+const RUNE_SHADER := preload("res://assets/pg/rune_disc.gdshader")
+const ENERGY_SHADER := preload("res://assets/pg/energy.gdshader")
+## Color de los teletransportadores activos (provisional).
+const PAD_COLOR := Color("#52e5c5")
 
 const POINTS := [Vector3(-21,1.5,-14),Vector3(18,1.5,-15),Vector3(0,1.5,0),Vector3(-18,1.5,15),Vector3(21,1.5,14)]
 var owners := [0,0,0,0,0]
@@ -12,10 +16,21 @@ var xp := {}
 var gold := {}
 var level := {}
 var pads: Array[Node3D] = []
+const PROPS := preload("res://scripts/pg_props.gd")
+const STONE_SHADER := preload("res://assets/pg/stone.gdshader")
+## Nivel máximo 15 y 1 punto de mejora por nivel (guía de runas, verificado), como en el MOBA.
+const MAX_LEVEL := 15
+const CLAW_DAMAGE := 4
+const SCALE_HEALTH := 20
+## Tope de oro que se lleva encima («Gold Capacity» en el original; cifra provisional).
+const GOLD_CAP := 100
+var points := {}
+var upgrades := {}
+var upgrade_panel: Control
 
 
 func _make_landscape() -> Node3D:
-	land = preload("res://scripts/nether_landscape.gd").new()
+	land = preload("res://scripts/capture_landscape.gd").new()
 	land.points = POINTS
 	return land
 
@@ -26,6 +41,11 @@ func _create_tactical_hud() -> Control:
 
 func _ready() -> void:
 	super._ready()
+	player.camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	player.camera.fov = 40.0
+	player.camera.far = 240.0
+	player.camera.position = Vector3(0, 14.5, 9)
+	player.camera.look_at(player.global_position)
 	for side in 2:
 		for tower in defenses[side]:
 			tower.queue_free()
@@ -34,24 +54,41 @@ func _ready() -> void:
 			xp[dragon] = 0.
 			gold[dragon] = 0
 			level[dragon] = 1
+			points[dragon] = 0
+			upgrades[dragon] = preload("res://scripts/ability_upgrades.gd").empty()
 			dragon.position = base(side) + Vector3(0,0,teams[side].find(dragon)-2)
 			spawns[dragon] = dragon.position
 			dragon.reset_physics_interpolation()
 		for i in POINTS.size():
+			# Teletransportador: anillo de energía sobre un tambor de piedra (provisional).
 			var pad := MeshInstance3D.new()
 			var ring := TorusMesh.new()
-			ring.inner_radius = .65
-			ring.outer_radius = .85
+			ring.inner_radius = .62
+			ring.outer_radius = .82
 			pad.mesh = ring
 			pad.position = base(side) + Vector3(0,-1.3,(i-2)*2.15)
 			add_child(pad)
 			pads.append(pad)
+			PROPS.mount(pad, PROPS.cylinder(.95, 1.05, .9, 16), PROPS.shader(STONE_SHADER, {"blocks": 1.0, "block_size": .4, "base": Color("8f8770")}), Vector3.DOWN * .45)
+			# Runa tallada en la cara del tambor y haz de luz cuando el portal está activo.
+			var rune := PROPS.shader(RUNE_SHADER, {"radius": .8}, true)
+			PROPS.mount(pad, PROPS.cylinder(.8, .8, .04, 32), rune, Vector3.UP * .02).name = "Runa"
+			pad.set_meta("rune", rune)
+			var column := PROPS.mount(pad, PROPS.cylinder(.62, .7, 2.6, 16), PROPS.shader(ENERGY_SHADER, {"color": PAD_COLOR, "mode": 1, "intensity": 1.0}), Vector3.UP * 1.3)
+			column.name = "Haz"
+			column.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			var label := Label3D.new()
+			label.name = "Numero"
 			label.text = str(i+1)
+			label.font = PROPS.FONT
+			label.font_size = 56
+			label.pixel_size = .008
+			label.outline_size = 14
 			label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-			label.position.y = .6
+			label.position.y = 1.5
 			pad.add_child(label)
 			_set_pad(side,i)
+	_build_upgrades()
 	last_hp = player.current_health
 	player.health_changed.connect(_health_changed)
 
@@ -92,9 +129,15 @@ func _frontier_target(dragon: Node3D, opponents: Array[Node3D], side: int) -> No
 
 
 func _set_pad(side: int,i: int) -> void:
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color("#52e5c5") if owners[i] == side+1 else Color("#535461")
-	pads[side*5+i].material_override = mat
+	var active: bool = owners[i] == side+1
+	var pad: Node3D = pads[side*5+i]
+	pad.material_override = PROPS.glow(PAD_COLOR, 2.2) if active else PROPS.solid(Color("#535461"), .3, .5)
+	var rune: ShaderMaterial = pad.get_meta("rune")
+	rune.set_shader_parameter("rune_color", PAD_COLOR if active else Color("#6d6f7a"))
+	rune.set_shader_parameter("lit", 1.0 if active else 0.05)
+	pad.get_node("Haz").visible = active
+	var number := pad.get_node("Numero") as Label3D
+	number.modulate = Color("#c9fff3") if active else Color("#9a9aa3")
 
 
 func _occupy(i: int, faction: int) -> void:
@@ -109,6 +152,7 @@ func _occupy(i: int, faction: int) -> void:
 		tower.position = POINTS[i] + Vector3(cos(angle),0,sin(angle))*3.2
 		tower.faction = faction
 		tower.max_health = 55
+		tower.skin = "turret"
 		tower.team_color = [home_core.team_color,rival_core.team_color][faction-1]
 		add_child(tower)
 		tower.weapon.projectile_parent = $Projectiles
@@ -150,10 +194,20 @@ func _physics_process(delta: float) -> void:
 			if dragon.can_act() and gold[dragon] > 0 and _can_deposit(dragon,side):
 				xp[dragon] += gold[dragon]
 				gold[dragon] = 0
-			var rank := 1 + floori(xp[dragon]/30.)
+			var rank := mini(MAX_LEVEL, 1 + floori(xp[dragon]/30.))
 			if rank > level[dragon]:
-				dragon.max_health += (rank-int(level[dragon]))*5
+				var gained: int = rank-int(level[dragon])
+				dragon.max_health += gained*5
+				if dragon.has_method("grow_mana"):
+					dragon.grow_mana(gained)
 				level[dragon] = rank
+				points[dragon] += gained
+				preload("res://scripts/level_up_fx.gd").celebrate(self, dragon, rank)
+				if dragon == player:
+					_refresh_upgrades()
+				else:
+					while points[dragon] > 0:
+						spend(dragon, "claws" if upgrades[dragon].claws <= upgrades[dragon].scales else "scales")
 	if home_time > 0:
 		home_time = maxf(0,home_time-delta)
 		if home_time == 0 and player.can_act():
@@ -178,7 +232,7 @@ func _record_defeat(dragon: Node3D) -> void:
 	super._record_defeat(dragon)
 	for ally in teams[2-dragon.faction]:
 		if ally.can_act() and ally.position.distance_to(dragon.position) < 9:
-			gold[ally] += 5
+			gold[ally] = mini(GOLD_CAP, gold[ally] + 5)
 
 
 func _travel(i: int) -> void:
@@ -197,3 +251,42 @@ func _unhandled_input(event: InputEvent) -> void:
 			_travel(event.physical_keycode-KEY_1)
 			return
 	super._unhandled_input(event)
+
+
+func spend(dragon: Node3D, kind: String) -> bool:
+	const UPGRADES := preload("res://scripts/ability_upgrades.gd")
+	if int(points.get(dragon, 0)) <= 0 or not kind in UPGRADES.KINDS:
+		return false
+	points[dragon] -= 1
+	upgrades[dragon][kind] += 1
+	if kind in ["power", "weapon_e", "weapon_r"]:
+		UPGRADES.apply_ability(dragon, kind)
+	elif kind == "claws":
+		dragon.weapon.damage += CLAW_DAMAGE
+	else:
+		dragon.max_health += SCALE_HEALTH
+		dragon.current_health = mini(dragon.max_health, dragon.current_health + SCALE_HEALTH)
+		dragon.health_changed.emit(dragon.current_health, dragon.max_health)
+	if dragon == player:
+		_refresh_upgrades()
+	return true
+
+
+func _build_upgrades() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 5
+	add_child(layer)
+	upgrade_panel = preload("res://scripts/upgrade_panel.gd").new()
+	layer.add_child(upgrade_panel)
+	upgrade_panel.chosen.connect(func(kind: String): spend(player, kind))
+	_refresh_upgrades()
+
+
+func _refresh_upgrades() -> void:
+	if upgrade_panel != null:
+		upgrade_panel.show_points(points.get(player, 0), state == MatchState.PLAYING, upgrades.get(player, {}))
+
+
+func _finish_match(result: MatchState) -> void:
+	super._finish_match(result)
+	_refresh_upgrades()
