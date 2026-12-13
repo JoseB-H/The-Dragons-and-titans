@@ -1,6 +1,24 @@
 extends Node3D
 ## Visor de los mismos GLB que usa la partida. Nunca altera la selección de combate.
 const ASSETS := preload("res://scripts/dragon_presentation.gd").MODELS
+## Titanes de la partida (modelos propios de tools/art/build_titan.py).
+const TITANS := {
+	&"titan": preload("res://assets/titans/titan.glb"),
+	&"demonio": preload("res://assets/titans/titan_demon.glb"),
+	&"serafin": preload("res://assets/titans/titan_seraph.glb"),
+}
+const DRAGON_ACTIONS := [[&"Flight", "Vuelo"], [&"Attack", "Ataque"], [&"Hit", "Impacto"], [&"Death", "Muerte"]]
+const TITAN_ACTIONS := [[&"Walk", "Caminar"], [&"Attack", "Golpe"], [&"Idle", "Reposo"]]
+const NAMES := {&"cobre": "Cobre", &"jade": "Jade", &"sentinela": "Sentinela", &"titan": "Titán de piedra", &"demonio": "Titán demonio", &"serafin": "Titán serafín"}
+const NOTES := {
+	&"cobre": "Coraza de bronce y alas carmesí.",
+	&"jade": "Cuerpo esbelto, alas de hoz y aletas de aurora.",
+	&"sentinela": "Guardián de armadura glacial y ojos de hielo.",
+	&"titan": "Gólem de piedra con grietas de runa: Nether y Caos.",
+	&"demonio": "Titán de la jaula aliada: alas de murciélago y cuernos.",
+	&"serafin": "Titán de la jaula rival: alas de plumas y halo.",
+}
+var action_buttons: Array[Button] = []
 var model: Node3D
 var animation: AnimationPlayer
 var camera: Camera3D
@@ -56,14 +74,20 @@ func _ready() -> void:
 	column.add_child(subjects)
 	for id: StringName in [&"cobre", &"jade", &"sentinela"]:
 		_button(subjects, str(id).capitalize(), func(): show_model(id))
+	var titans := HBoxContainer.new()
+	titans.name = "Titans"
+	column.add_child(titans)
+	for pair in [[&"titan", "Titán"], [&"demonio", "Demonio"], [&"serafin", "Serafín"]]:
+		_button(titans, pair[1], func(): show_model(pair[0]))
 	var space := Control.new()
 	space.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	space.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(space)
 	var actions := HBoxContainer.new()
 	column.add_child(actions)
-	for pair in [[&"Flight","Vuelo"],[&"Attack","Ataque"],[&"Hit","Impacto"],[&"Death","Muerte"]]:
-		_button(actions, pair[1], func(): play_clip(pair[0]))
+	for index in 4:
+		_button(actions, DRAGON_ACTIONS[index][1], func(): _action(index))
+		action_buttons.append(actions.get_child(actions.get_child_count() - 1))
 	_button(actions, "Volver", leave)
 	var help := Label.new()
 	help.text = "Arrastra el fondo: girar · Rueda: acercar / alejar · Esc: volver"
@@ -78,14 +102,33 @@ func _button(row: Control, text: String, action: Callable) -> void:
 	button.pressed.connect(action)
 	row.add_child(button)
 
+func _is_titan() -> bool:
+	return TITANS.has(chosen)
+
+
+## Los botones de acción cambian según el modelo: clips de dragón o de titán.
+func _action(index: int) -> void:
+	var actions: Array = TITAN_ACTIONS if _is_titan() else DRAGON_ACTIONS
+	if index < actions.size():
+		play_clip(actions[index][0])
+
+
+func _relabel_actions() -> void:
+	var actions: Array = TITAN_ACTIONS if _is_titan() else DRAGON_ACTIONS
+	for index in action_buttons.size():
+		action_buttons[index].visible = index < actions.size()
+		if index < actions.size():
+			action_buttons[index].text = actions[index][1]
+
+
 func show_model(id: StringName) -> void:
-	if not ASSETS.has(id):
+	if not ASSETS.has(id) and not TITANS.has(id):
 		return
 	if is_instance_valid(model):
 		remove_child(model)
 		model.queue_free()
 	chosen = id
-	model = ASSETS[id].instantiate()
+	model = (TITANS[id] if TITANS.has(id) else ASSETS[id]).instantiate()
 	add_child(model)
 	animation = model.find_children("*", "AnimationPlayer", true, false)[0]
 	# Duplicar cada Animation evita modificar recursos de partida o de otra vista.
@@ -93,21 +136,28 @@ func show_model(id: StringName) -> void:
 	var library := AnimationLibrary.new()
 	for name_text in source.get_animation_list():
 		var item := source.get_animation(name_text).duplicate() as Animation
-		item.loop_mode = Animation.LOOP_LINEAR if name_text == &"Flight" else Animation.LOOP_NONE
+		item.loop_mode = Animation.LOOP_LINEAR if name_text in [&"Flight", &"Walk", &"Idle"] else Animation.LOOP_NONE
 		library.add_animation(name_text,item)
 	animation.remove_animation_library(&"")
 	animation.add_animation_library(&"",library)
-	play_clip(&"Flight")
+	_relabel_actions()
+	play_clip(&"Walk" if _is_titan() else &"Flight")
 
 func play_clip(value: StringName) -> void:
 	clip = value
 	animation.stop()
 	animation.play(clip)
-	info.text = "%s · %s\n%s" % [str(chosen).capitalize(), {&"Flight":"Vuelo", &"Attack":"Ataque", &"Hit":"Impacto", &"Death":"Muerte"}[clip], {&"cobre":"Coraza de bronce y alas carmesí.", &"jade":"Cuerpo esbelto, alas de hoz y aletas de aurora.", &"sentinela":"Guardián de armadura glacial y ojos de hielo."}[chosen]]
+	var labels := {}
+	for pair in DRAGON_ACTIONS + TITAN_ACTIONS:
+		labels[pair[0]] = pair[1]
+	info.text = "%s · %s\n%s" % [NAMES[chosen], labels[clip], NOTES[chosen]]
 
 func _process(_delta: float) -> void:
-	camera.position = Vector3(sin(angle)*distance, distance*0.42, -cos(angle)*distance)
-	camera.look_at(Vector3(0,0.05,0.15))
+	# Los titanes miden unos 3 m con el origen en los pies: se mira más arriba y desde más lejos.
+	var focus := Vector3(0, 1.5, 0) if _is_titan() else Vector3(0, 0.05, 0.15)
+	var reach := distance * (1.45 if _is_titan() else 1.0)
+	camera.position = focus + Vector3(sin(angle)*reach, reach*0.42 - focus.y*0.5, -cos(angle)*reach)
+	camera.look_at(focus)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
