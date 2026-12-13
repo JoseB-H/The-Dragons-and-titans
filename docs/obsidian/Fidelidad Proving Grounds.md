@@ -109,4 +109,12 @@ Usan roca gris oscura sin relieve (`lump` 0), porque las caras son planas y el r
 
 **Coste:** con llvmpipe, Proving Grounds da 246 ms (antes 241) y el MOBA, 266 ms (antes 270). **Prueba:** `test_rocas_flotantes` (9 comprobaciones).
 
+## Gárgolas del borde de la plaza (PR #61)
+
+En el video A (6:40), del acantilado de la plaza salen cabezas de dragón de piedra oscura que echan un chorro de bruma blanca hacia el vacío. Ahora hay cuatro (`_gargoyles()` en `proving_landscape.gd`), en z = ±12,5 y ±21, lejos de la ruta. Usan el modelo `gargola.glb` (`tools/art/build_gargola.py`): ménsula, cuello, cráneo con cejas y cuernos, dientes y mandíbula abierta, facetado como piedra tallada.
+
+Cada gárgola echa un chorro de 70 partículas que sale de la boca y cae con gravedad, se ensancha y se desvanece. No proyecta sombra y queda por debajo del plano de vuelo. Las columnas de humo del PR #42 siguen.
+
+**Coste:** con llvmpipe, Proving Grounds da 224-226 ms frente a 216-222 ms antes. **Prueba:** `test_gargolas` (18 comprobaciones).
+
 Related: [Fidelidad Nethergate](Fidelidad%20Nethergate.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md)

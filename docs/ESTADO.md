@@ -1,5 +1,16 @@
 # Estado del proyecto
 
+## Gárgolas del borde de la plaza · 12 de diciembre de 2026
+
+Rama `feat/gargolas-plaza`, creada sobre `feat/rocas-flotantes` (PR #60).
+
+- **Nuevo:** cuatro cabezas de dragón de piedra asoman del acantilado de la plaza de Proving Grounds y echan un chorro de bruma blanca al vacío, como en el video A (6:40).
+- **Modelo:** `tools/art/build_gargola.py`. **Partículas:** `_gargoyles()`.
+- **Prueba:** nueva `test_gargolas`.
+- **Coste:** con llvmpipe, unos 4-8 ms más.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 57/57 pasan.
+
 ## Peñascos flotantes facetados · 12 de diciembre de 2026
 
 Rama `feat/rocas-flotantes`, creada sobre `feat/cristales-nethergate` (PR #59).

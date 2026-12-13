@@ -19,6 +19,9 @@ const WATER_Y := -1.55
 const PLAZA_END := -25.0
 const CLOUD_Y := -14.0
 ## Columnas de humo que suben de las nubes, fuera de la plaza y de la ruta de vuelo.
+## Gárgolas con cabeza de dragón en el borde de la plaza (video A 6:40), lejos de la ruta.
+const GARGOYLE_SPOTS := [-21.0, -12.5, 12.5, 21.0]
+const GARGOYLE := preload("res://assets/pg/modelos/gargola.glb")
 const SMOKE_SPOTS := [Vector3(-13.0, CLOUD_Y, 7.0), Vector3(-5.0, CLOUD_Y, -11.0), Vector3(9.0, CLOUD_Y, 13.0)]
 
 var random := RandomNumberGenerator.new()
@@ -29,6 +32,7 @@ func _ready() -> void:
 	_environment()
 	_clouds()
 	_smoke_columns()
+	_gargoyles()
 	_plaza()
 	_sky_rocks()
 	_shrine_isle()
@@ -64,6 +68,59 @@ func _clouds() -> void:
 
 ## Columnas de humo blanco que suben del mar de nubes junto al borde de la plaza, como en
 ## el video A del original (6:40). Partículas por CPU, pocas y grandes, sin sombra.
+## Cabezas de dragón de piedra que asoman del acantilado de la plaza y echan un chorro de
+## bruma blanca que cae al vacío (video A 6:40). Modelo de tools/art/build_gargola.py.
+func _gargoyles() -> void:
+	var stone := P.rock_material(Color("1e1c1a"), Color("3d3833"), Color("6a6056"), 0.0, 0.0)
+	var puff := GradientTexture2D.new()
+	puff.fill = GradientTexture2D.FILL_RADIAL
+	puff.fill_from = Vector2(0.5, 0.5)
+	puff.fill_to = Vector2(1.0, 0.5)
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1, 1, 1, 0.55))
+	fade.set_color(1, Color(1, 1, 1, 0.0))
+	puff.gradient = fade
+	var material := StandardMaterial3D.new()
+	material.albedo_texture = puff
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	material.vertex_color_use_as_albedo = true
+	material.albedo_color = Color(0.95, 0.96, 0.98)
+	var quad := QuadMesh.new()
+	quad.size = Vector2(1.7, 1.7)
+	quad.material = material
+	var grow := Curve.new()
+	grow.add_point(Vector2(0, 0.5))
+	grow.add_point(Vector2(1, 3.2))
+	var alpha := Gradient.new()
+	alpha.set_color(0, Color(1, 1, 1, 0.95))
+	alpha.set_color(1, Color(1, 1, 1, 0))
+	for index in GARGOYLE_SPOTS.size():
+		var head: Node3D = GARGOYLE.instantiate()
+		head.name = "GargolaPlaza%d" % index
+		head.position = Vector3(PLAZA_END + 0.3, PLAZA_TOP - 1.5, GARGOYLE_SPOTS[index])
+		head.scale = Vector3.ONE * 1.3
+		add_child(head)
+		P.override_materials(head, {"Piedra": stone})
+		var stream := CPUParticles3D.new()
+		stream.name = "Chorro%d" % index
+		stream.mesh = quad
+		stream.amount = 70
+		stream.lifetime = 3.0
+		stream.preprocess = 3.0
+		stream.position = head.position + Vector3(2.6, -0.1, 0)
+		stream.direction = Vector3(1.0, -0.5, 0.0)
+		stream.spread = 9.0
+		stream.initial_velocity_min = 2.4
+		stream.initial_velocity_max = 3.2
+		stream.gravity = Vector3(0, -3.5, 0)
+		stream.scale_amount_curve = grow
+		stream.color_ramp = alpha
+		stream.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(stream)
+
+
 func _smoke_columns() -> void:
 	var puff := GradientTexture2D.new()
 	puff.fill = GradientTexture2D.FILL_RADIAL

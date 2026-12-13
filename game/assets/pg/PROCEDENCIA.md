@@ -13,3 +13,5 @@ Los shaders `.gdshader` de esta carpeta son código propio del proyecto.
 `modelos/jaula.glb`: zócalo con moldura, ocho barrotes curvos estriados y arcos quebrados de rayo, generado con código por `tools/art/build_jaula.py` (Blender 5.3, `bpy`). Recrea la jaula del titán del video A (6:15); los materiales y el titán los pone `pg_props.skin()`. Sin recursos del original ni de terceros.
 
 `modelos/roca_flotante_a.glb`, `_b.glb` y `_c.glb`: peñascos facetados, casi planos arriba y afilados abajo (dos con una segunda punta), generados con código por `tools/art/build_rocas_flotantes.py` (Blender 5.3, `bpy`), sin materiales. Recrean los peñascos del video A (8:30).
+
+`modelos/gargola.glb`: gárgola con cabeza de dragón (ménsula, cuello, cráneo con cejas, cuernos, dientes y mandíbula abierta), facetada, generada con código por `tools/art/build_gargola.py` (Blender 5.3, `bpy`). Recrea las cabezas de piedra del borde de la plaza del video A (6:40).

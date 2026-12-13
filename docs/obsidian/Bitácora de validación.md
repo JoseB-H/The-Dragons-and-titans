@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #61 Gárgolas de la plaza | ver PR #61 | 57/57 | `test_gargolas` 18/0; `medir_escena` PG 224-226 ms (antes 216-222) | Borde de la plaza con gárgola y chorro (capturas 1280×720), vista previa en Blender |
 | #60 Rocas flotantes | ver PR #60 | 56/56 | `test_rocas_flotantes` 9/0; `medir_escena` PG 246 ms (antes 241), MOBA 266 ms (antes 270) | Ruta de PG entre peñascos (captura 1280×720) y estudio |
 | #59 Cristales de Nethergate | ver PR #59 | 55/55 | `test_cristales` 4/0; `medir_escena` Nethergate 278-279 ms (antes 275-278), 827 llamadas (antes 870) | Meseta aliada con los dos campos (captura 1280×720) |
 | #58 Keep Gate modelada | ver PR #58 | 54/54 | `test_keep_gate` 7/0; `medir_escena` Nethergate 276-294 ms (antes 281-291), 870 llamadas (antes 931) | Keep Gate aliada (capturas 1280×720) |
