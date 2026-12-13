@@ -17,12 +17,20 @@ func _wave_lanes() -> Array:
 func _create_tactical_hud() -> Control:
 	return preload("res://scripts/aram_hud.gd").new()
 
+func _tower_skin() -> String:
+	return "elemental"
+
 func _make_landscape() -> Node3D:
 	return preload("res://scripts/halvalas_landscape.gd").new()
 
 func _ready() -> void:
 	super._ready()
 	player.uses_mana = true
+	player.camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	player.camera.fov = 40.0
+	player.camera.far = 240.0
+	player.camera.position = Vector3(0, 14.5, 9)
+	player.camera.look_at(player.global_position)
 	for side in 2:
 		var sign_x := -1 if side == 0 else 1
 		for i in 5:
