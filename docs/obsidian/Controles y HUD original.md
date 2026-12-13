@@ -44,4 +44,21 @@ PR #5 · rama `feat/controles-hud-original` · commit `629421b` · base `feat/fi
 
 `game/tests/test_control_scheme.gd`, con 11 comprobaciones. Necesita ventana.
 
+## Anuncios de partida (PR #67)
+
+En el video B (2:00), al tomar un punto de captura cruza la pantalla, bajo los estandartes, una banda verde con «We have taken a capture point». Al invocar al titán sale otra con «Summoned a Nether Titan». Ahora `siege_hud.announce(texto, aliado)` dibuja esa banda:
+
+- ocupa todo el ancho y se desvanece hacia los lados;
+- lleva el texto centrado en la fuente del HUD y dura 3,5 s de partida, con fundidos.
+
+Nethergate la usa al tomar un punto («Hemos tomado un punto de captura») y al invocar al titán («Hemos invocado un Titán del Nether»).
+
+| Dato | Estado |
+|---|---|
+| Banda verde y texto aliado | **Verificado** (video B) |
+| Texto y color rojo de los anuncios del rival | **Provisional** |
+| Duración de 3,5 s | **Provisional** |
+
+**Prueba:** `test_anuncios` (5 comprobaciones).
+
 Related: [Fidelidad Nethergate](Fidelidad%20Nethergate.md) · [Equipo por defecto](Equipo%20por%20defecto.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

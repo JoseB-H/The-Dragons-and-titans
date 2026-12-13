@@ -64,10 +64,14 @@ func _physics_process(delta: float) -> void:
 				if dragon.can_act() and dragon.position.distance_squared_to(RUNE_POS[i]) < 16:
 					majority += 1 if side == 0 else -1
 		influence[i] = clampf(influence[i] + majority * delta / 3.0, -1, 1)
+		var before: int = owners[i]
 		if absf(influence[i]) >= 1:
 			owners[i] = 1 if influence[i] > 0 else 2
 		elif (owners[i] == 1 and influence[i] <= 0) or (owners[i] == 2 and influence[i] >= 0):
 			owners[i] = 0
+		if owners[i] != before and owners[i] != 0:
+			# Texto aliado verificado en el video B (2:00); el del rival es provisional.
+			_tactical_hud.announce("Hemos tomado un punto de captura" if owners[i] == 1 else "El enemigo ha tomado un punto de captura", owners[i] == 1)
 		landscape.show_rune(i, owners[i], influence[i])
 	for side in 2:
 		if is_instance_valid(titans[side]):
@@ -82,6 +86,8 @@ func _physics_process(delta: float) -> void:
 			titan.position = Vector3(-31 if side == 0 else 31, 1.5, 0)
 			add_child(titan)
 			titans[side] = titan
+			# Aliado verificado en el video B («Summoned a Nether Titan»); rival provisional.
+			_tactical_hud.announce("Hemos invocado un Titán del Nether" if side == 0 else "El enemigo ha invocado un Titán del Nether", side == 0)
 
 
 func _regroup(dragon: Node3D, delta: float) -> bool:

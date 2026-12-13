@@ -18,6 +18,12 @@ const SPELL_TINTS := {&"blink": Color("#8fd0ff"), &"heal": Color("#7de08a"), &"h
 
 var arena: Node3D
 var _font := KIT.FONT
+## Anuncio de partida (video B 2:00: «We have taken a capture point» en una banda verde a
+## todo lo ancho bajo los estandartes). Verde para el equipo del jugador, rojo para el rival.
+const ANNOUNCE_TIME := 3.5
+var announcement := ""
+var announcement_ally := true
+var _announcement_at := -100.0
 
 
 func setup(match_arena: Node3D) -> void:
@@ -31,6 +37,7 @@ func _draw() -> void:
 		return
 	var viewport := get_viewport_rect().size
 	_draw_objective_bar(viewport)
+	_draw_announcement(viewport)
 	_draw_action_bar(viewport)
 	_draw_player_block(viewport)
 	if _playing():
@@ -134,6 +141,38 @@ func _draw_objective_bar(viewport: Vector2) -> void:
 		KIT.gem(self, Vector2(center, 12 + 13 * i if gems.size() <= 3 else 10 + 9 * i), gems[i], 5.0 if gems.size() <= 3 else 3.6)
 	var seconds := int(_elapsed())
 	KIT.text(self, Vector2(center + gap + 300, 30), "%02d:%02d" % [floori(seconds / 60.0), seconds % 60], 17, Color(0.85, 0.85, 0.82))
+
+
+## Muestra un anuncio durante ANNOUNCE_TIME segundos de partida.
+func announce(text: String, ally := true) -> void:
+	announcement = text
+	announcement_ally = ally
+	_announcement_at = _elapsed()
+
+
+func announcement_visible() -> bool:
+	return announcement != "" and _elapsed() - _announcement_at < ANNOUNCE_TIME
+
+
+func _draw_announcement(viewport: Vector2) -> void:
+	if not announcement_visible():
+		return
+	var age := _elapsed() - _announcement_at
+	var alpha := clampf(age / 0.12, 0.0, 1.0) * clampf((ANNOUNCE_TIME - age) / 0.6, 0.0, 1.0)
+	var tint := Color(0.36, 0.95, 0.38) if announcement_ally else Color(1.0, 0.36, 0.26)
+	var top := 60.0
+	var band := Color(tint.darkened(0.55), 0.62 * alpha)
+	var clear := Color(band, 0.0)
+	# Banda que se desvanece hacia los lados.
+	var points := PackedVector2Array([Vector2(0, top), Vector2(viewport.x * 0.2, top), Vector2(viewport.x * 0.8, top), Vector2(viewport.x, top),
+		Vector2(viewport.x, top + 38), Vector2(viewport.x * 0.8, top + 38), Vector2(viewport.x * 0.2, top + 38), Vector2(0, top + 38)])
+	var colors := PackedColorArray([clear, band, band, clear, clear, band, band, clear])
+	for quad in [[0, 1, 6, 7], [1, 2, 5, 6], [2, 3, 4, 5]]:
+		draw_polygon(PackedVector2Array([points[quad[0]], points[quad[1]], points[quad[2]], points[quad[3]]]),
+			PackedColorArray([colors[quad[0]], colors[quad[1]], colors[quad[2]], colors[quad[3]]]))
+	draw_line(Vector2(viewport.x * 0.2, top), Vector2(viewport.x * 0.8, top), Color(tint, 0.5 * alpha), 1.0)
+	draw_line(Vector2(viewport.x * 0.2, top + 38), Vector2(viewport.x * 0.8, top + 38), Color(tint, 0.5 * alpha), 1.0)
+	KIT.text(self, Vector2(0, top + 28), announcement, 26, Color(tint.lightened(0.25), alpha), HORIZONTAL_ALIGNMENT_CENTER, viewport.x)
 
 
 func _draw_top_left(viewport: Vector2) -> void:

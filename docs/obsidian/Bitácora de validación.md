@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #67 Anuncios de partida | ver PR #67 | 61/61 | `test_anuncios` 5/0 | Banda verde y roja en Nethergate (capturas 1280×720) |
 | #66 Mantos de follaje | ver PR #66 | 60/60 | `test_follaje` 6/0; `medir_escena` Nethergate 306-320 ms (antes 294-323) | Cuatro vistas del cañón (capturas 1280×720) |
 | #65 Torres de Nethergate | ver PR #65 | 60/60 | `test_torre_nether` 5/0 | Torre aliada en el cañón (captura 1280×720) |
 | ZIP v1.7 | `40fc236` | `unzip -t` sin errores; importación limpia desde la extracción (0 errores); `test_jaula`, `test_keep_gate`, `test_cristales`, `test_rocas_flotantes`, `test_gargolas`, `test_obelisco` y `test_rio_lava` pasan | — | — |

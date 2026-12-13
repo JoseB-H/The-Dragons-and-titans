@@ -1,5 +1,16 @@
 # Estado del proyecto
 
+## Anuncios de partida · 12 de diciembre de 2026
+
+Rama `feat/anuncios-partida`, creada sobre `feat/mantos-follaje` (PR #66).
+
+- **Nuevo:** al tomar un punto de captura o invocar al titán en Nethergate cruza la pantalla una banda verde con el anuncio, como en el video B (2:00). Para el rival la banda es roja.
+  - Función: `siege_hud.announce()`.
+  - Textos del rival y duración: provisionales.
+- **Prueba:** nueva `test_anuncios`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 61/61 pasan.
+
 ## Mantos de follaje en Nethergate · 12 de diciembre de 2026
 
 Rama `feat/mantos-follaje`, creada sobre `feat/torre-nethergate` (PR #65).
