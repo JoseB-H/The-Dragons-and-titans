@@ -133,6 +133,8 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #65 Torres de Nethergate | ver PR #65 | 60/60 | `test_torre_nether` 5/0 | Torre aliada en el cañón (captura 1280×720) |
+| ZIP v1.7 | `40fc236` | `unzip -t` sin errores; importación limpia desde la extracción (0 errores); `test_jaula`, `test_keep_gate`, `test_cristales`, `test_rocas_flotantes`, `test_gargolas`, `test_obelisco` y `test_rio_lava` pasan | — | — |
 | #64 Tesoro en Nethergate | ver PR #64 | 59/59 | `test_meseta_nethergate` 5/0; `test_follaje` 5/0; `medir_escena` Nethergate sin empeorar (medición ruidosa: 290-358 ms) | Base aliada con tesoro, cristales y copa dorada (captura 1280×720) |
 | #63 Río de lava | ver PR #63 | 59/59 | `test_rio_lava` 7/0; `medir_escena` PG 234-237 ms (antes 225-226) | Base enemiga de PG (captura 1280×720) |
 | #62 Obelisco con losas | ver PR #62 | 58/58 | `test_obelisco` 6/0; `medir_escena` PG 237 ms (antes 231), MOBA 278 ms (antes 280) | Obelisco y peñascos cuarteados (captura 1280×720), vista previa en Blender |

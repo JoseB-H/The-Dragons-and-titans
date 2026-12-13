@@ -18,6 +18,8 @@ const OBELISK_SLABS := preload("res://assets/pg/modelos/obelisco_losas.glb")
 const KEEP_WALL := preload("res://assets/nethergate/keep_muro.glb")
 const KEEP_DOOR := preload("res://assets/nethergate/keep_puerta.glb")
 const CRYSTAL_FIELD := preload("res://assets/nethergate/campo_cristales.glb")
+const NETHER_TOWER_BASE := preload("res://assets/nethergate/torre_nether_base.glb")
+const NETHER_TOWER_CRYSTAL := preload("res://assets/nethergate/torre_nether_cristal.glb")
 const CRYSTAL_SHADER := preload("res://assets/nethergate/cristal.gdshader")
 const FLOATING_ROCKS := [
 	preload("res://assets/pg/modelos/roca_flotante_a.glb"),
@@ -490,26 +492,35 @@ static func override_materials(model: Node3D, looks: Dictionary) -> void:
 				mesh_node.set_surface_override_material(surface, looks[source.resource_name])
 
 
-## Torre de cristal (Nethergate): roca, tambor de piedra y cristal del equipo.
+## Torre de cristal (Nethergate, video B 0:05): dado de piedra oscura con gemas del equipo
+## en las esquinas y, encima, un cristal oscuro en rombo que brilla con el color del equipo.
+## Modelos de tools/art/build_torre_nether.py. Devuelve el cristal, que se oculta al caer.
 static func crystal_tower(tower: Node3D, color: Color) -> Node3D:
 	var rock := rock_material(Color("2a2721"), Color("514b3c"), Color("7d7461"), 0.3, 0.2)
-	boulder(tower, Vector3(0, -1.3, 0), Vector3(1.6, 0.55, 1.6), rock)
-	mount(tower, cylinder(0.75, 0.95, 1.6, 12), shader(STONE, {"blocks": 1.0, "block_size": 0.45, "base": Color("6d6656")}), Vector3.UP * -0.35)
-	var crystal_mat := glow(color, 1.8, 0.2, 0.15)
+	boulder(tower, Vector3(0, -1.3, 0), Vector3(1.7, 0.55, 1.7), rock)
+	var plinth: Node3D = NETHER_TOWER_BASE.instantiate()
+	plinth.name = "TorreNetherBase"
+	plinth.position = Vector3(0, -1.35, 0)
+	plinth.scale = Vector3.ONE * 1.05
+	tower.add_child(plinth)
+	override_materials(plinth, {
+		"Piedra": shader(STONE, {"blocks": 1.0, "block_size": 0.4, "base": Color("2b2825")}),
+		"Gema": glow(color, 1.8, 0.2, 0.15),
+	})
 	var cluster := Node3D.new()
+	cluster.name = "CristalTorre"
 	tower.add_child(cluster)
-	for index in range(5):
-		var angle := index * TAU / 5.0
-		var lean := 0.0 if index == 0 else 0.42
-		var tall := 2.0 if index == 0 else 1.2
-		var shard := mount(cluster, cylinder(0.03, 0.28 if index == 0 else 0.18, tall, 6), crystal_mat, Vector3.ZERO)
-		shard.basis = Basis(Vector3.UP, angle) * Basis(Vector3.RIGHT, lean)
-		shard.position = Vector3(0, 0.45, 0) + shard.basis * Vector3.UP * tall * 0.5
+	var crystal: Node3D = NETHER_TOWER_CRYSTAL.instantiate()
+	crystal.position = plinth.position
+	crystal.scale = plinth.scale
+	cluster.add_child(crystal)
+	var heart := glow(color.darkened(0.7), 1.1, 0.3, 0.12)
+	override_materials(crystal, {"Cristal": heart})
 	var light := OmniLight3D.new()
 	light.light_color = color
 	light.light_energy = 1.3
 	light.omni_range = 4.5
-	light.position = Vector3.UP * 1.2
+	light.position = Vector3.UP * 0.9
 	cluster.add_child(light)
 	return cluster
 

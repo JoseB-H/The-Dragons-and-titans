@@ -4,7 +4,7 @@
 
 ## Diciembre 2026 · Fidelidad al original y equipo por defecto (empieza aquí)
 
-**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay sesenta y dos PR abiertos **apilados**, que se fusionan en este orden:
+**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay sesenta y tres PR abiertos **apilados**, que se fusionan en este orden:
 
 | Orden | PR | Rama | Contenido | Nota |
 |---|---|---|---|---|
@@ -70,11 +70,12 @@
 | 60 | #62 | `feat/obelisco-losas` | Obelisco con corona de losas y roca cuarteada | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 61 | #63 | `feat/rio-lava` | Río de lava entre explanadas de losas de basalto | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 62 | #64 | `feat/base-nethergate-tesoro` | Tesoro y copas doradas en las bases de Nethergate | [Fidelidad Nethergate](Fidelidad%20Nethergate.md) |
+| 63 | #65 | `feat/torre-nethergate` | Torres de dado con gemas y cristal en rombo | [Fidelidad Nethergate](Fidelidad%20Nethergate.md) |
 
 Al fusionar uno, GitHub cambia la base del siguiente a `main`. El PR #1 (`integracion/v0.2-t02-a-t04`) está obsoleto: se recomienda cerrarlo sin fusionar.
 
 **Para retomar:**
-1. Trabaja sobre `feat/base-nethergate-tesoro`, o sobre `main` si ya se fusionó todo.
+1. Trabaja sobre `feat/torre-nethergate`, o sobre `main` si ya se fusionó todo.
 2. Rama nueva y descriptiva; sin force push.
 3. Pruebas: `GODOT_BIN=<godot 4.6.3> xvfb-run -a bash tools/run_all_tests.sh` (hoy **32/32**) y `tools/qa/resistencia.gd` en los modos tocados.
 4. Antes de tocar nada, lee [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md) (sección «Lecciones para agentes»).

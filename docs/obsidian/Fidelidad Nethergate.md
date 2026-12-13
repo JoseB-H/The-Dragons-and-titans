@@ -114,4 +114,17 @@ En el video B (0:05), la base del jugador tiene un tesoro (estanque de oro con c
 
 `test_follaje` ahora mira el área de juego real (\|x\| < 47, \|z\| < 26). **Prueba:** `test_meseta_nethergate` comprueba también los dos tesoros (5 comprobaciones).
 
+## Torres de dado y cristal (PR #65)
+
+En el video B (0:05), las torres de la base son un dado de piedra oscura con gemas del color del equipo en las esquinas y, encima, un cristal oscuro tallado en rombo. Ahora `pg_props.crystal_tower()` usa dos modelos de `tools/art/build_torre_nether.py`:
+
+- `torre_nether_base.glb`: dado biselado con zócalo, marco elevado y cuatro gemas;
+- `torre_nether_cristal.glb`: rombo de ocho caras sobre un vástago.
+
+El cristal (`CristalTorre`) es la pieza que se oculta al caer la torre. La roca de apoyo sobre el cañón sigue.
+
+**Nota:** `frontier.gd` cambia el color de la torre aliada después de construir su aspecto, así que sus gemas conservan el color de la escena: (0,30; 0,83; 1) frente a (0,32; 0,80; 1). La diferencia es imperceptible y ya pasaba con los cristales anteriores.
+
+**Prueba:** `test_torre_nether` (5 comprobaciones).
+
 Related: [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) · [Controles y HUD original](Controles%20y%20HUD%20original.md)

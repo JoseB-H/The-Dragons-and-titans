@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## Torres de Nethergate · 12 de diciembre de 2026
+
+Rama `feat/torre-nethergate`, creada sobre `feat/base-nethergate-tesoro` (PR #64).
+
+- **Torres:** dado de piedra oscura con gemas del equipo y un cristal oscuro en rombo, como en el video B (0:05). Modelos de `tools/art/build_torre_nether.py`.
+- **Prueba:** nueva `test_torre_nether`.
+- **ZIP v1.7** (`40fc236`, PR #3 a #64): entregado y verificado desde una extracción limpia.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 60/60 pasan.
+
 ## Tesoro y copas doradas en Nethergate · 12 de diciembre de 2026
 
 Rama `feat/base-nethergate-tesoro`, creada sobre `feat/rio-lava` (PR #63).
