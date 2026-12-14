@@ -8,6 +8,8 @@ var roster: Node
 
 
 func _initialize() -> void:
+	# Estas pruebas usan WASD y Q/E del esquema mixto (el original es el predeterminado).
+	root.get_node("DragonRoster").set_control_scheme(&"mixto")
 	create_timer(30.0).timeout.connect(func():
 		printerr("FAIL: selector excedió 30 s")
 		quit(1)
@@ -71,7 +73,7 @@ func test_selection_and_data() -> void:
 	expect(selection.selected_profile_id() == &"cobre", "La primera elección es Cobre")
 	expect(selection.copper_button.has_focus(), "La tarjeta elegida recibe foco inicial; Jugar no recibe Enter retenido")
 	for profile: Resource in roster.get_profiles():
-		var button: Button = selection.copper_button if profile.id == &"cobre" else selection.jade_button
+		var button: Button = selection._button_for(profile.id)
 		expect(button.text.contains(profile.display_name) and button.text.contains(profile.description), "Tarjeta presenta identidad y descripción del recurso %s" % profile.id)
 		for stat in expected_stats(profile):
 			expect(button.text.contains(stat), "Comparación presenta %s para %s" % [stat, profile.id])
@@ -80,6 +82,8 @@ func test_selection_and_data() -> void:
 		expect(button.button_pressed, "La tarjeta %s anuncia su selección" % profile.id)
 		expect(selection.play_button.text.contains(profile.display_name), "Jugar muestra el dragón elegido %s" % profile.id)
 		expect(selection.details.text.contains(profile.display_name) and selection.details.text.contains("provisional"), "Detalle declara selección y balance provisional para %s" % profile.id)
+	expect(selection.sentinel_button.button_group == selection.jade_button.button_group and selection.onix_button.button_group == selection.jade_button.button_group, "Las tarjetas de Sentinela y Ónix comparten el grupo de elección")
+	expect(selection.select_profile(&"jade"), "Se vuelve a elegir Jade")
 	expect(not selection.select_profile(&"desconocido"), "Se rechaza una opción desconocida")
 	expect(selection.selected_profile_id() == &"jade" and selection.jade_button.button_pressed, "Rechazar opción conserva elección y tarjeta Jade")
 	selection.copper_button.pressed.emit()
@@ -129,7 +133,7 @@ func test_keyboard_and_layout() -> void:
 		root.size = size
 		await frames()
 		var bounds := selection.get_global_rect()
-		for control: Control in [selection.copper_button, selection.jade_button, selection.play_button, selection.details]:
+		for control: Control in [selection.copper_button, selection.jade_button, selection.sentinel_button, selection.onix_button, selection.play_button, selection.details]:
 			expect(bounds.encloses(control.get_global_rect()), "Control %s visible dentro de %s" % [control.name, size])
 			expect(control.size.x >= control.get_combined_minimum_size().x and control.size.y >= control.get_combined_minimum_size().y, "Control %s muestra su contenido completo a %s" % [control.name, size])
 	root.size = Vector2i(1280, 720)
