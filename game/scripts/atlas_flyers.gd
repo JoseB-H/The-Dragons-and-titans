@@ -11,6 +11,7 @@ const FLIGHTS := [
 	[&"jade", &"martillo", Vector2(4.0, 1.5), Vector2(11.0, 7.0), 2.1, -0.13],
 	[&"sentinela", &"", Vector2(0.5, 0.5), Vector2(17.0, 8.0), 4.0, 0.1],
 	[&"onix", &"ascua", Vector2(-1.5, 2.5), Vector2(15.0, 5.0), 5.3, -0.09],
+	[&"tifon", &"martillo", Vector2(2.0, -2.0), Vector2(12.0, 6.0), 3.1, 0.12],
 ]
 const ALPHA := 0.6
 

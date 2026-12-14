@@ -22,7 +22,7 @@ const TEAM_BLUE := Color("#2b6fe0")
 const TEAM_RED := Color("#d61f1f")
 const RUNE_GREEN := Color("#5f9c45")
 ## Color de cada dragón en su retrato del HUD (cabeza en la barra y lista del equipo).
-const PORTRAIT_COLORS := {&"cobre": Color("#c8742e"), &"jade": Color("#3fae6a"), &"sentinela": Color("#86b9dc"), &"onix": Color("#9a6ad0")}
+const PORTRAIT_COLORS := {&"cobre": Color("#c8742e"), &"jade": Color("#3fae6a"), &"sentinela": Color("#86b9dc"), &"onix": Color("#9a6ad0"), &"tifon": Color("#d8a23a")}
 const WEAPON_TINTS := {&"ascua": Color("#ff8a3a"), &"martillo": Color("#c3c9d1"), &"guitarra": Color("#ff73a0"), &"tridente": Color("#5ae6f0")}
 
 

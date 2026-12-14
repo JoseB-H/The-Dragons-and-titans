@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## Tifón, dragón serpiente · 14 de diciembre de 2026
+
+Rama `feat/dragon-tifon`, creada sobre `feat/pulido-aram` (PR #109).
+
+- **Tifón:** dragón serpiente sin alas, de diseño propio, con modelo, esqueleto y animaciones propios. Vuela ondulando.
+- **Dónde aparece:** entre los bots de los modos 5 contra 5, en el ARAM al azar, en la galería y sobre el atlas.
+- **Pendiente:** hacerlo jugable rediseñando la selección para cinco o más dragones.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 88/88 pasan.
+
 ## Pulido: ARAM al azar y rendimiento · 14 de diciembre de 2026
 
 Rama `feat/pulido-aram`, creada sobre `feat/estelas-sonidos` (PR #108).

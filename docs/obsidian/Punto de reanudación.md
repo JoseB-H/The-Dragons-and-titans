@@ -4,7 +4,7 @@
 
 ## Diciembre 2026 · Fidelidad al original y equipo por defecto (empieza aquí)
 
-**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay ciento siete PR abiertos **apilados**, que se fusionan en este orden:
+**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay ciento ocho PR abiertos **apilados**, que se fusionan en este orden:
 
 | Orden | PR | Rama | Contenido | Nota |
 |---|---|---|---|---|
@@ -115,11 +115,12 @@
 | 105 | #107 | `feat/tridente` | Tridente, cuarta arma (modelo, R marea, icono) | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 106 | #108 | `feat/estelas-sonidos` | Estelas en las alas y sonidos de escarcha y drenaje | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 107 | #109 | `feat/pulido-aram` | ARAM con los cuatro dragones al azar, ayuda del atlas y rendimiento | [Rendimiento de escenarios](Rendimiento%20de%20escenarios.md) |
+| 108 | #110 | `feat/dragon-tifon` | Tifón, dragón serpiente (modelo, esqueleto y animaciones propios) | [Equipo por defecto](Equipo%20por%20defecto.md) |
 
 Al fusionar uno, GitHub cambia la base del siguiente a `main`. El PR #1 (`integracion/v0.2-t02-a-t04`) está obsoleto: se recomienda cerrarlo sin fusionar.
 
 **Para retomar:**
-1. Trabaja sobre `feat/pulido-aram`, o sobre `main` si ya se fusionó todo.
+1. Trabaja sobre `feat/dragon-tifon`, o sobre `main` si ya se fusionó todo.
 2. Rama nueva y descriptiva; sin force push.
 3. Pruebas: `GODOT_BIN=<godot 4.6.3> xvfb-run -a bash tools/run_all_tests.sh` (hoy **32/32**) y `tools/qa/resistencia.gd` en los modos tocados.
 4. Antes de tocar nada, lee [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md) (sección «Lecciones para agentes»).

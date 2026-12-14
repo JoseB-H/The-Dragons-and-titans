@@ -20,9 +20,9 @@ func _enter_tree() -> void:
 	for bot_name in ["Ally","Enemy","Raider"]:
 		get_node(bot_name).model_id = _bot_model(0,0)
 
-## «Todos al azar»: cada bot del ARAM sale con uno de los cuatro dragones.
+## «Todos al azar»: cada bot del ARAM sale con uno de los cinco dragones.
 func _bot_model(_index: int,_side: int) -> StringName:
-	return [&"jade",&"cobre",&"sentinela",&"onix"].pick_random()
+	return [&"jade",&"cobre",&"sentinela",&"onix",&"tifon"].pick_random()
 
 func _wave_lanes() -> Array:
 	return [1]

@@ -224,4 +224,30 @@ El original tenía más de treinta armas (ficha de Steam). El proyecto llega a c
 - La llevan todos los dragones, jugador y bots (`dragon_presentation.configure`).
 - **Prueba:** `test_estelas` (7).
 
+
+## Tifón, dragón serpiente (PR #110)
+
+Según la reseña de PC Gamer, el original mezclaba formas muy distintas: wyrms, dragones perro y dragones koi japoneses. Los cuatro dragones anteriores comparten el cuerpo alado de `build_dragon_v3.py`. Tifón es la primera forma distinta, de diseño propio.
+
+- **Modelo:** `tools/art/build_serpiente.py` genera `tifon.glb` (14 546 triángulos).
+  - Cuerpo de serpiente de 5,3 m, sin alas, con escamas doradas pequeñas y vientre en bandas.
+  - Cuatro patas cortas con garras.
+  - Cuernos de ciervo con tres puntas, bigotes largos que ondulan, barba y melena de fuego del cuello a la cola, con un penacho al final.
+  - Montura en el mismo sitio que los dragones alados, así que la jinete se sienta igual (`SADDLES`).
+- **Esqueleto:** 19 huesos: Root, Spine, Neck, Neck2, Head, Jaw, Tail1–Tail9 y las cuatro patas.
+- **Animaciones:** se llaman como en el juego (Flight, Attack, Hit y Death).
+  - Vuelo: onda lateral de 1,5 s que recorre el cuerpo de la cabeza a la cola, más amplia hacia la punta, con la cabeza estabilizada.
+  - Ataque: el cuello se recoge en S y la cabeza sale disparada con la boca abierta.
+  - Impacto: latigazo amortiguado.
+  - Muerte: el cuerpo se enrosca en espiral.
+- **Dónde aparece:** entre los bots de los modos 5 contra 5, en el ARAM al azar, en la galería 3D y sobre el atlas.
+  - `frontier._bot_model` usa ahora `(índice + 3 × bando) % 5`, para que los seis puestos de bot recorran los cinco dragones. Con `índice + bando` nunca salía el quinto.
+  - Sin alas no hay huesos `TipL` y `TipR`, así que no deja estelas.
+- **Pendiente:** hacerlo jugable. Hay que rediseñar «Elige tu dragón» y la fila de dragones de la previa para cinco o más dragones, porque cuatro tarjetas ya ocupan 707 de los 720 px.
+- **Pruebas:**
+  - `test_tifon` (10);
+  - `test_previa` cuenta cinco dragones sobre el atlas;
+  - `test_aram_azar` cuenta cinco al azar;
+  - `test_retratos_window` incluye el retrato de Tifón.
+
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md)
