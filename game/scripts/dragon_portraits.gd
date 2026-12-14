@@ -10,7 +10,7 @@ const SIZE := 128
 ## punta del hocico llega a z = −1,85.
 const FACE := Vector3(0.0, 0.3, -1.5)
 ## Tifón (serpiente) tiene la cabeza más adelantada y alta que los dragones alados.
-const FACES := {&"tifon": Vector3(0.0, 0.4, -1.78)}
+const FACES := {&"tifon": Vector3(0.0, 0.4, -1.78), &"carpa": Vector3(0.0, 0.32, -1.62)}
 
 static var _textures := {}
 static var _pending := {}

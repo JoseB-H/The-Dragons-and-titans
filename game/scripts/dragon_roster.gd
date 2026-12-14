@@ -10,12 +10,14 @@ const SENTINEL := preload("res://data/dragons/sentinela.tres")
 const ONYX := preload("res://data/dragons/onix.tres")
 ## Dragón serpiente sin alas (diseño propio): su W atraviesa a los enemigos.
 const TYPHOON := preload("res://data/dragons/tifon.tres")
+## Dragón koi (diseño propio): su W lanza tres burbujas en abanico.
+const KOI := preload("res://data/dragons/carpa.tres")
 
 var selected_id: StringName = &"cobre"
 
 
 func get_profiles() -> Array[Resource]:
-	return [COPPER, JADE, SENTINEL, ONYX, TYPHOON]
+	return [COPPER, JADE, SENTINEL, ONYX, TYPHOON, KOI]
 
 
 func selected_profile() -> Resource:

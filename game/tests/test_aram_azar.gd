@@ -1,5 +1,5 @@
 extends SceneTree
-## ARAM «todos al azar»: los bots salen con cualquiera de los cinco dragones.
+## ARAM «todos al azar»: los bots salen con cualquiera de los seis dragones.
 var failures := 0
 var checks := 0
 
@@ -21,7 +21,7 @@ func run() -> void:
 	for i in 80:
 		seen[aram._bot_model(0, 0)] = true
 	aram.free()
-	expect(seen.size() == 5, "Salen los cinco dragones (%s)" % [seen.keys()])
+	expect(seen.size() == 6, "Salen los seis dragones (%s)" % [seen.keys()])
 	for kind in seen:
 		expect(preload("res://scripts/dragon_presentation.gd").MODELS.has(kind), "%s tiene modelo" % kind)
 	print("ARAM al azar: %d comprobaciones, %d fallos" % [checks, failures])

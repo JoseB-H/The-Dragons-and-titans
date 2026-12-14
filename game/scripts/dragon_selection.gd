@@ -18,6 +18,7 @@ var weapon_buttons: Array[Button] = []
 var sentinel_button: Button
 var onix_button: Button
 var tifon_button: Button
+var carpa_button: Button
 
 
 var spell_pickers: Array[OptionButton] = []
@@ -33,11 +34,12 @@ func _ready() -> void:
 	sentinel_button = _extra_card(&"sentinela", "SentinelButton", Color("#2e5a7c"), Color("#cfe9ff"))
 	onix_button = _extra_card(&"onix", "OnixButton", Color("#5a3c78"), Color("#ead8ff"))
 	tifon_button = _extra_card(&"tifon", "TifonButton", Color("#8a6420"), Color("#fff0c8"))
-	# Cinco tarjetas en fila: texto algo menor y menos separación para que quepan.
+	carpa_button = _extra_card(&"carpa", "CarpaButton", Color("#a04a1c"), Color("#ffe4d0"))
+	# Seis tarjetas en fila: texto algo menor y menos separación para que quepan.
 	$Margin/Content/Cards.add_theme_constant_override("separation", 12)
-	for card: Button in [copper_button, jade_button, sentinel_button, onix_button, tifon_button]:
+	for card: Button in [copper_button, jade_button, sentinel_button, onix_button, tifon_button, carpa_button]:
 		card.add_theme_font_size_override("font_size", 16)
-	var cards: Array[Button] = [copper_button, jade_button, sentinel_button, onix_button, tifon_button]
+	var cards: Array[Button] = [copper_button, jade_button, sentinel_button, onix_button, tifon_button, carpa_button]
 	for i in cards.size():
 		cards[i].focus_neighbor_right = cards[i].get_path_to(cards[(i + 1) % cards.size()])
 		cards[i].focus_neighbor_left = cards[i].get_path_to(cards[(i - 1 + cards.size()) % cards.size()])
@@ -88,7 +90,7 @@ func _ready() -> void:
 	atlas.text = "Volver al atlas"
 	row.add_child(atlas)
 	atlas.pressed.connect(_open_arena.bind("res://scenes/world_menu.tscn"))
-	var chain: Array[Button] = [copper_button, jade_button, sentinel_button, onix_button, tifon_button]
+	var chain: Array[Button] = [copper_button, jade_button, sentinel_button, onix_button, tifon_button, carpa_button]
 	chain.append_array(weapon_buttons)
 	chain.append(atlas)
 	chain.append(play_button)
@@ -181,6 +183,8 @@ func _button_for(id: StringName) -> Button:
 			return onix_button
 		&"tifon":
 			return tifon_button
+		&"carpa":
+			return carpa_button
 	return null
 
 
@@ -238,6 +242,7 @@ func _refresh_selection() -> void:
 	sentinel_button.set_pressed_no_signal(profile.id == &"sentinela")
 	onix_button.set_pressed_no_signal(profile.id == &"onix")
 	tifon_button.set_pressed_no_signal(profile.id == &"tifon")
+	carpa_button.set_pressed_no_signal(profile.id == &"carpa")
 	var equipment: Resource = _roster.selected_weapon()
 	for i in range(weapon_buttons.size()):
 		weapon_buttons[i].set_pressed_no_signal(_roster.get_weapons()[i].id == equipment.id)

@@ -13,3 +13,5 @@ Ningún modelo usa recursos del juego de referencia ni de terceros.
 - **Ónix** (PR #105): `onix.glb` es otro modelo original del mismo generador (`SPECIES=onix`), con paleta negro violácea, corona de hueso y maza en la cola. Godot extrae sus texturas `onix_onix_v3_*.png` del GLB.
 
 - **Tifón** (PR #110): `tifon.glb` es un modelo original generado por `tools/art/build_serpiente.py` (Blender 5.3, `bpy`): dragón serpiente con cuernos de ciervo, bigotes, melena y montura. Godot extrae sus texturas `tifon_tifon_*.png` del GLB.
+
+- **Carpa** (PR #114): `carpa.glb` es un modelo original generado por `tools/art/build_koi.py` (Blender 5.3, `bpy`): dragón koi con aletas, bigotes, cuernos cortos, manchas pintadas por código y montura. Godot extrae sus texturas `carpa_carpa_*.png` del GLB.

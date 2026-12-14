@@ -27,6 +27,10 @@ var stun_seconds := 0.0
 var chain_count := 0
 var lifesteal := 0.0
 var pierce := false
+## Proyectiles laterales a cada lado (W de Carpa) y su ángulo y parte del daño.
+var spread := 0
+const SPREAD_ANGLE := 0.26
+const SPREAD_SHARE := 0.6
 ## Cono de búsqueda (grados a cada lado del disparo) para elegir objetivo al disparar.
 var homing_cone := 70.0
 
@@ -52,6 +56,21 @@ func try_fire(direction: Vector3) -> bool:
 	if projectile_scene == null or not projectile_scene.can_instantiate():
 		return false
 	flat_direction = flat_direction.normalized()
+	if not _launch(actor, flat_direction, damage):
+		return false
+	# W de Carpa: abanico de proyectiles laterales, cada uno con el 60 % del daño.
+	for k in range(1, spread + 1):
+		for side in [-1.0, 1.0]:
+			_launch(actor, flat_direction.rotated(Vector3.UP, side * SPREAD_ANGLE * k), ceili(damage * SPREAD_SHARE))
+	cooldown_remaining = maxf(cooldown, 0.0)
+	fired.emit()
+	if sound != &"":
+		preload("res://scripts/sfx.gd").play_at(actor, sound, -6.0 if sound == &"disparo" else -3.0)
+	return true
+
+
+## Crea y lanza un proyectil en `flat_direction` con `shot_damage`.
+func _launch(actor: CharacterBody3D, flat_direction: Vector3, shot_damage: int) -> bool:
 	var projectile := projectile_scene.instantiate()
 	if not projectile is PROJECTILE_SCRIPT:
 		projectile.free()
@@ -60,7 +79,7 @@ func try_fire(direction: Vector3) -> bool:
 	projectile.visual_tint = projectile_tint
 	projectile.visual_scale = projectile_scale
 	projectile.direction = flat_direction
-	projectile.damage = damage
+	projectile.damage = shot_damage
 	projectile.speed = projectile_speed
 	projectile.lifetime = projectile_lifetime
 	projectile.splash_radius = splash_radius
@@ -78,10 +97,6 @@ func try_fire(direction: Vector3) -> bool:
 	projectile_parent.add_child(projectile)
 	projectile.global_position = actor.global_position + flat_direction * spawn_distance
 	projectile.reset_physics_interpolation()
-	cooldown_remaining = maxf(cooldown, 0.0)
-	fired.emit()
-	if sound != &"":
-		preload("res://scripts/sfx.gd").play_at(actor, sound, -6.0 if sound == &"disparo" else -3.0)
 	return true
 
 

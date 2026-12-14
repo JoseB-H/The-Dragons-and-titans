@@ -10,7 +10,7 @@ Abre `game/project.godot` en Godot **4.6.3 estable** (Compatibility) y pulsa **F
 | Mire Bog · Proving Grounds · Práctica de vuelo | Misión de rescate, tutorial de defensa del obelisco y laboratorio de movimiento. |
 | Las Agujas | Duelo LAN 1v1. Crea la sala en un PC y únete desde el otro con la IP del anfitrión (UDP 27940). |
 
-## Novedades de diciembre de 2026 (PR #75 a #111)
+## Novedades de diciembre de 2026 (PR #75 a #114)
 
 - **HUD como el original:** abajo, vida, Q, W, retrato 3D del dragón, E, R, D, F y maná, todo con recarga; encima, el árbol de mejoras con cinco «+» (también con las teclas 1 a 5). A la izquierda, el nivel, la barra de oro con tope y la de experiencia; arriba, el equipo con el retrato, el nivel y el arma de cada dragón. Minimapa abajo a la derecha.
 - **Controles del original por defecto:** Q o clic izquierdo, W, E, R, D y F (ver «Controles»). Recall (F) abre un portal a la base que una herida interrumpe.
@@ -26,6 +26,7 @@ Abre `game/project.godot` en Godot **4.6.3 estable** (Compatibility) y pulsa **F
 
   Los cuatro están en «Elige tu dragón» y en la previa de cada modo, y vuelan entre los bots de los modos 5 contra 5. Balance provisional.
 - **Tifón, dragón serpiente:** sin alas, vuela ondulando, con cuernos de ciervo, bigotes y melena de fuego. Se puede elegir: su W es una ráfaga que atraviesa a los enemigos en línea.
+- **Carpa, dragón koi:** nada en el aire con grandes aletas que baten como alas; su W lanza tres burbujas en abanico. Con él hay seis dragones jugables.
 - **Estelas** en las puntas de las alas al volar deprisa.
 - **Cuatro armas:** Ascua, Martillo astral, Guitarra y, nuevo, el Tridente, cuya R «marea» es la de mayor radio.
 - **HUD del original** también en Santuario y Mire Bog.

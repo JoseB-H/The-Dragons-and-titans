@@ -26,11 +26,11 @@ func run() -> void:
 	for i in 12:
 		await process_frame
 	# Pide los retratos que el HUD aún no usó (Ónix puede no estar en el equipo) y espera.
-	for kind in [&"cobre", &"jade", &"sentinela", &"onix", &"tifon"]:
+	for kind in [&"cobre", &"jade", &"sentinela", &"onix", &"tifon", &"carpa"]:
 		PORTRAITS.texture(kind, root)
 	for i in 8:
 		await process_frame
-	for kind in [&"cobre", &"jade", &"sentinela", &"onix", &"tifon"]:
+	for kind in [&"cobre", &"jade", &"sentinela", &"onix", &"tifon", &"carpa"]:
 		var picture: Texture2D = PORTRAITS.texture(kind, root)
 		expect(picture != null and picture.get_width() == PORTRAITS.SIZE, "Retrato de %s renderizado" % kind)
 		if picture == null:

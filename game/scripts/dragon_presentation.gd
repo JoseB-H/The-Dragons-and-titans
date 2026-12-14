@@ -7,6 +7,8 @@ const MODELS := {
 	&"onix": preload("res://assets/dragons/onix.glb"),
 	# Dragón serpiente sin alas (tools/art/build_serpiente.py); por ahora solo de los bots.
 	&"tifon": preload("res://assets/dragons/tifon.glb"),
+	# Dragón koi con aletas por alas (tools/art/build_koi.py).
+	&"carpa": preload("res://assets/dragons/carpa.glb"),
 }
 const SFX := preload("res://scripts/sfx.gd")
 const RIDER := preload("res://assets/riders/jinete.glb")
@@ -20,7 +22,7 @@ const WEAPON_MODELS := {
 }
 ## Punto de la silla en el espacio del modelo, medido sobre el lomo de cada dragón.
 ## Dragones v3: Cobre y Jade comparten cuerpo, así que la silla está en el mismo sitio.
-const SADDLES := {&"cobre": Vector3(0, 0.535, -0.30), &"jade": Vector3(0, 0.535, -0.30), &"sentinela": Vector3(0, 0.535, -0.30), &"onix": Vector3(0, 0.535, -0.30), &"tifon": Vector3(0, 0.535, -0.30)}
+const SADDLES := {&"cobre": Vector3(0, 0.535, -0.30), &"jade": Vector3(0, 0.535, -0.30), &"sentinela": Vector3(0, 0.535, -0.30), &"onix": Vector3(0, 0.535, -0.30), &"tifon": Vector3(0, 0.535, -0.30), &"carpa": Vector3(0, 0.535, -0.30)}
 var enabled := false
 var trails: MeshInstance3D
 var rider: Node3D

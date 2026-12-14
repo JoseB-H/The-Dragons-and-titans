@@ -101,8 +101,8 @@ func _tower_skin() -> String:
 
 
 func _bot_model(index: int,side: int) -> StringName:
-	# Tres bots por bando (índices 0-2): los seis puestos recorren los cinco dragones.
-	return [&"jade", &"sentinela", &"cobre", &"onix", &"tifon"][(index + 3 * side) % 5]
+	# Tres bots por bando (índices 0-2): los seis puestos son los seis dragones.
+	return [&"jade", &"sentinela", &"cobre", &"onix", &"tifon", &"carpa"][(index + 3 * side) % 6]
 
 
 func _wave_lanes() -> Array:

@@ -315,6 +315,8 @@ func _power_glyph(player: Node3D) -> StringName:
 		return &"drenaje"
 	if player.power_weapon.get("pierce") == true:
 		return &"rafaga"
+	if player.power_weapon.get("spread") != null and player.power_weapon.spread > 0:
+		return &"abanico"
 	return &"power"
 
 

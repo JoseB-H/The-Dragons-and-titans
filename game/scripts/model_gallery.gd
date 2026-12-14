@@ -9,13 +9,14 @@ const TITANS := {
 }
 const DRAGON_ACTIONS := [[&"Flight", "Vuelo"], [&"Attack", "Ataque"], [&"Hit", "Impacto"], [&"Death", "Muerte"]]
 const TITAN_ACTIONS := [[&"Walk", "Caminar"], [&"Attack", "Golpe"], [&"Idle", "Reposo"]]
-const NAMES := {&"cobre": "Cobre", &"jade": "Jade", &"sentinela": "Sentinela", &"onix": "Ónix", &"tifon": "Tifón", &"titan": "Titán de piedra", &"demonio": "Titán demonio", &"serafin": "Titán serafín"}
+const NAMES := {&"cobre": "Cobre", &"jade": "Jade", &"sentinela": "Sentinela", &"onix": "Ónix", &"tifon": "Tifón", &"carpa": "Carpa", &"titan": "Titán de piedra", &"demonio": "Titán demonio", &"serafin": "Titán serafín"}
 const NOTES := {
 	&"cobre": "Coraza de bronce y alas carmesí. Con la jinete.",
 	&"jade": "Cuerpo esbelto, alas de hoz y aletas de aurora. Con la jinete.",
 	&"sentinela": "Guardián de armadura glacial y ojos de hielo. Con la jinete.",
 	&"onix": "Escamas negro violáceo, corona de hueso y maza en la cola. Con la jinete.",
 	&"tifon": "Dragón serpiente sin alas: vuela ondulando. Cuernos de ciervo, bigotes y melena de fuego. Con la jinete.",
+	&"carpa": "Dragón koi: nada en el aire con grandes aletas que baten como alas. Blanco con manchas naranja y negras. Con la jinete.",
 	&"titan": "Gólem de piedra con grietas de runa: Nether y Caos.",
 	&"demonio": "Titán de la jaula aliada: alas de murciélago y cuernos.",
 	&"serafin": "Titán de la jaula rival: alas de plumas y halo.",
@@ -74,7 +75,7 @@ func _ready() -> void:
 	column.add_child(info)
 	var subjects := HBoxContainer.new()
 	column.add_child(subjects)
-	for id: StringName in [&"cobre", &"jade", &"sentinela", &"onix", &"tifon"]:
+	for id: StringName in [&"cobre", &"jade", &"sentinela", &"onix", &"tifon", &"carpa"]:
 		_button(subjects, NAMES[id], func(): show_model(id))
 	var titans := HBoxContainer.new()
 	titans.name = "Titans"

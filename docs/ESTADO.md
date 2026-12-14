@@ -1,5 +1,14 @@
 # Estado del proyecto
 
+## Carpa, dragón koi · 14 de diciembre de 2026
+
+Rama `feat/dragon-carpa`, creada sobre `feat/atlas-nitido` (PR #113).
+
+- **Carpa:** sexto dragón, un koi con aletas que baten como alas. Se puede elegir y también vuela entre los bots.
+- **W:** lanza tres burbujas en abanico.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 89/89 pasan.
+
 ## Atlas nítido · 14 de diciembre de 2026
 
 Rama `feat/atlas-nitido`, creada sobre `feat/tifon-sonido-retrato` (PR #112).

@@ -283,4 +283,38 @@ Según la reseña de PC Gamer, el original mezclaba formas muy distintas: wyrms,
 - El retrato del HUD apunta a un centro de cara común (`FACE`), medido en los dragones alados. En Tifón mostraba el cuello y la melena, porque su cabeza está más adelantada y más alta.
 - `dragon_portraits.FACES` permite un centro propio por dragón. Para Tifón es (0; 0,4; −1,78): el retrato muestra los cuernos de ciervo, los bigotes y los dientes.
 
+
+## Carpa, dragón koi (PR #114)
+
+Según la reseña de PC Gamer, el original tenía también dragones koi japoneses. Carpa es el sexto dragón, de diseño propio, y se puede elegir desde el primer momento.
+
+- **Modelo:** `tools/art/build_koi.py` genera `carpa.glb` (8020 triángulos). Comparte con `build_serpiente.py` las utilidades de texturas, materiales y mallas.
+  - Cuerpo grueso de carpa, blanco nacarado con grandes manchas naranja y algunas negras, pintadas por código.
+  - Aletas pectorales grandes que baten como alas, aletas pélvicas, aleta dorsal, aleta caudal en abanico festoneada, bigotes, cuernos cortos y agallas.
+  - Montura en el mismo sitio que los demás dragones. El lomo se bajó hasta 0,49 m para que la silla no quedara enterrada.
+- **Esqueleto:** 15 huesos. Las aletas pectorales usan los nombres `WingL/R` y `TipL/R`, así que dejan estelas como las alas.
+- **Animaciones:**
+  - Vuelo: nado de 1,6 s, con la cola que barre más hacia la aleta, la cabeza estable y las aletas que baten.
+  - Ataque: coletazo con la boca abierta.
+  - Impacto: sacudida.
+  - Muerte: se vuelve panza arriba.
+- **Perfil** (`data/dragons/carpa.tres`), cifras provisionales y propias:
+
+  | Dato | Valor |
+  |---|---|
+  | Salud | 105 |
+  | Velocidad | 6 |
+  | Básico | 19 daño cada 0,38 s |
+  | Aliento | azul agua |
+
+- **W abanico de burbujas (diseño propio):** tres proyectiles: uno recto y dos laterales a ±15°. El central hace todo el daño y los laterales el 60 %.
+  - Código: `weapon.spread` y `_launch`. El lanzamiento de un proyectil se separó en su propia función.
+  - La casilla W muestra tres burbujas.
+- **Dónde aparece:**
+  - En «Elige tu dragón», con seis tarjetas; la pantalla mide 711 px.
+  - En la previa, con seis botones en una fila.
+  - En la galería, sobre el atlas y en el ARAM al azar.
+  - Entre los bots: los seis puestos de bot de los modos 5 contra 5 llevan los seis dragones.
+- **Pruebas:** `test_carpa` (16), y los conteos suben a seis dragones.
+
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md)

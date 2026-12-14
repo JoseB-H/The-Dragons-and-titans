@@ -135,6 +135,7 @@ func _apply_profile(profile: Resource) -> void:
 	power_weapon.chain_count = 2 if profile.power_kind == &"cadena" else 0
 	power_weapon.lifesteal = 0.5 if profile.power_kind == &"drenaje" else 0.0
 	power_weapon.pierce = profile.power_kind == &"rafaga"
+	power_weapon.spread = 1 if profile.power_kind == &"abanico" else 0
 	# La ráfaga de Tifón suena a viento; las demás W, al tiro potente.
 	power_weapon.sound = &"rafaga" if profile.power_kind == &"rafaga" else &"tiro_potente"
 	if profile.breath_color != Color.WHITE:
