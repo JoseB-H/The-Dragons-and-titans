@@ -46,7 +46,7 @@ Las bases del MOBA y de Capture Points usan los modelos de `tools/art/build_base
 ## Pendiente
 
 - Material de referencia de una partida MOBA real para afinar colores y escenografía.
-- Titán del Caos con modelo propio.
+- ~~Titán del Caos con modelo propio~~: usa `titan.glb` (ver [Titán con modelo propio](Tit%C3%A1n%20con%20modelo%20propio.md)).
 
 ## Islas de los carriles (PR #72)
 

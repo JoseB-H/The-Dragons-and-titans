@@ -28,6 +28,7 @@ func _ready() -> void:
 			points[dragon] = 0
 			upgrades[dragon] = UPGRADES.empty()
 	_build_upgrades()
+	preload("res://scripts/runes.gd").on_level(player, 1)
 
 
 func _spawn_wave() -> void:
@@ -68,6 +69,7 @@ func _grant(at: Vector3, side: int, value: int) -> void:
 		nearest.grow_mana(gained)
 	points[nearest] += gained
 	preload("res://scripts/level_up_fx.gd").celebrate(self, nearest, level_of(nearest))
+	preload("res://scripts/runes.gd").on_level(nearest, level_of(nearest))
 	if nearest == player:
 		_refresh_upgrades()
 	else:

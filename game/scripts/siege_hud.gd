@@ -228,6 +228,17 @@ func _draw_top_left(viewport: Vector2) -> void:
 		y += 37.0
 
 
+## Runas activas: un rombo del color de cada tipo por runa, en filas de 10 (30 espacios).
+func _draw_runes(at: Vector2, active: int) -> void:
+	const RUNES := preload("res://scripts/runes.gd")
+	KIT.text(self, at + Vector2(-2, 0), "Runas %d/%d" % [active, RUNES.SLOTS], 9, Color("#d8cf8a"))
+	for index in active:
+		var kind: StringName = RUNES.DEFAULT_PAGE[index]
+		var center := at + Vector2(58 + (index % 10) * 6.5, -7 + floori(index / 10.0) * 6.5)
+		var color: Color = RUNES.TYPES[kind]["color"]
+		KIT.poly(self, PackedVector2Array([center + Vector2(0, -2.8), center + Vector2(2.8, 0), center + Vector2(0, 2.8), center + Vector2(-2.8, 0)]), color)
+
+
 ## Dragón de un actor: el perfil elegido por el jugador o el modelo del bot.
 func _dragon_id(actor: Node3D) -> StringName:
 	var id = actor.get("profile_id")
@@ -266,6 +277,9 @@ func _draw_player_block(viewport: Vector2) -> void:
 		KIT.gold_bar(self, Rect2(base + Vector2(56, 46), Vector2(150, 13)), gold.x, gold.y)
 	KIT.pill_bar(self, Rect2(base + Vector2(52, 70), Vector2(154, 11)), _player_xp_fraction(), KIT.ARCANE)
 	KIT.text(self, base + Vector2(56, 94), "Experiencia", 9, Color("#c9a8ee"))
+	var runes: int = player.get("runes_active") if player.get("runes_active") != null else 0
+	if runes > 0:
+		_draw_runes(base + Vector2(130, 90), runes)
 
 
 ## Casillas de la barra: [nodo, tecla, glifo, color, clave]. El nodo null es el retrato.

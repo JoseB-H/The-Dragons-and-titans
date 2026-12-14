@@ -108,7 +108,7 @@ equipo con su arma. Minimapa abajo a la derecha.
   1000 de maná; Stonepeak 2200 de vida; Ryujin 900 de vida (+40/nivel).
 - Roles de la guía de Steam: tanque, ofensiva secundaria, apoyo, asesino y defensor.
 - Hechizos: curación, armadura y teletransporte al tesoro; se llevan 2 por partida.
-- Runas: 30 espacios; se activan 2 por nivel.
+- Runas: 30 espacios; se activan 2 por nivel. Hay 15 tipos (daño, regeneración de vida, recargas…) con 3 grados cada uno; al completo siguen siendo débiles (wiki, página «Rune»).
 
 ## Referencia visual
 

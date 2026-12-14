@@ -47,6 +47,7 @@ func _ready() -> void:
 	super._ready()
 	player.uses_mana = true
 	_build_upgrades()
+	preload("res://scripts/runes.gd").on_level(player, 1)
 	home_core.position.x = -CAGE_X
 	rival_core.position.x = CAGE_X
 	player.camera.projection = Camera3D.PROJECTION_PERSPECTIVE
@@ -227,6 +228,7 @@ func _physics_process(delta: float) -> void:
 				wallets[dragon]=0
 				if gained > 0:
 					preload("res://scripts/level_up_fx.gd").celebrate(self, dragon, level_of(dragon))
+					preload("res://scripts/runes.gd").on_level(dragon, level_of(dragon))
 				if dragon == player:
 					_refresh_upgrades()
 				else:

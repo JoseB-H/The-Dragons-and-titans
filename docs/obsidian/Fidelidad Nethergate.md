@@ -20,7 +20,7 @@ PR #4 · rama `feat/fidelidad-nethergate` · commit `d2f5db5` · base `feat/fide
 ## Pendiente
 
 - Agua con reflejos.
-- Titán del Nether con modelo propio.
+- ~~Titán del Nether con modelo propio~~: usa `titan.glb` (ver [Titán con modelo propio](Tit%C3%A1n%20con%20modelo%20propio.md)).
 
 ## Pilares de roca modelados (PR #39)
 

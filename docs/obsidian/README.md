@@ -13,6 +13,7 @@ tags: [indice]
 - [Mapa de desarrollo](Mapa%20de%20desarrollo.md): sistemas, estado y alcance pendiente.
 - [Equipo por defecto](Equipo%20por%20defecto.md): Cobre v2, jinete, guitarra, aura y aturdimiento (PR #6).
 - [Controles y HUD original](Controles%20y%20HUD%20original.md): esquema de controles y métodos del HUD por modo (PR #5).
+- [Runas](Runas.md): página de 30 runas que se activan de 2 en 2 al subir de nivel (PR #93).
 - [Alcances y proyectiles](Alcances%20y%20proyectiles.md): alcance limitado de los ataques, torres con alcance de dragón y proyectiles buscadores (PR #76).
 - [Hechizos](Hechizos.md): Blink y Rejuvenate en D y F, qué es verificado y qué provisional (PR #20).
 - [Niveles y mejoras del MOBA](Niveles%20y%20mejoras%20del%20MOBA.md): nivel máximo 15 y puntos de mejora (PR #18).

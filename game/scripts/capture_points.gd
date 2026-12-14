@@ -41,6 +41,7 @@ func _create_tactical_hud() -> Control:
 
 func _ready() -> void:
 	super._ready()
+	preload("res://scripts/runes.gd").on_level(player, 1)
 	player.camera.projection = Camera3D.PROJECTION_PERSPECTIVE
 	player.camera.fov = 40.0
 	player.camera.far = 240.0
@@ -203,6 +204,7 @@ func _physics_process(delta: float) -> void:
 				level[dragon] = rank
 				points[dragon] += gained
 				preload("res://scripts/level_up_fx.gd").celebrate(self, dragon, rank)
+				preload("res://scripts/runes.gd").on_level(dragon, rank)
 				if dragon == player:
 					_refresh_upgrades()
 				else:

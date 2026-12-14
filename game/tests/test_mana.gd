@@ -54,10 +54,13 @@ func run() -> void:
 	a.wallets[p] = 65
 	p.position = a.hoards[0][1]
 	a._physics_process(0.016)
-	expect(a.level_of(p) == 3 and is_equal_approx(p.max_mana, 110.0) and p.mana >= 50.0, "Dos niveles suben el maná máximo a 110 y rellenan lo añadido")
-	p.mana = 109.0
+	# Las runas de maná (PR #93) también suben el máximo.
+	var from_runes: float = preload("res://scripts/runes.gd").count(p).get(&"mana", 0) * preload("res://scripts/runes.gd").MANA
+	var expected := 110.0 + from_runes
+	expect(a.level_of(p) == 3 and is_equal_approx(p.max_mana, expected) and p.mana >= 50.0, "Dos niveles suben el maná máximo a 110 (más las runas) y rellenan lo añadido")
+	p.mana = expected - 1.0
 	p._physics_process(1.0)
-	expect(is_equal_approx(p.mana, 110.0), "La regeneración llega al nuevo máximo")
+	expect(is_equal_approx(p.mana, expected), "La regeneración llega al nuevo máximo")
 	# Vida: 2 % de la vida base por segundo (24/s sobre 1200 en la wiki).
 	p.current_health = 40
 	var regen_per_second: float = p.base_max_health * p.HEALTH_REGEN_FRACTION

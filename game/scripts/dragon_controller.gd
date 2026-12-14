@@ -41,6 +41,10 @@ const BREATH_MANA_PER_SECOND := 2.0
 const HEALTH_REGEN_FRACTION := 0.02
 var base_max_health := 100
 var _regen_owed := 0.0
+## Runas activas (ver runes.gd) y bonificaciones acumuladas de regeneración y recarga.
+var runes_active := 0
+var rune_regen := 0.0
+var rune_cooldown := 0.0
 
 var _q_held := false
 var _e_held := false
@@ -200,7 +204,7 @@ func _regenerate(delta: float) -> void:
 	if current_health >= max_health:
 		_regen_owed = 0.0
 		return
-	_regen_owed += base_max_health * HEALTH_REGEN_FRACTION * delta
+	_regen_owed += base_max_health * (HEALTH_REGEN_FRACTION + rune_regen) * delta
 	# Margen contra el redondeo al sumar fracciones, como Rejuvenate.
 	var whole := floori(_regen_owed + 0.0001)
 	if whole > 0:

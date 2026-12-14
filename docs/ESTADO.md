@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## Runas · 13 de diciembre de 2026
+
+Rama `feat/runas`, creada sobre `feat/regeneracion-vida` (PR #92).
+
+- **Nuevo:** página de 30 runas que se activan de 2 en 2 al subir de nivel (dato verificado): ataque, vida, regeneración, maná y recarga, con bonificaciones pequeñas.
+- **HUD:** muestra «Runas N/30» con un rombo de color por runa.
+- **Prueba:** nueva `test_runas`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 74/75 en la pasada completa. `test_mana` esperaba 110 de maná máximo sin contar las runas de maná; se corrigió la prueba y pasa sola (10/0). El código del juego no cambió entre la pasada y la corrección.
+
 ## Regeneración de vida · 13 de diciembre de 2026
 
 Rama `feat/regeneracion-vida`, creada sobre `docs/zip-v2.2` (PR #91).
