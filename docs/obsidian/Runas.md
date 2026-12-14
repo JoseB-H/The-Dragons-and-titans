@@ -32,7 +32,22 @@ Hay cinco tipos y una página por defecto (`game/scripts/runes.gd`, `DEFAULT_PAG
   - Cada nivel ganado activa 2 más (`runes.on_level()`, junto al efecto de subida de nivel).
   - En el tutorial y en los modos sin niveles no hay runas.
 - **HUD:** bajo la barra de experiencia se lee «Runas N/30», con un rombo del color de cada tipo por runa activa, en filas de 10.
-- **Pendiente:** elegir la página en «Dragones y equipo», los otros 10 tipos y los grados.
+- **Pendiente:** los otros 10 tipos y los grados.
+
+## Páginas elegibles (PR #94)
+
+La pantalla previa del MOBA, Capture Points y Nethergate ofrece tres páginas. Halvalas entra sin previa y usa la página guardada.
+
+| Página | Ataque | Vida | Regeneración | Maná | Recarga |
+|---|---|---|---|---|---|
+| Equilibrada (por defecto) | 9 | 8 | 4 | 5 | 4 |
+| Ofensiva | 14 | 4 | 0 | 4 | 8 |
+| Defensiva | 4 | 12 | 8 | 6 | 0 |
+
+- La elección se guarda en `user://ajustes.cfg` (`eleccion/runas`) con `DragonRoster.select_rune_page()`.
+- Cada dragón recuerda la página con la que empezó (`rune_page`).
+- La previa también nombra ahora las teclas según el esquema («W tiro potente» con los controles originales) y menciona la R.
+- `test_runas` pasa a 19 comprobaciones.
 
 ## Pruebas
 

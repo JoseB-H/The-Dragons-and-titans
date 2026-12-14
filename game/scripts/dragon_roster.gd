@@ -154,6 +154,9 @@ func _load_choices() -> void:
 	var spells: Array = settings.get_value("eleccion", "hechizos", [])
 	if spells.size() == 2 and StringName(spells[0]) in SPELLS and StringName(spells[1]) in SPELLS and spells[0] != spells[1]:
 		selected_spells.assign([StringName(spells[0]), StringName(spells[1])])
+	var page := StringName(settings.get_value("eleccion", "runas", String(selected_rune_page)))
+	if page in RUNE_PAGES:
+		selected_rune_page = page
 
 
 func _save_choices() -> void:
@@ -162,6 +165,7 @@ func _save_choices() -> void:
 	settings.set_value("eleccion", "dragon", String(selected_id))
 	settings.set_value("eleccion", "arma", String(selected_weapon_id))
 	settings.set_value("eleccion", "hechizos", [String(selected_spells[0]), String(selected_spells[1])])
+	settings.set_value("eleccion", "runas", String(selected_rune_page))
 	if settings.save(SETTINGS) != OK:
 		push_warning("No se pudo guardar la elección.")
 
@@ -196,6 +200,17 @@ func apply_volume() -> void:
 const SPELLS: Array[StringName] = [&"blink", &"rejuvenate", &"iron_hide", &"immunity", &"recall"]
 ## Como en la captura del usuario: D cura (Rejuvenate) y F abre el portal a la base (Recall).
 var selected_spells: Array[StringName] = [&"rejuvenate", &"recall"]
+## Página de runas para la próxima partida (ver runes.gd). Provisional.
+const RUNE_PAGES: Array[StringName] = [&"equilibrada", &"ofensiva", &"defensiva"]
+var selected_rune_page: StringName = &"equilibrada"
+
+
+func select_rune_page(page: StringName) -> bool:
+	if not page in RUNE_PAGES:
+		return false
+	selected_rune_page = page
+	_save_choices()
+	return true
 
 
 ## Elige el hechizo de una ranura (0 = D, 1 = F). Si ya estaba en la otra, las intercambia.

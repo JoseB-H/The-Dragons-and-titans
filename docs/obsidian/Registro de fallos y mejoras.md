@@ -71,6 +71,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-13 | Aspecto | La R del arma se veía igual que el pulso de la E | Las dos usan `pulse_ability.gd` con el mismo anillo cian | Color propio (`tint`) y púas de luz para la R. Revisado con captura | #90 |
 | 2026-12-13 | Pruebas | La prueba no encontraba las dos nubes de Blink por su nombre | Dos nodos con el mismo nombre bajo el mismo padre: Godot renombra el segundo («@CPUParticles3D@…») | Se marcan con un metadato (`blink_puff`) en lugar de buscarlas por nombre | #89 |
 | 2026-12-13 | Aspecto | Las primeras chispas de Rejuvenate apenas se veían junto a las alas | 36 partículas de 6 a 12 cm en una esfera de 1,25 m | 60 partículas de 9 a 18 cm en una esfera de 1,6 m. Revisado con captura | #89 |
+| 2026-12-13 | Menús | La pantalla previa decía «Q tiro potente» aunque los controles originales lo ponen en la W | El texto se escribió con el esquema WASD | Tecla según el esquema; menciona también la R | #94 |
 | 2026-12-13 | Pruebas | `test_mana` fallaba: el maná máximo a nivel 3 era 113 y no 110 | Las runas de maná del nivel 3 también suben el máximo | La prueba suma las runas de maná activas (`runes.count()`) | #93 |
 | 2026-12-13 | Documentación | Las notas de Fidelidad MOBA y Nethergate daban como pendiente el modelo propio de los titanes | Se crearon antes de que se usara `titan.glb` y no se actualizaron | Marcados como hechos, con enlace a la nota del titán | #93 |
 | 2026-12-13 | Juego | El maná máximo era siempre 100, aunque el dragón subiera de nivel | El tope estaba escrito como 100 en varios scripts | `max_mana` en el dragón, que crece con el nivel, y uso de ese valor en la regeneración, el HUD, las pociones, el tesoro y la reaparición | #87 |
@@ -206,6 +207,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Martillo astral y Ascua con modelo propio, a la espalda de la jinete como la guitarra | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-10 | Arena de vuelo y Santuario sobre una isla de adoquín del kit; balizas con runa y haz; panel de estado con la paleta del HUD | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 2026-12-10 | Mire Bog como pantano: claro de barro, charcas, juncos, árboles retorcidos con raíces y musgo, choza de la aldea y anciano con modelo propio | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
+| 2026-12-13 | Tres páginas de runas (equilibrada, ofensiva y defensiva) que se eligen en la pantalla previa y se guardan | [Runas](Runas.md) |
 | 2026-12-13 | Runas: página de 30 que se activa de 2 en 2 por nivel, con cinco tipos y su indicador en el HUD | [Runas](Runas.md) |
 | 2026-12-13 | Regeneración de vida con la proporción de la wiki (2 % de la vida base por segundo) | [Controles y HUD original](Controles%20y%20HUD%20original.md) |
 | 2026-12-13 | ZIP v2.3 (`081c811`, PR #3 a #91) con todo lo implementado, verificado desde una extracción limpia | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |

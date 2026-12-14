@@ -43,6 +43,7 @@ var base_max_health := 100
 var _regen_owed := 0.0
 ## Runas activas (ver runes.gd) y bonificaciones acumuladas de regeneración y recarga.
 var runes_active := 0
+var rune_page: StringName = &""
 var rune_regen := 0.0
 var rune_cooldown := 0.0
 

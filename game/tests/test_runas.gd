@@ -56,5 +56,34 @@ func run() -> void:
 	p.position = a.hoards[0][1]
 	a._physics_process(0.016)
 	expect(a.level_of(p) == 3 and p.runes_active == 6, "Al subir a nivel 3 hay 6 runas activas")
+	# Página elegida antes de la partida: ofensiva.
+	var roster = root.get_node("DragonRoster")
+	expect(roster.selected_rune_page == &"equilibrada", "Página por defecto: equilibrada")
+	expect(roster.select_rune_page(&"ofensiva") and not roster.select_rune_page(&"inventada"), "Se elige la página ofensiva")
+	change_scene_to_file("res://scenes/classic_moba.tscn")
+	await scene_changed
+	await process_frame
+	p = current_scene.player
+	RUNES.on_level(p, 15)
+	expect(p.rune_page == &"ofensiva" and RUNES.count(p).get(&"ataque", 0) == 14 and not RUNES.count(p).has(&"regeneracion"), "La página ofensiva da 14 runas de ataque")
+	for page in RUNES.PAGES:
+		expect(RUNES.PAGES[page].size() == RUNES.SLOTS, "La página %s tiene 30 runas" % page)
+	roster.select_rune_page(&"equilibrada")
+	# La pantalla previa a un modo con niveles ofrece las tres páginas.
+	preload("res://scripts/prematch.gd").prepare("res://scenes/classic_moba.tscn", "El Pacto", "MOBA 5v5")
+	change_scene_to_file("res://scenes/prematch.tscn")
+	await scene_changed
+	await process_frame
+	var pages: Node = current_scene.find_child("PaginasRunas", true, false)
+	expect(pages != null and pages.get_child_count() == 3, "La previa del MOBA muestra las tres páginas de runas")
+	if pages != null:
+		pages.get_child(2).pressed.emit()
+		expect(roster.selected_rune_page == &"defensiva" and pages.get_child(2).button_pressed, "Elegir «Defensiva» la marca y la guarda")
+	roster.select_rune_page(&"equilibrada")
+	preload("res://scripts/prematch.gd").prepare("res://scenes/proving_grounds.tscn", "Proving Grounds", "Tutorial")
+	change_scene_to_file("res://scenes/prematch.tscn")
+	await scene_changed
+	await process_frame
+	expect(current_scene.find_child("PaginasRunas", true, false) == null, "El tutorial no muestra runas")
 	print("Runas: %d comprobaciones, %d fallos" % [checks, failures])
 	quit(1 if failures else 0)

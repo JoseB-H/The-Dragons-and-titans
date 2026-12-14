@@ -26,6 +26,9 @@ var stage := Node3D.new()
 var model: Node3D
 var dragon_buttons: Array[Button] = []
 var weapon_buttons: Array[Button] = []
+var rune_buttons: Array[Button] = []
+## Modos con niveles, donde se activan las runas (runes.gd).
+const RUNE_MODES := ["classic_moba.tscn", "capture_points.tscn", "aram.tscn", "nethergate.tscn"]
 var spell_pickers: Array[OptionButton] = []
 var stats := Label.new()
 var play_button := Button.new()
@@ -272,6 +275,19 @@ func _build_panel() -> Control:
 				_refresh())
 			spells.add_child(picker)
 			spell_pickers.append(picker)
+	if RUNE_MODES.any(func(scene: String): return destination.ends_with(scene)):
+		_section(column, "Página de runas (2 por nivel)")
+		var pages := HBoxContainer.new()
+		pages.name = "PaginasRunas"
+		column.add_child(pages)
+		for page in roster.RUNE_PAGES:
+			var button := _choice(preload("res://scripts/runes.gd").PAGE_NAMES[page])
+			button.set_meta("id", page)
+			button.pressed.connect(func():
+				roster.select_rune_page(page)
+				_refresh())
+			pages.add_child(button)
+			rune_buttons.append(button)
 	stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	stats.add_theme_color_override("font_color", Color(0.9, 0.88, 0.82))
 	column.add_child(stats)
@@ -365,10 +381,14 @@ func _refresh() -> void:
 		button.set_pressed_no_signal(button.get_meta("id") == weapon.id)
 	for slot in spell_pickers.size():
 		spell_pickers[slot].select(roster.SPELLS.find(roster.selected_spells[slot]))
-	stats.text = "%s\n\nSalud %d · Velocidad %s\nBásico con %s: %d daño cada %.2f s\nQ tiro potente: %d daño · E: %s" % [
+	for button in rune_buttons:
+		button.set_pressed_no_signal(button.get_meta("id") == roster.selected_rune_page)
+	# Teclas según el esquema: con los controles originales el tiro potente va en la W.
+	var power_key := "W" if roster.uses_original_controls() else "Q"
+	stats.text = "%s\n\nSalud %d · Velocidad %s\nAliento con %s: %d daño cada %.2f s\n%s tiro potente: %d daño · E: %s · R: estallido" % [
 		profile.description, profile.max_health, String.num(profile.movement_speed, 1),
 		weapon.display_name, weapon.damage_for(profile), weapon.cooldown_for(profile),
-		profile.power_damage, "aura de la Guitarra" if weapon.ability == &"aura" else "pulso de %d daño" % profile.pulse_damage]
+		power_key, profile.power_damage, "aura de la Guitarra" if weapon.ability == &"aura" else "pulso de %d daño" % profile.pulse_damage]
 	play_button.text = _play_text(profile)
 	if shop != null:
 		var record: ConfigFile = roster.training_record()

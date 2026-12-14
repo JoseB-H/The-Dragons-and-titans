@@ -1,5 +1,14 @@
 # Estado del proyecto
 
+## Páginas de runas · 13 de diciembre de 2026
+
+Rama `feat/paginas-runas`, creada sobre `feat/runas` (PR #93).
+
+- **Nuevo:** antes de jugar el MOBA, Capture Points o Nethergate se elige la página de runas: equilibrada, ofensiva o defensiva. La elección se guarda.
+- **Pantalla previa:** las teclas siguen el esquema de controles.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 75/75 pasan.
+
 ## Runas · 13 de diciembre de 2026
 
 Rama `feat/runas`, creada sobre `feat/regeneracion-vida` (PR #92).

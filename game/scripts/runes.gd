@@ -21,6 +21,19 @@ const DEFAULT_PAGE: Array[StringName] = [
 	&"recarga", &"ataque", &"vida", &"regeneracion", &"ataque", &"mana",
 	&"vida", &"recarga", &"ataque", &"vida", &"regeneracion", &"mana",
 ]
+const OFFENSIVE_PAGE: Array[StringName] = [
+	&"ataque", &"recarga", &"ataque", &"vida", &"mana", &"ataque", &"recarga", &"ataque", &"vida", &"mana",
+	&"ataque", &"recarga", &"ataque", &"vida", &"mana", &"ataque", &"recarga", &"ataque", &"vida", &"mana",
+	&"ataque", &"recarga", &"ataque", &"ataque", &"recarga", &"ataque", &"ataque", &"recarga", &"ataque", &"recarga",
+]
+const DEFENSIVE_PAGE: Array[StringName] = [
+	&"vida", &"regeneracion", &"vida", &"mana", &"ataque", &"vida", &"regeneracion", &"vida", &"mana", &"ataque",
+	&"vida", &"regeneracion", &"vida", &"mana", &"ataque", &"vida", &"regeneracion", &"vida", &"mana", &"ataque",
+	&"vida", &"regeneracion", &"vida", &"mana", &"vida", &"regeneracion", &"vida", &"mana", &"regeneracion", &"regeneracion",
+]
+## Páginas que se eligen antes de la partida (DragonRoster.selected_rune_page).
+const PAGES := {&"equilibrada": DEFAULT_PAGE, &"ofensiva": OFFENSIVE_PAGE, &"defensiva": DEFENSIVE_PAGE}
+const PAGE_NAMES := {&"equilibrada": "Equilibrada", &"ofensiva": "Ofensiva", &"defensiva": "Defensiva"}
 const ATTACK := 1
 const HEALTH := 3
 const REGEN := 0.002
@@ -32,10 +45,19 @@ const COOLDOWN := 0.01
 static func on_level(dragon: Node, level: int) -> void:
 	if dragon == null or not "runes_active" in dragon:
 		return
+	if dragon.rune_page == &"":
+		var roster := dragon.get_node_or_null("/root/DragonRoster")
+		dragon.rune_page = roster.selected_rune_page if roster != null else &"equilibrada"
+	var page: Array[StringName] = page_of(dragon)
 	var target := mini(SLOTS, PER_LEVEL * level)
 	while dragon.runes_active < target:
-		apply(dragon, DEFAULT_PAGE[dragon.runes_active])
+		apply(dragon, page[dragon.runes_active])
 		dragon.runes_active += 1
+
+
+static func page_of(dragon: Node) -> Array[StringName]:
+	var id: StringName = dragon.get("rune_page") if dragon.get("rune_page") != null else &""
+	return PAGES.get(id, DEFAULT_PAGE)
 
 
 static func apply(dragon: Node, kind: StringName) -> void:
@@ -62,7 +84,8 @@ static func count(dragon: Node) -> Dictionary:
 	var totals := {}
 	if dragon == null or not "runes_active" in dragon:
 		return totals
+	var page: Array[StringName] = page_of(dragon)
 	for index in dragon.runes_active:
-		var kind: StringName = DEFAULT_PAGE[index]
+		var kind: StringName = page[index]
 		totals[kind] = int(totals.get(kind, 0)) + 1
 	return totals

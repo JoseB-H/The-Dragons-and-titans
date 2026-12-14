@@ -232,8 +232,9 @@ func _draw_top_left(viewport: Vector2) -> void:
 func _draw_runes(at: Vector2, active: int) -> void:
 	const RUNES := preload("res://scripts/runes.gd")
 	KIT.text(self, at + Vector2(-2, 0), "Runas %d/%d" % [active, RUNES.SLOTS], 9, Color("#d8cf8a"))
+	var page: Array[StringName] = RUNES.page_of(arena.player)
 	for index in active:
-		var kind: StringName = RUNES.DEFAULT_PAGE[index]
+		var kind: StringName = page[index]
 		var center := at + Vector2(58 + (index % 10) * 6.5, -7 + floori(index / 10.0) * 6.5)
 		var color: Color = RUNES.TYPES[kind]["color"]
 		KIT.poly(self, PackedVector2Array([center + Vector2(0, -2.8), center + Vector2(2.8, 0), center + Vector2(0, 2.8), center + Vector2(-2.8, 0)]), color)
