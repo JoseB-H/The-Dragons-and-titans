@@ -34,3 +34,7 @@ Los shaders `.gdshader` de esta carpeta son código propio del proyecto.
 `modelos/nucleo_base.glb` y `modelos/nucleo_gema.glb`:
 - Núcleo de La Caldera y la Frontera de Ceniza: zócalo octogonal de cuatro gradas, cuatro garras curvas, dieciséis runas incrustadas y una gema tallada de ocho caras.
 - Se generan con código por `tools/art/build_nucleo.py` (Blender 5.3, `bpy`). Sin recursos del original ni de terceros.
+
+`modelos/torreta.glb`:
+- Torreta de tambor de Capture Points y Proving Grounds: zócalo, tres hiladas de sillares biselados, cornisa con ménsulas y emisor con aletas.
+- Se genera con código por `tools/art/build_torreta.py` (Blender 5.3, `bpy`). Sin recursos del original ni de terceros.

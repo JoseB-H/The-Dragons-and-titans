@@ -86,4 +86,15 @@ El lado cercano de la calle usa dos casas bajas de Blender: una con tejado a cua
 - **Ahora** son un modelo de Blender (`pocion.glb`, de `tools/art/build_pocion.py`): frasco redondo torneado con cuello y labio, líquido que brilla con su color (verde la de salud, azul la de maná), tapón de corcho y cordel atado con lazo.
 - El vidrio es transparente, con reflejo de borde, y ya no modifica el material compartido de `solid()`.
 - **Prueba:** `test_pociones` comprueba los cuatro materiales, que el líquido brille y que el vidrio sea transparente.
+
+## Torretas modeladas (PR #104)
+
+- Al ocupar un punto, aparecen cuatro torretas a su alrededor; las mismas torretas decoran las plazas de Proving Grounds (`pg_props.turret_drum`).
+- **Antes** eran dos cilindros y un cilindro de metal bajo la cúpula de energía.
+- **Ahora** son un modelo de Blender (`torreta.glb`, de `tools/art/build_torreta.py`, 4206 triángulos):
+  - zócalo y tres hiladas de sillares biselados a matajunta;
+  - cornisa con doce ménsulas y aro de la cúpula;
+  - emisor con collarín, tres aletas y punta.
+- La cúpula de energía sigue siendo de Godot (shader `ENERGY`, del color del equipo). La piedra usa el shader de piedra sin juntas pintadas, porque los sillares ya están modelados.
+- **Prueba:** `test_torreta`, 13 comprobaciones.
 Related: [Fidelidad MOBA](Fidelidad%20MOBA.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

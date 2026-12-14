@@ -1,5 +1,16 @@
 # Estado del proyecto
 
+## Torretas modeladas · 14 de diciembre de 2026
+
+Rama `feat/torreta-modelada`, creada sobre `feat/nucleo-modelado` (PR #103).
+
+- Las torretas de Capture Points y de las plazas de Proving Grounds son un modelo de Blender:
+  - sillares biselados;
+  - cornisa con ménsulas;
+  - emisor con aletas bajo la cúpula de energía.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 82/82 pasan.
+
 ## Núcleo modelado · 14 de diciembre de 2026
 
 Rama `feat/nucleo-modelado`, creada sobre `feat/sentinela-jugable` (PR #102).

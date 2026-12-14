@@ -16,6 +16,7 @@ const HOARD_MODEL := preload("res://assets/pg/modelos/tesoro.glb")
 const CAGE_MODEL := preload("res://assets/pg/modelos/jaula.glb")
 const OBELISK_SLABS := preload("res://assets/pg/modelos/obelisco_losas.glb")
 const SHRINE_MODEL := preload("res://assets/pg/modelos/santuario.glb")
+const TURRET_MODEL := preload("res://assets/pg/modelos/torreta.glb")
 const POTION_MODEL := preload("res://assets/pg/modelos/pocion.glb")
 const BOLT_MODEL := preload("res://assets/pg/modelos/saeta.glb")
 const OBELISK_CRYSTALS := preload("res://assets/pg/modelos/obelisco_cristales.glb")
@@ -241,16 +242,19 @@ static func turret_drum(parent: Node3D, at: Vector3, top: float, tint := BLUE_EN
 	var root := Node3D.new()
 	root.position = Vector3(at.x, top, at.z)
 	parent.add_child(root)
-	var stone := shader(STONE, {"blocks": 1.0, "block_size": 0.5, "base": Color("a49d82")})
-	mount(root, cylinder(1.0, 1.15, 1.3, 20), stone, Vector3.UP * 0.65)
-	mount(root, cylinder(1.12, 1.12, 0.18, 20), solid(Color("5b5646"), 0.2, 0.6), Vector3.UP * 1.32)
+	# Tambor de sillares, cornisa con ménsulas y emisor con aletas (tools/art/build_torreta.py).
+	# Los sillares ya están modelados: la piedra solo pone el moteado (sin juntas pintadas).
+	var drum: Node3D = TURRET_MODEL.instantiate()
+	drum.name = "Tambor"
+	root.add_child(drum)
+	override_materials(drum, {"Piedra": shader(STONE, {"blocks": 0.0, "block_size": 0.5, "base": Color("a49d82")}),
+		"Metal": solid(Color("3a352d"), 0.45, 0.45)})
 	var dome := SphereMesh.new()
 	dome.radius = 1.05
 	dome.height = 2.1
 	dome.is_hemisphere = true
 	var shell := mount(root, dome, shader(ENERGY, {"color": tint, "mode": 0, "intensity": 0.8}), Vector3.UP * 1.4)
 	shell.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mount(root, cylinder(0.18, 0.25, 0.9, 10), solid(Color("2f2b26"), 0.4, 0.4), Vector3.UP * 1.85)
 	return root
 
 
