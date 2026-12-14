@@ -30,3 +30,7 @@ Los shaders `.gdshader` de esta carpeta son código propio del proyecto.
 `modelos/pocion.glb`:
 - Frasco de poción del ARAM: frasco redondo torneado con cuello y labio, líquido de superficie plana, tapón de corcho y dos vueltas de cordel con lazo colgando.
 - Se genera con código por `tools/art/build_pocion.py` (Blender 5.3, `bpy`). Sin recursos del original ni de terceros.
+
+`modelos/nucleo_base.glb` y `modelos/nucleo_gema.glb`:
+- Núcleo de La Caldera y la Frontera de Ceniza: zócalo octogonal de cuatro gradas, cuatro garras curvas, dieciséis runas incrustadas y una gema tallada de ocho caras.
+- Se generan con código por `tools/art/build_nucleo.py` (Blender 5.3, `bpy`). Sin recursos del original ni de terceros.

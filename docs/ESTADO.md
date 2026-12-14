@@ -1,5 +1,14 @@
 # Estado del proyecto
 
+## Núcleo modelado · 14 de diciembre de 2026
+
+Rama `feat/nucleo-modelado`, creada sobre `feat/sentinela-jugable` (PR #102).
+
+- **Núcleo de La Caldera y la Frontera de Ceniza:** es un modelo de Blender. Tiene un zócalo octogonal con cuatro garras curvas y dieciséis runas, y una gema tallada.
+- **Color y caída:** la gema y las runas brillan con el color del equipo y se apagan cuando cae el núcleo.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 81/81 pasan. Incluye los cambios de #102.
+
 ## Sentinela jugable y pociones modeladas · 14 de diciembre de 2026
 
 Rama `feat/sentinela-jugable`, creada sobre `feat/balista-modelada` (PR #101).

@@ -95,4 +95,16 @@ Cada bando del MOBA tiene ahora una de cada tipo (`classic_moba._tower_element`)
   - Dibujo propio.
   - La prueba comprueba los emblemas (12 comprobaciones).
 
+
+## Núcleo modelado de La Caldera y la Frontera de Ceniza (PR #103)
+
+El núcleo genérico (`siege_core.gd` sin `skin`), el que se defiende en La Caldera (2 contra 2) y en la Frontera de Ceniza (5 contra 5), era un cilindro de ocho lados, un prisma, cuatro cajas y un toro. Ahora son dos modelos de Blender, de `tools/art/build_nucleo.py`, ambos de diseño propio:
+
+- **`nucleo_base.glb`** (1088 triángulos):
+  - zócalo octogonal de cuatro gradas;
+  - cuatro garras curvas de metal oscuro («Marco») que se abren desde las esquinas y se cierran sobre la gema;
+  - dieciséis runas incrustadas en la grada alta («Runa»).
+- **`nucleo_gema.glb`** (32 triángulos): gema tallada de ocho caras con cintura («Cristal»). Es `gem_node`, la pieza que se oculta y estalla.
+- La gema y las runas comparten el material del color del equipo y se apagan cuando cae el núcleo. El escudo de cristal se conserva.
+- **Prueba:** `test_nucleo`, 11 comprobaciones.
 Related: [Alcances y proyectiles](Alcances%20y%20proyectiles.md) · [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)
