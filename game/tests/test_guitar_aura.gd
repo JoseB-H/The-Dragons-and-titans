@@ -15,7 +15,7 @@ func expect(ok: bool, label: String) -> void:
 func run() -> void:
 	var roster = root.get_node("DragonRoster")
 	expect(roster.selected_weapon().id == &"guitarra", "La guitarra es el arma por defecto")
-	expect(roster.get_weapons().size() == 3 and roster.get_weapons()[2].ability == &"aura", "Ascua y Martillo conservan su orden; la guitarra aporta el aura")
+	expect(roster.get_weapons().size() == 4 and roster.get_weapons()[2].ability == &"aura", "Ascua y Martillo conservan su orden; la guitarra aporta el aura")
 	change_scene_to_file("res://scenes/proving_grounds.tscn")
 	await scene_changed
 	var game = current_scene

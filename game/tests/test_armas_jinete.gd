@@ -15,7 +15,7 @@ func expect(ok: bool, label: String) -> void:
 func run() -> void:
 	var roster = root.get_node("DragonRoster")
 	var presentation_script := preload("res://scripts/dragon_presentation.gd")
-	expect(presentation_script.WEAPON_MODELS.size() == 3, "Las tres armas tienen modelo")
+	expect(presentation_script.WEAPON_MODELS.size() == 4, "Las cuatro armas tienen modelo")
 	for weapon_id in [&"martillo", &"ascua", &"guitarra"]:
 		roster.select_weapon(weapon_id)
 		change_scene_to_file("res://scenes/proving_grounds.tscn")

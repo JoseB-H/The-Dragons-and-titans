@@ -190,4 +190,27 @@ Hasta ahora, Sentinela solo lo llevaban los bots. Pasa a ser el tercer dragón q
   - `test_onix` (10).
   - Cuentan cuatro dragones: `test_dragon_profiles`, `test_dragon_selection`, `test_previa`, `test_acabado_dragones` y `test_retratos_window`. Esta última ahora espera a los retratos que el HUD aún no había pedido.
 
+
+## Tridente, cuarta arma (PR #107)
+
+El original tenía más de treinta armas (ficha de Steam). El proyecto llega a cuatro con el Tridente, de diseño propio.
+
+- **Modelo:** `tridente.glb`, generado por `tools/art/build_armas.py` (2618 triángulos).
+  - Asta de madera de deriva con tres vueltas de cuerda y contera de acero.
+  - Travesaño en media luna con una perla de marea que brilla.
+  - Tres púas con lengüeta; la central es la más larga.
+  - Lo lleva la jinete a la espalda, como las demás armas. Los materiales nuevos se crean después de las otras armas para no alterar sus texturas aleatorias.
+- **Datos** (`data/weapons/tridente.tres`, cifras provisionales):
+  - daño ×1,3 y recarga ×1,4;
+  - color aguamarina;
+  - R «marea»: 25 de daño en 7,5 m, la R de mayor radio y menor daño.
+- **Interfaz:**
+  - icono propio (asta y tres púas) en la lista de aliados;
+  - botón en «Elige tu dragón» y en la previa. Se llama «Tridente» porque «Tridente de marea» no cabía en el botón de la previa.
+  - La previa nombra ahora la R de cada arma (llamarada, sismo que aturde, acorde o marea) en lugar de «estallido» para todas.
+- **Bots:** los Ónix de los modos 5 contra 5 llevan el tridente (`enemy_controller.BOT_WEAPONS`).
+- **Pruebas:**
+  - `test_tridente` (6);
+  - `test_armas_jinete` y `test_guitar_aura` cuentan cuatro armas.
+
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md)

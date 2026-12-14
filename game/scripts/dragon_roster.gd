@@ -34,11 +34,13 @@ func select_dragon(id: StringName) -> bool:
 const EMBER := preload("res://data/weapons/ascua.tres")
 const HAMMER := preload("res://data/weapons/martillo.tres")
 const GUITAR := preload("res://data/weapons/guitarra.tres")
+## Cuarta arma (diseño propio): tridente de marea, con una R de mayor alcance.
+const TRIDENT := preload("res://data/weapons/tridente.tres")
 ## La guitarra de la jinete es el arma por defecto del proyecto.
 var selected_weapon_id: StringName = &"guitarra"
 
 func get_weapons() -> Array[Resource]:
-	return [EMBER, HAMMER, GUITAR]
+	return [EMBER, HAMMER, GUITAR, TRIDENT]
 
 func selected_weapon() -> Resource:
 	for item: Resource in get_weapons():

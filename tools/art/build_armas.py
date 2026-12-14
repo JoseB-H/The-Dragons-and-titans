@@ -1,9 +1,9 @@
-"""Armas del jinete (diseño original): Martillo astral y Ascua, con Blender 5.3 (bpy).
+"""Armas del jinete (diseño original): Martillo astral, Ascua y Tridente de marea, con Blender 5.3 (bpy).
 
 Uso: python3 build_armas.py   (módulo bpy 5.3)  o  blender -b --python build_armas.py
 Ejes: X derecha, Y a lo largo del arma (hacia la cabeza), Z hacia el frente.
 Origen = empuñadura, como la guitarra, para colgarlas igual a la espalda de la jinete.
-Salidas: martillo.glb, ascua.glb, armas.blend. No usa recursos de terceros.
+Salidas: martillo.glb, ascua.glb, tridente.glb, armas.blend. No usa recursos de terceros.
 """
 import math
 import os
@@ -242,8 +242,34 @@ A.append(sphere("ACore", (0, 0.57, 0), 0.034, "EmberCore", ac, scale=(1, 1.3, 1)
 A.append(cone("AFerrule", (0, -0.62, 0), (0, -0.70, 0), 0.022, "Bronze", ac, 8))
 ember = finish(A, "Ascua", ac)
 
+# ======================================================================= TRIDENTE DE MAREA
+# Materiales creados después de las otras armas: no alteran sus texturas aleatorias.
+MAT["Driftwood"] = material("Driftwood", (92, 78, 62), 0.8, var=0.07, grad=0.2)
+MAT["TideSteel"] = material("TideSteel", (168, 196, 200), 0.3, 0.85)
+MAT["Pearl"] = material("Pearl", (90, 230, 235), 0.25, emit=3.0)
+T = []
+tc = collection("Tridente")
+# asta de madera de deriva con tres vueltas de cuerda y contera de acero
+T.append(tube("TShaft", [(0, -0.66, 0), (0, 0.0, 0.0), (0, 0.42, 0)], [0.019, 0.021, 0.022], "Driftwood", tc, sub=1))
+for k in range(3):
+    T.append(tube(f"TWrap{k}", [(0, -0.22 + k * 0.05, 0), (0, -0.195 + k * 0.05, 0)], [0.027, 0.027], "Grip", tc, sub=0))
+T.append(cone("TFerrule", (0, -0.66, 0), (0, -0.74, 0), 0.02, "TideSteel", tc, 8))
+# travesaño curvo, como una media luna, y perla de marea en el centro
+T.append(tube("TCross", [(-0.13, 0.50, 0), (-0.06, 0.45, 0), (0.06, 0.45, 0), (0.13, 0.50, 0)], [0.014, 0.018, 0.018, 0.014], "TideSteel", tc, sub=1))
+T.append(tube("TCollar", [(0, 0.41, 0), (0, 0.47, 0)], [0.03, 0.026], "TideSteel", tc, sub=0))
+T.append(sphere("TPearl", (0, 0.47, 0.028), 0.026, "Pearl", tc))
+# tres púas: la central más larga; las laterales nacen del travesaño y se abren un poco
+for x, top, lean in ((0.0, 0.84, 0.0), (-0.13, 0.72, -0.03), (0.13, 0.72, 0.03)):
+    base_y = 0.47 if x == 0 else 0.5
+    T.append(tube(f"TProng{x}", [(x, base_y, 0), (x + lean * 0.5, (base_y + top) / 2, 0), (x + lean, top - 0.06, 0)], [0.013, 0.012, 0.011], "TideSteel", tc, sub=1))
+    T.append(cone(f"TTip{x}", (x + lean, top - 0.07, 0), (x + lean, top, 0), 0.024, "TideSteel", tc, 4))
+    # lengüeta: púa corta hacia atrás bajo la punta
+    side = -1 if x <= 0 else 1
+    T.append(cone(f"TBarb{x}", (x + lean, top - 0.065, 0), (x + lean + side * 0.03, top - 0.11, 0), 0.008, "TideSteel", tc, 4))
+trident = finish(T, "TridenteMarea", tc)
+
 # ======================================================================= informe y exportación
-for ob in (hammer, ember):
+for ob in (hammer, ember, trident):
     tris = sum(len(p.vertices) - 2 for p in ob.data.polygons)
     bb = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
     mn = [round(min(v[i] for v in bb), 2) for i in range(3)]
@@ -251,7 +277,7 @@ for ob in (hammer, ember):
     print(f"{ob.name}: TRIANGULOS {tris} CAJA {mn} {mx}")
 
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT / "armas.blend"))
-for ob, fname in ((hammer, "martillo.glb"), (ember, "ascua.glb")):
+for ob, fname in ((hammer, "martillo.glb"), (ember, "ascua.glb"), (trident, "tridente.glb")):
     bpy.ops.object.select_all(action="DESELECT")
     ob.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str(OUT / fname), export_format="GLB", use_selection=True, export_yup=True)

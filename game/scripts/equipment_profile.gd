@@ -13,7 +13,8 @@ extends Resource
 ## arma (wiki «Getting Started»). Diseño propio, provisional:
 ##   &"llamarada" (Ascua): estallido de fuego con más daño;
 ##   &"sismo" (Martillo astral): estallido que aturde a los alcanzados;
-##   &"acorde" (Guitarra): estallido dorado de mayor radio.
+##   &"acorde" (Guitarra): estallido dorado de mayor radio;
+##   &"marea" (Tridente): ola ancha y más débil, la de mayor radio.
 @export var r_ability: StringName = &"acorde"
 
 func damage_for(dragon: Resource) -> int:

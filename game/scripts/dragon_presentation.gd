@@ -14,6 +14,7 @@ const WEAPON_MODELS := {
 	&"guitarra": GUITAR,
 	&"martillo": preload("res://assets/weapons/martillo.glb"),
 	&"ascua": preload("res://assets/weapons/ascua.glb"),
+	&"tridente": preload("res://assets/weapons/tridente.glb"),
 }
 ## Punto de la silla en el espacio del modelo, medido sobre el lomo de cada dragón.
 ## Dragones v3: Cobre y Jade comparten cuerpo, así que la silla está en el mismo sitio.

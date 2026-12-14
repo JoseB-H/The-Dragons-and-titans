@@ -353,6 +353,8 @@ const R_ABILITIES := {
 	&"llamarada": {"damage": 45, "radius": 5.0, "stun": 0.0, "tint": Color(1.0, 0.45, 0.12)},
 	&"sismo": {"damage": 30, "radius": 5.0, "stun": 0.9, "tint": Color(0.5, 0.72, 1.0)},
 	&"acorde": {"damage": 35, "radius": 6.0, "stun": 0.0, "tint": Color(1.0, 0.68, 0.22)},
+	# Tridente: ola ancha y más débil (diseño propio, cifras provisionales).
+	&"marea": {"damage": 25, "radius": 7.5, "stun": 0.0, "tint": Color(0.35, 0.9, 0.95)},
 }
 var r_kind: StringName = &"acorde"
 

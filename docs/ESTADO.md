@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## Tridente, cuarta arma · 14 de diciembre de 2026
+
+Rama `feat/tridente`, creada sobre `feat/hud-duelo` (PR #106).
+
+- **Tridente:** arma nueva de diseño propio, modelada en Blender. Su R, «marea», es la de mayor radio y menor daño.
+- **Previa:** nombra la R de cada arma.
+- **Bots:** los Ónix lo llevan.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 85/85 pasan.
+
 ## HUD del original en Santuario y Mire Bog · 14 de diciembre de 2026
 
 Rama `feat/hud-duelo`, creada sobre `feat/dragon-onix` (PR #105).

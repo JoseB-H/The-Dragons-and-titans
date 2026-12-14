@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #107 Tridente | ver PR #107 | 85/85 pasan | `test_tridente` 6/0, `test_armas_jinete` 13/0, `test_guitar_aura` 22/0, `test_r_arma` 8/0, `test_equipment` 225/0, `test_previa` 19/0, `test_dragon_selection` 96/0 | Jinete con el tridente; previa y selector con cuatro armas (capturas 1280×720) |
 | #106 HUD de duelo | ver PR #106 | 84/84 pasan | `test_hud_duelo_window` 17/0, `test_mire_bog` 9/0, `test_arena_isla` 10/0, `test_codex_modes` 24/0 | Santuario y Mire Bog con el HUD del original (capturas 1280×720) |
 | #105 Ónix | ver PR #105 | 83/83 pasan | `test_onix` 10/0, `test_sentinela` 12/0, `test_dragon_profiles` 64/0, `test_dragon_selection` 96/0, `test_ataque_w` 10/0, `test_previa` 19/0, `test_acabado_dragones` 13/0, `test_retratos_window` 10/0 | Ónix con la jinete, previa del MOBA con Ónix y «Elige tu dragón» con cuatro tarjetas (707 px de alto) |
 | #104 Torretas modeladas | ver PR #104 | 82/82 pasan | `test_torreta` 13/0, `test_capture_mejoras` 6/0, `test_proving_grounds` sin fallos | Torretas de un punto ocupado en Capture Points (captura 1280×720) |

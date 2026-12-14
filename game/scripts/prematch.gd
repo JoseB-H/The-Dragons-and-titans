@@ -386,10 +386,12 @@ func _refresh() -> void:
 	# Teclas según el esquema: con los controles originales el tiro potente va en la W.
 	var power_key := "W" if roster.uses_original_controls() else "Q"
 	var power_name: String = {&"explosion": "explosión", &"enredo": "enredo que aturde", &"cadena": "hielo en cadena", &"drenaje": "robo de vida"}.get(profile.power_kind, "tiro potente")
-	stats.text = "%s\n\nSalud %d · Velocidad %s\nAliento con %s: %d daño cada %.2f s\n%s %s: %d daño · E: %s · R: estallido" % [
+	# Nombre de la R de cada arma (equipment_profile.r_ability).
+	var r_name: String = {&"llamarada": "llamarada", &"sismo": "sismo que aturde", &"acorde": "acorde", &"marea": "marea"}.get(weapon.r_ability, "estallido")
+	stats.text = "%s\n\nSalud %d · Velocidad %s\nAliento con %s: %d daño cada %.2f s\n%s %s: %d daño · E: %s · R: %s" % [
 		profile.description, profile.max_health, String.num(profile.movement_speed, 1),
 		weapon.display_name, weapon.damage_for(profile), weapon.cooldown_for(profile),
-		power_key, power_name, profile.power_damage, "aura de la Guitarra" if weapon.ability == &"aura" else "pulso de %d daño" % profile.pulse_damage]
+		power_key, power_name, profile.power_damage, "aura de la Guitarra" if weapon.ability == &"aura" else "pulso de %d daño" % profile.pulse_damage, r_name]
 	play_button.text = _play_text(profile)
 	if shop != null:
 		var record: ConfigFile = roster.training_record()

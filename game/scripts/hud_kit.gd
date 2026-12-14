@@ -23,7 +23,7 @@ const TEAM_RED := Color("#d61f1f")
 const RUNE_GREEN := Color("#5f9c45")
 ## Color de cada dragón en su retrato del HUD (cabeza en la barra y lista del equipo).
 const PORTRAIT_COLORS := {&"cobre": Color("#c8742e"), &"jade": Color("#3fae6a"), &"sentinela": Color("#86b9dc"), &"onix": Color("#9a6ad0")}
-const WEAPON_TINTS := {&"ascua": Color("#ff8a3a"), &"martillo": Color("#c3c9d1"), &"guitarra": Color("#ff73a0")}
+const WEAPON_TINTS := {&"ascua": Color("#ff8a3a"), &"martillo": Color("#c3c9d1"), &"guitarra": Color("#ff73a0"), &"tridente": Color("#5ae6f0")}
 
 
 static func text(ci: CanvasItem, pos: Vector2, value: String, size: int, color: Color,
@@ -563,6 +563,13 @@ static func weapon_icon(ci: CanvasItem, rect: Rect2, id: StringName) -> void:
 			ci.draw_circle(c + Vector2(-r * 0.25, r * 0.25), r * 0.45, tint)
 			ci.draw_circle(c + Vector2(r * 0.05, -r * 0.05), r * 0.3, tint)
 			ci.draw_circle(c + Vector2(-r * 0.2, r * 0.2), r * 0.13, Color(0.1, 0.05, 0.05))
+		&"tridente":
+			# Asta en diagonal y tres púas abiertas en la punta.
+			var head := c + Vector2(r * 0.35, -r * 0.35)
+			ci.draw_line(c + Vector2(-r * 0.7, r * 0.7), head, Color("#8a7458"), r * 0.18, true)
+			for k in 3:
+				var a := -PI / 4 + (k - 1) * 0.5
+				ci.draw_line(head, head + Vector2(cos(a), sin(a)) * r * 0.55, tint, r * 0.14, true)
 		_:
 			ci.draw_circle(c, r * 0.4, tint)
 	ci.draw_rect(rect, BRONZE, false, 1.0)
