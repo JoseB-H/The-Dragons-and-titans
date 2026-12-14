@@ -15,6 +15,10 @@ const EFFECT_SCENE := preload("res://scenes/pulse_effect.tscn")
 
 var cooldown_remaining: float = 0.0
 var effects_parent: Node3D
+## Color del anillo (blanco = el cian del pulso de la E). La R del arma usa oro.
+var tint := Color.WHITE
+## Segundos de aturdimiento a los alcanzados (0 = no aturde).
+var stun_seconds := 0.0
 var _activating := false
 
 
@@ -26,7 +30,7 @@ func try_activate() -> bool:
 	if not is_inside_tree() or is_queued_for_deletion() or _activating or cooldown_remaining > 0.0:
 		return false
 	var actor := get_parent() as COMBAT_ACTOR
-	if actor == null or not actor.can_act():
+	if actor == null or not actor.can_act() or actor.is_stunned():
 		return false
 	if not is_instance_valid(effects_parent) or not effects_parent.is_inside_tree() or effects_parent.is_queued_for_deletion():
 		return false
@@ -40,6 +44,7 @@ func try_activate() -> bool:
 	var effect := EFFECT_SCENE.instantiate() as Node3D
 	effect.radius = radius
 	effect.lifetime = effect_duration
+	effect.tint = tint
 	# El contenedor administra la vida del VFX; su escala no cambia el alcance.
 	effect.top_level = true
 	effect.position = origin
@@ -61,7 +66,10 @@ func try_activate() -> bool:
 		var offset: Vector3 = candidate.global_position - origin
 		if offset.x * offset.x + offset.z * offset.z <= radius_squared:
 			candidate.take_damage(pulse_damage, source_faction)
+			if stun_seconds > 0.0 and candidate.has_method("stun") and candidate.is_alive():
+				candidate.stun(stun_seconds)
 	if is_instance_valid(self):
 		_activating = false
 		activated.emit()
+		preload("res://scripts/sfx.gd").play_at(actor, &"pulso", -3.0)
 	return true

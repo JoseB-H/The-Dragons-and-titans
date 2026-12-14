@@ -31,7 +31,7 @@ func capture(name: String) -> void:
 func run() -> void:
 	change_scene_to_file("res://scenes/dragon_selection.tscn")
 	await scene_changed
-	var button: Button = current_scene.get_node("Margin/Content/SiegeButton")
+	var button: Button = current_scene.get_node("Margin/Content/ModeRow/SiegeButton")
 	await capture("menu")
 	check(button.visible and button.get_global_rect().end.y <= root.get_visible_rect().end.y, "Selector muestra Asedio")
 	button.pressed.emit()
@@ -71,6 +71,9 @@ func run() -> void:
 	arena.player.position = Vector3(0, 1.5, -4)
 	var before: int = arena.rival_core.current_health
 	check(not arena.home_core.take_damage(50, arena.player.faction), "El núcleo rechaza daño aliado")
+	# Desde el PR #76 la torre aliada alcanza 13 m (todo este mapa): se detiene para que
+	# sus disparos no creen impactos nuevos mientras se comprueba que caducan.
+	arena.home_tower.combat_enabled = false
 	var impacts: Array[Node3D] = []
 	var observe_impact := func(node: Node):
 		if node.is_in_group("equipment_impacts"):
@@ -112,7 +115,7 @@ func run() -> void:
 	check(arena.state == 2, "La caída del núcleo aliado tiene prioridad en empate")
 	arena.return_to_selection()
 	await scene_changed
-	check(current_scene.has_node("Margin/Content/SiegeButton"), "Retorno al selector")
+	check(current_scene.has_node("Margin/Content/ModeRow/SiegeButton"), "Retorno al selector")
 	print("Asedio: %d comprobaciones, %d fallos" % [checks, failures])
 	quit(int(failures != 0))
 
