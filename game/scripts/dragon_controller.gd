@@ -137,7 +137,7 @@ func _apply_profile(profile: Resource) -> void:
 	power_weapon.pierce = profile.power_kind == &"rafaga"
 	power_weapon.spread = 1 if profile.power_kind == &"abanico" else 0
 	# La ráfaga de Tifón suena a viento; las demás W, al tiro potente.
-	power_weapon.sound = &"rafaga" if profile.power_kind == &"rafaga" else &"tiro_potente"
+	power_weapon.sound = {&"rafaga": &"rafaga", &"abanico": &"burbujas"}.get(profile.power_kind, &"tiro_potente")
 	if profile.breath_color != Color.WHITE:
 		power_weapon.projectile_tint = profile.breath_color.lightened(0.15)
 		power_weapon.luminous_trail = true

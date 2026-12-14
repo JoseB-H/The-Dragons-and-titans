@@ -333,6 +333,26 @@ static Buf rafaga(void) {
     return b;
 }
 
+/* W de Carpa: tres burbujas que revientan (tonos que suben deprisa, como gotas) con un
+   chapoteo suave de fondo. */
+static Buf burbujas(void) {
+    Buf b = buf(0.6f); LP f = {0};
+    const float start[3] = {0.0f, 0.06f, 0.11f};
+    const float base[3] = {520.0f, 640.0f, 760.0f};
+    for (int i = 0; i < b.n; i++) {
+        float t = (float)i / RATE, v = 0;
+        for (int k = 0; k < 3; k++) {
+            if (t >= start[k]) {
+                float u = t - start[k];
+                float freq = base[k] * (1.0f + 4.0f * u);
+                v += sinf(2 * PI * freq * u) * env(u, 0.002f, 0.05f);
+            }
+        }
+        b.s[i] = v + lp(&f, noise(), 700.0f) * env(t, 0.01f, 0.2f) * 0.5f;
+    }
+    return b;
+}
+
 int main(int argc, char **argv) {
     const char *dir = argc > 1 ? argv[1] : ".";
     save(dir, "disparo.wav", disparo(), 0.7f);
@@ -355,5 +375,6 @@ int main(int argc, char **argv) {
     save(dir, "escarcha.wav", escarcha(), 0.55f);
     save(dir, "drenaje.wav", drenaje(), 0.6f);
     save(dir, "rafaga.wav", rafaga(), 0.6f);
+    save(dir, "burbujas.wav", burbujas(), 0.6f);
     return 0;
 }

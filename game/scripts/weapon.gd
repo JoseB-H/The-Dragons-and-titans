@@ -87,6 +87,7 @@ func _launch(actor: CharacterBody3D, flat_direction: Vector3, shot_damage: int) 
 	projectile.chain_count = chain_count
 	projectile.lifesteal = lifesteal
 	projectile.pierce = pierce
+	projectile.bubble = spread > 0
 	projectile.lifesteal_source = actor
 	if homing_turn > 0.0:
 		projectile.homing_turn = homing_turn

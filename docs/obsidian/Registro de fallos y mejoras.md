@@ -226,6 +226,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Martillo astral y Ascua con modelo propio, a la espalda de la jinete como la guitarra | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-10 | Arena de vuelo y Santuario sobre una isla de adoquín del kit; balizas con runa y haz; panel de estado con la paleta del HUD | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 2026-12-10 | Mire Bog como pantano: claro de barro, charcas, juncos, árboles retorcidos con raíces y musgo, choza de la aldea y anciano con modelo propio | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
+| 2026-12-14 | W de Carpa con aspecto de burbuja y sonido propio | [Equipo por defecto](Equipo%20por%20defecto.md) · [Sonido propio](Sonido%20propio.md) |
 | 2026-12-14 | Carpa, dragón koi jugable (aletas que baten como alas, W de tres burbujas en abanico); seis dragones en la selección | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-14 | Dragones del atlas a resolución completa con suavizado: ya no se ven borrosos | [Menús y carga](Men%C3%BAs%20y%20carga.md) |
 | 2026-12-14 | Sonido de viento para la W de Tifón; retrato de Tifón centrado en su cabeza | [Equipo por defecto](Equipo%20por%20defecto.md) · [Sonido propio](Sonido%20propio.md) |

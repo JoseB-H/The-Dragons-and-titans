@@ -317,4 +317,10 @@ Según la reseña de PC Gamer, el original tenía también dragones koi japonese
   - Entre los bots: los seis puestos de bot de los modos 5 contra 5 llevan los seis dragones.
 - **Pruebas:** `test_carpa` (16), y los conteos suben a seis dragones.
 
+
+## Burbujas de Carpa (PR #115)
+
+- Los tres proyectiles de la W de Carpa se ven como burbujas: esfera de vidrio azulado translúcido con borde iluminado y un reflejo blanco (`projectile.bubble`, `_make_bubble`).
+- **Prueba:** `test_carpa` pasa a 18 comprobaciones (sonido y aspecto de burbuja).
+
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md)

@@ -133,6 +133,8 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #115 Burbujas de Carpa | ver PR #115 | 89/89 pasan | `test_carpa` 18/0, `test_tifon` 17/0, `test_sfx` 31/0, `test_ataque_w` 10/0 | — |
+| ZIP v3.1 | `9477cf3` | `unzip -t` sin errores; importación limpia desde la extracción (0 errores); `test_carpa` 16/0, `test_tifon` 17/0 y `test_dragon_selection` 126/0 pasan | — | — |
 | #114 Carpa | ver PR #114 | 89/89 pasan | `test_carpa` 16/0, `test_dragon_profiles` 66/0, `test_dragon_selection` 126/0, `test_previa` 20/0, `test_aram_azar` 7/0, `test_tifon` 17/0, `test_onix` 10/0, `test_ataque_w` 10/0, `test_equipment` 225/0 | Selector con seis tarjetas (711 px) y previa con Carpa (capturas 1280×720) |
 | #113 Atlas nítido | ver PR #113 | 88/88 pasan | `test_previa` 20/0 | Atlas con los dragones nítidos (captura 1280×720) |
 | ZIP v3.0 | `403aa46` | `unzip -t` sin errores; importación limpia desde la extracción (0 errores); `test_tifon` 17/0, `test_estelas` 7/0, `test_dragon_selection` 111/0 y `test_hud_duelo_window` 17/0 pasan | — | — |

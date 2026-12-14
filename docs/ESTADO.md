@@ -1,5 +1,14 @@
 # Estado del proyecto
 
+## Burbujas de Carpa · 14 de diciembre de 2026
+
+Rama `feat/sonido-burbujas`, creada sobre `feat/dragon-carpa` (PR #114).
+
+- **W de Carpa:** se ve como tres burbujas de vidrio azulado y suena a burbujas que revientan.
+- **ZIP v3.1:** registrado.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 89/89 pasan.
+
 ## Carpa, dragón koi · 14 de diciembre de 2026
 
 Rama `feat/dragon-carpa`, creada sobre `feat/atlas-nitido` (PR #113).

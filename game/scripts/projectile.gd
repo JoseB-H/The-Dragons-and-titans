@@ -32,6 +32,8 @@ var lifesteal_source: Node3D
 ## W de Tifón: la ráfaga atraviesa a los enemigos y daña una vez a cada uno.
 var pierce := false
 var _pierced: Array[Node] = []
+## W de Carpa: el proyectil se ve como una burbuja (vidrio azulado con reflejo).
+var bubble := false
 const CHAIN_RADIUS := 6.0
 const CHAIN_SHARE := 0.6
 const SPLASH_SHARE := 0.6
@@ -54,6 +56,8 @@ func _ready() -> void:
 				material.emission = visual_tint
 				material.emission_energy_multiplier = 1.8
 				child.material_override = material
+	if bubble:
+		_make_bubble()
 	direction = Vector3(direction.x, 0.0, direction.z).normalized()
 	_remaining_lifetime = maxf(lifetime, 0.0)
 	if luminous_trail and not direction.is_zero_approx():
@@ -219,6 +223,36 @@ func _drain(struck: Node3D) -> void:
 	if scene != null:
 		preload("res://scripts/lightning_fx.gd").bolt(scene, struck.global_position + Vector3.UP * 0.4,
 			lifesteal_source.global_position + Vector3.UP * 0.4, Color(0.75, 0.4, 1.0), &"drain_bolts")
+
+
+## Burbuja: esfera translúcida con borde iluminado y un reflejo blanco arriba.
+func _make_bubble() -> void:
+	var visual := get_node_or_null("Visual") as MeshInstance3D
+	if visual == null:
+		return
+	var glass := StandardMaterial3D.new()
+	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass.albedo_color = Color(0.7, 0.92, 1.0, 0.35)
+	glass.roughness = 0.05
+	glass.rim_enabled = true
+	glass.rim = 1.0
+	glass.emission_enabled = true
+	glass.emission = Color(0.35, 0.7, 0.9)
+	glass.emission_energy_multiplier = 0.6
+	visual.material_override = glass
+	var shine := MeshInstance3D.new()
+	shine.name = "Reflejo"
+	var dot := SphereMesh.new()
+	dot.radius = 0.06
+	dot.height = 0.12
+	shine.mesh = dot
+	var white := StandardMaterial3D.new()
+	white.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	white.albedo_color = Color(1, 1, 1, 0.9)
+	white.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	shine.material_override = white
+	shine.position = Vector3(-0.08, 0.14, 0.05) * visual.scale.x
+	add_child(shine)
 
 
 func _retire() -> void:

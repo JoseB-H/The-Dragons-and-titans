@@ -56,4 +56,12 @@ Dos sonidos nuevos, añadidos al final de `main()` en `tools/audio/sintetizar.c`
 - Suena al lanzar la W de Tifón (`power_weapon.sound`).
 - Se añadió al final de `main()`: los WAV anteriores no cambian, comprobado con `cmp`.
 
+
+## Burbujas (PR #115)
+
+- **`burbujas.wav`** (0,6 s): tres gotas, tonos que suben deprisa y revientan, con un chapoteo suave de fondo.
+- Suena al lanzar la W de Carpa.
+- Se añadió al final de `main()`: los WAV anteriores no cambian, comprobado con `cmp`.
+- El sonido de la W se elige ahora con una tabla por tipo de W (`rafaga`, `abanico`; el resto, `tiro_potente`).
+
 Related: [Equipo por defecto](Equipo%20por%20defecto.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)
