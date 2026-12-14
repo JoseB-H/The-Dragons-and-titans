@@ -1,0 +1,33 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dragon_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+id = &"onix"
+display_name = "Ónix"
+description = "Pesado y resistente. Su W roba vida al enemigo. Valores provisionales."
+max_health = 120
+movement_speed = 5.5
+basic_damage = 22
+basic_cooldown = 0.45
+basic_projectile_speed = 26.0
+basic_projectile_lifetime = 2.0
+basic_spawn_distance = 1.9
+power_damage = 40
+power_cooldown = 3.0
+power_projectile_speed = 32.0
+power_projectile_lifetime = 2.0
+power_spawn_distance = 1.9
+pulse_damage = 32
+pulse_radius = 4.5
+pulse_cooldown = 4.5
+pulse_effect_duration = 0.5
+body_color = Color(0.2, 0.15, 0.26, 1)
+accent_color = Color(0.62, 0.42, 0.86, 1)
+wing_color = Color(0.21, 0.08, 0.27, 1)
+basic_range = 11.0
+power_range = 13.0
+basic_homing_turn = 0.0
+breath_color = Color(0.74, 0.4, 1, 1)
+power_kind = &"drenaje"
