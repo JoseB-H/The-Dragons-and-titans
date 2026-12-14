@@ -1,5 +1,14 @@
 # Estado del proyecto
 
+## Atlas nítido · 14 de diciembre de 2026
+
+Rama `feat/atlas-nitido`, creada sobre `feat/tifon-sonido-retrato` (PR #112).
+
+- **Atlas:** los dragones que lo sobrevuelan se dibujan a resolución completa con suavizado. Antes se veían borrosos.
+- **ZIP v3.0:** registrado.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 88/88 pasan.
+
 ## Sonido y retrato de Tifón · 14 de diciembre de 2026
 
 Rama `feat/tifon-sonido-retrato`, creada sobre `feat/tifon-jugable` (PR #111).

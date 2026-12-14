@@ -67,4 +67,13 @@ En el mapa del mundo del video A (0:30), cada destino tiene un rótulo con su no
 
 El estilo es propio: no se copian el pergamino ni los rótulos del original. **Prueba:** `test_marcadores_atlas` (5 comprobaciones).
 
+
+## Dragones del atlas nítidos (PR #113)
+
+- **Antes:** los dragones que sobrevuelan el atlas se dibujaban en un `SubViewport` a media resolución (`stretch_shrink = 2`) y se veían como manchas borrosas.
+- **Ahora:** se dibujan a resolución completa con MSAA ×4. Se distinguen las alas, la jinete y el color de cada dragón.
+- **Coste:** el atlas es un menú y solo dibuja cinco modelos.
+- **Prueba:** `test_previa` comprueba la resolución y el suavizado.
+- **Intento descartado:** sombras difusas bajo cada dragón (un plano con degradado radial varios metros por debajo). No aparecieron en el `SubViewport` transparente. Causa probable, sin comprobar: la mezcla alfa no deja alfa en el fondo transparente del viewport.
+
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md), [Equipo por defecto](Equipo%20por%20defecto.md), [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

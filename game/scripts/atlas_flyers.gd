@@ -1,6 +1,6 @@
 extends SubViewportContainer
 ## Dragones semitransparentes que sobrevuelan el mapa del atlas para darle vida.
-## Se dibujan en un SubViewport transparente a media resolución, por encima del mapa y
+## Se dibujan en un SubViewport transparente a resolución completa con suavizado, por encima del mapa y
 ## por debajo de los marcadores, y no capturan el ratón. Modelos propios del proyecto.
 
 const SHOWCASE := preload("res://scripts/dragon_showcase.gd")
@@ -23,12 +23,14 @@ var clock := 0.0
 func _ready() -> void:
 	name = "Vuelo"
 	stretch = true
-	stretch_shrink = 2
+	# Resolución completa y suavizado: a media resolución los dragones se veían borrosos.
+	stretch_shrink = 1
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	modulate = Color(1, 1, 1, ALPHA)
 	port.transparent_bg = true
 	port.own_world_3d = true
+	port.msaa_3d = Viewport.MSAA_4X
 	add_child(port)
 	var camera := Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL

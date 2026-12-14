@@ -133,6 +133,8 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #113 Atlas nítido | ver PR #113 | 88/88 pasan | `test_previa` 20/0 | Atlas con los dragones nítidos (captura 1280×720) |
+| ZIP v3.0 | `403aa46` | `unzip -t` sin errores; importación limpia desde la extracción (0 errores); `test_tifon` 17/0, `test_estelas` 7/0, `test_dragon_selection` 111/0 y `test_hud_duelo_window` 17/0 pasan | — | — |
 | #112 Sonido y retrato de Tifón | ver PR #112 | 88/88 pasan | `test_tifon` 17/0, `test_sfx` 30/0, `test_retratos_window` 12/0 | Retratos de Tifón y Ónix ampliados; barra de acciones con Tifón (capturas) |
 | #111 Tifón jugable | ver PR #111 | 88/88 pasan | `test_tifon` 16/0, `test_dragon_profiles` 65/0, `test_dragon_selection` 111/0, `test_previa` 19/0, `test_ataque_w` 10/0, `test_frontier` 35/0, `test_beacon_arena` 15/0, `test_nethergate` 13/0, `test_siege_arena` 32/0 | Selector con cinco tarjetas y previa con Tifón (capturas 1280×720) |
 | #110 Tifón | ver PR #110 | 88/88 pasan | `test_tifon` 10/0, `test_onix` 10/0, `test_aram_azar` 6/0, `test_previa` 19/0, `test_frontier` 35/0, `test_nethergate` 13/0, `test_gallery` 88/0, `test_retratos_window` 12/0 | Tifón con la jinete en dos fases del vuelo y visto desde arriba (capturas 1280×720) |
