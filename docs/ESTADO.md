@@ -1,5 +1,14 @@
 # Estado del proyecto
 
+## Estelas en las alas y sonidos nuevos · 14 de diciembre de 2026
+
+Rama `feat/estelas-sonidos`, creada sobre `feat/tridente` (PR #107).
+
+- **Estelas:** los dragones dejan estelas claras en las puntas de las alas al volar deprisa.
+- **Sonidos nuevos:** la W de Sentinela suena a escarcha y la de Ónix a drenaje. Son sonidos sintetizados propios.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 86/86 pasan.
+
 ## Tridente, cuarta arma · 14 de diciembre de 2026
 
 Rama `feat/tridente`, creada sobre `feat/hud-duelo` (PR #106).

@@ -189,6 +189,8 @@ func _chain(first: Node3D) -> void:
 		if scene != null:
 			preload("res://scripts/lightning_fx.gd").bolt(scene, from.global_position + Vector3.UP * 0.4, best.global_position + Vector3.UP * 0.4,
 				visual_tint if visual_tint != Color.WHITE else Color(0.6, 0.85, 1.0), &"chain_bolts")
+		if hop == 0:
+			preload("res://scripts/sfx.gd").play_at(best, &"escarcha", -6.0)
 		best.take_damage(jump, source_faction)
 		struck.append(best)
 		from = best
@@ -202,6 +204,7 @@ func _drain(struck: Node3D) -> void:
 		return
 	var gain := ceili(damage * lifesteal)
 	lifesteal_source.current_health = mini(lifesteal_source.max_health, lifesteal_source.current_health + gain)
+	preload("res://scripts/sfx.gd").play_at(lifesteal_source, &"drenaje", -5.0)
 	var scene := get_tree().current_scene
 	if scene != null:
 		preload("res://scripts/lightning_fx.gd").bolt(scene, struck.global_position + Vector3.UP * 0.4,

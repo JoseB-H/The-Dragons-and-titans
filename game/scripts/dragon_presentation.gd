@@ -20,6 +20,7 @@ const WEAPON_MODELS := {
 ## Dragones v3: Cobre y Jade comparten cuerpo, así que la silla está en el mismo sitio.
 const SADDLES := {&"cobre": Vector3(0, 0.535, -0.30), &"jade": Vector3(0, 0.535, -0.30), &"sentinela": Vector3(0, 0.535, -0.30), &"onix": Vector3(0, 0.535, -0.30)}
 var enabled := false
+var trails: MeshInstance3D
 var rider: Node3D
 var guitar: Node3D
 var playing_guitar := false
@@ -71,6 +72,11 @@ func configure(owner_actor: Node3D, model_kind: StringName = &"") -> void:
 	for node in model.find_children("*", "AnimationPlayer", true, false):
 		animation = node
 	_mount_rider()
+	# Estelas en las puntas de las alas cuando vuela deprisa.
+	if skeleton != null and actor.get("velocity") != null:
+		trails = preload("res://scripts/wing_trails.gd").new()
+		add_child(trails)
+		trails.setup(skeleton, actor, Color(0.9, 0.95, 1.0))
 	# Los recursos importados se comparten; efectos y edición local nunca los mutan.
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		for index in range(mesh.mesh.get_surface_count()):

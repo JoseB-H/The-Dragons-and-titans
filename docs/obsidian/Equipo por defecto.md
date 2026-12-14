@@ -213,4 +213,15 @@ El original tenía más de treinta armas (ficha de Steam). El proyecto llega a c
   - `test_tridente` (6);
   - `test_armas_jinete` y `test_guitar_aura` cuentan cuatro armas.
 
+
+## Estelas en las puntas de las alas (PR #108)
+
+- Cuando un dragón vuela a más de 4,5 m/s, cada punta de ala deja una cinta fina y clara. La cinta se desvanece hacia atrás y desaparece al frenar.
+- Como sigue la punta real del ala, dibuja el aleteo.
+- **Código:** `scripts/wing_trails.gd`.
+  - Un `BoneAttachment3D` en los huesos `TipL` y `TipR`, desplazado 0,82 m: la longitud del hueso en `build_dragon_v3.py`.
+  - Cintas de `ImmediateMesh` en espacio de mundo, de 16 puntos y 14 cm de ancho, con mezcla alfa. Con mezcla aditiva no se veían sobre el agua y el oro.
+- La llevan todos los dragones, jugador y bots (`dragon_presentation.configure`).
+- **Prueba:** `test_estelas` (7).
+
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md)

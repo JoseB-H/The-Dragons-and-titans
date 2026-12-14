@@ -41,4 +41,12 @@ PR #14 · rama `feat/sonido` · base `feat/santuarios-halvalas` (apilado sobre e
 - **`nivel.wav`** (0,9 s): arpegio ascendente con cola de campana.
 - Se añadió al final de `main()`; los WAV anteriores no cambian.
 
+
+## Escarcha y drenaje (PR #108)
+
+Dos sonidos nuevos, añadidos al final de `main()` en `tools/audio/sintetizar.c`. Así no cambia la secuencia de ruido de los anteriores: los WAV de antes salen idénticos byte a byte, comprobado con `cmp`.
+
+- **`escarcha.wav`** (0,6 s): cinco campanillas agudas inarmónicas y un crujido. Suena una vez en el primer salto de la W de Sentinela.
+- **`drenaje.wav`** (0,8 s): soplo grave que sube y un latido al final. Suena en Ónix cuando su W le devuelve vida.
+
 Related: [Equipo por defecto](Equipo%20por%20defecto.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

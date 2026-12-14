@@ -283,6 +283,41 @@ static Buf nivel(void) {
     return b;
 }
 
+/* W de Sentinela: chasquidos cristalinos (campanillas agudas inarmónicas) sobre un crujido. */
+static Buf escarcha(void) {
+    Buf b = buf(0.6f); LP f = {0};
+    const float pings[5] = {2637.0f, 3520.0f, 4186.0f, 3136.0f, 4699.0f};
+    for (int i = 0; i < b.n; i++) {
+        float t = (float)i / RATE, v = 0;
+        for (int k = 0; k < 5; k++) {
+            float start = k * 0.045f;
+            if (t >= start) {
+                float u = t - start;
+                v += (sinf(2 * PI * pings[k] * u) + 0.4f * sinf(2 * PI * pings[k] * 2.76f * u)) * env(u, 0.001f, 0.07f) * 0.5f;
+            }
+        }
+        float n = noise();
+        float crack = (n - lp(&f, n, 3000.0f)) * ((noise() > 0.93f) ? 1.0f : 0.15f) * env(t, 0.001f, 0.18f);
+        b.s[i] = v + crack * 0.9f;
+    }
+    return b;
+}
+
+/* W de Ónix: soplo grave que sube (la vida vuelve al dragón) con un latido al final. */
+static Buf drenaje(void) {
+    Buf b = buf(0.8f); LP f = {0}; float phase = 0;
+    for (int i = 0; i < b.n; i++) {
+        float t = (float)i / RATE;
+        float rise = t / 0.8f;
+        phase += 2.0f * PI * (70.0f + 160.0f * rise * rise) / RATE;
+        float swell = fminf(1.0f, t / 0.08f) * expf(-fmaxf(0.0f, t - 0.45f) / 0.12f);
+        float breath = lp(&f, noise(), 300.0f + 1800.0f * rise) * swell;
+        float beat = t > 0.5f ? sinf(2 * PI * 55.0f * (t - 0.5f)) * env(t - 0.5f, 0.005f, 0.09f) : 0.0f;
+        b.s[i] = breath * 0.9f + sinf(phase) * 0.5f * swell + beat * 0.8f;
+    }
+    return b;
+}
+
 int main(int argc, char **argv) {
     const char *dir = argc > 1 ? argv[1] : ".";
     save(dir, "disparo.wav", disparo(), 0.7f);
@@ -302,5 +337,7 @@ int main(int argc, char **argv) {
     save(dir, "rayo.wav", rayo(), 0.7f);
     save(dir, "portal.wav", portal(), 0.6f);
     save(dir, "nivel.wav", nivel(), 0.55f);
+    save(dir, "escarcha.wav", escarcha(), 0.55f);
+    save(dir, "drenaje.wav", drenaje(), 0.6f);
     return 0;
 }
