@@ -250,4 +250,31 @@ Según la reseña de PC Gamer, el original mezclaba formas muy distintas: wyrms,
   - `test_aram_azar` cuenta cinco al azar;
   - `test_retratos_window` incluye el retrato de Tifón.
 
+
+## Tifón jugable y selección para cinco dragones (PR #111)
+
+- **Perfil** (`data/dragons/tifon.tres`, cifras provisionales y propias): serpiente del viento, ágil.
+
+  | Dato | Valor |
+  |---|---|
+  | Salud | 95 |
+  | Velocidad | 6,5 |
+  | Básico | 18 daño cada 0,36 s |
+  | Q | 38 daño cada 2,6 s |
+  | E | 28 daño, radio 4,2, cada 4 s |
+  | Aliento | dorado |
+
+- **W ráfaga que atraviesa (diseño propio):** el proyectil no se detiene en el primer enemigo y daña una vez a cada uno de los que encuentra en línea.
+  - Código: `projectile.pierce` y `_pierced`.
+  - La casilla W muestra tres líneas de viento.
+- **«Elige tu dragón»:**
+  - Cinco tarjetas en fila, con el texto a 16 px y 12 px de separación.
+  - Para hacerles sitio, los cuatro modos van en una sola fila (`ModeRow`): «Santuario · balizas», «La Caldera · 2 contra 2», «Frontera de Ceniza · 5 contra 5» y «Nethergate · 5 contra 5». Antes ocupaban cuatro filas.
+  - La pantalla pasa de 741 px (con cinco tarjetas y los modos en columna) a menos de 720.
+  - Las pruebas que abrían los modos por ruta ahora usan `Margin/Content/ModeRow/…`.
+- **Previa:** la fila de dragones es un `HFlowContainer`, que pasaría a dos líneas si no cupiera. Hoy caben los cinco.
+- **Pruebas:**
+  - `test_tifon`: 16 comprobaciones, entre ellas que la ráfaga daña a tres enemigos en línea, una sola vez a cada uno;
+  - `test_dragon_profiles` y `test_dragon_selection` cuentan cinco dragones.
+
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md)

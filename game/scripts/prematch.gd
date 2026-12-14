@@ -319,7 +319,7 @@ func _build_panel() -> Control:
 ## Sección de dragón; el lobby de ARAM la sustituye por el sorteo.
 func _build_dragon_section(column: Control) -> void:
 	_section(column, "Dragón")
-	var dragons := HBoxContainer.new()
+	var dragons := HFlowContainer.new()
 	column.add_child(dragons)
 	for profile in roster.get_profiles():
 		var button := _choice(profile.display_name)
@@ -385,7 +385,7 @@ func _refresh() -> void:
 		button.set_pressed_no_signal(button.get_meta("id") == roster.selected_rune_page)
 	# Teclas según el esquema: con los controles originales el tiro potente va en la W.
 	var power_key := "W" if roster.uses_original_controls() else "Q"
-	var power_name: String = {&"explosion": "explosión", &"enredo": "enredo que aturde", &"cadena": "hielo en cadena", &"drenaje": "robo de vida"}.get(profile.power_kind, "tiro potente")
+	var power_name: String = {&"explosion": "explosión", &"enredo": "enredo que aturde", &"cadena": "hielo en cadena", &"drenaje": "robo de vida", &"rafaga": "ráfaga que atraviesa"}.get(profile.power_kind, "tiro potente")
 	# Nombre de la R de cada arma (equipment_profile.r_ability).
 	var r_name: String = {&"llamarada": "llamarada", &"sismo": "sismo que aturde", &"acorde": "acorde", &"marea": "marea"}.get(weapon.r_ability, "estallido")
 	stats.text = "%s\n\nSalud %d · Velocidad %s\nAliento con %s: %d daño cada %.2f s\n%s %s: %d daño · E: %s · R: %s" % [

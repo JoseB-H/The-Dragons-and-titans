@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #111 Tifón jugable | ver PR #111 | 88/88 pasan | `test_tifon` 16/0, `test_dragon_profiles` 65/0, `test_dragon_selection` 111/0, `test_previa` 19/0, `test_ataque_w` 10/0, `test_frontier` 35/0, `test_beacon_arena` 15/0, `test_nethergate` 13/0, `test_siege_arena` 32/0 | Selector con cinco tarjetas y previa con Tifón (capturas 1280×720) |
 | #110 Tifón | ver PR #110 | 88/88 pasan | `test_tifon` 10/0, `test_onix` 10/0, `test_aram_azar` 6/0, `test_previa` 19/0, `test_frontier` 35/0, `test_nethergate` 13/0, `test_gallery` 88/0, `test_retratos_window` 12/0 | Tifón con la jinete en dos fases del vuelo y visto desde arriba (capturas 1280×720) |
 | #109 Pulido ARAM | ver PR #109 | 87/87 pasan | `test_aram_azar` 5/0, `test_aram_niveles` 8/0, `test_codex_modes` 24/0; `medir_escena` MOBA 1111 llamadas, ARAM 941, Capture Points 808 | — |
 | #108 Estelas y sonidos | ver PR #108 | 86/86 pasan | `test_estelas` 7/0, `test_sfx` 29/0, `test_sentinela` 12/0, `test_onix` 10/0, `test_presentation` 49/0 | Estelas de un bot y del jugador en el MOBA (captura 1280×720) |

@@ -259,6 +259,16 @@ static func _glyph(ci: CanvasItem, area: Rect2, glyph: StringName, tint: Color) 
 				poly(ci, PackedVector2Array([c + dir.orthogonal() * r * 0.22, c + dir * r * 0.95, c - dir.orthogonal() * r * 0.22]), tint)
 			ci.draw_circle(c, r * 0.5, tint.lightened(0.35))
 			ci.draw_circle(c, r * 0.26, Color("#fff4c8"))
+		&"rafaga":
+			# W de Tifón: tres líneas de viento que atraviesan la casilla.
+			for k in 3:
+				var y := (k - 1) * r * 0.45
+				var wind := PackedVector2Array()
+				for j in 9:
+					var x := -r * 0.85 + j * r * 0.21
+					wind.append(c + Vector2(x, y + sin(j * 0.8 + k) * r * 0.12))
+				ci.draw_polyline(wind, tint.lightened(0.3 * k), 2.5, true)
+			ci.draw_circle(c + Vector2(r * 0.8, 0), r * 0.14, Color.WHITE)
 		&"drenaje":
 			# W de Ónix: gota violeta con un hilo que vuelve hacia el dragón.
 			var drop := PackedVector2Array([c + Vector2(0, -r * 0.85)])

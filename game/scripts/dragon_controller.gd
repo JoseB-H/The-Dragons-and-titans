@@ -134,6 +134,7 @@ func _apply_profile(profile: Resource) -> void:
 	power_weapon.stun_seconds = profile.power_stun_seconds if profile.power_kind == &"enredo" else 0.0
 	power_weapon.chain_count = 2 if profile.power_kind == &"cadena" else 0
 	power_weapon.lifesteal = 0.5 if profile.power_kind == &"drenaje" else 0.0
+	power_weapon.pierce = profile.power_kind == &"rafaga"
 	if profile.breath_color != Color.WHITE:
 		power_weapon.projectile_tint = profile.breath_color.lightened(0.15)
 		power_weapon.luminous_trail = true

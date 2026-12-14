@@ -29,6 +29,9 @@ var chain_count := 0
 ## W de Ónix: el tirador recupera esta fracción del daño del impacto (robo de vida).
 var lifesteal := 0.0
 var lifesteal_source: Node3D
+## W de Tifón: la ráfaga atraviesa a los enemigos y daña una vez a cada uno.
+var pierce := false
+var _pierced: Array[Node] = []
 const CHAIN_RADIUS := 6.0
 const CHAIN_SHARE := 0.6
 const SPLASH_SHARE := 0.6
@@ -85,6 +88,9 @@ func _physics_process(delta: float) -> void:
 				break
 			var actor := hit["collider"] as Node
 			if actor != null and actor.has_method("is_alive") and actor.has_method("take_damage"):
+				if pierce and actor in _pierced:
+					exclusions.append(hit["rid"])
+					continue
 				if actor.is_alive() and actor.faction != source_faction:
 					_show_impact(hit["position"], actor)
 					actor.take_damage(damage, source_faction)
@@ -96,6 +102,10 @@ func _physics_process(delta: float) -> void:
 						_chain(actor)
 					if lifesteal > 0.0:
 						_drain(actor)
+					if pierce:
+						_pierced.append(actor)
+						exclusions.append(hit["rid"])
+						continue
 					_retire()
 					return
 			# Repetir el mismo tramo excluyendo aliados/muertos permite alcanzar

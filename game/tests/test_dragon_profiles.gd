@@ -26,9 +26,10 @@ func expect(condition: bool, description: String) -> void:
 func test_catalogue(roster: Node) -> void:
 	expect(roster.selected_id == &"cobre", "La sesión nueva selecciona Cobre")
 	var profiles: Array[Resource] = roster.get_profiles()
-	expect(profiles.size() == 4, "El catálogo permite elegir entre cuatro perfiles")
-	if profiles.size() != 4:
+	expect(profiles.size() == 5, "El catálogo permite elegir entre cinco perfiles")
+	if profiles.size() != 5:
 		return
+	expect(profiles[4].id == &"tifon" and profiles[4].power_kind == &"rafaga", "Tifón es el quinto perfil, con su W que atraviesa")
 	expect(profiles[3].id == &"onix" and profiles[3].power_kind == &"drenaje", "Ónix es el cuarto perfil, con su W que roba vida")
 	expect(profiles[2].id == &"sentinela" and profiles[2].power_kind == &"cadena", "Sentinela es el tercer perfil, con su W en cadena")
 	var copper: Resource = profiles[0]
@@ -40,7 +41,7 @@ func test_catalogue(roster: Node) -> void:
 	expect(not roster.select_dragon(&"desconocido") and roster.selected_id == &"jade" and roster.selected_profile() == jade, "Un id desconocido se rechaza sin cambiar Jade")
 	expect(not roster.select_dragon(&"") and roster.selected_id == &"jade", "Un id vacío tampoco cambia la selección")
 	profiles.clear()
-	expect(roster.get_profiles().size() == 4, "Modificar la lista consultada no elimina perfiles del catálogo")
+	expect(roster.get_profiles().size() == 5, "Modificar la lista consultada no elimina perfiles del catálogo")
 	expect(roster.select_dragon(&"cobre"), "La prueba devuelve la selección a Cobre")
 
 

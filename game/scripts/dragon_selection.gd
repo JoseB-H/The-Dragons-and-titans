@@ -17,6 +17,7 @@ var weapon_buttons: Array[Button] = []
 ## Tarjetas de Sentinela y Ónix: copias de la de Jade con sus propios colores.
 var sentinel_button: Button
 var onix_button: Button
+var tifon_button: Button
 
 
 var spell_pickers: Array[OptionButton] = []
@@ -31,10 +32,12 @@ func _ready() -> void:
 	preload("res://scripts/sfx.gd").music(self, &"atlas")
 	sentinel_button = _extra_card(&"sentinela", "SentinelButton", Color("#2e5a7c"), Color("#cfe9ff"))
 	onix_button = _extra_card(&"onix", "OnixButton", Color("#5a3c78"), Color("#ead8ff"))
-	# Cuatro tarjetas en fila: texto algo menor para que quepan sin salirse de la ventana.
-	for card: Button in [copper_button, jade_button, sentinel_button, onix_button]:
+	tifon_button = _extra_card(&"tifon", "TifonButton", Color("#8a6420"), Color("#fff0c8"))
+	# Cinco tarjetas en fila: texto algo menor y menos separación para que quepan.
+	$Margin/Content/Cards.add_theme_constant_override("separation", 12)
+	for card: Button in [copper_button, jade_button, sentinel_button, onix_button, tifon_button]:
 		card.add_theme_font_size_override("font_size", 16)
-	var cards: Array[Button] = [copper_button, jade_button, sentinel_button, onix_button]
+	var cards: Array[Button] = [copper_button, jade_button, sentinel_button, onix_button, tifon_button]
 	for i in cards.size():
 		cards[i].focus_neighbor_right = cards[i].get_path_to(cards[(i + 1) % cards.size()])
 		cards[i].focus_neighbor_left = cards[i].get_path_to(cards[(i - 1 + cards.size()) % cards.size()])
@@ -85,7 +88,7 @@ func _ready() -> void:
 	atlas.text = "Volver al atlas"
 	row.add_child(atlas)
 	atlas.pressed.connect(_open_arena.bind("res://scenes/world_menu.tscn"))
-	var chain: Array[Button] = [copper_button, jade_button, sentinel_button, onix_button]
+	var chain: Array[Button] = [copper_button, jade_button, sentinel_button, onix_button, tifon_button]
 	chain.append_array(weapon_buttons)
 	chain.append(atlas)
 	chain.append(play_button)
@@ -96,35 +99,17 @@ func _ready() -> void:
 	$Margin/Content/Footer.add_child(gallery)
 	gallery.pressed.connect(open_gallery)
 	chain.append(gallery)
-	var beacon_button := Button.new()
-	beacon_button.name = "BeaconButton"
-	beacon_button.text = "Capturar balizas"
-	beacon_button.pressed.connect(start_beacon_match)
-	$Margin/Content.add_child(beacon_button)
-	$Margin/Content.move_child(beacon_button, $Margin/Content/Footer.get_index())
-	chain.append(beacon_button)
-	var siege_button := Button.new()
-	siege_button.name = "SiegeButton"
-	siege_button.text = "Asedio de la Caldera · 2 contra 2"
-	siege_button.pressed.connect(start_siege_match)
-	$Margin/Content.add_child(siege_button)
-	$Margin/Content.move_child(siege_button, $Margin/Content/Footer.get_index())
-	chain.append(siege_button)
-	var frontier_button := Button.new()
-	frontier_button.name = "FrontierButton"
-	frontier_button.text = "Frontera de Ceniza · 5 contra 5"
-	frontier_button.pressed.connect(start_frontier_match)
-	$Margin/Content.add_child(frontier_button)
-	$Margin/Content.move_child(frontier_button, $Margin/Content/Footer.get_index())
-	chain.append(frontier_button)
-	var nether := Button.new()
-	nether.name = "NethergateButton"
-	nether.text = "Nethergate · 5 contra 5"
-	nether.pressed.connect(_open_arena.bind("res://scenes/nethergate.tscn"))
-	$Margin/Content.add_child(nether)
-	$Margin/Content.move_child(nether, $Margin/Content/Footer.get_index())
+	# Los cuatro modos, en una sola fila: deja sitio a las cinco tarjetas de dragón.
+	var modes := HBoxContainer.new()
+	modes.name = "ModeRow"
+	$Margin/Content.add_child(modes)
+	$Margin/Content.move_child(modes, $Margin/Content/Footer.get_index())
+	var beacon_button := _mode_button(modes, "BeaconButton", "Santuario · balizas", start_beacon_match)
+	var siege_button := _mode_button(modes, "SiegeButton", "La Caldera · 2 contra 2", start_siege_match)
+	var frontier_button := _mode_button(modes, "FrontierButton", "Frontera de Ceniza · 5 contra 5", start_frontier_match)
+	var nether := _mode_button(modes, "NethergateButton", "Nethergate · 5 contra 5", _open_arena.bind("res://scenes/nethergate.tscn"))
 	$Margin/Content.add_theme_constant_override("separation", 6)
-	chain.append(nether)
+	chain.append_array([beacon_button, siege_button, frontier_button, nether])
 	# Paleta del HUD (tinta y bronce) para los botones secundarios. Se duplica la caja del
 	# tema por defecto para conservar sus márgenes: la disposición no cambia ni un píxel.
 	for button: Button in [atlas, gallery, beacon_button, siege_button, frontier_button, nether] + weapon_buttons:
@@ -194,7 +179,20 @@ func _button_for(id: StringName) -> Button:
 			return sentinel_button
 		&"onix":
 			return onix_button
+		&"tifon":
+			return tifon_button
 	return null
+
+
+## Botón de modo que ocupa su parte de la fila de modos.
+func _mode_button(row: HBoxContainer, node_name: String, caption: String, action: Callable) -> Button:
+	var button := Button.new()
+	button.name = node_name
+	button.text = caption
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.pressed.connect(action)
+	row.add_child(button)
+	return button
 
 
 ## Tarjeta copiada de la de Jade, con su color, añadida al final de la fila.
@@ -239,6 +237,7 @@ func _refresh_selection() -> void:
 	jade_button.set_pressed_no_signal(profile.id == &"jade")
 	sentinel_button.set_pressed_no_signal(profile.id == &"sentinela")
 	onix_button.set_pressed_no_signal(profile.id == &"onix")
+	tifon_button.set_pressed_no_signal(profile.id == &"tifon")
 	var equipment: Resource = _roster.selected_weapon()
 	for i in range(weapon_buttons.size()):
 		weapon_buttons[i].set_pressed_no_signal(_roster.get_weapons()[i].id == equipment.id)

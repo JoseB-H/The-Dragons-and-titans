@@ -1,5 +1,14 @@
 # Estado del proyecto
 
+## Tifón jugable · 14 de diciembre de 2026
+
+Rama `feat/tifon-jugable`, creada sobre `feat/dragon-tifon` (PR #110).
+
+- **Tifón:** se puede elegir. Su W es una ráfaga que atraviesa a los enemigos en línea.
+- **«Elige tu dragón»:** muestra cinco tarjetas, con los modos en una sola fila.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 88/88 pasan.
+
 ## Tifón, dragón serpiente · 14 de diciembre de 2026
 
 Rama `feat/dragon-tifon`, creada sobre `feat/pulido-aram` (PR #109).

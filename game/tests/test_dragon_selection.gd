@@ -82,7 +82,7 @@ func test_selection_and_data() -> void:
 		expect(button.button_pressed, "La tarjeta %s anuncia su selección" % profile.id)
 		expect(selection.play_button.text.contains(profile.display_name), "Jugar muestra el dragón elegido %s" % profile.id)
 		expect(selection.details.text.contains(profile.display_name) and selection.details.text.contains("provisional"), "Detalle declara selección y balance provisional para %s" % profile.id)
-	expect(selection.sentinel_button.button_group == selection.jade_button.button_group and selection.onix_button.button_group == selection.jade_button.button_group, "Las tarjetas de Sentinela y Ónix comparten el grupo de elección")
+	expect(selection.sentinel_button.button_group == selection.jade_button.button_group and selection.onix_button.button_group == selection.jade_button.button_group and selection.tifon_button.button_group == selection.jade_button.button_group, "Las tarjetas de Sentinela, Ónix y Tifón comparten el grupo de elección")
 	expect(selection.select_profile(&"jade"), "Se vuelve a elegir Jade")
 	expect(not selection.select_profile(&"desconocido"), "Se rechaza una opción desconocida")
 	expect(selection.selected_profile_id() == &"jade" and selection.jade_button.button_pressed, "Rechazar opción conserva elección y tarjeta Jade")
@@ -133,7 +133,7 @@ func test_keyboard_and_layout() -> void:
 		root.size = size
 		await frames()
 		var bounds := selection.get_global_rect()
-		for control: Control in [selection.copper_button, selection.jade_button, selection.sentinel_button, selection.onix_button, selection.play_button, selection.details]:
+		for control: Control in [selection.copper_button, selection.jade_button, selection.sentinel_button, selection.onix_button, selection.tifon_button, selection.play_button, selection.details]:
 			expect(bounds.encloses(control.get_global_rect()), "Control %s visible dentro de %s" % [control.name, size])
 			expect(control.size.x >= control.get_combined_minimum_size().x and control.size.y >= control.get_combined_minimum_size().y, "Control %s muestra su contenido completo a %s" % [control.name, size])
 	root.size = Vector2i(1280, 720)
