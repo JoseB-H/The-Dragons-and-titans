@@ -252,6 +252,22 @@ static func _glyph(ci: CanvasItem, area: Rect2, glyph: StringName, tint: Color) 
 				star.append(c + Vector2.from_angle(-PI * 0.5 + TAU * k / 10.0) * radius)
 			poly(ci, star, tint.lightened(0.2))
 			ci.draw_arc(c, r * 0.95, 0, TAU, 24, Color(tint, 0.6), 2.0, true)
+		&"explosion":
+			# W de Cobre: bola de fuego con lenguas alrededor.
+			for k in 7:
+				var dir := Vector2.from_angle(TAU * k / 7.0 - 0.4)
+				poly(ci, PackedVector2Array([c + dir.orthogonal() * r * 0.22, c + dir * r * 0.95, c - dir.orthogonal() * r * 0.22]), tint)
+			ci.draw_circle(c, r * 0.5, tint.lightened(0.35))
+			ci.draw_circle(c, r * 0.26, Color("#fff4c8"))
+		&"enredo":
+			# W de Jade: dos lianas que se cruzan sobre un núcleo.
+			for side in [-1.0, 1.0]:
+				var vine := PackedVector2Array()
+				for k in 16:
+					var t := k / 15.0
+					vine.append(c + Vector2(lerpf(-r * 0.85, r * 0.85, t), sin(t * TAU) * r * 0.4 * side))
+				ci.draw_polyline(vine, tint.lightened(0.2), 3.0, true)
+			ci.draw_circle(c, r * 0.22, tint.lightened(0.5))
 		&"burst":
 			# Estallido del arma (R): púas que salen de un núcleo.
 			for k in 8:

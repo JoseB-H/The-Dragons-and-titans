@@ -117,5 +117,9 @@ En el original, la W es el ataque especial de cada dragón: por ejemplo, el Fire
 - El proyectil de la W toma el color del aliento (aclarado) y deja estela.
 - `projectile.splash_radius`, `stun_seconds` y `_explode()`; `weapon` los pasa al proyectil.
 - **Prueba:** `test_ataque_w`, con 7 comprobaciones.
+- **Iconos (PR #98):**
+  - La casilla W de la barra muestra el ataque del dragón: bola de fuego con lenguas para Cobre y dos lianas cruzadas para Jade, del color de su W.
+  - La pantalla previa lo nombra («W explosión», «W enredo que aturde»).
+  - `test_ataque_w` pasa a 10 comprobaciones.
 
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md)

@@ -289,7 +289,7 @@ func _action_slots(player: Node3D) -> Array:
 	var aura: bool = player.has_node("GuitarAura")
 	var breath: Color = player.weapon.get("projectile_tint") if player.weapon.get("projectile_tint") != null else Color("#f08a2a")
 	var slots := [[player.weapon, "Q" if original else "Clic", &"breath", breath.lightened(0.1), &"q"],
-		[player.power_weapon, "W" if original else "Q", &"power", Color("#3fe0a8"), &"w"],
+		[player.power_weapon, "W" if original else "Q", _power_glyph(player), _power_tint(player), &"w"],
 		[null, "", &"portrait", Color.WHITE, &"portrait"],
 		[player.get_node("GuitarAura") if aura else player.pulse_ability, "E", &"aura" if aura else &"pulse",
 			Color("#ff73a0") if aura else Color("#4aa8ff"), &"e"]]
@@ -301,6 +301,20 @@ func _action_slots(player: Node3D) -> Array:
 			var glyph: StringName = SPELL_GLYPHS.get(spell.kind, &"spell") if spell != null else &"spell"
 			slots.append([spell, name.right(1), glyph, SPELL_TINTS.get(glyph, Color("#b9a27a")), StringName(name.right(1).to_lower())])
 	return slots
+
+
+## Icono de la W según el ataque propio del dragón (explosión de Cobre, enredo de Jade).
+func _power_glyph(player: Node3D) -> StringName:
+	if player.power_weapon.splash_radius > 0.0:
+		return &"explosion"
+	if player.power_weapon.stun_seconds > 0.0:
+		return &"enredo"
+	return &"power"
+
+
+func _power_tint(player: Node3D) -> Color:
+	var tint: Color = player.power_weapon.projectile_tint
+	return tint if tint != Color.WHITE else Color("#3fe0a8")
 
 
 func _draw_action_bar(viewport: Vector2) -> void:

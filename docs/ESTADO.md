@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## Icono de la W · 13 de diciembre de 2026
+
+Rama `feat/icono-w`, creada sobre `feat/ataque-w-dragon` (PR #97).
+
+- **Barra:** la casilla W muestra el ataque del dragón (explosión de Cobre, lianas de Jade).
+- **Pantalla previa:** lo nombra.
+- **Fallo corregido:** en los modos de asedio, la W se pintaba siempre de dorado.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 78/78 pasan.
+
 ## Ataque W propio de cada dragón · 13 de diciembre de 2026
 
 Rama `feat/ataque-w-dragon`, creada sobre `feat/clic-para-mover` (PR #96).

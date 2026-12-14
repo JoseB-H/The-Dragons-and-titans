@@ -38,6 +38,7 @@ func run() -> void:
 	var a = await setup(&"cobre")
 	var p = a.player
 	expect(p.power_weapon.splash_radius > 0.0 and p.power_weapon.stun_seconds == 0.0, "La W de Cobre explota en área")
+	expect(a._tactical_hud._power_glyph(p) == &"explosion", "La casilla W de Cobre muestra la explosión")
 	var first: Node3D = a.teams[1][0]
 	var second: Node3D = a.teams[1][1]
 	first.position = p.position + Vector3(6, 0, 0)
@@ -57,6 +58,8 @@ func run() -> void:
 	a = await setup(&"jade")
 	p = a.player
 	expect(p.power_weapon.stun_seconds > 0.0 and p.power_weapon.splash_radius == 0.0, "La W de Jade enreda")
+	expect(a._tactical_hud._power_glyph(p) == &"enredo", "La casilla W de Jade muestra las lianas")
+	expect(p.power_weapon.projectile_tint.g > p.power_weapon.projectile_tint.r, "La W de Jade conserva su verde en el MOBA")
 	first = a.teams[1][0]
 	first.position = p.position + Vector3(6, 0, 0)
 	first.reset_physics_interpolation()
