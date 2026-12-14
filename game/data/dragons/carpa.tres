@@ -1,0 +1,33 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dragon_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+id = &"carpa"
+display_name = "Carpa"
+description = "Dragón koi de las aguas altas. Su W lanza tres burbujas en abanico. Valores provisionales."
+max_health = 105
+movement_speed = 6.0
+basic_damage = 19
+basic_cooldown = 0.38
+basic_projectile_speed = 28.0
+basic_projectile_lifetime = 2.0
+basic_spawn_distance = 1.9
+power_damage = 30
+power_cooldown = 2.6
+power_projectile_speed = 30.0
+power_projectile_lifetime = 2.0
+power_spawn_distance = 1.9
+pulse_damage = 30
+pulse_radius = 4.5
+pulse_cooldown = 4.2
+pulse_effect_duration = 0.5
+body_color = Color(0.93, 0.91, 0.87, 1)
+accent_color = Color(0.96, 0.46, 0.16, 1)
+wing_color = Color(0.96, 0.5, 0.2, 1)
+basic_range = 11.0
+power_range = 13.0
+basic_homing_turn = 0.0
+breath_color = Color(0.55, 0.88, 1, 1)
+power_kind = &"abanico"
