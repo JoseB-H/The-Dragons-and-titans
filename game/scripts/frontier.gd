@@ -101,7 +101,7 @@ func _tower_skin() -> String:
 
 
 func _bot_model(index: int,side: int) -> StringName:
-	return [&"jade", &"sentinela", &"cobre"][(index + side) % 3]
+	return [&"jade", &"sentinela", &"cobre", &"onix"][(index + side) % 4]
 
 
 func _wave_lanes() -> Array:

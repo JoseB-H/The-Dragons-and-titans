@@ -22,7 +22,7 @@ const TEAM_BLUE := Color("#2b6fe0")
 const TEAM_RED := Color("#d61f1f")
 const RUNE_GREEN := Color("#5f9c45")
 ## Color de cada dragón en su retrato del HUD (cabeza en la barra y lista del equipo).
-const PORTRAIT_COLORS := {&"cobre": Color("#c8742e"), &"jade": Color("#3fae6a"), &"sentinela": Color("#86b9dc")}
+const PORTRAIT_COLORS := {&"cobre": Color("#c8742e"), &"jade": Color("#3fae6a"), &"sentinela": Color("#86b9dc"), &"onix": Color("#9a6ad0")}
 const WEAPON_TINTS := {&"ascua": Color("#ff8a3a"), &"martillo": Color("#c3c9d1"), &"guitarra": Color("#ff73a0")}
 
 
@@ -259,6 +259,15 @@ static func _glyph(ci: CanvasItem, area: Rect2, glyph: StringName, tint: Color) 
 				poly(ci, PackedVector2Array([c + dir.orthogonal() * r * 0.22, c + dir * r * 0.95, c - dir.orthogonal() * r * 0.22]), tint)
 			ci.draw_circle(c, r * 0.5, tint.lightened(0.35))
 			ci.draw_circle(c, r * 0.26, Color("#fff4c8"))
+		&"drenaje":
+			# W de Ónix: gota violeta con un hilo que vuelve hacia el dragón.
+			var drop := PackedVector2Array([c + Vector2(0, -r * 0.85)])
+			for k in 13:
+				var a := PI * k / 12.0
+				drop.append(c + Vector2(cos(a) * r * 0.48, r * 0.15 + sin(a) * r * 0.48))
+			ci.draw_colored_polygon(drop, tint)
+			ci.draw_arc(c + Vector2(r * 0.15, r * 0.1), r * 0.62, -2.2, 0.6, 10, tint.lightened(0.55), 2.5, true)
+			ci.draw_circle(c + Vector2(-r * 0.12, r * 0.12), r * 0.12, Color(1, 1, 1, 0.8))
 		&"cadena":
 			# W de Sentinela: arco de hielo quebrado que salta entre tres puntos.
 			var hops := PackedVector2Array([c + Vector2(-r * 0.85, -r * 0.5), c + Vector2(-r * 0.2, r * 0.05), c + Vector2(-r * 0.35, -r * 0.2),

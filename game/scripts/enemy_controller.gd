@@ -13,7 +13,7 @@ extends "res://scripts/combat_actor.gd"
 ## ataque); si queda vacía se elige una por dragón. Provisional del proyecto.
 @export var equipment_id: StringName = &""
 const BOT_RANGE := 11.0
-const BOT_WEAPONS := {&"cobre": &"ascua", &"jade": &"martillo", &"sentinela": &"guitarra"}
+const BOT_WEAPONS := {&"cobre": &"ascua", &"jade": &"martillo", &"sentinela": &"guitarra", &"onix": &"ascua"}
 
 var target: Node3D
 var rally_position: Variant = null

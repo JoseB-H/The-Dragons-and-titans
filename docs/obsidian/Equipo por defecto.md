@@ -156,4 +156,38 @@ Hasta ahora, Sentinela solo lo llevaban los bots. Pasa a ser el tercer dragón q
   - `test_sentinela` (12): perfil, jinete, glifo, color, daño del impacto y de los saltos, alcance del salto y arcos dibujados.
   - `test_dragon_profiles` y `test_dragon_selection` cuentan tres perfiles.
 
+
+## Ónix, cuarto dragón (PR #105)
+
+Ónix es un dragón nuevo de diseño propio. El original tenía más de treinta dragones (ficha de Steam); con Ónix, el proyecto llega a cuatro.
+
+- **Modelo:** `onix.glb`, de `build_dragon_v3.py` con `SPECIES=onix`. Mismo esqueleto y animaciones que los demás.
+  - Escamas negro violáceo, membrana violeta y ojos que brillan en violeta.
+  - Corona de hueso: un par de cuernos largos que se curvan hacia delante y otro bajo hacia atrás.
+  - Maza de hueso con seis púas en la punta de la cola.
+  - Montura con la jinete.
+- **Perfil** (`data/dragons/onix.tres`), cifras provisionales y propias: pesado y resistente.
+
+  | Dato | Valor |
+  |---|---|
+  | Salud | 120 |
+  | Velocidad | 5,5 |
+  | Básico | 22 daño cada 0,45 s |
+  | Q | 40 daño cada 3 s |
+  | E | 32 daño, radio 4,5, cada 4,5 s |
+  | Aliento | violeta |
+
+- **W robo de vida (diseño propio):** al impactar, Ónix recupera la mitad del daño, sin pasar de su máximo. Un hilo violeta une al objetivo con el dragón.
+  - Código: `projectile.lifesteal`, `_drain` y `weapon.lifesteal`.
+  - La casilla W muestra una gota violeta y la previa la llama «robo de vida».
+- **Dónde aparece:**
+  - Se puede elegir en «Elige tu dragón». Hay cuatro tarjetas en fila, con el texto a 16 px para que la pantalla siga midiendo menos de 720 px (707).
+  - En la previa de cada modo.
+  - En la galería 3D.
+  - Sobre el atlas, como cuarto dragón que lo sobrevuela.
+  - En los modos 5 contra 5, entre los bots: `frontier._bot_model` reparte cuatro modelos.
+- **Pruebas:**
+  - `test_onix` (10).
+  - Cuentan cuatro dragones: `test_dragon_profiles`, `test_dragon_selection`, `test_previa`, `test_acabado_dragones` y `test_retratos_window`. Esta última ahora espera a los retratos que el HUD aún no había pedido.
+
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md)

@@ -6,7 +6,7 @@ extends RefCounted
 
 const PRESENTATION := preload("res://scripts/dragon_presentation.gd")
 const SIZE := 128
-## Centro de la cara en reposo (común a los tres modelos): el dragón mira hacia −Z y la
+## Centro de la cara en reposo (común a los cuatro modelos): el dragón mira hacia −Z y la
 ## punta del hocico llega a z = −1,85.
 const FACE := Vector3(0.0, 0.3, -1.5)
 

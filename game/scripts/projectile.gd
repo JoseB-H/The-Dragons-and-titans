@@ -26,6 +26,9 @@ var splash_radius := 0.0
 var stun_seconds := 0.0
 ## W en cadena (Sentinela): un arco de hielo salta del objetivo a los enemigos más cercanos.
 var chain_count := 0
+## W de Ónix: el tirador recupera esta fracción del daño del impacto (robo de vida).
+var lifesteal := 0.0
+var lifesteal_source: Node3D
 const CHAIN_RADIUS := 6.0
 const CHAIN_SHARE := 0.6
 const SPLASH_SHARE := 0.6
@@ -91,6 +94,8 @@ func _physics_process(delta: float) -> void:
 						_explode(hit["position"], actor)
 					if chain_count > 0:
 						_chain(actor)
+					if lifesteal > 0.0:
+						_drain(actor)
 					_retire()
 					return
 			# Repetir el mismo tramo excluyendo aliados/muertos permite alcanzar
@@ -187,6 +192,20 @@ func _chain(first: Node3D) -> void:
 		best.take_damage(jump, source_faction)
 		struck.append(best)
 		from = best
+
+
+## Cura al tirador con parte del daño y dibuja un hilo violeta del objetivo al tirador.
+func _drain(struck: Node3D) -> void:
+	if not is_instance_valid(lifesteal_source) or not lifesteal_source.is_inside_tree():
+		return
+	if not lifesteal_source.has_method("is_alive") or not lifesteal_source.is_alive():
+		return
+	var gain := ceili(damage * lifesteal)
+	lifesteal_source.current_health = mini(lifesteal_source.max_health, lifesteal_source.current_health + gain)
+	var scene := get_tree().current_scene
+	if scene != null:
+		preload("res://scripts/lightning_fx.gd").bolt(scene, struck.global_position + Vector3.UP * 0.4,
+			lifesteal_source.global_position + Vector3.UP * 0.4, Color(0.75, 0.4, 1.0), &"drain_bolts")
 
 
 func _retire() -> void:

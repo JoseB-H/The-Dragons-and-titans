@@ -6,12 +6,14 @@ const COPPER := preload("res://data/dragons/cobre.tres")
 const JADE := preload("res://data/dragons/jade.tres")
 ## Dragón de hielo jugable (antes solo lo usaban los bots).
 const SENTINEL := preload("res://data/dragons/sentinela.tres")
+## Dragón de sombra pesado (diseño propio): su W roba vida.
+const ONYX := preload("res://data/dragons/onix.tres")
 
 var selected_id: StringName = &"cobre"
 
 
 func get_profiles() -> Array[Resource]:
-	return [COPPER, JADE, SENTINEL]
+	return [COPPER, JADE, SENTINEL, ONYX]
 
 
 func selected_profile() -> Resource:

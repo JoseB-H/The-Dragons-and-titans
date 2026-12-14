@@ -1,7 +1,7 @@
-"""Dragones v3 (Cobre, Jade y Sentinela) construidos por código con Blender 5.3.
+"""Dragones v3 (Cobre, Jade, Sentinela y Ónix) construidos por código con Blender 5.3.
 
 Uso:  SPECIES=cobre python3 build_dragon_v3.py   (con el módulo bpy 5.3)
-      SPECIES=jade|sentinela ...   o   blender -b --python build_dragon_v3.py
+      SPECIES=jade|sentinela|onix ...   o   blender -b --python build_dragon_v3.py
 
 Parte de Cobre v2 y sube la calidad de arte y de movimiento:
 - esqueleto de 25 huesos: cuello y cola más largos en cadena, ala con húmero, antebrazo,
@@ -12,7 +12,7 @@ Parte de Cobre v2 y sube la calidad de arte y de movimiento:
   muerte que se derrumba en espiral;
 - detalle: dientes, arcos superciliares, fosas nasales, nudillos del ala y rasgos de
   cada especie (cuernos de carnero de Cobre, crestas foliadas de Jade, cristales de hielo
-  del Sentinela). Escamas pintadas a 1024 px.
+  del Sentinela, corona de hueso y maza en la cola de Ónix). Escamas pintadas a 1024 px.
 Ejes de diseño en Blender: X derecha, Y frente (cabeza en +Y), Z arriba.
 Salida: <especie>.glb y <especie>_v3.blend en OUT_DIR. Diseño propio; sin recursos del
 juego original ni de terceros.
@@ -30,7 +30,7 @@ from mathutils import Matrix, Quaternion, Vector
 OUT = Path(os.environ.get("OUT_DIR", Path(__file__).resolve().parent))
 OUT.mkdir(parents=True, exist_ok=True)
 SPECIES = os.environ.get("SPECIES", "cobre")
-SEED = {"cobre": 7, "jade": 11, "sentinela": 23}[SPECIES]
+SEED = {"cobre": 7, "jade": 11, "sentinela": 23, "onix": 31}[SPECIES]
 random.seed(SEED)
 np.random.seed(SEED)
 # Paletas (sRGB 0-255) de cada especie.
@@ -44,8 +44,12 @@ PALETTE = {
     "sentinela": dict(scale=(30, 82, 110), edge=(14, 44, 66), light=(78, 158, 178),
                       membrane=(14, 46, 74), spot=(6, 26, 44), vein=(70, 150, 182),
                       ventral=(156, 204, 214), line=(92, 140, 160), horn=(170, 210, 222), eye=(90, 240, 255)),
+    # Ónix: escamas negro violáceo, cuernos de hueso y ojos y venas violeta.
+    "onix": dict(scale=(52, 38, 64), edge=(22, 15, 30), light=(104, 78, 128),
+                 membrane=(54, 20, 70), spot=(26, 8, 38), vein=(156, 84, 206),
+                 ventral=(124, 108, 132), line=(72, 60, 84), horn=(226, 216, 192), eye=(206, 100, 255)),
 }[SPECIES]
-RIDER = SPECIES in ("cobre", "jade", "sentinela")
+RIDER = SPECIES in ("cobre", "jade", "sentinela", "onix")
 
 # ---------------------------------------------------------------- escena
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -336,6 +340,13 @@ for s in (-1, 1):
         parts.append(curved_horn(f"Horn{s}", [
             (s * 0.08, 1.32, 0.44), (s * 0.15, 1.10, 0.58), (s * 0.21, 0.86, 0.66),
             (s * 0.25, 0.62, 0.70), (s * 0.27, 0.42, 0.72)], 0.06))
+    elif SPECIES == "onix":
+        # corona de hueso: un par largo que sube y se curva hacia delante y otro bajo hacia atrás
+        parts.append(curved_horn(f"Horn{s}", [
+            (s * 0.09, 1.28, 0.46), (s * 0.16, 1.12, 0.70), (s * 0.22, 0.98, 0.90),
+            (s * 0.26, 0.98, 1.06), (s * 0.24, 1.08, 1.16)], 0.08))
+        parts.append(curved_horn(f"HornLow{s}", [
+            (s * 0.14, 1.22, 0.34), (s * 0.28, 1.04, 0.36), (s * 0.38, 0.86, 0.30), (s * 0.42, 0.72, 0.22)], 0.05))
     else:
         # dos pares de cuernos cortos y facetados
         parts.append(curved_horn(f"Horn{s}", [
@@ -411,6 +422,25 @@ elif SPECIES == "sentinela":
             at = Vector((s * 0.30, 0.42 - k * 0.22, 0.20))
             parts.append(cone(f"ChestCrystal{s}{k}", at, at + Vector((s * 0.16, -0.05, 0.12)), 0.05, "Crystal", 6))
     parts.append(cone("TailCrystal", (0, -2.45, 0.05), (0, -2.75, 0.10), 0.07, "Crystal", 6))
+elif SPECIES == "onix":
+    # maza de hueso en la punta de la cola, con seis púas
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.13)
+    me = bpy.data.meshes.new("TailMace")
+    bm.to_mesh(me)
+    bm.free()
+    mace = new_obj("TailMace", me)
+    mace.location = (0, -2.55, 0.04)
+    mace.scale = (1.0, 1.25, 0.85)
+    mace.data.materials.append(MAT["Horn"])
+    for poly in mace.data.polygons:
+        poly.use_smooth = True
+    parts.append(mace)
+    centre = Vector((0, -2.55, 0.04))
+    for k in range(6):
+        a = k * math.tau / 6
+        out = Vector((math.cos(a), -0.35, math.sin(a))).normalized()
+        parts.append(cone(f"MaceSpike{k}", centre + out * 0.1, centre + out * 0.3, 0.045, "Horn", 6))
 else:
     # hoja de la cola de Cobre
     for s in (-1, 1):

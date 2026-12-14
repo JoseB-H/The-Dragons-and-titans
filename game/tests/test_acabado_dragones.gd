@@ -16,7 +16,7 @@ func expect(ok: bool, label: String) -> void:
 		printerr(label)
 
 func run() -> void:
-	for kind in [&"cobre", &"jade", &"sentinela"]:
+	for kind in [&"cobre", &"jade", &"sentinela", &"onix"]:
 		var model: Node3D = SHOWCASE.flying(kind)
 		root.add_child(model)
 		var looks := {}
@@ -34,6 +34,6 @@ func run() -> void:
 		expect(eye != null and eye.emission_enabled, "%s: ojos que brillan" % kind)
 		model.queue_free()
 	PRESENTATION.polish(&"cobre")
-	expect(PRESENTATION._polished.size() == 3, "El acabado se aplica una sola vez por modelo")
+	expect(PRESENTATION._polished.size() == 4, "El acabado se aplica una sola vez por modelo")
 	print("Acabado de dragones: %d comprobaciones, %d fallos" % [checks, failures])
 	quit(1 if failures else 0)

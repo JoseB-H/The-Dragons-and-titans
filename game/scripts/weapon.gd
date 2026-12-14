@@ -25,6 +25,7 @@ var homing_turn := 0.0
 var splash_radius := 0.0
 var stun_seconds := 0.0
 var chain_count := 0
+var lifesteal := 0.0
 ## Cono de búsqueda (grados a cada lado del disparo) para elegir objetivo al disparar.
 var homing_cone := 70.0
 
@@ -64,6 +65,8 @@ func try_fire(direction: Vector3) -> bool:
 	projectile.splash_radius = splash_radius
 	projectile.stun_seconds = stun_seconds
 	projectile.chain_count = chain_count
+	projectile.lifesteal = lifesteal
+	projectile.lifesteal_source = actor
 	if homing_turn > 0.0:
 		projectile.homing_turn = homing_turn
 		projectile.homing_target = _seek(actor, flat_direction)

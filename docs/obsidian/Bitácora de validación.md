@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #105 Ónix | ver PR #105 | 83/83 pasan | `test_onix` 10/0, `test_sentinela` 12/0, `test_dragon_profiles` 64/0, `test_dragon_selection` 96/0, `test_ataque_w` 10/0, `test_previa` 19/0, `test_acabado_dragones` 13/0, `test_retratos_window` 10/0 | Ónix con la jinete, previa del MOBA con Ónix y «Elige tu dragón» con cuatro tarjetas (707 px de alto) |
 | #104 Torretas modeladas | ver PR #104 | 82/82 pasan | `test_torreta` 13/0, `test_capture_mejoras` 6/0, `test_proving_grounds` sin fallos | Torretas de un punto ocupado en Capture Points (captura 1280×720) |
 | #103 Núcleo modelado | ver PR #103 | 81/81 pasan (incluye los cambios de #102) | `test_nucleo` 11/0, `test_siege_arena` 29/0, `test_frontier` 35/0, `test_keep_gate` 7/0, `test_moba_escudo` 10/0 | Núcleos de La Caldera con y sin escudo (capturas 1280×720) |
 | ZIP v2.8 | `9219a9d` | `unzip -t` sin errores; importación limpia desde la extracción (0 errores); `test_sentinela` 12/0, `test_pociones` 11/0, `test_balista` 9/0 y `test_dragon_selection` 81/0 pasan | — | — |

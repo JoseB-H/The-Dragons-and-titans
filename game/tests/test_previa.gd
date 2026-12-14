@@ -34,7 +34,7 @@ func run() -> void:
 	var atlas = current_scene
 	await process_frame
 	var flight: SubViewportContainer = atlas.find_children("Vuelo", "", true, false)[0]
-	expect(flight.flyers.size() == 3 and flight.port.transparent_bg, "Tres dragones sobrevuelan el atlas")
+	expect(flight.flyers.size() == 4 and flight.port.transparent_bg, "Cuatro dragones sobrevuelan el atlas")
 	expect(flight.modulate.a < 0.8 and flight.mouse_filter == Control.MOUSE_FILTER_IGNORE, "Son semitransparentes y no tapan los clics")
 	expect(flight.get_index() < atlas.markers[0].get_index(), "Vuelan por debajo de los marcadores")
 	var before: Vector3 = flight.flyers[0].position

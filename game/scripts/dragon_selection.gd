@@ -14,8 +14,9 @@ const ARENA_PATH := "res://scenes/arena.tscn"
 
 var _navigating := false
 var weapon_buttons: Array[Button] = []
-## Tercera tarjeta (Sentinela): copia la de Jade con colores de hielo.
+## Tarjetas de Sentinela y Ónix: copias de la de Jade con sus propios colores.
 var sentinel_button: Button
+var onix_button: Button
 
 
 var spell_pickers: Array[OptionButton] = []
@@ -28,15 +29,15 @@ func _sync_spell_pickers() -> void:
 
 func _ready() -> void:
 	preload("res://scripts/sfx.gd").music(self, &"atlas")
-	sentinel_button = jade_button.duplicate() as Button
-	sentinel_button.name = "SentinelButton"
-	jade_button.add_sibling(sentinel_button)
-	_tint_card(sentinel_button, Color("#2e5a7c"), Color("#cfe9ff"))
-	jade_button.focus_neighbor_right = jade_button.get_path_to(sentinel_button)
-	sentinel_button.focus_neighbor_left = sentinel_button.get_path_to(jade_button)
-	sentinel_button.focus_neighbor_right = sentinel_button.get_path_to(copper_button)
-	copper_button.focus_neighbor_left = copper_button.get_path_to(sentinel_button)
-	sentinel_button.pressed.connect(func(): select_profile(&"sentinela"))
+	sentinel_button = _extra_card(&"sentinela", "SentinelButton", Color("#2e5a7c"), Color("#cfe9ff"))
+	onix_button = _extra_card(&"onix", "OnixButton", Color("#5a3c78"), Color("#ead8ff"))
+	# Cuatro tarjetas en fila: texto algo menor para que quepan sin salirse de la ventana.
+	for card: Button in [copper_button, jade_button, sentinel_button, onix_button]:
+		card.add_theme_font_size_override("font_size", 16)
+	var cards: Array[Button] = [copper_button, jade_button, sentinel_button, onix_button]
+	for i in cards.size():
+		cards[i].focus_neighbor_right = cards[i].get_path_to(cards[(i + 1) % cards.size()])
+		cards[i].focus_neighbor_left = cards[i].get_path_to(cards[(i - 1 + cards.size()) % cards.size()])
 	copper_button.pressed.connect(func(): select_profile(&"cobre"))
 	jade_button.pressed.connect(func(): select_profile(&"jade"))
 	play_button.pressed.connect(start_match)
@@ -84,7 +85,7 @@ func _ready() -> void:
 	atlas.text = "Volver al atlas"
 	row.add_child(atlas)
 	atlas.pressed.connect(_open_arena.bind("res://scenes/world_menu.tscn"))
-	var chain: Array[Button] = [copper_button, jade_button, sentinel_button]
+	var chain: Array[Button] = [copper_button, jade_button, sentinel_button, onix_button]
 	chain.append_array(weapon_buttons)
 	chain.append(atlas)
 	chain.append(play_button)
@@ -191,7 +192,19 @@ func _button_for(id: StringName) -> Button:
 			return jade_button
 		&"sentinela":
 			return sentinel_button
+		&"onix":
+			return onix_button
 	return null
+
+
+## Tarjeta copiada de la de Jade, con su color, añadida al final de la fila.
+func _extra_card(id: StringName, node_name: String, base: Color, text: Color) -> Button:
+	var card := jade_button.duplicate() as Button
+	card.name = node_name
+	$Margin/Content/Cards.add_child(card)
+	_tint_card(card, base, text)
+	card.pressed.connect(func(): select_profile(id))
+	return card
 
 
 ## Estilos propios de la tarjeta (duplicados: cada selector tiene los suyos) con borde y
@@ -225,6 +238,7 @@ func _refresh_selection() -> void:
 	copper_button.set_pressed_no_signal(profile.id == &"cobre")
 	jade_button.set_pressed_no_signal(profile.id == &"jade")
 	sentinel_button.set_pressed_no_signal(profile.id == &"sentinela")
+	onix_button.set_pressed_no_signal(profile.id == &"onix")
 	var equipment: Resource = _roster.selected_weapon()
 	for i in range(weapon_buttons.size()):
 		weapon_buttons[i].set_pressed_no_signal(_roster.get_weapons()[i].id == equipment.id)

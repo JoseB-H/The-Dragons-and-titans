@@ -10,7 +10,7 @@ Abre `game/project.godot` en Godot **4.6.3 estable** (Compatibility) y pulsa **F
 | Mire Bog · Proving Grounds · Práctica de vuelo | Misión de rescate, tutorial de defensa del obelisco y laboratorio de movimiento. |
 | Las Agujas | Duelo LAN 1v1. Crea la sala en un PC y únete desde el otro con la IP del anfitrión (UDP 27940). |
 
-## Novedades de diciembre de 2026 (PR #75 a #102)
+## Novedades de diciembre de 2026 (PR #75 a #105)
 
 - **HUD como el original:** abajo, vida, Q, W, retrato 3D del dragón, E, R, D, F y maná, todo con recarga; encima, el árbol de mejoras con cinco «+» (también con las teclas 1 a 5). A la izquierda, el nivel, la barra de oro con tope y la de experiencia; arriba, el equipo con el retrato, el nivel y el arma de cada dragón. Minimapa abajo a la derecha.
 - **Controles del original por defecto:** Q o clic izquierdo, W, E, R, D y F (ver «Controles»). Recall (F) abre un portal a la base que una herida interrumpe.
@@ -20,9 +20,13 @@ Abre `game/project.godot` en Godot **4.6.3 estable** (Compatibility) y pulsa **F
   - El aliento tiene el color del dragón y gasta maná, que se regenera; el maná máximo sube con el nivel.
 - **Torres elementales del MOBA:** cañón (recto, más alcance), fuego (buscadora) y rayos (tres objetivos a la vez), cada una con su emblema.
 - **Niveles** en el MOBA, Capture Points, Halvalas y Nethergate, con anillo dorado, aviso y sonido al subir.
-- **Tres dragones jugables:** Cobre (su W explota en área), Jade (su W enreda y aturde) y, nuevo, Sentinela, dragón de hielo rápido y frágil cuya W salta del objetivo a dos enemigos cercanos. Las tres tarjetas están en «Elige tu dragón» y en la previa de cada modo. Balance provisional.
+- **Cuatro dragones jugables:** Cobre (su W explota en área), Jade (su W enreda y aturde) y dos nuevos:
+  - Sentinela, dragón de hielo rápido y frágil cuya W salta del objetivo a dos enemigos cercanos;
+  - Ónix, dragón de sombra pesado, con corona de hueso y maza en la cola, cuya W le devuelve la mitad del daño como vida.
+
+  Los cuatro están en «Elige tu dragón» y en la previa de cada modo, y vuelan entre los bots de los modos 5 contra 5. Balance provisional.
 - **R propia de cada arma** (llamarada, sismo y acorde), **runas** con tres páginas y esquema de controles **Clic** (un clic derecho fija el destino del vuelo).
-- **Mapas y objetos modelados en Blender:** santuario, obelisco, ballesta y saeta de Halvalas, y frascos de poción del ARAM.
+- **Mapas y objetos modelados en Blender:** santuario, obelisco, ballesta y saeta de Halvalas, frascos de poción del ARAM, núcleo de La Caldera y la Frontera, y torretas de Capture Points.
 
 ## Windows y pruebas
 

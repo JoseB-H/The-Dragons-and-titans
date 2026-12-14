@@ -9,3 +9,5 @@
 Ningún modelo usa recursos del juego de referencia ni de terceros.
 
 - **Sentinela con montura** (PR #102): `sentinela.glb` se regenera con la misma montura y correas que Cobre y Jade (`RIDER` incluye a `sentinela` en `build_dragon_v3.py`). Se añade la textura `sentinela_sentinela_v3_saddle.png`, extraída por Godot del GLB.
+
+- **Ónix** (PR #105): `onix.glb` es otro modelo original del mismo generador (`SPECIES=onix`), con paleta negro violácea, corona de hueso y maza en la cola. Godot extrae sus texturas `onix_onix_v3_*.png` del GLB.

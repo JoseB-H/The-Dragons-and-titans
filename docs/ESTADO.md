@@ -1,5 +1,16 @@
 # Estado del proyecto
 
+## Ónix, cuarto dragón · 14 de diciembre de 2026
+
+Rama `feat/dragon-onix`, creada sobre `feat/torreta-modelada` (PR #104).
+
+- **Ónix:** dragón nuevo de sombra, de diseño propio, con corona de hueso y maza en la cola. Su modelo sale de `build_dragon_v3.py`.
+- **Dónde aparece:** se puede elegir, vuela entre los bots de los modos 5 contra 5, en la galería y sobre el atlas.
+- **W:** devuelve la mitad del daño como vida.
+- **Selección:** «Elige tu dragón» muestra cuatro tarjetas.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 83/83 pasan.
+
 ## Torretas modeladas · 14 de diciembre de 2026
 
 Rama `feat/torreta-modelada`, creada sobre `feat/nucleo-modelado` (PR #103).
