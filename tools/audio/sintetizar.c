@@ -318,6 +318,21 @@ static Buf drenaje(void) {
     return b;
 }
 
+/* W de Tifón: ráfaga de viento que pasa silbando (ruido filtrado que sube y baja) con un
+   silbido agudo que cae. */
+static Buf rafaga(void) {
+    Buf b = buf(0.7f); LP f = {0}, g = {0}; float phase = 0;
+    for (int i = 0; i < b.n; i++) {
+        float t = (float)i / RATE;
+        float sweep = sinf(PI * fminf(t / 0.7f, 1.0f));
+        float n = noise();
+        float band = lp(&f, n, 400.0f + 2600.0f * sweep) - lp(&g, n, 250.0f + 900.0f * sweep);
+        phase += 2.0f * PI * (1900.0f - 900.0f * t) / RATE;
+        b.s[i] = band * 2.2f * sweep + sinf(phase) * 0.12f * sweep * sweep;
+    }
+    return b;
+}
+
 int main(int argc, char **argv) {
     const char *dir = argc > 1 ? argv[1] : ".";
     save(dir, "disparo.wav", disparo(), 0.7f);
@@ -339,5 +354,6 @@ int main(int argc, char **argv) {
     save(dir, "nivel.wav", nivel(), 0.55f);
     save(dir, "escarcha.wav", escarcha(), 0.55f);
     save(dir, "drenaje.wav", drenaje(), 0.6f);
+    save(dir, "rafaga.wav", rafaga(), 0.6f);
     return 0;
 }

@@ -49,4 +49,11 @@ Dos sonidos nuevos, añadidos al final de `main()` en `tools/audio/sintetizar.c`
 - **`escarcha.wav`** (0,6 s): cinco campanillas agudas inarmónicas y un crujido. Suena una vez en el primer salto de la W de Sentinela.
 - **`drenaje.wav`** (0,8 s): soplo grave que sube y un latido al final. Suena en Ónix cuando su W le devuelve vida.
 
+
+## Ráfaga (PR #112)
+
+- **`rafaga.wav`** (0,7 s): banda de ruido que sube y baja, como viento que pasa, con un silbido agudo que cae.
+- Suena al lanzar la W de Tifón (`power_weapon.sound`).
+- Se añadió al final de `main()`: los WAV anteriores no cambian, comprobado con `cmp`.
+
 Related: [Equipo por defecto](Equipo%20por%20defecto.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

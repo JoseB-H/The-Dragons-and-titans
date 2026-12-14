@@ -9,6 +9,8 @@ const SIZE := 128
 ## Centro de la cara en reposo (común a los cuatro modelos): el dragón mira hacia −Z y la
 ## punta del hocico llega a z = −1,85.
 const FACE := Vector3(0.0, 0.3, -1.5)
+## Tifón (serpiente) tiene la cabeza más adelantada y alta que los dragones alados.
+const FACES := {&"tifon": Vector3(0.0, 0.4, -1.78)}
 
 static var _textures := {}
 static var _pending := {}
@@ -60,7 +62,8 @@ static func _render(kind: StringName, tree: SceneTree) -> void:
 	var camera := Camera3D.new()
 	camera.fov = 30.0
 	viewport.add_child(camera)
-	camera.look_at_from_position(FACE + Vector3(1.25, 0.5, -1.05), FACE)
+	var face: Vector3 = FACES.get(kind, FACE)
+	camera.look_at_from_position(face + Vector3(1.25, 0.5, -1.05), face)
 	camera.current = true
 	await tree.process_frame
 	await tree.process_frame

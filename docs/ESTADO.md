@@ -1,5 +1,14 @@
 # Estado del proyecto
 
+## Sonido y retrato de Tifón · 14 de diciembre de 2026
+
+Rama `feat/tifon-sonido-retrato`, creada sobre `feat/tifon-jugable` (PR #111).
+
+- **Sonido:** la W de Tifón suena a ráfaga de viento.
+- **Retrato:** en el HUD se centra en la cabeza de Tifón.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 88/88 pasan.
+
 ## Tifón jugable · 14 de diciembre de 2026
 
 Rama `feat/tifon-jugable`, creada sobre `feat/dragon-tifon` (PR #110).

@@ -20,6 +20,7 @@ const STREAMS := {
 	&"nivel": preload("res://assets/audio/nivel.wav"),
 	&"escarcha": preload("res://assets/audio/escarcha.wav"),
 	&"drenaje": preload("res://assets/audio/drenaje.wav"),
+	&"rafaga": preload("res://assets/audio/rafaga.wav"),
 }
 const WIND := preload("res://assets/audio/viento.wav")
 ## Música propia en bucle (tools/audio/musica.c): tema del atlas y tema de batalla.

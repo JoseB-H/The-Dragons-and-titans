@@ -277,4 +277,10 @@ Según la reseña de PC Gamer, el original mezclaba formas muy distintas: wyrms,
   - `test_tifon`: 16 comprobaciones, entre ellas que la ráfaga daña a tres enemigos en línea, una sola vez a cada uno;
   - `test_dragon_profiles` y `test_dragon_selection` cuentan cinco dragones.
 
+
+## Retrato de Tifón (PR #112)
+
+- El retrato del HUD apunta a un centro de cara común (`FACE`), medido en los dragones alados. En Tifón mostraba el cuello y la melena, porque su cabeza está más adelantada y más alta.
+- `dragon_portraits.FACES` permite un centro propio por dragón. Para Tifón es (0; 0,4; −1,78): el retrato muestra los cuernos de ciervo, los bigotes y los dientes.
+
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md)

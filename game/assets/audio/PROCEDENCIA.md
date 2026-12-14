@@ -23,6 +23,7 @@ Todos los efectos son originales del proyecto y se generan con código. No usan 
 | `nivel.wav` | Arpegio de subida de nivel |
 | `escarcha.wav` | W de Sentinela: chasquidos cristalinos sobre un crujido |
 | `drenaje.wav` | W de Ónix: soplo grave que sube y un latido |
+| `rafaga.wav` | W de Tifón: ráfaga de viento que pasa silbando |
 | `musica_atlas.ogg` | Tema del atlas: re menor, 80 ppm, 48 s en bucle (pad, arpa y melodía) |
 | `musica_batalla.ogg` | Tema de batalla: re menor, 126 ppm, 30,5 s en bucle (ostinato, metales, tambores y melodía) |
 

@@ -60,6 +60,7 @@ func run() -> void:
 	p.hoard_protection = false
 	expect(p.profile_id == &"tifon" and p.find_child("Rider", true, false) != null, "El jugador lleva a Tifón con la jinete")
 	expect(p.power_weapon.pierce and a._tactical_hud._power_glyph(p) == &"rafaga", "La W de Tifón es una ráfaga que atraviesa")
+	expect(p.power_weapon.sound == &"rafaga", "La ráfaga suena a viento")
 	p.position = Vector3(-6, 1.5, 0)
 	p.reset_physics_interpolation()
 	var line: Array = [a.teams[1][0], a.teams[1][1], a.teams[1][2]]

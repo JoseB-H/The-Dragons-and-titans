@@ -82,6 +82,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-14 | Aspecto | Las estelas de las alas casi no se veían sobre el agua y el oro del MOBA | Cinta de 8 cm con mezcla aditiva: blanco sobre fondo claro no suma brillo | Cinta de 14 cm con mezcla alfa y algo más opaca | #108 |
 | 2026-12-14 | Bots | Tifón no salía entre los bots del MOBA | Hay tres bots creados por bando y `(índice + bando) % 5` solo llegaba al cuarto dragón | `(índice + 3 × bando) % 5`: los seis puestos recorren los cinco | #110 |
 | 2026-12-14 | Interfaz | Con cinco tarjetas, «Elige tu dragón» medía 741 px y se salía de la ventana de 720 | Cuatro filas de botones de modo debajo de las tarjetas | Los modos van en una sola fila: la pantalla cabe con holgura | #111 |
+| 2026-12-14 | Aspecto | El retrato de Tifón en el HUD mostraba el cuello y la melena, no la cara | El centro de cara del retrato (`FACE`) es común y se midió en los dragones alados | Centro propio por dragón (`FACES`) | #112 |
 | 2026-12-14 | Materiales | El vidrio de la poción cambiaba un material compartido | `solid()` guarda sus materiales en caché y `potion_flask` les ponía transparencia encima | Se duplica el material antes de cambiarlo | #102 |
 | 2026-12-13 | Código | La R por arma fallaba al cargar el dragón («assignment … on a base object of type Nil») | `_apply_profile()` se ejecuta antes de crear el nodo de la R | `_configure_weapon_r()` guarda el tipo y la R se configura al crearse | #99 |
 | 2026-12-13 | Pruebas | La prueba de la R no cambiaba de arma entre partidas | `select_weapon()` rechaza cambios dentro de una arena (por diseño: el combate usa una instantánea) | La prueba fija `selected_weapon_id` directamente | #99 |
@@ -223,6 +224,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Martillo astral y Ascua con modelo propio, a la espalda de la jinete como la guitarra | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-10 | Arena de vuelo y Santuario sobre una isla de adoquín del kit; balizas con runa y haz; panel de estado con la paleta del HUD | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 2026-12-10 | Mire Bog como pantano: claro de barro, charcas, juncos, árboles retorcidos con raíces y musgo, choza de la aldea y anciano con modelo propio | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
+| 2026-12-14 | Sonido de viento para la W de Tifón; retrato de Tifón centrado en su cabeza | [Equipo por defecto](Equipo%20por%20defecto.md) · [Sonido propio](Sonido%20propio.md) |
 | 2026-12-14 | Tifón jugable con W que atraviesa; «Elige tu dragón» con cinco tarjetas y los modos en una fila | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-14 | Tifón, dragón serpiente sin alas (cuerpo, esqueleto y animaciones propios): bots, ARAM, galería y atlas | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-14 | ARAM «todos al azar» con los cuatro dragones; la ayuda del atlas nombra la R de cada arma; medición de rendimiento actualizada | [Rendimiento de escenarios](Rendimiento%20de%20escenarios.md) |
