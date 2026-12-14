@@ -17,3 +17,7 @@ Los shaders `.gdshader` de esta carpeta son código propio del proyecto.
 `modelos/gargola.glb`: gárgola con cabeza de dragón (ménsula, cuello, cráneo con cejas, cuernos, dientes y mandíbula abierta), facetada, generada con código por `tools/art/build_gargola.py` (Blender 5.3, `bpy`). Recrea las cabezas de piedra del borde de la plaza del video A (6:40).
 
 `modelos/obelisco_losas.glb`: corona de seis losas facetadas con el canto mellado, abiertas como pétalos sobre un anillo, generada con código por `tools/art/build_obelisco.py` (Blender 5.3, `bpy`). Recrea las losas oscuras del obelisco del video A (7:25).
+
+`modelos/santuario.glb`: zócalo heptagonal de obsidiana, siete cuernos curvos estriados que se cierran sobre el corazón, vetas al rojo, cuenco y aguja retorcida, generado con código por `tools/art/build_santuario.py` (Blender 5.3, `bpy`). Sigue el santuario «negro y rojo con púas» del video A; el corazón brillante lo pone `pg_props.skin()`. Sin recursos del original ni de terceros.
+
+`modelos/obelisco_cristales.glb` y `modelos/obelisco_escalera.glb`: haz de nueve cristales hexagonales con punta tallada, y escalera en espiral de veinte peldaños biselados con ménsulas y zanca. Generados con código por `tools/art/build_obelisco_cristales.py` (Blender 5.3, `bpy`). Recrean el obelisco del video A (7:25). Sin recursos del original ni de terceros.

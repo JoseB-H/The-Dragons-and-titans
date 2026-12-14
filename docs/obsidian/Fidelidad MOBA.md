@@ -54,6 +54,20 @@ Bajo cada carril, las islas usaban todavía esferas color arena, distintas de lo
 
 **Coste:** con llvmpipe, el MOBA da 266-269 ms frente a 262-269 ms antes. **Prueba:** `test_rocas_flotantes` exige al menos 60 peñascos en el MOBA.
 
+## Santuario y obelisco modelados (PR #100)
+
+- **Santuario** (`santuario.glb`, de `tools/art/build_santuario.py`): sigue el santuario «negro y rojo con púas» del video A. Es un modelo de Blender con:
+  - zócalo heptagonal de obsidiana;
+  - siete cuernos curvos y estriados que se cierran sobre el corazón como garras;
+  - vetas al rojo por dentro de cada cuerno;
+  - grieta en anillo, cuenco de piedra y aguja retorcida.
+  - Va escalado ×1,25. El corazón brillante sigue siendo `main`, y las vetas usan el material que se apaga al caer.
+- **Obelisco** (`build_obelisco_cristales.py`):
+  - el haz pasa de nueve cilindros a nueve prismas hexagonales con punta tallada (`obelisco_cristales.glb`, que es `main`);
+  - la escalera pasa de veinte cajas sueltas a una espiral continua de peldaños biselados con ménsulas y zanca (`obelisco_escalera.glb`).
+- **Rendimiento del MOBA** (`tools/perf/medir_escena.gd`): las llamadas de dibujo bajan de 1262 a 1084 (−14 %) y las mallas de 1009 a 733. Las primitivas suben de 367 000 a 398 000 por el mayor detalle.
+- **Prueba:** `test_obelisco` pasa a 10 comprobaciones.
+
 ## Torres elementales (PR #77)
 
 Según la wiki («Getting Started», verificado), hay tres torres elementales:

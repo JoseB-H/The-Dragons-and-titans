@@ -4,7 +4,7 @@
 
 ## Diciembre 2026 · Fidelidad al original y equipo por defecto (empieza aquí)
 
-**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay noventa y siete PR abiertos **apilados**, que se fusionan en este orden:
+**Estado al 9 de diciembre de 2026:** `main` = v0.7.1 + Fase 0 (`cbe893c`). Encima hay noventa y ocho PR abiertos **apilados**, que se fusionan en este orden:
 
 | Orden | PR | Rama | Contenido | Nota |
 |---|---|---|---|---|
@@ -105,11 +105,12 @@
 | 95 | #97 | `feat/ataque-w-dragon` | Ataque W propio de cada dragón (explosión y enredo) | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 96 | #98 | `feat/icono-w` | Icono de la W según el dragón; la W conserva su color en los modos de asedio | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 97 | #99 | `feat/r-por-arma` | R propia de cada arma (llamarada, sismo, acorde) | [Equipo por defecto](Equipo%20por%20defecto.md) |
+| 98 | #100 | `feat/santuario-modelado` | Santuario y obelisco modelados en Blender | [Fidelidad MOBA](Fidelidad%20MOBA.md) |
 
 Al fusionar uno, GitHub cambia la base del siguiente a `main`. El PR #1 (`integracion/v0.2-t02-a-t04`) está obsoleto: se recomienda cerrarlo sin fusionar.
 
 **Para retomar:**
-1. Trabaja sobre `feat/r-por-arma`, o sobre `main` si ya se fusionó todo.
+1. Trabaja sobre `feat/santuario-modelado`, o sobre `main` si ya se fusionó todo.
 2. Rama nueva y descriptiva; sin force push.
 3. Pruebas: `GODOT_BIN=<godot 4.6.3> xvfb-run -a bash tools/run_all_tests.sh` (hoy **32/32**) y `tools/qa/resistencia.gd` en los modos tocados.
 4. Antes de tocar nada, lee [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md) (sección «Lecciones para agentes»).

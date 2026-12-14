@@ -15,6 +15,9 @@ const GOLD_CRYSTAL := Color("e9d54a")
 const HOARD_MODEL := preload("res://assets/pg/modelos/tesoro.glb")
 const CAGE_MODEL := preload("res://assets/pg/modelos/jaula.glb")
 const OBELISK_SLABS := preload("res://assets/pg/modelos/obelisco_losas.glb")
+const SHRINE_MODEL := preload("res://assets/pg/modelos/santuario.glb")
+const OBELISK_CRYSTALS := preload("res://assets/pg/modelos/obelisco_cristales.glb")
+const OBELISK_STAIRS := preload("res://assets/pg/modelos/obelisco_escalera.glb")
 const KEEP_WALL := preload("res://assets/nethergate/keep_muro.glb")
 const KEEP_DOOR := preload("res://assets/nethergate/keep_puerta.glb")
 const CRYSTAL_FIELD := preload("res://assets/nethergate/campo_cristales.glb")
@@ -329,29 +332,23 @@ static func skin(core: Node3D, kind: String, team_color: Color) -> Dictionary:
 			var column := rock_material(Color("302b21"), Color("6e5f42"), Color("a39474"), 0.0, 0.06, 0.8)
 			rock_pillar(core, Vector3.ZERO, floor_y + 0.9, 12.0, 1.7, column, 1)
 			var step_stone := rock_material(Color("3b3427"), Color("80704f"), Color("b3a582"), 0.0, 0.04)
-			var step := BoxMesh.new()
-			# Peldaños con el lado largo tangente; empiezan bajo la corona para que se lea
-			# como una rampa que baja en espiral, no como una rueda dentada.
-			step.size = Vector3(0.7, 0.26, 1.15)
-			for index in range(20):
-				var angle := index * 0.42
-				var down := 1.0 + index * 0.5
-				var reach := 1.8 + down * 0.08
-				var stair := mount(core, step, step_stone, Vector3(cos(angle) * reach, floor_y + 0.55 - down, sin(angle) * reach))
-				stair.rotation.y = -angle
+			# Escalera en espiral con ménsulas y zanca (tools/art/build_obelisco_cristales.py);
+			# antes, veinte cajas sueltas.
+			var stairs: Node3D = OBELISK_STAIRS.instantiate()
+			stairs.name = "ObeliscoEscalera"
+			stairs.position = Vector3(0, floor_y, 0)
+			core.add_child(stairs)
+			override_materials(stairs, {"Piedra": step_stone})
 			boulder(core, Vector3(0, floor_y + 0.8, 0), Vector3(2.3, 0.9, 2.3), rock)
 			var crystal := glow(GOLD_CRYSTAL, 1.25, 0.2, 0.2)
 			lights.append(crystal)
-			main = Node3D.new()
+			# Haz de nueve cristales hexagonales con punta tallada (mismo modelo); es lo que se
+			# apaga y se rompe al caer el obelisco.
+			main = OBELISK_CRYSTALS.instantiate()
+			main.name = "ObeliscoCristales"
+			main.position = Vector3(0, floor_y + 1.1, 0)
 			core.add_child(main)
-			var tilts := [Vector2(0, 0), Vector2(0.35, 0.3), Vector2(-0.4, 1.2), Vector2(0.3, 2.0), Vector2(-0.3, 2.9), Vector2(0.5, 3.7), Vector2(-0.55, 4.5), Vector2(0.62, 5.3), Vector2(-0.2, 6.0)]
-			for index in range(tilts.size()):
-				var t: Vector2 = tilts[index]
-				var tall := 4.6 if index == 0 else 2.6 + 0.45 * (index % 3)
-				var shard := mount(main, cylinder(0.05, 0.5 if index == 0 else 0.34, tall, 6), crystal, Vector3.ZERO)
-				var lean := Basis(Vector3.UP, t.y) * Basis(Vector3.RIGHT, t.x)
-				shard.basis = lean
-				shard.position = Vector3(0, floor_y + 1.1, 0) + lean * Vector3.UP * tall * 0.5
+			override_materials(main, {"Cristal": crystal})
 			# Corona de losas oscuras que se abren como pétalos alrededor de los cristales
 			# (video A 7:25). Modelo de tools/art/build_obelisco.py.
 			var slabs: Node3D = OBELISK_SLABS.instantiate()
@@ -371,20 +368,20 @@ static func skin(core: Node3D, kind: String, team_color: Color) -> Dictionary:
 			var obsidian := solid(Color("1f1815"), 0.35, 0.18)
 			var ember := glow(RED_GLOW, 2.4)
 			lights.append(ember)
-			mount(core, cylinder(1.3, 1.8, 0.8, 7), obsidian, Vector3(0, floor_y + 1.0, 0))
-			var spire := mount(core, cylinder(0.04, 0.75, 4.6, 7), obsidian, Vector3(0, floor_y + 3.6, 0))
-			spire.rotation.y = 0.3
-			for index in range(7):
-				var angle := index * TAU / 7.0
-				var out := Vector3(cos(angle), 0, sin(angle))
-				var horn := mount(core, cylinder(0.02, 0.32, 2.6, 6), obsidian, out * 1.35 + Vector3.UP * (floor_y + 2.2))
-				horn.basis = Basis(out.cross(Vector3.UP).normalized(), -0.6)
-				var vein := mount(core, cylinder(0.01, 0.08, 1.6, 4), ember, out * 1.15 + Vector3.UP * (floor_y + 1.9))
-				vein.basis = horn.basis
+			# Santuario «negro y rojo con púas» (video A): zócalo heptagonal, siete cuernos
+			# que se cierran sobre el corazón, vetas al rojo y aguja retorcida. Modelo de
+			# tools/art/build_santuario.py (antes, 17 primitivas).
+			var model: Node3D = SHRINE_MODEL.instantiate()
+			model.name = "SantuarioModelo"
+			model.position = Vector3(0, floor_y + 0.15, 0)
+			model.scale = Vector3.ONE * 1.25
+			core.add_child(model)
+			override_materials(model, {"Obsidiana": obsidian, "Brasa": ember, "Roca": dark_rock})
 			var heart := SphereMesh.new()
-			heart.radius = 0.5
-			heart.height = 1.0
-			main = mount(core, heart, ember, Vector3(0, floor_y + 2.0, 0))
+			heart.radius = 0.55
+			heart.height = 1.1
+			# Corazón sobre la copa del modelo (2,0 m en el modelo, escalado ×1,25).
+			main = mount(core, heart, ember, Vector3(0, floor_y + 0.15 + 2.0 * 1.25, 0))
 			var light := OmniLight3D.new()
 			light.light_color = RED_GLOW
 			light.light_energy = 2.5

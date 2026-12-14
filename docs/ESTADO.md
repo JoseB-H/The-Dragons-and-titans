@@ -1,5 +1,16 @@
 # Estado del proyecto
 
+## Santuario y obelisco modelados · 14 de diciembre de 2026
+
+Rama `feat/santuario-modelado`, creada sobre `feat/r-por-arma` (PR #99).
+
+- **Santuario:** ahora es un modelo de Blender: corona de siete cuernos de obsidiana con vetas al rojo sobre un zócalo heptagonal.
+- **Obelisco:** cristales tallados y una escalera en espiral de verdad.
+- **Rendimiento:** el MOBA baja de 1262 a 1084 llamadas de dibujo.
+- **Prueba:** `test_obelisco` actualizada.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 79/79 pasan.
+
 ## R propia de cada arma · 13 de diciembre de 2026
 
 Rama `feat/r-por-arma`, creada sobre `feat/icono-w` (PR #98).
