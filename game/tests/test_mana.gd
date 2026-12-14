@@ -58,5 +58,14 @@ func run() -> void:
 	p.mana = 109.0
 	p._physics_process(1.0)
 	expect(is_equal_approx(p.mana, 110.0), "La regeneración llega al nuevo máximo")
+	# Vida: 2 % de la vida base por segundo (24/s sobre 1200 en la wiki).
+	p.current_health = 40
+	var regen_per_second: float = p.base_max_health * p.HEALTH_REGEN_FRACTION
+	for i in 60:
+		p._physics_process(1.0 / 60.0)
+	expect(p.current_health == 40 + int(regen_per_second), "Regenera el 2 %% de la vida base por segundo (%d)" % p.current_health)
+	p.current_health = p.max_health
+	p._physics_process(1.0)
+	expect(p.current_health == p.max_health, "No pasa del máximo")
 	print("Maná: %d comprobaciones, %d fallos" % [checks, failures])
 	quit(1 if failures else 0)

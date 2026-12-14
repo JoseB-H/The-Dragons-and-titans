@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## Regeneración de vida · 13 de diciembre de 2026
+
+Rama `feat/regeneracion-vida`, creada sobre `docs/zip-v2.2` (PR #91).
+
+- **Nuevo:** los dragones del jugador regeneran el 2 % de su vida base por segundo. Es la proporción de la wiki: 24/s sobre 1200.
+- Solo en los modos con maná.
+- **ZIP v2.3** (`081c811`, PR #3 a #91): entregado con todo lo implementado y verificado desde una extracción limpia.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 74/74 pasan.
+
 ## ZIP v2.2 · 13 de diciembre de 2026
 
 Rama `docs/zip-v2.2`, creada sobre `feat/estallido-r` (PR #90). Solo documentación.

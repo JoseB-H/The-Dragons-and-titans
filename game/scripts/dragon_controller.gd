@@ -35,6 +35,12 @@ const MANA_PER_LEVEL := 5.0
 ## Disparar sin parar no agota el maná; las demás habilidades sí.
 const MANA_REGEN := 2.0
 const BREATH_MANA_PER_SECOND := 2.0
+## Vida del original (páginas de dragones de la wiki, verificado): 24/s de regeneración en
+## el grado 0 sobre 1200 a 1600 de vida. Se conserva la proporción con la vida base del
+## perfil: el 2 % por segundo (2/s para Cobre, con 100). Solo en los modos con maná.
+const HEALTH_REGEN_FRACTION := 0.02
+var base_max_health := 100
+var _regen_owed := 0.0
 
 var _q_held := false
 var _e_held := false
@@ -56,6 +62,7 @@ func _enter_tree() -> void:
 	# El setter de CombatActor ya emite señales dentro de _ready. Preparar la
 	# máxima antes evita anunciar 0 de salud al inicializar un perfil distinto.
 	max_health = get_node("/root/DragonRoster").selected_profile().max_health
+	base_max_health = max_health
 
 
 func _ready() -> void:
@@ -100,6 +107,7 @@ func _apply_profile(profile: Resource) -> void:
 	profile_id = profile.id
 	profile_name = profile.display_name
 	max_health = profile.max_health
+	base_max_health = profile.max_health
 	movement_speed = profile.movement_speed
 	weapon.damage = profile.basic_damage
 	weapon.cooldown = profile.basic_cooldown
@@ -153,6 +161,7 @@ func _physics_process(delta: float) -> void:
 	velocity = Vector3.ZERO
 	if uses_mana and is_alive():
 		mana = minf(max_mana, mana + MANA_REGEN * delta)
+		_regenerate(delta)
 	if not can_act() or waiting_for_release() or is_stunned():
 		return
 	var input := Vector2.ZERO
@@ -185,6 +194,19 @@ func fire_breath() -> bool:
 			mana -= cost
 		return true
 	return false
+
+
+func _regenerate(delta: float) -> void:
+	if current_health >= max_health:
+		_regen_owed = 0.0
+		return
+	_regen_owed += base_max_health * HEALTH_REGEN_FRACTION * delta
+	# Margen contra el redondeo al sumar fracciones, como Rejuvenate.
+	var whole := floori(_regen_owed + 0.0001)
+	if whole > 0:
+		_regen_owed -= whole
+		current_health = mini(max_health, current_health + whole)
+		health_changed.emit(current_health, max_health)
 
 
 ## Sube el maná máximo por niveles ganados y rellena lo añadido.

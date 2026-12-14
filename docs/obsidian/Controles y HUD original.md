@@ -124,6 +124,13 @@ Los bots siguen gastando en `claws` y `scales`. En Capture Points, con puntos la
   - El orbe del HUD, las pociones, el tesoro y la reaparición usan el máximo actual en lugar de 100.
   - `test_mana` pasa a 8 comprobaciones.
 
+## Regeneración de vida (PR #92)
+
+- **Dato de la wiki (verificado):** 24/s de regeneración con 1200 a 1600 de vida en el grado 0.
+- **Aquí** se conserva la proporción con la vida base del perfil: el 2 % por segundo (`HEALTH_REGEN_FRACTION`); para Cobre, con 100 de vida, son 2/s. La vida que suma el nivel no acelera la regeneración.
+- Solo en los modos con maná (Proving Grounds, MOBA y Halvalas), igual que la regeneración de maná.
+- **Prueba:** `test_mana` pasa a 10 comprobaciones.
+
 ## Estallido de la R (PR #90)
 
 - El estallido de la R ya no es igual que el pulso cian de la E: su anillo es dorado y emisivo, con doce púas de luz.
