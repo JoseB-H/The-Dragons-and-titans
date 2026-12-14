@@ -16,6 +16,11 @@ const LIGHTNING_TARGETS := 3
 const FIREBALL_TINT := Color(1.0, 0.45, 0.12)
 const LIGHTNING_TINT := Color(0.75, 0.9, 1.0)
 const BOLT_SEGMENTS := 6
+## Aviso de alcance (diseño propio): un anillo rojo en el suelo aparece cuando el dragón del
+## jugador se acerca a una torre enemiga y se aviva al entrar en su alcance.
+const RING_SHOW := 1.35
+var _range_ring: MeshInstance3D
+var _ring_material: StandardMaterial3D
 const ELEMENT_COLORS := {"cannon": Color(0.72, 0.76, 0.82), "fireball": Color(1.0, 0.5, 0.12), "lightning": Color(0.7, 0.88, 1.0)}
 ## Altura del emblema elemental: sobre la punta del cristal de la torre "elemental".
 const EMBLEM_HEIGHT := 2.95
@@ -29,6 +34,7 @@ const EMBLEM_HEIGHT := 2.95
 func _ready() -> void:
 	super._ready()
 	weapon.sound = &""
+	_build_range_ring()
 	if skin != "":
 		var props := preload("res://scripts/pg_props.gd")
 		var beacon_node: Node3D
@@ -60,6 +66,50 @@ func _ready() -> void:
 	light.emission = team_color
 	var beacon := _mount(lens, light, 1.25)
 	died.connect(beacon.hide)
+
+
+func _build_range_ring() -> void:
+	_range_ring = MeshInstance3D.new()
+	_range_ring.name = "AnilloAlcance"
+	_ring_material = StandardMaterial3D.new()
+	_ring_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_ring_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_ring_material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	_ring_material.albedo_color = Color(1.0, 0.25, 0.15, 0.0)
+	_range_ring.material_override = _ring_material
+	_range_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_range_ring.visible = false
+	_range_ring.position = Vector3(0, 0.05, 0)
+	add_child(_range_ring)
+
+
+func _process(_delta: float) -> void:
+	if _range_ring == null:
+		return
+	var player = get_tree().current_scene.get("player") if get_tree().current_scene != null else null
+	if player == null or not is_instance_valid(player) or player.faction == faction or not is_alive() or not combat_enabled:
+		_range_ring.visible = false
+		return
+	var offset: Vector3 = player.global_position - global_position
+	offset.y = 0.0
+	var distance := offset.length()
+	var radius := reach()
+	if distance > radius * RING_SHOW:
+		_range_ring.visible = false
+		return
+	var torus := _range_ring.mesh as TorusMesh
+	if torus == null or not is_equal_approx(torus.outer_radius, radius):
+		torus = TorusMesh.new()
+		torus.inner_radius = radius - 0.18
+		torus.outer_radius = radius
+		torus.rings = 64
+		torus.ring_segments = 4
+		_range_ring.mesh = torus
+	_range_ring.visible = true
+	# Dentro del alcance: rojo vivo que late; acercándose: tenue.
+	var inside := distance <= radius
+	var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 160.0)
+	_ring_material.albedo_color.a = (0.55 + 0.3 * pulse) if inside else 0.22 * (1.0 - (distance - radius) / (radius * (RING_SHOW - 1.0)))
 
 
 ## Alcance efectivo: el cañón llega 2 m más lejos que las demás torres.

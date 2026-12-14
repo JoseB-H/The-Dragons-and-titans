@@ -207,6 +207,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Martillo astral y Ascua con modelo propio, a la espalda de la jinete como la guitarra | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-10 | Arena de vuelo y Santuario sobre una isla de adoquín del kit; balizas con runa y haz; panel de estado con la paleta del HUD | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 2026-12-10 | Mire Bog como pantano: claro de barro, charcas, juncos, árboles retorcidos con raíces y musgo, choza de la aldea y anciano con modelo propio | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
+| 2026-12-13 | Anillo rojo en el suelo con el alcance de las torres enemigas cuando el jugador se acerca | [Alcances y proyectiles](Alcances%20y%20proyectiles.md) |
 | 2026-12-13 | Tres páginas de runas (equilibrada, ofensiva y defensiva) que se eligen en la pantalla previa y se guardan | [Runas](Runas.md) |
 | 2026-12-13 | Runas: página de 30 que se activa de 2 en 2 por nivel, con cinco tipos y su indicador en el HUD | [Runas](Runas.md) |
 | 2026-12-13 | Regeneración de vida con la proporción de la wiki (2 % de la vida base por segundo) | [Controles y HUD original](Controles%20y%20HUD%20original.md) |

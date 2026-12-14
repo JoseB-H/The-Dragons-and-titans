@@ -1,5 +1,14 @@
 # Estado del proyecto
 
+## Anillo de alcance de las torres · 13 de diciembre de 2026
+
+Rama `feat/anillo-alcance`, creada sobre `feat/paginas-runas` (PR #94).
+
+- **Nuevo:** al acercarte a una torre enemiga aparece en el suelo un anillo rojo con su alcance. Se aviva cuando estás dentro. Es un diseño propio.
+- **Prueba:** nueva `test_anillo_alcance`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 76/76 pasan.
+
 ## Páginas de runas · 13 de diciembre de 2026
 
 Rama `feat/paginas-runas`, creada sobre `feat/runas` (PR #93).

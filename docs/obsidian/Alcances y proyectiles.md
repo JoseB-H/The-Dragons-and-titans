@@ -66,6 +66,14 @@ Nueva `test_alcances`, con 12 comprobaciones:
 
 `test_dragon_profiles` y `test_t04_window` comprueban ahora el alcance en lugar de los 2 s de vida. `test_siege_arena` detiene la torre aliada mientras mide que los impactos caducan.
 
+## Aviso de alcance de las torres (PR #95)
+
+- Cuando el dragón del jugador se acerca a una torre enemiga (hasta 1,35 veces su alcance), aparece en el suelo un anillo rojo aditivo con el radio exacto de esa torre (`reach()`, que incluye los 2 m extra del cañón). Es tenue al acercarse y se aviva y late dentro del alcance.
+- Las torres aliadas, caídas o inactivas no lo muestran.
+- Es un diseño propio, como ayuda para ver la regla «las torres alcanzan lo mismo que el dragón o más». No es un dato del original.
+- `siege_tower._process()` y `_build_range_ring()`.
+- **Prueba:** `test_anillo_alcance`, con 5 comprobaciones.
+
 ## Pendiente
 
 - Hecho en el PR #77: torres Lightning de varios objetivos y un tipo de torre por carril en el MOBA (ver [Fidelidad MOBA](Fidelidad%20MOBA.md)).
