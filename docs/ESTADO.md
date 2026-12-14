@@ -1,5 +1,18 @@
 # Estado del proyecto
 
+## Clic para mover · 13 de diciembre de 2026
+
+Rama `feat/clic-para-mover`, creada sobre `feat/anillo-alcance` (PR #95).
+
+- **Nuevo:** tercer esquema de controles, como el que añadió el original en 2014.
+  - Un clic derecho fija un destino y el dragón vuela hasta él.
+  - El aliento apunta solo al enemigo más cercano dentro de su alcance.
+  - Las teclas son las mismas.
+- **Atlas:** el botón pasa por Original → Clic para mover → WASD.
+- **Pruebas:** nueva `test_clic_para_mover`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 77/77 pasan.
+
 ## Anillo de alcance de las torres · 13 de diciembre de 2026
 
 Rama `feat/anillo-alcance`, creada sobre `feat/paginas-runas` (PR #94).

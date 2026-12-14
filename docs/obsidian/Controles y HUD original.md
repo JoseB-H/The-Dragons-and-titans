@@ -131,6 +131,16 @@ Los bots siguen gastando en `claws` y `scales`. En Capture Points, con puntos la
 - Solo en los modos con maná (Proving Grounds, MOBA y Halvalas), igual que la regeneración de maná.
 - **Prueba:** `test_mana` pasa a 10 comprobaciones.
 
+## Clic para mover (PR #96)
+
+- **Dato verificado** (noticia de Steam de 2014): el original añadió un esquema con clic para mover y objetivo automático, y dejó el anterior como «legacy». Q, W, E, R, D, F y 1 a 5 no cambiaron.
+- **Tercer esquema, `clic`** (`DragonRoster.uses_click_to_move()`). `uses_original_controls()` también vale para él, así que usa las mismas teclas y hechizos.
+  - Un clic derecho fija un destino en el plano de vuelo (`cursor_point()`) y el dragón vuela hasta él; se para a 0,4 m.
+  - Mantener el clic derecho o Shift sigue al cursor; Espacio retrocede y cancela el destino.
+  - El aliento apunta solo al enemigo vivo más cercano dentro de su alcance (`auto_target()`) y gira al dragón hacia él.
+- **Atlas:** el botón pasa por Original → Clic para mover → WASD.
+- **Pruebas:** nueva `test_clic_para_mover` (6 comprobaciones); `test_control_scheme` pasa a 16.
+
 ## Estallido de la R (PR #90)
 
 - El estallido de la R ya no es igual que el pulso cian de la E: su anillo es dorado y emisivo, con doce púas de luz.

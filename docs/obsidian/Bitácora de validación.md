@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #96 Clic para mover | ver PR #96 | 77/77 | `test_clic_para_mover` 6/0; `test_control_scheme` 16/0 | — |
 | #95 Anillo de alcance | ver PR #95 | 76/76 | `test_anillo_alcance` 5/0 | Anillo de la torre de fuego rival con Cobre dentro (captura 1280×720) |
 | #94 Páginas de runas | ver PR #94 | 75/75 | `test_runas` 19/0 | Pantalla previa del MOBA con las tres páginas (captura 1280×720) |
 | #93 Runas | ver PR #93 | 74/75 en la pasada completa; `test_mana` esperaba 110 de maná máximo sin contar las runas, se corrigió y pasa sola (10/0) | `test_runas` 10/0 | Indicador «Runas 14/30» en el HUD del MOBA (captura 1280×720) |

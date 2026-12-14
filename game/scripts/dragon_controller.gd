@@ -23,6 +23,10 @@ var equipment_id: StringName
 
 ## Esquema original: WASD no mueve; se vuela con clic derecho o Shift y espacio.
 var original_controls := false
+## Esquema «clic para mover»: el clic derecho fija un destino y el aliento apunta solo.
+var click_to_move := false
+var move_target = null
+const ARRIVE_DISTANCE := 0.4
 var uses_mana := false
 var mana := 100.0
 ## Maná máximo. En el original sube 50 por nivel sobre 1000 (wiki, verificado): aquí, 5
@@ -73,6 +77,7 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	_apply_profile(get_node("/root/DragonRoster").selected_profile())
 	original_controls = get_node("/root/DragonRoster").uses_original_controls()
+	click_to_move = get_node("/root/DragonRoster").uses_click_to_move()
 	if original_controls:
 		# Hechizos D y F del jinete, como en el original (solo con el esquema original:
 		# en el esquema WASD la D mueve). Se eligen en «Dragones y equipo».
@@ -179,6 +184,16 @@ func _physics_process(delta: float) -> void:
 			direction = _cursor_direction(get_viewport().get_mouse_position())
 			if retreat:
 				direction = -direction
+				move_target = null
+			elif click_to_move:
+				move_target = cursor_point(get_viewport().get_mouse_position())
+		elif move_target != null:
+			var offset: Vector3 = move_target - position
+			offset.y = 0.0
+			if offset.length() <= ARRIVE_DISTANCE:
+				move_target = null
+			else:
+				direction = offset.normalized()
 	var previous_position := position
 	position += direction * movement_speed * delta
 	_constrain_position()
@@ -194,11 +209,46 @@ func fire_breath() -> bool:
 	var cost := breath_cost()
 	if uses_mana and mana < cost:
 		return false
-	if weapon.try_fire(-facing.global_basis.z):
+	var aim := -facing.global_basis.z
+	if click_to_move:
+		var target := auto_target()
+		if target != null:
+			aim = target.global_position - global_position
+			aim.y = 0.0
+			aim = aim.normalized()
+			facing.look_at(facing.global_position + aim, Vector3.UP)
+	if weapon.try_fire(aim):
 		if uses_mana:
 			mana -= cost
 		return true
 	return false
+
+
+## Enemigo vivo más cercano dentro del alcance del aliento (objetivo automático).
+func auto_target() -> Node3D:
+	var best: Node3D
+	var best_distance: float = weapon.max_range()
+	for node in get_tree().get_nodes_in_group("combat_actors"):
+		var other := node as Node3D
+		if other == null or other == self or not other.is_inside_tree() or not other.is_alive() or other.faction == faction or not other.visible:
+			continue
+		var offset := other.global_position - global_position
+		offset.y = 0.0
+		if offset.length() < best_distance:
+			best = other
+			best_distance = offset.length()
+	return best
+
+
+## Punto del plano de vuelo bajo el cursor (destino del clic para mover).
+func cursor_point(cursor: Vector2) -> Vector3:
+	var origin := camera.project_ray_origin(cursor)
+	var normal := camera.project_ray_normal(cursor)
+	if absf(normal.y) < 0.0001:
+		return position
+	var t := (global_position.y - origin.y) / normal.y
+	var point := origin + normal * maxf(t, 0.0)
+	return Vector3(point.x, position.y, point.z)
 
 
 func _regenerate(delta: float) -> void:

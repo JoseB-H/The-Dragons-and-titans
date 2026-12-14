@@ -71,6 +71,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-13 | Aspecto | La R del arma se veía igual que el pulso de la E | Las dos usan `pulse_ability.gd` con el mismo anillo cian | Color propio (`tint`) y púas de luz para la R. Revisado con captura | #90 |
 | 2026-12-13 | Pruebas | La prueba no encontraba las dos nubes de Blink por su nombre | Dos nodos con el mismo nombre bajo el mismo padre: Godot renombra el segundo («@CPUParticles3D@…») | Se marcan con un metadato (`blink_puff`) en lugar de buscarlas por nombre | #89 |
 | 2026-12-13 | Aspecto | Las primeras chispas de Rejuvenate apenas se veían junto a las alas | 36 partículas de 6 a 12 cm en una esfera de 1,25 m | 60 partículas de 9 a 18 cm en una esfera de 1,6 m. Revisado con captura | #89 |
+| 2026-12-13 | Código | El controlador del dragón no cargaba («Cannot infer the type of best_distance»), y las pruebas se llenaban de errores en cascada | `var best_distance := weapon.max_range()`: `weapon` no tiene tipo, así que `:=` no puede deducirlo. La importación (`--import`) no lo detectó | Tipo explícito (`: float`); comprobar los scripts cambiados con `--check-only --script` | #96 |
 | 2026-12-13 | Menús | La pantalla previa decía «Q tiro potente» aunque los controles originales lo ponen en la W | El texto se escribió con el esquema WASD | Tecla según el esquema; menciona también la R | #94 |
 | 2026-12-13 | Pruebas | `test_mana` fallaba: el maná máximo a nivel 3 era 113 y no 110 | Las runas de maná del nivel 3 también suben el máximo | La prueba suma las runas de maná activas (`runes.count()`) | #93 |
 | 2026-12-13 | Documentación | Las notas de Fidelidad MOBA y Nethergate daban como pendiente el modelo propio de los titanes | Se crearon antes de que se usara `titan.glb` y no se actualizaron | Marcados como hechos, con enlace a la nota del titán | #93 |
@@ -207,6 +208,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Martillo astral y Ascua con modelo propio, a la espalda de la jinete como la guitarra | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-10 | Arena de vuelo y Santuario sobre una isla de adoquín del kit; balizas con runa y haz; panel de estado con la paleta del HUD | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 2026-12-10 | Mire Bog como pantano: claro de barro, charcas, juncos, árboles retorcidos con raíces y musgo, choza de la aldea y anciano con modelo propio | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
+| 2026-12-13 | Tercer esquema de controles, «Clic para mover», con objetivo automático (como el original desde 2014) | [Controles y HUD original](Controles%20y%20HUD%20original.md) |
 | 2026-12-13 | Anillo rojo en el suelo con el alcance de las torres enemigas cuando el jugador se acerca | [Alcances y proyectiles](Alcances%20y%20proyectiles.md) |
 | 2026-12-13 | Tres páginas de runas (equilibrada, ofensiva y defensiva) que se eligen en la pantalla previa y se guardan | [Runas](Runas.md) |
 | 2026-12-13 | Runas: página de 30 que se activa de 2 en 2 por nivel, con cinco tipos y su indicador en el HUD | [Runas](Runas.md) |
@@ -299,6 +301,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 - **PR en GitHub:** usa la API REST; GraphQL, etiquetas y releases están bloqueados aquí.
 - **Cierre de cada entrega:** `docs/ESTADO.md`, esta bóveda ([Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md), [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) y este registro) y, si cambian los controles, el README.
 - Antes de vestir una escena que usan las pruebas de ventana (`arena.tscn` y derivadas), mide su coste con `tools/perf/medir_escena.gd`: con renderizado por software, el resplandor y los shaders procedurales a pantalla completa multiplican el tiempo de esas pruebas.
+- **`--import` no detecta errores de sintaxis de los scripts.** Después de editar uno, compruébalo con `godot --headless --check-only --script res://scripts/x.gd`. Con propiedades sin tipo, usa `var x: float = ...` en lugar de `:=`.
 - **No busques nodos por nombre si puede haber dos iguales bajo el mismo padre**: Godot renombra el segundo. Usa un metadato o un grupo.
 - **Al añadir sonidos a `tools/audio/sintetizar.c`**, ponlos al final de `main()`: todos comparten la misma secuencia de ruido y, si no, cambian los WAV ya publicados. Comprueba con `cmp` que los anteriores salen idénticos.
 - **Un `SubViewport` con un modelo con esqueleto** no debe dibujarse en el mismo fotograma en que se crea (y menos si se crea desde `_draw()`): espera un par de `process_frame` antes de `UPDATE_ONCE`.

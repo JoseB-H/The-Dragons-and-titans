@@ -87,13 +87,23 @@ func _ready() -> void:
 	var controls := Button.new()
 	var roster := get_node("/root/DragonRoster")
 	var label_controls := func():
-		controls.text = "Controles: Original" if roster.uses_original_controls() else "Controles: WASD"
-		controls.tooltip_text = "Original: clic derecho o Shift vuela al cursor, espacio retrocede." if roster.uses_original_controls() else "WASD mueve; clic derecho, Shift y espacio también funcionan."
+		match roster.get_control_scheme():
+			&"clic":
+				controls.text = "Controles: Clic para mover"
+				controls.tooltip_text = "Clic derecho: vuela a ese punto. El aliento apunta solo al enemigo más cercano a su alcance."
+			&"original":
+				controls.text = "Controles: Original"
+				controls.tooltip_text = "Original: clic derecho o Shift vuela al cursor, espacio retrocede."
+			_:
+				controls.text = "Controles: WASD"
+				controls.tooltip_text = "WASD mueve; clic derecho, Shift y espacio también funcionan."
 	label_controls.call()
 	controls.name = "ControlScheme"
 	header.add_child(controls)
 	controls.pressed.connect(func():
-		roster.set_control_scheme(&"mixto" if roster.uses_original_controls() else &"original")
+		# Original → Clic para mover → WASD → Original.
+		var next := {&"original": &"clic", &"clic": &"mixto", &"mixto": &"original"}
+		roster.set_control_scheme(next.get(roster.get_control_scheme(), &"original"))
 		label_controls.call())
 	var volume_label := Label.new()
 	volume_label.text = "Vol."

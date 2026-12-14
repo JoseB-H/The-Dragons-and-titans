@@ -327,6 +327,8 @@ han ejecutado en ese sistema; el candidato descargable se exportó desde Linux.
 
 En la Arena de vuelo del prototipo, la R reinicia en cualquier momento.
 
+**Esquema «Clic para mover»:** las mismas teclas, pero un clic derecho fija un destino y el dragón vuela hasta él. El aliento apunta solo al enemigo más cercano dentro de su alcance. El original lo añadió en 2014 y dejó el anterior como «legacy».
+
 **Esquema «WASD + ratón»** (botón **Controles** del atlas; cifras y teclas provisionales del prototipo):
 
 | Entrada | Función implementada |
@@ -344,8 +346,8 @@ En la Arena de vuelo del prototipo, la R reinicia en cualquier momento.
 | Selector: clic / Tab / flechas / Enter / Espacio | Elegir tarjeta y activar Jugar |
 | Botón Elegir dragón | Volver al selector después de terminar |
 
-El botón **Controles** del atlas alterna entre «Original» (por defecto) y
-«WASD + ratón». En el esquema original WASD no mueve: se vuela con clic derecho o
+El botón **Controles** del atlas pasa por «Original» (por defecto), «Clic para
+mover» y «WASD + ratón». En el esquema original WASD no mueve: se vuela con clic derecho o
 Shift y espacio, y la barra muestra también las ranuras D y F de los hechizos.
 
 WASD usa teclas físicas mediante `move_forward`, `move_back`, `move_left` y

@@ -95,7 +95,10 @@ func buy_training_trail() -> Error:
 ## "original": como Dragons and Titans, solo clic derecho o Shift para volar al
 ## cursor y espacio para retroceder; WASD queda libre.
 const SETTINGS := "user://ajustes.cfg"
-const CONTROL_SCHEMES: Array[StringName] = [&"mixto", &"original"]
+## «clic»: clic para mover con objetivo automático. La noticia de Steam de 2014 cuenta que
+## el original añadió ese esquema y dejó el anterior como «legacy»; Q, W, E, R, D, F y 1–5
+## no cambian (verificado). Detalles del movimiento y del objetivo: provisionales.
+const CONTROL_SCHEMES: Array[StringName] = [&"mixto", &"original", &"clic"]
 ## Por defecto, los controles del original (wiki «Getting Started»): Q o clic izquierdo
 ## ataque principal, W secundario, E y R habilidades del arma, D y F hechizos.
 var control_scheme: StringName = &"original"
@@ -123,8 +126,13 @@ func set_control_scheme(scheme: StringName) -> bool:
 		push_warning("No se pudo guardar el esquema de controles.")
 	return true
 
+## Teclas del original (Q, W, E, R, D, F): el esquema clásico y el de clic para mover.
 func uses_original_controls() -> bool:
-	return get_control_scheme() == &"original"
+	return get_control_scheme() in [&"original", &"clic"]
+
+
+func uses_click_to_move() -> bool:
+	return get_control_scheme() == &"clic"
 
 
 ## Volumen general (0 a 1), guardado con los ajustes y aplicado al bus Master.
