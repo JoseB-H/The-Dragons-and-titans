@@ -1,5 +1,18 @@
 # Estado del proyecto
 
+## HUD del original en Santuario y Mire Bog · 14 de diciembre de 2026
+
+Rama `feat/hud-duelo`, creada sobre `feat/dragon-onix` (PR #105).
+
+- Los modos de uno contra uno (Santuario de balizas y Mire Bog) usan el HUD de los demás modos, en lugar del panel de texto del prototipo:
+  - estandartes con la vida del jugador y del rival;
+  - barra de acciones;
+  - panel de objetivo;
+  - minimapa con balizas o con la aldea y el anciano.
+- La Arena de vuelo conserva su panel de texto.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 84/84 pasan.
+
 ## Ónix, cuarto dragón · 14 de diciembre de 2026
 
 Rama `feat/dragon-onix`, creada sobre `feat/torreta-modelada` (PR #104).

@@ -26,6 +26,12 @@ func _ready() -> void:
 	var saved := ConfigFile.new()
 	star_saved = saved.load(STARS)==OK and saved.get_value("MireBog","rescate",false)
 	match_finished.connect(_save_star)
+	preload("res://scripts/duel_hud.gd").attach(self, "MIRE BOG · AVENTURA", "Guardián", 18.0)
+
+
+## Puntos de interés del minimapa: la aldea (verde) y el anciano (dorado).
+func _map_marks() -> Array:
+	return [[VILLAGE, Color("#7de08a")], [elder.position, Color("#f2c14e")]]
 
 func _mark(parent: Node3D,caption: String,pos: Vector3) -> void:
 	var tag := Label3D.new()

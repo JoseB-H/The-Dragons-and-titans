@@ -165,4 +165,20 @@ Los bots siguen gastando en `claws` y `scales`. En Capture Points, con puntos la
 - `KIT.dragon_portrait()` acepta la textura.
 - **Prueba:** `test_retratos_window`, con 8 comprobaciones.
 
+
+## HUD del original en Santuario y Mire Bog (PR #106)
+
+Los dos modos de uno contra uno que heredan de `arena.gd` mostraban el panel de texto del prototipo («Jugador: 70 / 100 · Q: LISTA…»). Ahora usan el HUD de los demás modos, con `scripts/duel_hud.gd`, que hereda de `siege_hud.gd`:
+
+- **Estandartes** con la vida del jugador y del rival («Sentinela» o «Guardián») y el reloj.
+- **Arriba a la izquierda:** cinta con el modo y el retrato del dragón del jugador.
+- **Panel de objetivo** con el texto del modo: balizas capturadas, o la tarea de la misión y las estrellas.
+- **Barra de acciones:** Q, W, retrato, E, R, D y F, con nivel y experiencia.
+- **Minimapa** con el jugador, el rival y los puntos de interés de cada modo (`_map_marks()`):
+  - en Santuario, las balizas, doradas cuando están capturadas;
+  - en Mire Bog, la aldea y el anciano.
+- **Panel de texto:** se oculta. El panel de resultado (victoria o derrota) se sigue dibujando encima.
+- **Arena de vuelo:** el prototipo T02–T05 conserva su panel de texto, porque sus pruebas lo comprueban.
+- **Prueba:** `test_hud_duelo_window`, 17 comprobaciones.
+
 Related: [Fidelidad Nethergate](Fidelidad%20Nethergate.md) · [Equipo por defecto](Equipo%20por%20defecto.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)
