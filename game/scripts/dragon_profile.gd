@@ -25,3 +25,17 @@ extends Resource
 @export var body_color: Color
 @export var accent_color: Color
 @export var wing_color: Color
+## Alcance de los ataques en metros (0 = usar la vida del proyectil tal cual). El usuario
+## confirma que en el original cada ataque tiene alcance limitado; cifras provisionales.
+@export var basic_range := 0.0
+@export var power_range := 0.0
+## Aliento buscador: grados por segundo que gira hacia el objetivo (0 = recto).
+@export var basic_homing_turn := 0.0
+## Color del aliento (ataque principal). En el original el ataque principal es del dragón
+## y las habilidades E y R son del arma (wiki «Getting Started»); por eso el color del
+## proyectil sale del dragón y no del arma. Blanco = usar el color del arma.
+@export var breath_color := Color.WHITE
+## Ataque secundario (W) propio del dragón: &"explosion" (daño de área) o &"enredo" (aturde).
+@export var power_kind: StringName = &""
+@export var power_splash_radius := 3.0
+@export var power_stun_seconds := 1.2

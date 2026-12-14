@@ -6,7 +6,9 @@ signal shattered
 signal shield_dropped
 
 var shielded := true
-var gem_node: MeshInstance3D
+var gem_node: Node3D
+const BASE_MODEL := preload("res://assets/pg/modelos/nucleo_base.glb")
+const GEM_MODEL := preload("res://assets/pg/modelos/nucleo_gema.glb")
 
 
 func drop_shield() -> void:
@@ -17,8 +19,17 @@ func drop_shield() -> void:
 func take_damage(amount: int, attacker_faction: int) -> bool:
 	return false if shielded else super.take_damage(amount, attacker_faction)
 
+## Forma propia opcional: "obelisk", "shrine", "cage_demon" o "cage_seraph".
+## Vacío conserva el núcleo genérico que usan los demás modos.
+@export var skin := ""
+
+
 func _ready() -> void:
 	super._ready()
+	died.connect(func(): preload("res://scripts/sfx.gd").play_at(self, &"derrumbe", 0.0))
+	if skin != "":
+		_build_skin()
+		return
 	var frame := StandardMaterial3D.new()
 	frame.albedo_color = Color(0.27, 0.23, 0.25)
 	frame.metallic = 0.45
@@ -28,32 +39,18 @@ func _ready() -> void:
 	crystal.emission = team_color
 	crystal.emission_energy_multiplier = 1.8
 
-	var plinth := CylinderMesh.new()
-	plinth.top_radius = 1.05
-	plinth.bottom_radius = 1.65
-	plinth.height = 0.65
-	plinth.radial_segments = 8
-	_mount(plinth, frame, Vector3.DOWN * 1.12)
-
-	var gem := PrismMesh.new()
-	gem.size = Vector3(0.88, 1.92, 0.9)
-	gem_node = _mount(gem, crystal, Vector3.UP * 0.15)
-	gem_node.rotation.y = PI / 4.0
-
-	var pillar := BoxMesh.new()
-	pillar.size = Vector3(0.26, 2.1, 0.32)
-	for side in range(4):
-		var angle := side * TAU / 4.0
-		var post := _mount(pillar, frame, Vector3(cos(angle), -0.1, sin(angle)))
-		post.rotation.z = 0.13 * cos(angle)
-		post.rotation.x = -0.13 * sin(angle)
-
-	var ring := TorusMesh.new()
-	ring.inner_radius = 1.77
-	ring.outer_radius = 1.83
-	ring.rings = 28
-	ring.ring_segments = 8
-	var halo := _mount(ring, crystal, Vector3.DOWN * 1.37)
+	# Zócalo con garras y runas, y gema tallada: modelos de tools/art/build_nucleo.py.
+	var base: Node3D = BASE_MODEL.instantiate()
+	base.name = "NucleoBase"
+	add_child(base)
+	var props := preload("res://scripts/pg_props.gd")
+	props.override_materials(base, {"Marco": frame, "Runa": crystal})
+	gem_node = GEM_MODEL.instantiate()
+	gem_node.name = "Gema"
+	gem_node.position = Vector3.UP * 0.15
+	gem_node.rotation.y = PI / 8.0
+	add_child(gem_node)
+	props.override_materials(gem_node, {"Cristal": crystal})
 	var shield := SphereMesh.new()
 	shield.radius = 1.49
 	shield.height = 2.98
@@ -66,7 +63,28 @@ func _ready() -> void:
 	shield_dropped.connect(barrier.hide)
 	died.connect(func():
 		crystal.emission_enabled = false
-		halo.hide()
+	)
+
+
+func _build_skin() -> void:
+	var built: Dictionary = preload("res://scripts/pg_props.gd").skin(self, skin, team_color)
+	gem_node = built["main"]
+	# Las jaulas muestran su escudo con los rayos; el resto, con un domo de energía.
+	if not skin.begins_with("cage") and skin != "keep_gate":
+		var shield := SphereMesh.new()
+		shield.radius = 2.6
+		shield.height = 5.2
+		var props := preload("res://scripts/pg_props.gd")
+		var energy := props.shader(props.ENERGY, {"color": team_color, "mode": 0, "intensity": 0.45})
+		var barrier := _mount(shield, energy, Vector3.DOWN * 0.2)
+		barrier.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if not shielded:
+			barrier.hide()
+		shield_dropped.connect(barrier.hide)
+	var lights: Array = built["lights"]
+	died.connect(func():
+		for material in lights:
+			material.emission_energy_multiplier = 0.15
 	)
 
 

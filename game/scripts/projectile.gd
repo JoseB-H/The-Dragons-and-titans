@@ -16,6 +16,24 @@ var launch_origin: Variant = null
 var luminous_trail := false
 var visual_tint: Color = Color.WHITE
 var visual_scale: float = 1.0
+## Proyectil buscador: gira hacia `homing_target` hasta `homing_turn` grados por segundo.
+## Si el objetivo se aleja, lo sigue; si la vida del proyectil se acaba antes, desaparece
+## (como las torres Fireball y el Fear Swarm de Nightmare en la wiki).
+var homing_target: Node3D
+## Ataque secundario propio de cada dragón: explosión de área (Cobre) o enredo que aturde
+## (Jade). Diseño propio; en el original la W es el ataque especial del dragón (wiki).
+var splash_radius := 0.0
+var stun_seconds := 0.0
+## W en cadena (Sentinela): un arco de hielo salta del objetivo a los enemigos más cercanos.
+var chain_count := 0
+## W de Ónix: el tirador recupera esta fracción del daño del impacto (robo de vida).
+var lifesteal := 0.0
+var lifesteal_source: Node3D
+const CHAIN_RADIUS := 6.0
+const CHAIN_SHARE := 0.6
+const SPLASH_SHARE := 0.6
+var homing_turn := 0.0
+var _streak: MeshInstance3D
 
 var _remaining_lifetime: float = 0.0
 var _spent := false
@@ -26,8 +44,12 @@ func _ready() -> void:
 		if child is MeshInstance3D:
 			child.scale *= visual_scale
 			if visual_tint != Color.WHITE:
+				# Energía del color del ataque: brilla como el proyectil por defecto.
 				var material := StandardMaterial3D.new()
-				material.albedo_color = visual_tint
+				material.albedo_color = visual_tint.lightened(0.35)
+				material.emission_enabled = true
+				material.emission = visual_tint
+				material.emission_energy_multiplier = 1.8
 				child.material_override = material
 	direction = Vector3(direction.x, 0.0, direction.z).normalized()
 	_remaining_lifetime = maxf(lifetime, 0.0)
@@ -41,6 +63,7 @@ func _physics_process(delta: float) -> void:
 	if _remaining_lifetime <= 0.0:
 		_retire()
 		return
+	_steer(delta)
 	var travel_time := minf(delta, _remaining_lifetime)
 	var sweep_origin := global_position
 	if launch_origin is Vector3:
@@ -65,6 +88,14 @@ func _physics_process(delta: float) -> void:
 				if actor.is_alive() and actor.faction != source_faction:
 					_show_impact(hit["position"], actor)
 					actor.take_damage(damage, source_faction)
+					if stun_seconds > 0.0 and actor.has_method("stun") and actor.is_alive():
+						actor.stun(stun_seconds)
+					if splash_radius > 0.0:
+						_explode(hit["position"], actor)
+					if chain_count > 0:
+						_chain(actor)
+					if lifesteal > 0.0:
+						_drain(actor)
 					_retire()
 					return
 			# Repetir el mismo tramo excluyendo aliados/muertos permite alcanzar
@@ -74,6 +105,110 @@ func _physics_process(delta: float) -> void:
 	_remaining_lifetime = maxf(_remaining_lifetime - delta, 0.0)
 	if _remaining_lifetime <= 0.0:
 		_retire()
+
+
+func _steer(delta: float) -> void:
+	if homing_turn <= 0.0 or not is_instance_valid(homing_target) or not homing_target.is_inside_tree():
+		return
+	if homing_target.has_method("is_alive") and not homing_target.is_alive():
+		homing_target = null
+		return
+	var wanted := homing_target.global_position - global_position
+	wanted.y = 0.0
+	if wanted.length_squared() < 0.0001:
+		return
+	var angle := direction.signed_angle_to(wanted.normalized(), Vector3.UP)
+	var step := clampf(angle, -deg_to_rad(homing_turn) * delta, deg_to_rad(homing_turn) * delta)
+	direction = direction.rotated(Vector3.UP, step).normalized()
+	if _streak != null:
+		_streak.position = -direction * (_streak.mesh.height * 0.5)
+		_streak.quaternion = Quaternion(Vector3.UP, direction)
+
+
+## Daño de área alrededor del impacto (60 % a los demás enemigos dentro del radio) y
+## una bola de fuego que se expande y se apaga.
+func _explode(point: Vector3, struck: Node) -> void:
+	var splash := ceili(damage * SPLASH_SHARE)
+	for node in get_tree().get_nodes_in_group("combat_actors"):
+		var other := node as Node3D
+		if other == null or other == struck or not other.is_inside_tree() or not other.has_method("take_damage"):
+			continue
+		if not other.is_alive() or other.faction == source_faction:
+			continue
+		var offset := other.global_position - point
+		offset.y = 0.0
+		if offset.length() <= splash_radius:
+			other.take_damage(splash, source_faction)
+	var scene := get_tree().current_scene
+	if scene == null:
+		return
+	var blast := MeshInstance3D.new()
+	blast.name = "Explosion"
+	blast.add_to_group("explosions")
+	var ball := SphereMesh.new()
+	ball.radius = 1.0
+	ball.height = 2.0
+	blast.mesh = ball
+	var glow := StandardMaterial3D.new()
+	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	glow.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	glow.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glow.albedo_color = Color(visual_tint if visual_tint != Color.WHITE else Color(1, 0.5, 0.1), 0.85)
+	blast.material_override = glow
+	blast.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	scene.add_child(blast)
+	blast.global_position = point
+	var tween := blast.create_tween().set_parallel()
+	tween.tween_property(blast, "scale", Vector3.ONE * splash_radius, 0.35).from(Vector3.ONE * 0.3)
+	tween.tween_property(glow, "albedo_color:a", 0.0, 0.35)
+	tween.chain().tween_callback(blast.queue_free)
+
+
+## Salta de enemigo en enemigo (el más cercano aún no alcanzado, a menos de 6 m del último),
+## con el 60 % del daño y un rayo quebrado entre cada par.
+func _chain(first: Node3D) -> void:
+	var struck: Array[Node3D] = [first]
+	var from := first
+	var jump := ceili(damage * CHAIN_SHARE)
+	for hop in chain_count:
+		var best: Node3D
+		var best_distance := CHAIN_RADIUS
+		for node in get_tree().get_nodes_in_group("combat_actors"):
+			var other := node as Node3D
+			if other == null or other in struck or not other.is_inside_tree() or not other.has_method("take_damage"):
+				continue
+			if not other.is_alive() or other.faction == source_faction:
+				continue
+			var distance := other.global_position.distance_to(from.global_position)
+			if distance < best_distance:
+				best = other
+				best_distance = distance
+		if best == null:
+			return
+		var scene := get_tree().current_scene
+		if scene != null:
+			preload("res://scripts/lightning_fx.gd").bolt(scene, from.global_position + Vector3.UP * 0.4, best.global_position + Vector3.UP * 0.4,
+				visual_tint if visual_tint != Color.WHITE else Color(0.6, 0.85, 1.0), &"chain_bolts")
+		if hop == 0:
+			preload("res://scripts/sfx.gd").play_at(best, &"escarcha", -6.0)
+		best.take_damage(jump, source_faction)
+		struck.append(best)
+		from = best
+
+
+## Cura al tirador con parte del daño y dibuja un hilo violeta del objetivo al tirador.
+func _drain(struck: Node3D) -> void:
+	if not is_instance_valid(lifesteal_source) or not lifesteal_source.is_inside_tree():
+		return
+	if not lifesteal_source.has_method("is_alive") or not lifesteal_source.is_alive():
+		return
+	var gain := ceili(damage * lifesteal)
+	lifesteal_source.current_health = mini(lifesteal_source.max_health, lifesteal_source.current_health + gain)
+	preload("res://scripts/sfx.gd").play_at(lifesteal_source, &"drenaje", -5.0)
+	var scene := get_tree().current_scene
+	if scene != null:
+		preload("res://scripts/lightning_fx.gd").bolt(scene, struck.global_position + Vector3.UP * 0.4,
+			lifesteal_source.global_position + Vector3.UP * 0.4, Color(0.75, 0.4, 1.0), &"drain_bolts")
 
 
 func _retire() -> void:
@@ -123,3 +258,4 @@ func _add_trail() -> void:
 	streak.position = -direction * (plume.height * 0.5)
 	streak.quaternion = Quaternion(Vector3.UP, direction)
 	add_child(streak)
+	_streak = streak
