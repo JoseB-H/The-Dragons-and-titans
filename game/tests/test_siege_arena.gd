@@ -71,6 +71,9 @@ func run() -> void:
 	arena.player.position = Vector3(0, 1.5, -4)
 	var before: int = arena.rival_core.current_health
 	check(not arena.home_core.take_damage(50, arena.player.faction), "El núcleo rechaza daño aliado")
+	# Desde el PR #76 la torre aliada alcanza 13 m (todo este mapa): se detiene para que
+	# sus disparos no creen impactos nuevos mientras se comprueba que caducan.
+	arena.home_tower.combat_enabled = false
 	var impacts: Array[Node3D] = []
 	var observe_impact := func(node: Node):
 		if node.is_in_group("equipment_impacts"):
