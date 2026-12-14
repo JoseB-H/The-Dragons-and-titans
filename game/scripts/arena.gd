@@ -14,6 +14,7 @@ var _restart_pending := false
 
 
 func _ready() -> void:
+	preload("res://scripts/sfx.gd").music(self, &"batalla")
 	# Actores y proyectiles resuelven primero (prioridad 0). El cierre ve todo el tick.
 	process_physics_priority = 100
 	player.get_node("Weapon").projectile_parent = $Projectiles
@@ -23,6 +24,9 @@ func _ready() -> void:
 	enemy.target = player
 	hud.restart_requested.connect(restore_arena)
 	hud.selection_requested.connect(return_to_selection)
+	# Arena de vuelo (prototipo T02–T05): la R reinicia en cualquier momento, como en su
+	# especificación. En los modos que heredan de esta escena, la R es la habilidad del arma.
+	player.r_restarts = get_script().resource_path == "res://scripts/arena.gd"
 	_update_hud()
 
 
@@ -101,6 +105,8 @@ func _finish_match(result: MatchState) -> void:
 	for flash in get_tree().get_nodes_in_group("equipment_impacts"):
 		flash.queue_free()
 	_update_hud()
+	preload("res://scripts/sfx.gd").fade_music(self)
+	preload("res://scripts/sfx.gd").play_ui(self, &"victoria" if state == MatchState.VICTORY else &"derrota", -4.0)
 	match_finished.emit(state)
 
 
