@@ -31,7 +31,9 @@ func _ready() -> void:
 		tower.weapon.projectile_tint = tower.team_color
 	player.get_node("Weapon").luminous_trail = true
 	player.get_node("PowerWeapon").luminous_trail = true
-	player.get_node("PowerWeapon").projectile_tint = Color(1.0, 0.76, 0.26)
+	# Dorado solo si el dragón no trae color propio para su W (PR #97).
+	if player.get_node("PowerWeapon").projectile_tint == Color.WHITE:
+		player.get_node("PowerWeapon").projectile_tint = Color(1.0, 0.76, 0.26)
 	for dragon in [player, ally, enemy, raider]:
 		dragon.get_node("Facing").bank_enabled = true
 	player.get_node("Camera").size *= 1.14
