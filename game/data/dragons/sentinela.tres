@@ -1,0 +1,33 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dragon_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+id = &"sentinela"
+display_name = "Sentinela"
+description = "Dragón de hielo, rápido y frágil. Su W salta de un enemigo a otro. Valores provisionales."
+max_health = 85
+movement_speed = 7.0
+basic_damage = 16
+basic_cooldown = 0.32
+basic_projectile_speed = 34.0
+basic_projectile_lifetime = 2.0
+basic_spawn_distance = 1.9
+power_damage = 36
+power_cooldown = 2.8
+power_projectile_speed = 40.0
+power_projectile_lifetime = 2.0
+power_spawn_distance = 1.9
+pulse_damage = 25
+pulse_radius = 4.0
+pulse_cooldown = 3.5
+pulse_effect_duration = 0.5
+body_color = Color(0.18, 0.32, 0.52, 1)
+accent_color = Color(0.55, 0.85, 1, 1)
+wing_color = Color(0.06, 0.1, 0.2, 1)
+basic_range = 11.0
+power_range = 13.0
+basic_homing_turn = 0.0
+breath_color = Color(0.6, 0.85, 1, 1)
+power_kind = &"cadena"

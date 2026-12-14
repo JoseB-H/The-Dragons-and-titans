@@ -79,4 +79,11 @@ El lado cercano de la calle usa dos casas bajas de Blender: una con tejado a cua
 - **Ahora** es un modelo de Blender (`balista.glb`, de `tools/art/build_balista.py`), con zócalo octogonal, plataforma giratoria, montantes en A, culata con canal, arco recurvado, cuerda tensa y torno de dos ruedas. La saeta (`saeta.glb`) tiene astil, punta en hoja con collar y tres plumas del color del equipo.
 - La saeta cargada (`Cargada`, que se oculta al disparar) y la que vuela usan el mismo modelo; solo la que vuela lleva estela (`pg_props.ballista_bolt(color, trail_on)`).
 - **Prueba:** `test_balista` pasa a 9 comprobaciones.
+
+## Frascos de poción modelados (PR #102)
+
+- **Antes:** las pociones que sueltan los esbirros del ARAM eran una esfera, dos cilindros y una caja.
+- **Ahora** son un modelo de Blender (`pocion.glb`, de `tools/art/build_pocion.py`): frasco redondo torneado con cuello y labio, líquido que brilla con su color (verde la de salud, azul la de maná), tapón de corcho y cordel atado con lazo.
+- El vidrio es transparente, con reflejo de borde, y ya no modifica el material compartido de `solid()`.
+- **Prueba:** `test_pociones` comprueba los cuatro materiales, que el líquido brille y que el vidrio sea transparente.
 Related: [Fidelidad MOBA](Fidelidad%20MOBA.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

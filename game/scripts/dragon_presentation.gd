@@ -16,7 +16,7 @@ const WEAPON_MODELS := {
 }
 ## Punto de la silla en el espacio del modelo, medido sobre el lomo de cada dragón.
 ## Dragones v3: Cobre y Jade comparten cuerpo, así que la silla está en el mismo sitio.
-const SADDLES := {&"cobre": Vector3(0, 0.535, -0.30), &"jade": Vector3(0, 0.535, -0.30)}
+const SADDLES := {&"cobre": Vector3(0, 0.535, -0.30), &"jade": Vector3(0, 0.535, -0.30), &"sentinela": Vector3(0, 0.535, -0.30)}
 var enabled := false
 var rider: Node3D
 var guitar: Node3D

@@ -24,6 +24,10 @@ var homing_target: Node3D
 ## (Jade). Diseño propio; en el original la W es el ataque especial del dragón (wiki).
 var splash_radius := 0.0
 var stun_seconds := 0.0
+## W en cadena (Sentinela): un arco de hielo salta del objetivo a los enemigos más cercanos.
+var chain_count := 0
+const CHAIN_RADIUS := 6.0
+const CHAIN_SHARE := 0.6
 const SPLASH_SHARE := 0.6
 var homing_turn := 0.0
 var _streak: MeshInstance3D
@@ -85,6 +89,8 @@ func _physics_process(delta: float) -> void:
 						actor.stun(stun_seconds)
 					if splash_radius > 0.0:
 						_explode(hit["position"], actor)
+					if chain_count > 0:
+						_chain(actor)
 					_retire()
 					return
 			# Repetir el mismo tramo excluyendo aliados/muertos permite alcanzar
@@ -151,6 +157,36 @@ func _explode(point: Vector3, struck: Node) -> void:
 	tween.tween_property(blast, "scale", Vector3.ONE * splash_radius, 0.35).from(Vector3.ONE * 0.3)
 	tween.tween_property(glow, "albedo_color:a", 0.0, 0.35)
 	tween.chain().tween_callback(blast.queue_free)
+
+
+## Salta de enemigo en enemigo (el más cercano aún no alcanzado, a menos de 6 m del último),
+## con el 60 % del daño y un rayo quebrado entre cada par.
+func _chain(first: Node3D) -> void:
+	var struck: Array[Node3D] = [first]
+	var from := first
+	var jump := ceili(damage * CHAIN_SHARE)
+	for hop in chain_count:
+		var best: Node3D
+		var best_distance := CHAIN_RADIUS
+		for node in get_tree().get_nodes_in_group("combat_actors"):
+			var other := node as Node3D
+			if other == null or other in struck or not other.is_inside_tree() or not other.has_method("take_damage"):
+				continue
+			if not other.is_alive() or other.faction == source_faction:
+				continue
+			var distance := other.global_position.distance_to(from.global_position)
+			if distance < best_distance:
+				best = other
+				best_distance = distance
+		if best == null:
+			return
+		var scene := get_tree().current_scene
+		if scene != null:
+			preload("res://scripts/lightning_fx.gd").bolt(scene, from.global_position + Vector3.UP * 0.4, best.global_position + Vector3.UP * 0.4,
+				visual_tint if visual_tint != Color.WHITE else Color(0.6, 0.85, 1.0), &"chain_bolts")
+		best.take_damage(jump, source_faction)
+		struck.append(best)
+		from = best
 
 
 func _retire() -> void:

@@ -131,4 +131,29 @@ En el original, la W es el ataque especial de cada dragón: por ejemplo, el Fire
   - La pantalla previa lo nombra («W explosión», «W enredo que aturde»).
   - `test_ataque_w` pasa a 10 comprobaciones.
 
+
+## Sentinela jugable (PR #102)
+
+Hasta ahora, Sentinela solo lo llevaban los bots. Pasa a ser el tercer dragón que se puede elegir.
+
+- **Perfil** (`data/dragons/sentinela.tres`, cifras provisionales y propias, no del original): dragón de hielo rápido y frágil.
+
+  | Dato | Valor |
+  |---|---|
+  | Salud | 85 |
+  | Velocidad | 7 |
+  | Básico | 16 daño cada 0,32 s |
+  | Q | 36 daño cada 2,8 s |
+  | E | 25 daño, radio 4, cada 3,5 s |
+  | Aliento | azul hielo |
+
+- **W en cadena (diseño propio):** al impactar, la W salta a los dos enemigos más cercanos que estén a menos de 6 m del último alcanzado. Cada salto hace el 60 % del daño y dibuja un arco de hielo quebrado.
+  - Código: `projectile.chain_count` y `_chain`. El arco sale de `scripts/lightning_fx.gd`, que también usa ahora la torre de rayos del MOBA.
+  - La casilla W muestra una línea quebrada con tres puntos. La previa la llama «hielo en cadena».
+- **Montura:** `sentinela.glb` se regenera con montura y correas (`build_dragon_v3.py`, `RIDER`), así que lleva a la jinete y su arma como Cobre y Jade (`SADDLES` en `dragon_presentation.gd`).
+- **Selección:** la pantalla «Elige tu dragón» añade una tercera tarjeta, azul, copiada de la de Jade con su propio estilo. La previa de cada modo ya creaba un botón por perfil.
+- **Pruebas:**
+  - `test_sentinela` (12): perfil, jinete, glifo, color, daño del impacto y de los saltos, alcance del salto y arcos dibujados.
+  - `test_dragon_profiles` y `test_dragon_selection` cuentan tres perfiles.
+
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md)

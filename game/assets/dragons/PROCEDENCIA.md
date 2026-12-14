@@ -7,3 +7,5 @@
 - **Versiones anteriores:** Cobre v2 (`tools/art/build_cobre_v2.py`) y la primera versión de Jade y Sentinela (`tools/art/build_dragons.py`). Se conservan como historia.
 
 Ningún modelo usa recursos del juego de referencia ni de terceros.
+
+- **Sentinela con montura** (PR #102): `sentinela.glb` se regenera con la misma montura y correas que Cobre y Jade (`RIDER` incluye a `sentinela` en `build_dragon_v3.py`). Se añade la textura `sentinela_sentinela_v3_saddle.png`, extraída por Godot del GLB.

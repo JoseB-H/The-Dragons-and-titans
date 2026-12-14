@@ -4,12 +4,14 @@ extends Node
 const Arena := preload("res://scripts/arena.gd")
 const COPPER := preload("res://data/dragons/cobre.tres")
 const JADE := preload("res://data/dragons/jade.tres")
+## Dragón de hielo jugable (antes solo lo usaban los bots).
+const SENTINEL := preload("res://data/dragons/sentinela.tres")
 
 var selected_id: StringName = &"cobre"
 
 
 func get_profiles() -> Array[Resource]:
-	return [COPPER, JADE]
+	return [COPPER, JADE, SENTINEL]
 
 
 func selected_profile() -> Resource:

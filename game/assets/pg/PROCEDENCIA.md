@@ -26,3 +26,7 @@ Los shaders `.gdshader` de esta carpeta son código propio del proyecto.
 - La ballesta de Halvalas tiene zócalo octogonal, plataforma giratoria con aro de hierro, montantes en A, culata con canal y abrazaderas, arco recurvado, cuerda tensa y torno de dos ruedas.
 - La saeta tiene astil, punta en hoja con collar y tres plumas.
 - Las dos se generan con código por `tools/art/build_balista.py` (Blender 5.3, `bpy`). Sin recursos del original ni de terceros.
+
+`modelos/pocion.glb`:
+- Frasco de poción del ARAM: frasco redondo torneado con cuello y labio, líquido de superficie plana, tapón de corcho y dos vueltas de cordel con lazo colgando.
+- Se genera con código por `tools/art/build_pocion.py` (Blender 5.3, `bpy`). Sin recursos del original ni de terceros.

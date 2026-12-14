@@ -259,6 +259,13 @@ static func _glyph(ci: CanvasItem, area: Rect2, glyph: StringName, tint: Color) 
 				poly(ci, PackedVector2Array([c + dir.orthogonal() * r * 0.22, c + dir * r * 0.95, c - dir.orthogonal() * r * 0.22]), tint)
 			ci.draw_circle(c, r * 0.5, tint.lightened(0.35))
 			ci.draw_circle(c, r * 0.26, Color("#fff4c8"))
+		&"cadena":
+			# W de Sentinela: arco de hielo quebrado que salta entre tres puntos.
+			var hops := PackedVector2Array([c + Vector2(-r * 0.85, -r * 0.5), c + Vector2(-r * 0.2, r * 0.05), c + Vector2(-r * 0.35, -r * 0.2),
+				c + Vector2(r * 0.3, r * 0.45), c + Vector2(r * 0.15, r * 0.1), c + Vector2(r * 0.85, r * 0.6)])
+			ci.draw_polyline(hops, tint.lightened(0.5), 3.5, true)
+			for k in [0, 3, 5]:
+				ci.draw_circle(hops[k], r * 0.14, Color.WHITE)
 		&"enredo":
 			# W de Jade: dos lianas que se cruzan sobre un núcleo.
 			for side in [-1.0, 1.0]:

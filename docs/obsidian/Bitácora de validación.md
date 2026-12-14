@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #102 Sentinela jugable y pociones | ver PR #102 | 78/80 en la primera pasada; tras acortar la descripción de Sentinela, los dos que fallaban pasan por separado (`test_v02_window` 947/0, `test_equipment_window` 2004/0) | `test_sentinela` 12/0, `test_pociones` 11/0, `test_dragon_selection` 81/0, `test_dragon_profiles` 63/0, `test_previa` 19/0, `test_ataque_w` 10/0, `test_torres_elementales` 13/0 | Sentinela con jinete y martillo, pociones y arco de hielo (captura 1280×720); «Elige tu dragón» con tres tarjetas |
 | ZIP v2.7 | `9a18be3` | `unzip -t` sin errores; importación limpia desde la extracción (0 errores); `test_obelisco` 6/0 y `test_r_arma` 8/0 pasan | — | — |
 | #101 Ballesta modelada | ver PR #101 | 79/79 pasan | `test_balista` 9/0 | Ballesta con saeta cargada y saeta en vuelo (captura 1280×720) |
 | #100 Santuario y obelisco modelados | ver PR #100 | 79/79 | `test_obelisco` 10/0 | Santuario y obelisco en un escenario limpio (captura 1280×720); MOBA: 1084 llamadas de dibujo |

@@ -309,6 +309,8 @@ func _power_glyph(player: Node3D) -> StringName:
 		return &"explosion"
 	if player.power_weapon.stun_seconds > 0.0:
 		return &"enredo"
+	if player.power_weapon.get("chain_count") != null and player.power_weapon.chain_count > 0:
+		return &"cadena"
 	return &"power"
 
 

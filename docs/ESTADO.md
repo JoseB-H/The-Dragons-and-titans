@@ -1,5 +1,17 @@
 # Estado del proyecto
 
+## Sentinela jugable y pociones modeladas · 14 de diciembre de 2026
+
+Rama `feat/sentinela-jugable`, creada sobre `feat/balista-modelada` (PR #101).
+
+- **Sentinela jugable:** es el tercer dragón que se puede elegir. Es un dragón de hielo, rápido y frágil (cifras provisionales).
+  - Su W salta del objetivo a los dos enemigos más cercanos, con el 60 % del daño en cada salto.
+  - Lleva montura y a la jinete.
+  - Tiene su propia tarjeta en «Elige tu dragón».
+- **Pociones del ARAM:** frascos modelados en Blender.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 78/80 en la primera pasada. Fallaban `test_v02_window` y `test_equipment_window`: con tres tarjetas, «Elige tu dragón» se salía de la ventana. Tras acortar la descripción de Sentinela, las dos pasan por separado (947/0 y 2004/0).
+
 ## Ballesta modelada · 14 de diciembre de 2026
 
 Rama `feat/balista-modelada`, creada sobre `feat/santuario-modelado` (PR #100).

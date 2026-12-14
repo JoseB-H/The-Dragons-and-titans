@@ -26,7 +26,17 @@ func run() -> void:
 	await physics_frame
 	expect(a.potions.size() == 1, "El esbirro suelta una poción")
 	var potion: Node3D = a.potions[0]
-	expect(potion.name.begins_with("Pocion") and potion.get_child_count() >= 5, "La poción es un matraz con líquido, vidrio, cuello, corcho y luz")
+	expect(potion.name.begins_with("Pocion") and potion.get_node_or_null("Frasco") != null, "La poción es el frasco modelado")
+	var looks := {}
+	for found in potion.find_children("*", "MeshInstance3D", true, false):
+		var mesh_node := found as MeshInstance3D
+		for surface in mesh_node.mesh.get_surface_count():
+			looks[mesh_node.mesh.surface_get_material(surface).resource_name] = mesh_node.get_surface_override_material(surface)
+	expect(looks.has("Vidrio") and looks.has("Liquido") and looks.has("Corcho") and looks.has("Cordel"), "El frasco tiene vidrio, líquido, corcho y cordel")
+	var liquid: StandardMaterial3D = looks.get("Liquido")
+	expect(liquid != null and liquid.emission_enabled, "El líquido brilla con su color")
+	var glass: StandardMaterial3D = looks.get("Vidrio")
+	expect(glass != null and glass.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA, "El vidrio es transparente")
 	expect(potion.find_children("*", "OmniLight3D", true, false).size() == 1, "La poción brilla")
 	var y0 := potion.position.y
 	var r0 := potion.rotation.y

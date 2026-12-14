@@ -24,6 +24,7 @@ var homing_turn := 0.0
 ## Efectos del ataque secundario propio del dragón (ver projectile.gd).
 var splash_radius := 0.0
 var stun_seconds := 0.0
+var chain_count := 0
 ## Cono de búsqueda (grados a cada lado del disparo) para elegir objetivo al disparar.
 var homing_cone := 70.0
 
@@ -62,6 +63,7 @@ func try_fire(direction: Vector3) -> bool:
 	projectile.lifetime = projectile_lifetime
 	projectile.splash_radius = splash_radius
 	projectile.stun_seconds = stun_seconds
+	projectile.chain_count = chain_count
 	if homing_turn > 0.0:
 		projectile.homing_turn = homing_turn
 		projectile.homing_target = _seek(actor, flat_direction)

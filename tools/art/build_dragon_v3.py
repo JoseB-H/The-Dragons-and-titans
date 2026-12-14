@@ -45,7 +45,7 @@ PALETTE = {
                       membrane=(14, 46, 74), spot=(6, 26, 44), vein=(70, 150, 182),
                       ventral=(156, 204, 214), line=(92, 140, 160), horn=(170, 210, 222), eye=(90, 240, 255)),
 }[SPECIES]
-RIDER = SPECIES in ("cobre", "jade")
+RIDER = SPECIES in ("cobre", "jade", "sentinela")
 
 # ---------------------------------------------------------------- escena
 bpy.ops.wm.read_factory_settings(use_empty=True)

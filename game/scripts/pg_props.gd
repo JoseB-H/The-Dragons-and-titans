@@ -16,6 +16,7 @@ const HOARD_MODEL := preload("res://assets/pg/modelos/tesoro.glb")
 const CAGE_MODEL := preload("res://assets/pg/modelos/jaula.glb")
 const OBELISK_SLABS := preload("res://assets/pg/modelos/obelisco_losas.glb")
 const SHRINE_MODEL := preload("res://assets/pg/modelos/santuario.glb")
+const POTION_MODEL := preload("res://assets/pg/modelos/pocion.glb")
 const BOLT_MODEL := preload("res://assets/pg/modelos/saeta.glb")
 const OBELISK_CRYSTALS := preload("res://assets/pg/modelos/obelisco_cristales.glb")
 const OBELISK_STAIRS := preload("res://assets/pg/modelos/obelisco_escalera.glb")
@@ -686,24 +687,20 @@ static func ballista_bolt(color: Color, trail_on := true) -> Node3D:
 static func potion_flask(color: Color) -> Node3D:
 	var flask := Node3D.new()
 	flask.name = "Pocion"
-	var glass := solid(Color(0.85, 0.95, 1.0), 0.0, 0.05)
+	var glass := solid(Color(0.85, 0.95, 1.0), 0.0, 0.05).duplicate() as StandardMaterial3D
 	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	glass.albedo_color = Color(0.85, 0.95, 1.0, 0.28)
+	glass.albedo_color = Color(0.85, 0.95, 1.0, 0.3)
 	glass.cull_mode = BaseMaterial3D.CULL_BACK
-	var body := SphereMesh.new()
-	body.radius = 0.36
-	body.height = 0.7
-	body.radial_segments = 16
-	body.rings = 8
-	var liquid := SphereMesh.new()
-	liquid.radius = 0.3
-	liquid.height = 0.56
-	liquid.radial_segments = 16
-	liquid.rings = 8
-	mount(flask, liquid, glow(color, 0.35), Vector3(0, 0.3, 0))
-	mount(flask, body, glass, Vector3(0, 0.34, 0)).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mount(flask, cylinder(0.09, 0.12, 0.3, 10), glass, Vector3(0, 0.8, 0)).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mount(flask, cylinder(0.1, 0.09, 0.14, 8), solid(Color("8a6a43"), 0.0, 0.9), Vector3(0, 1.0, 0))
+	glass.specular_mode = BaseMaterial3D.SPECULAR_SCHLICK_GGX
+	glass.rim_enabled = true
+	glass.rim = 0.6
+	# Frasco torneado en Blender (tools/art/build_pocion.py): vidrio, líquido, corcho y cordel.
+	var model: Node3D = POTION_MODEL.instantiate()
+	model.name = "Frasco"
+	flask.add_child(model)
+	override_materials(model, {"Vidrio": glass, "Liquido": glow(color, 0.45), "Corcho": solid(Color("8a6a43"), 0.0, 0.9), "Cordel": solid(Color("c9b48a"), 0.0, 0.95)})
+	for found in model.find_children("*", "GeometryInstance3D", true, false):
+		(found as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var halo := OmniLight3D.new()
 	halo.light_color = color
 	halo.light_energy = 0.8

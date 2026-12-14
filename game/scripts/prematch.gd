@@ -385,7 +385,7 @@ func _refresh() -> void:
 		button.set_pressed_no_signal(button.get_meta("id") == roster.selected_rune_page)
 	# Teclas según el esquema: con los controles originales el tiro potente va en la W.
 	var power_key := "W" if roster.uses_original_controls() else "Q"
-	var power_name: String = {&"explosion": "explosión", &"enredo": "enredo que aturde"}.get(profile.power_kind, "tiro potente")
+	var power_name: String = {&"explosion": "explosión", &"enredo": "enredo que aturde", &"cadena": "hielo en cadena"}.get(profile.power_kind, "tiro potente")
 	stats.text = "%s\n\nSalud %d · Velocidad %s\nAliento con %s: %d daño cada %.2f s\n%s %s: %d daño · E: %s · R: estallido" % [
 		profile.description, profile.max_health, String.num(profile.movement_speed, 1),
 		weapon.display_name, weapon.damage_for(profile), weapon.cooldown_for(profile),
