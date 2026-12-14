@@ -20,6 +20,11 @@ var visual_scale: float = 1.0
 ## Si el objetivo se aleja, lo sigue; si la vida del proyectil se acaba antes, desaparece
 ## (como las torres Fireball y el Fear Swarm de Nightmare en la wiki).
 var homing_target: Node3D
+## Ataque secundario propio de cada dragón: explosión de área (Cobre) o enredo que aturde
+## (Jade). Diseño propio; en el original la W es el ataque especial del dragón (wiki).
+var splash_radius := 0.0
+var stun_seconds := 0.0
+const SPLASH_SHARE := 0.6
 var homing_turn := 0.0
 var _streak: MeshInstance3D
 
@@ -76,6 +81,10 @@ func _physics_process(delta: float) -> void:
 				if actor.is_alive() and actor.faction != source_faction:
 					_show_impact(hit["position"], actor)
 					actor.take_damage(damage, source_faction)
+					if stun_seconds > 0.0 and actor.has_method("stun") and actor.is_alive():
+						actor.stun(stun_seconds)
+					if splash_radius > 0.0:
+						_explode(hit["position"], actor)
 					_retire()
 					return
 			# Repetir el mismo tramo excluyendo aliados/muertos permite alcanzar
@@ -103,6 +112,45 @@ func _steer(delta: float) -> void:
 	if _streak != null:
 		_streak.position = -direction * (_streak.mesh.height * 0.5)
 		_streak.quaternion = Quaternion(Vector3.UP, direction)
+
+
+## Daño de área alrededor del impacto (60 % a los demás enemigos dentro del radio) y
+## una bola de fuego que se expande y se apaga.
+func _explode(point: Vector3, struck: Node) -> void:
+	var splash := ceili(damage * SPLASH_SHARE)
+	for node in get_tree().get_nodes_in_group("combat_actors"):
+		var other := node as Node3D
+		if other == null or other == struck or not other.is_inside_tree() or not other.has_method("take_damage"):
+			continue
+		if not other.is_alive() or other.faction == source_faction:
+			continue
+		var offset := other.global_position - point
+		offset.y = 0.0
+		if offset.length() <= splash_radius:
+			other.take_damage(splash, source_faction)
+	var scene := get_tree().current_scene
+	if scene == null:
+		return
+	var blast := MeshInstance3D.new()
+	blast.name = "Explosion"
+	blast.add_to_group("explosions")
+	var ball := SphereMesh.new()
+	ball.radius = 1.0
+	ball.height = 2.0
+	blast.mesh = ball
+	var glow := StandardMaterial3D.new()
+	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	glow.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	glow.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glow.albedo_color = Color(visual_tint if visual_tint != Color.WHITE else Color(1, 0.5, 0.1), 0.85)
+	blast.material_override = glow
+	blast.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	scene.add_child(blast)
+	blast.global_position = point
+	var tween := blast.create_tween().set_parallel()
+	tween.tween_property(blast, "scale", Vector3.ONE * splash_radius, 0.35).from(Vector3.ONE * 0.3)
+	tween.tween_property(glow, "albedo_color:a", 0.0, 0.35)
+	tween.chain().tween_callback(blast.queue_free)
 
 
 func _retire() -> void:

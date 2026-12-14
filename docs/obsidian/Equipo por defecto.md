@@ -105,4 +105,17 @@ En el video B (4:30), los dragones tienen brillo de contorno y escamas lustrosas
 - **Aspecto:** los proyectiles con color propio son ahora emisivos, así que brillan como el proyectil por defecto en lugar de verse mates. El aliento del jugador deja estela, es 1,3 veces más grande y estalla con chispas al impactar.
 - **Prueba:** `test_aliento_dragon`, con 9 comprobaciones.
 
+## Ataque secundario (W) propio de cada dragón (PR #97)
+
+En el original, la W es el ataque especial de cada dragón: por ejemplo, el Fireball [W] de Hellfire, de largo alcance (wiki). Hasta ahora, Cobre y Jade compartían un «tiro potente» igual. Ahora cada uno tiene el suyo (`power_kind` en el perfil). Diseño y cifras propios, provisionales:
+
+| Dragón | W | Efecto |
+|---|---|---|
+| Cobre | Explosión | El impacto estalla en una bola de fuego de 3 m que hace el 60 % del daño a los demás enemigos dentro |
+| Jade | Enredo | El impacto aturde 1,2 s al objetivo |
+
+- El proyectil de la W toma el color del aliento (aclarado) y deja estela.
+- `projectile.splash_radius`, `stun_seconds` y `_explode()`; `weapon` los pasa al proyectil.
+- **Prueba:** `test_ataque_w`, con 7 comprobaciones.
+
 Related: [Controles y HUD original](Controles%20y%20HUD%20original.md) · [Punto de reanudación](Punto%20de%20reanudaci%C3%B3n.md)

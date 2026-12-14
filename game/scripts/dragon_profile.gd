@@ -35,3 +35,7 @@ extends Resource
 ## y las habilidades E y R son del arma (wiki «Getting Started»); por eso el color del
 ## proyectil sale del dragón y no del arma. Blanco = usar el color del arma.
 @export var breath_color := Color.WHITE
+## Ataque secundario (W) propio del dragón: &"explosion" (daño de área) o &"enredo" (aturde).
+@export var power_kind: StringName = &""
+@export var power_splash_radius := 3.0
+@export var power_stun_seconds := 1.2

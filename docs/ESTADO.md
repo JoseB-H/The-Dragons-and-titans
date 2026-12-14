@@ -1,5 +1,17 @@
 # Estado del proyecto
 
+## Ataque W propio de cada dragón · 13 de diciembre de 2026
+
+Rama `feat/ataque-w-dragon`, creada sobre `feat/clic-para-mover` (PR #96).
+
+- **Cobre:** su W estalla en una bola de fuego de 3 m.
+- **Jade:** su W enreda y aturde 1,2 s.
+- Antes los dos compartían el mismo tiro potente.
+- **ZIP v2.5** (`d656374`, PR #3 a #96): entregado y verificado desde una extracción limpia.
+- **Prueba:** nueva `test_ataque_w`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 78/78 pasan.
+
 ## Clic para mover · 13 de diciembre de 2026
 
 Rama `feat/clic-para-mover`, creada sobre `feat/anillo-alcance` (PR #95).

@@ -30,3 +30,4 @@ basic_range = 11.0
 power_range = 13.0
 basic_homing_turn = 200.0
 breath_color = Color(0.4, 1, 0.55, 1)
+power_kind = &"enredo"

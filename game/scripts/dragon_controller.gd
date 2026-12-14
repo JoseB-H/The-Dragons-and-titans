@@ -129,6 +129,11 @@ func _apply_profile(profile: Resource) -> void:
 	power_weapon.projectile_speed = profile.power_projectile_speed
 	power_weapon.projectile_lifetime = profile.power_projectile_lifetime
 	power_weapon.spawn_distance = profile.power_spawn_distance
+	power_weapon.splash_radius = profile.power_splash_radius if profile.power_kind == &"explosion" else 0.0
+	power_weapon.stun_seconds = profile.power_stun_seconds if profile.power_kind == &"enredo" else 0.0
+	if profile.breath_color != Color.WHITE:
+		power_weapon.projectile_tint = profile.breath_color.lightened(0.15)
+		power_weapon.luminous_trail = true
 	if profile.basic_range > 0.0:
 		weapon.set_range(profile.basic_range)
 	if profile.power_range > 0.0:

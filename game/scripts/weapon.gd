@@ -21,6 +21,9 @@ var projectile_tint: Color = Color.WHITE
 var projectile_scale: float = 1.0
 ## Giro máximo del proyectil buscador en grados por segundo; 0 = vuela recto.
 var homing_turn := 0.0
+## Efectos del ataque secundario propio del dragón (ver projectile.gd).
+var splash_radius := 0.0
+var stun_seconds := 0.0
 ## Cono de búsqueda (grados a cada lado del disparo) para elegir objetivo al disparar.
 var homing_cone := 70.0
 
@@ -57,6 +60,8 @@ func try_fire(direction: Vector3) -> bool:
 	projectile.damage = damage
 	projectile.speed = projectile_speed
 	projectile.lifetime = projectile_lifetime
+	projectile.splash_radius = splash_radius
+	projectile.stun_seconds = stun_seconds
 	if homing_turn > 0.0:
 		projectile.homing_turn = homing_turn
 		projectile.homing_target = _seek(actor, flat_direction)
