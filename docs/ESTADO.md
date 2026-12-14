@@ -1,5 +1,17 @@
 # Estado del proyecto
 
+## R propia de cada arma · 13 de diciembre de 2026
+
+Rama `feat/r-por-arma`, creada sobre `feat/icono-w` (PR #98).
+
+- **Ascua:** su R es una llamarada (45 de daño).
+- **Martillo astral:** su R es un sismo que aturde 0,9 s.
+- **Guitarra:** su R es un acorde dorado de 6 m.
+- **ZIP v2.6** (`e3be8f3`, PR #3 a #98): entregado y verificado desde una extracción limpia.
+- **Prueba:** nueva `test_r_arma`.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 79/79 pasan.
+
 ## Icono de la W · 13 de diciembre de 2026
 
 Rama `feat/icono-w`, creada sobre `feat/ataque-w-dragon` (PR #97).

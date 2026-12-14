@@ -95,6 +95,7 @@ func _ready() -> void:
 	weapon_r.effect_duration = 0.6
 	weapon_r.tint = Color(1.0, 0.68, 0.22)
 	add_child(weapon_r)
+	_configure_weapon_r(r_kind)
 	super._ready()
 	facing.configure(self)
 	_remember_home.call_deferred()
@@ -151,6 +152,7 @@ func _apply_profile(profile: Resource) -> void:
 	weapon.projectile_tint = profile.breath_color if profile.breath_color != Color.WHITE else equipment.tint
 	weapon.luminous_trail = true
 	weapon.projectile_scale = equipment.visual_scale * 1.3
+	_configure_weapon_r(equipment.get("r_ability") if equipment.get("r_ability") != null else &"acorde")
 	var marker := MeshInstance3D.new()
 	var mesh := PrismMesh.new()
 	mesh.size = Vector3(0.18, 0.18, 0.45) * equipment.visual_scale
@@ -343,6 +345,26 @@ func _unhandled_input(event: InputEvent) -> void:
 					return
 				if e_ability().try_activate() and uses_mana:
 					mana -= 25
+
+
+const R_ABILITIES := {
+	&"llamarada": {"damage": 45, "radius": 5.0, "stun": 0.0, "tint": Color(1.0, 0.45, 0.12)},
+	&"sismo": {"damage": 30, "radius": 5.0, "stun": 0.9, "tint": Color(0.5, 0.72, 1.0)},
+	&"acorde": {"damage": 35, "radius": 6.0, "stun": 0.0, "tint": Color(1.0, 0.68, 0.22)},
+}
+var r_kind: StringName = &"acorde"
+
+
+func _configure_weapon_r(kind: StringName) -> void:
+	r_kind = kind if R_ABILITIES.has(kind) else &"acorde"
+	# _apply_profile se llama antes de crear la R: se configura al crearla.
+	if weapon_r == null:
+		return
+	var spec: Dictionary = R_ABILITIES[r_kind]
+	weapon_r.damage = spec.damage
+	weapon_r.radius = spec.radius
+	weapon_r.stun_seconds = spec.stun
+	weapon_r.tint = spec.tint
 
 
 ## Habilidad R del arma. Usa el mismo contenedor de efectos que el pulso de la E.

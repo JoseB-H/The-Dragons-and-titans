@@ -17,6 +17,8 @@ var cooldown_remaining: float = 0.0
 var effects_parent: Node3D
 ## Color del anillo (blanco = el cian del pulso de la E). La R del arma usa oro.
 var tint := Color.WHITE
+## Segundos de aturdimiento a los alcanzados (0 = no aturde).
+var stun_seconds := 0.0
 var _activating := false
 
 
@@ -64,6 +66,8 @@ func try_activate() -> bool:
 		var offset: Vector3 = candidate.global_position - origin
 		if offset.x * offset.x + offset.z * offset.z <= radius_squared:
 			candidate.take_damage(pulse_damage, source_faction)
+			if stun_seconds > 0.0 and candidate.has_method("stun") and candidate.is_alive():
+				candidate.stun(stun_seconds)
 	if is_instance_valid(self):
 		_activating = false
 		activated.emit()

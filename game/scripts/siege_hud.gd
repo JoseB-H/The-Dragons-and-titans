@@ -294,7 +294,7 @@ func _action_slots(player: Node3D) -> Array:
 		[player.get_node("GuitarAura") if aura else player.pulse_ability, "E", &"aura" if aura else &"pulse",
 			Color("#ff73a0") if aura else Color("#4aa8ff"), &"e"]]
 	if player.get("weapon_r") != null:
-		slots.append([player.weapon_r, "R", &"burst", Color("#ffb347"), &"r"])
+		slots.append([player.weapon_r, "R", &"burst", player.weapon_r.tint if player.weapon_r.tint != Color.WHITE else Color("#ffb347"), &"r"])
 	if original:
 		for name in ["SpellD", "SpellF"]:
 			var spell: Node = player.get_node_or_null(name)

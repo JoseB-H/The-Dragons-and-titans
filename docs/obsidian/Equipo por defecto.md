@@ -117,6 +117,15 @@ En el original, la W es el ataque especial de cada dragón: por ejemplo, el Fire
 - El proyectil de la W toma el color del aliento (aclarado) y deja estela.
 - `projectile.splash_radius`, `stun_seconds` y `_explode()`; `weapon` los pasa al proyectil.
 - **Prueba:** `test_ataque_w`, con 7 comprobaciones.
+- **R propia de cada arma (PR #99):** en el original, E y R son las dos habilidades del arma (wiki). La R ya no es igual para todas (`equipment_profile.r_ability`; diseño y cifras propios):
+
+  | Arma | R | Daño | Radio | Efecto |
+  |---|---|---|---|---|
+  | Ascua | Llamarada | 45 | 5 m | Fuego naranja |
+  | Martillo astral | Sismo | 30 | 5 m | Aturde 0,9 s a los alcanzados (azul acero) |
+  | Guitarra | Acorde | 35 | 6 m | Dorado, el de mayor radio |
+
+  - `pulse_ability.stun_seconds`; la casilla R del HUD toma el color de la R. Prueba `test_r_arma` (8 comprobaciones).
 - **Iconos (PR #98):**
   - La casilla W de la barra muestra el ataque del dragón: bola de fuego con lenguas para Cobre y dos lianas cruzadas para Jade, del color de su W.
   - La pantalla previa lo nombra («W explosión», «W enredo que aturde»).
