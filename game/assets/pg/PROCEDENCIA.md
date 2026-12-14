@@ -21,3 +21,8 @@ Los shaders `.gdshader` de esta carpeta son código propio del proyecto.
 `modelos/santuario.glb`: zócalo heptagonal de obsidiana, siete cuernos curvos estriados que se cierran sobre el corazón, vetas al rojo, cuenco y aguja retorcida, generado con código por `tools/art/build_santuario.py` (Blender 5.3, `bpy`). Sigue el santuario «negro y rojo con púas» del video A; el corazón brillante lo pone `pg_props.skin()`. Sin recursos del original ni de terceros.
 
 `modelos/obelisco_cristales.glb` y `modelos/obelisco_escalera.glb`: haz de nueve cristales hexagonales con punta tallada, y escalera en espiral de veinte peldaños biselados con ménsulas y zanca. Generados con código por `tools/art/build_obelisco_cristales.py` (Blender 5.3, `bpy`). Recrean el obelisco del video A (7:25). Sin recursos del original ni de terceros.
+
+`modelos/balista.glb` y `modelos/saeta.glb`:
+- La ballesta de Halvalas tiene zócalo octogonal, plataforma giratoria con aro de hierro, montantes en A, culata con canal y abrazaderas, arco recurvado, cuerda tensa y torno de dos ruedas.
+- La saeta tiene astil, punta en hoja con collar y tres plumas.
+- Las dos se generan con código por `tools/art/build_balista.py` (Blender 5.3, `bpy`). Sin recursos del original ni de terceros.

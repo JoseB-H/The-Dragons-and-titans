@@ -212,6 +212,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Martillo astral y Ascua con modelo propio, a la espalda de la jinete como la guitarra | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-10 | Arena de vuelo y Santuario sobre una isla de adoquín del kit; balizas con runa y haz; panel de estado con la paleta del HUD | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 2026-12-10 | Mire Bog como pantano: claro de barro, charcas, juncos, árboles retorcidos con raíces y musgo, choza de la aldea y anciano con modelo propio | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
+| 2026-12-14 | Ballesta de Halvalas y su saeta modeladas en Blender (arco recurvado, torno, plataforma giratoria) | [Fidelidad Capture Points y ARAM](Fidelidad%20Capture%20Points%20y%20ARAM.md) |
 | 2026-12-14 | Santuario modelado en Blender (cuernos de obsidiana con vetas al rojo) y obelisco con cristales tallados y escalera en espiral; −14 % de llamadas de dibujo en el MOBA | [Fidelidad MOBA](Fidelidad%20MOBA.md) |
 | 2026-12-13 | R propia de cada arma: llamarada (Ascua), sismo que aturde (Martillo astral) y acorde (Guitarra) | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-13 | ZIP v2.6 (`e3be8f3`, PR #3 a #98) verificado desde una extracción limpia | [Bitácora de validación](Bit%C3%A1cora%20de%20validaci%C3%B3n.md) |

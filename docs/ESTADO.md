@@ -1,5 +1,14 @@
 # Estado del proyecto
 
+## Ballesta modelada · 14 de diciembre de 2026
+
+Rama `feat/balista-modelada`, creada sobre `feat/santuario-modelado` (PR #100).
+
+- **Nuevo:** la ballesta de Halvalas es un modelo de Blender: arco recurvado, culata, torno y plataforma giratoria sobre un zócalo octogonal.
+- **Saeta:** también modelada, con plumas del color del equipo.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 79/79 pasan.
+
 ## Santuario y obelisco modelados · 14 de diciembre de 2026
 
 Rama `feat/santuario-modelado`, creada sobre `feat/r-por-arma` (PR #99).

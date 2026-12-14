@@ -25,7 +25,9 @@ func run() -> void:
 	expect(a.bank[0] == 5, "El disparo gasta 75 de oro")
 	expect(a.bolts.size() == 1, "Sale una saeta")
 	var shot: Node3D = a.bolts[0].shot
-	expect(shot.name.begins_with("Saeta") and shot.get_child_count() >= 6, "La saeta tiene astil, punta, plumas y estela")
+	# Desde el PR #101 la saeta es un modelo (astil, punta, collar y plumas) más dos estelas.
+	expect(shot.name.begins_with("Saeta") and shot.find_children("*", "MeshInstance3D", true, false).size() >= 3 and shot.find_children("Estela*", "", true, false).size() == 2, "La saeta tiene astil, punta, plumas y estela")
+	expect(root.get_node_or_null("BalistaModelo") != null and root.get_node("Cargada").find_children("Estela*", "", true, false).is_empty(), "Ballesta modelada con la saeta cargada sin estela")
 	var sounds := a.get_children().filter(func(n): return n is AudioStreamPlayer3D and n.stream == preload("res://assets/audio/tiro_potente.wav") and n.global_position.distance_to(shot.global_position) < 1.0)
 	expect(sounds.size() == 1, "El disparo suena junto a la saeta")
 	expect(not root.get_node("Cargada").visible, "La saeta cargada desaparece al disparar")

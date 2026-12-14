@@ -72,4 +72,11 @@ El lado cercano de la calle usa dos casas bajas de Blender: una con tejado a cua
 - Material de referencia real para ambos mapas.
 - ~~Santuarios de Halvalas~~: hechos en el PR #13 (`feat/santuarios-halvalas`). Torres → 2 santuarios → jaula, con la prueba `test_halvalas`.
 
+
+## Ballesta modelada (PR #101)
+
+- **Antes:** la ballesta de Halvalas era una caja, dos cilindros y un listón.
+- **Ahora** es un modelo de Blender (`balista.glb`, de `tools/art/build_balista.py`), con zócalo octogonal, plataforma giratoria, montantes en A, culata con canal, arco recurvado, cuerda tensa y torno de dos ruedas. La saeta (`saeta.glb`) tiene astil, punta en hoja con collar y tres plumas del color del equipo.
+- La saeta cargada (`Cargada`, que se oculta al disparar) y la que vuela usan el mismo modelo; solo la que vuela lleva estela (`pg_props.ballista_bolt(color, trail_on)`).
+- **Prueba:** `test_balista` pasa a 9 comprobaciones.
 Related: [Fidelidad MOBA](Fidelidad%20MOBA.md) · [Registro de fallos y mejoras](Registro%20de%20fallos%20y%20mejoras.md)

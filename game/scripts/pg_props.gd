@@ -16,6 +16,7 @@ const HOARD_MODEL := preload("res://assets/pg/modelos/tesoro.glb")
 const CAGE_MODEL := preload("res://assets/pg/modelos/jaula.glb")
 const OBELISK_SLABS := preload("res://assets/pg/modelos/obelisco_losas.glb")
 const SHRINE_MODEL := preload("res://assets/pg/modelos/santuario.glb")
+const BOLT_MODEL := preload("res://assets/pg/modelos/saeta.glb")
 const OBELISK_CRYSTALS := preload("res://assets/pg/modelos/obelisco_cristales.glb")
 const OBELISK_STAIRS := preload("res://assets/pg/modelos/obelisco_escalera.glb")
 const KEEP_WALL := preload("res://assets/nethergate/keep_muro.glb")
@@ -653,24 +654,18 @@ static func apply_environment(landscape: Node, env: Environment) -> void:
 
 ## Saeta de balista: astil de madera, punta de hierro, tres plumas y estela del color del
 ## equipo. Mira hacia +X. Diseño del proyecto (no hay imágenes del original).
-static func ballista_bolt(color: Color) -> Node3D:
+## Saeta de la balista de Halvalas (modelo saeta.glb de tools/art/build_balista.py): astil,
+## punta en hoja con collar y tres plumas del color del equipo. Mira a +X. Con `trail`
+## lleva la estela luminosa del vuelo; sin ella es la saeta cargada en la balista.
+static func ballista_bolt(color: Color, trail_on := true) -> Node3D:
 	var bolt := Node3D.new()
 	bolt.name = "Saeta"
-	var wood := solid(Color("6b4a2b"), 0.0, 0.75)
-	var iron := solid(Color("3a3734"), 0.7, 0.35)
-	var shaft := mount(bolt, cylinder(0.07, 0.07, 2.6, 8), wood)
-	shaft.rotation.z = PI * 0.5
-	var head := mount(bolt, cylinder(0.0, 0.2, 0.6, 8), iron, Vector3(1.6, 0, 0))
-	head.rotation.z = -PI * 0.5
-	var collar := mount(bolt, cylinder(0.11, 0.11, 0.16, 8), iron, Vector3(1.2, 0, 0))
-	collar.rotation.z = PI * 0.5
-	var fin := BoxMesh.new()
-	fin.size = Vector3(0.55, 0.32, 0.02)
-	for i in 3:
-		var holder := Node3D.new()
-		holder.rotation.x = TAU * i / 3.0
-		bolt.add_child(holder)
-		mount(holder, fin, solid(color.lightened(0.25), 0.0, 0.6), Vector3(-1.05, 0.2, 0))
+	var model: Node3D = BOLT_MODEL.instantiate()
+	bolt.add_child(model)
+	override_materials(model, {"Madera": solid(Color("6b4a2b"), 0.0, 0.75), "Hierro": solid(Color("3a3734"), 0.7, 0.35),
+		"Pluma": solid(color.lightened(0.25), 0.0, 0.6)})
+	if not trail_on:
+		return bolt
 	var streak := QuadMesh.new()
 	streak.size = Vector2(3.2, 0.36)
 	var trail := glow(color, 3.0)
