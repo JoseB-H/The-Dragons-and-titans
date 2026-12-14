@@ -1,5 +1,15 @@
 # Estado del proyecto
 
+## Pulido: ARAM al azar y rendimiento · 14 de diciembre de 2026
+
+Rama `feat/pulido-aram`, creada sobre `feat/estelas-sonidos` (PR #108).
+
+- **ARAM:** cada bot sale con uno de los cuatro dragones al azar.
+- **Atlas:** la ayuda nombra la R de cada arma.
+- **Rendimiento:** medición actualizada. El MOBA tiene 1111 llamadas de dibujo, 27 más que en #100.
+
+**Validación:** Godot 4.6.3, `tools/run_all_tests.sh`: 87/87 pasan.
+
 ## Estelas en las alas y sonidos nuevos · 14 de diciembre de 2026
 
 Rama `feat/estelas-sonidos`, creada sobre `feat/tridente` (PR #107).

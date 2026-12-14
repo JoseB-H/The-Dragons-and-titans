@@ -133,6 +133,7 @@ Godot 4.6.3 Compatibility en Linux con xvfb (llvmpipe), `tools/run_all_tests.sh`
 | #25 Jinete en la galería | ver PR #25 | 36/36 | — | Cobre con la jinete y la guitarra en la galería |
 | #26 Jinete en LAN | ver PR #26 | 36/36 | `test_lan_duel` (anfitrión e invitado) | — |
 | #27 Tesoro de Halvalas | ver PR #27 | 36/36 | `test_halvalas` 14/0 | Base rival con santuarios, tesoro y jaula |
+| #109 Pulido ARAM | ver PR #109 | 87/87 pasan | `test_aram_azar` 5/0, `test_aram_niveles` 8/0, `test_codex_modes` 24/0; `medir_escena` MOBA 1111 llamadas, ARAM 941, Capture Points 808 | — |
 | #108 Estelas y sonidos | ver PR #108 | 86/86 pasan | `test_estelas` 7/0, `test_sfx` 29/0, `test_sentinela` 12/0, `test_onix` 10/0, `test_presentation` 49/0 | Estelas de un bot y del jugador en el MOBA (captura 1280×720) |
 | ZIP v2.9 | `e7225ce` | `unzip -t` sin errores; importación limpia desde la extracción (0 errores); `test_onix` 10/0, `test_tridente` 6/0, `test_nucleo` 11/0 y `test_torreta` 13/0 pasan | — | — |
 | #107 Tridente | ver PR #107 | 85/85 pasan | `test_tridente` 6/0, `test_armas_jinete` 13/0, `test_guitar_aura` 22/0, `test_r_arma` 8/0, `test_equipment` 225/0, `test_previa` 19/0, `test_dragon_selection` 96/0 | Jinete con el tridente; previa y selector con cuatro armas (capturas 1280×720) |

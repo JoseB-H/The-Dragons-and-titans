@@ -221,6 +221,7 @@ Formato de cada fallo: qué pasó, por qué, cómo se resolvió y dónde. Si un 
 | 2026-12-10 | Martillo astral y Ascua con modelo propio, a la espalda de la jinete como la guitarra | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-10 | Arena de vuelo y Santuario sobre una isla de adoquín del kit; balizas con runa y haz; panel de estado con la paleta del HUD | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
 | 2026-12-10 | Mire Bog como pantano: claro de barro, charcas, juncos, árboles retorcidos con raíces y musgo, choza de la aldea y anciano con modelo propio | [Fidelidad Proving Grounds](Fidelidad%20Proving%20Grounds.md) |
+| 2026-12-14 | ARAM «todos al azar» con los cuatro dragones; la ayuda del atlas nombra la R de cada arma; medición de rendimiento actualizada | [Rendimiento de escenarios](Rendimiento%20de%20escenarios.md) |
 | 2026-12-14 | Estelas en las puntas de las alas al volar deprisa; sonidos propios para la W de Sentinela (escarcha) y de Ónix (drenaje) | [Equipo por defecto](Equipo%20por%20defecto.md) · [Sonido propio](Sonido%20propio.md) |
 | 2026-12-14 | Tridente, cuarta arma: modelo de Blender, R «marea» de mayor radio, icono y nombre de la R de cada arma en la previa | [Equipo por defecto](Equipo%20por%20defecto.md) |
 | 2026-12-14 | HUD del original en Santuario y Mire Bog: estandartes, barra de acciones, objetivo y minimapa en lugar del panel de texto | [Controles y HUD original](Controles%20y%20HUD%20original.md) |
